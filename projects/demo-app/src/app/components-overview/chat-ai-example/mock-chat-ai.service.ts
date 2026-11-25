@@ -1,176 +1,180 @@
 import { Injectable } from '@angular/core';
-import { LuxChatAiDataDto, LuxChatAiService, LuxChatAiSummaryDto } from '@ihk-gfi/lux-components/lux-chat-ai';
+import {
+  LuxChatAiCompactionResultDto,
+  LuxChatAiContextUsageDto,
+  LuxChatAiDataDto,
+  LuxChatAiService,
+  LuxChatAiSourceDto,
+  LuxChatAiStreamEvent,
+  LuxChatAiSummaryDto,
+  LuxChatAiTurnDto,
+  LuxChatAiUserDto
+} from '@ihk-gfi/lux-components/lux-chat-ai';
 import { concatMap, Observable, of, throwError, timer } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MockLuxChatAiService extends LuxChatAiService {
-  private chatDto?: LuxChatAiDataDto = undefined;
+  private chatDto?: LuxChatAiDataDto;
+  private readonly chatId = 'chat1';
 
-  public override createNewChat(_url: string | undefined): Observable<LuxChatAiDataDto> {
-    const data: LuxChatAiDataDto = {
-      chat_id: 'chat1',
-      title: 'New Chat',
-      created_at: new Date(),
-      updated_at: new Date(),
-      messages: []
+  public override getCurrentUser(_url: string | undefined): Observable<LuxChatAiUserDto> {
+    return of({
+      user_id: 'user1',
+      user_name: 'Demo User',
+      email: 'demo@example.org',
+      roles: ['user'],
+      logged_in: true
+    });
+  }
+
+  public override createNewChat(_url: string | undefined): Observable<LuxChatAiSummaryDto> {
+    const now = new Date().toISOString();
+    this.chatDto = {
+      chat_id: this.chatId,
+      title: null,
+      created_at: now,
+      updated_at: now,
+      items: [],
+      has_more: false,
+      next_cursor: null
     };
-
-    this.chatDto = data;
-
-    return of(data);
+    return of(this.toSummary(this.chatDto));
   }
 
   public override getChatById(_url: string | undefined, _chatId: string): Observable<LuxChatAiDataDto> {
     if (this.chatDto) {
       return of(this.chatDto);
-    } else {
-      return throwError(() => new Error('Chat not created yet!'));
     }
+    return throwError(() => new Error('Chat not created yet!'));
   }
 
   public override getAllChats(_url: string | undefined): Observable<LuxChatAiSummaryDto[]> {
-    if (!this.chatDto) {
-      return of([]);
-    }
-
-    const list: LuxChatAiSummaryDto[] = [
-      {
-        chat_id: this.chatDto.chat_id,
-        title: this.chatDto.title,
-        created_at: this.chatDto.created_at,
-        updated_at: this.chatDto.updated_at
-      }
-    ];
-
-    return of(list);
+    return of(this.chatDto ? [this.toSummary(this.chatDto)] : []);
   }
 
   public override postChatMessageStream(
     _url: string | undefined,
     content: string,
-    _chatId: string
-  ): Observable<{ type: string; data: string }> {
-    const message_id = this.chatDto?.messages.length ?? 0;
+    _chatId: string,
+    _clientMessageId?: string
+  ): Observable<LuxChatAiStreamEvent> {
+    if (!this.chatDto) {
+      return throwError(() => new Error('Chat not created yet!'));
+    }
 
-    const messages = [];
-    const times = [];
-
-    const message =
-      'Hallo, wie kann ich Ihnen helfen?\n Das ist jedoch eine vorgefertigte Nachricht und ich kann Ihnen leider doch nicht helfen :(\n Einen schönen Tag noch! [TES-100001]';
-    const chunkSize = 3;
-
-    this.chatDto?.messages.push({
-      sender_role: 'Human',
-      created_at: new Date(),
-      content: content,
-      chat_id: 'chat1',
-      message_id: message_id,
-      sources: [],
-      internal_messages: undefined
-    });
-
-    const test_tool_id = '001';
-    const test_tool_name = 'test_tool';
-
-    const test_source = {
-      name: 'Test Pdf 1',
+    const now = new Date().toISOString();
+    const source: LuxChatAiSourceDto = {
+      source_id: 'source1',
+      title: 'Test Pdf 1',
+      content: 'Test Inhalt',
       reference_code: '[TES-100001]',
-      description: 'Test Inhalt',
       link: '#',
       link_label: 'Test-Ticket-Label'
     };
-
-    const test_source_str = JSON.stringify(test_source);
-
-    this.chatDto?.messages.push({
-      sender_role: 'Assistant',
-      created_at: new Date(),
-      content: message,
-      chat_id: 'chat1',
-      message_id: message_id + 1,
-      sources: [test_source],
-      internal_messages: [
+    const turn: LuxChatAiTurnDto = {
+      item_type: 'turn',
+      turn_id: `turn-${this.chatDto.items.length + 1}`,
+      timeline_seq: this.chatDto.items.length + 1,
+      status: 'completed',
+      input: { message_id: `message-${this.chatDto.items.length}`, content, created_at: now },
+      steps: [
         {
-          type: 'tool',
-          id: test_tool_id,
-          name: test_tool_name,
-          args: {
-            query: 'Test Query',
-            keywords: ['Test', 'Query']
-          },
-          sources: [test_source]
+          step_id: 'step-call',
+          step_index: 0,
+          step_type: 'tool_call',
+          tool_call_id: 'tool1',
+          tool_name: 'test_tool',
+          args: { query: content }
         },
         {
-          type: 'content',
-          content: message
+          step_id: 'step-result',
+          step_index: 1,
+          step_type: 'tool_result',
+          tool_call_id: 'tool1',
+          status: 'ok',
+          origin: 'tool',
+          source_ids: [source.source_id]
+        },
+        {
+          step_id: 'step-text',
+          step_index: 2,
+          step_type: 'text',
+          text: 'Hallo, wie kann ich Ihnen helfen? Das ist eine vorgefertigte Antwort. [TES-100001]'
         }
-      ]
-    });
+      ],
+      sources: [source],
+      usage: null,
+      elicitation: null,
+      created_at: now,
+      updated_at: now
+    };
 
-    times.push(0);
-    messages.push({
-      type: 'tool_call',
-      data: `{
-                    "tool_call_id": "${test_tool_id}",
-                    "tool_name": "${test_tool_name}",
-                    "args": {
-                        "query": "Test Query",
-                        "keywords": ["Test", "Query"]
-                    }
-                }`
-    });
-
-    times.push(2000);
-    messages.push({
-      type: 'tool_result',
-      data: `{
-                    "tool_call_id": "${test_tool_id}",
-                    "tool_name": "${test_tool_name}",
-                    "sources": [
-                        ${test_source_str}
-                    ]
-                }`
-    });
-
-    for (let i = 0; i < message.length; i += chunkSize) {
-      const pos2 = Math.min(i + chunkSize, message.length);
-      const substr = message.substring(i, pos2);
-
-      times.push(100);
-      messages.push({
+    const events: LuxChatAiStreamEvent[] = [
+      { type: 'turn_started', data: '{}', payload: { turn_id: turn.turn_id, timeline_seq: turn.timeline_seq, input: turn.input } },
+      {
+        type: 'tool_call',
+        data: '{}',
+        payload: { ...turn.steps[0] }
+      },
+      {
+        type: 'tool_result',
+        data: '{}',
+        payload: { ...turn.steps[1], sources: [source] }
+      },
+      {
         type: 'content_delta',
-        data: `{"delta": "${substr}"}`
-      });
-    }
+        data: '{}',
+        payload: {
+          turn_id: turn.turn_id,
+          step_id: 'step-text',
+          step_index: 2,
+          delta: 'Hallo, wie kann ich Ihnen helfen? Das ist eine vorgefertigte Antwort. [TES-100001]'
+        }
+      },
+      { type: 'done', data: '{}', payload: { turn } }
+    ];
 
-    times.push(100);
-    messages.push({
-      type: 'done',
-      data: `{"message_id": "${message_id + 1}", "created_at": "${new Date()}"}`
-    });
-
-    const valuesWithDelays = [];
-    for (let i = 0; i < messages.length; i++) {
-      const message = messages[i];
-      const time = times[i];
-      valuesWithDelays.push({
-        data: message,
-        delay: time
-      });
-    }
-
-    return of(...valuesWithDelays).pipe(concatMap((item) => timer(item.delay).pipe(concatMap(() => of(item.data)))));
+    const delays = events.map((_, index) => (index === 0 ? 0 : 250));
+    this.chatDto.items = [...this.chatDto.items, turn];
+    this.chatDto.updated_at = now;
+    return of(...events).pipe(
+      concatMap((streamEvent, index) => timer(delays[index]).pipe(concatMap(() => of(streamEvent))))
+    );
   }
 
-  public override generateTitleForChat(_url: string | undefined, _chatId: string): Observable<string> {
-    const title = 'Generierter Test-Titel!';
-
-    if (this.chatDto) {
-      this.chatDto.title = title;
+  public override generateTitleForChat(_url: string | undefined, _chatId: string): Observable<LuxChatAiSummaryDto> {
+    if (!this.chatDto) {
+      return throwError(() => new Error('Chat not created yet!'));
     }
+    this.chatDto.title = 'Generierter Test-Titel!';
+    return of(this.toSummary(this.chatDto));
+  }
 
-    return of(title);
+  public override getChatContext(_url: string | undefined, _chatId: string): Observable<LuxChatAiContextUsageDto> {
+    return of({
+      context_tokens: null,
+      max_context_tokens: null,
+      utilization: null,
+      model: null,
+      measured_at: null,
+      source: 'unknown',
+      stale: false,
+      compaction: { threshold: 0.7, count: 0, last_at: null }
+    });
+  }
+
+  public override compactChat(_url: string | undefined, _chatId: string): Observable<LuxChatAiCompactionResultDto> {
+    return of({ performed: false, reason: 'NO_SAFE_CUTOFF', covered_messages: 0, marker: null });
+  }
+
+  private toSummary(chat: LuxChatAiDataDto): LuxChatAiSummaryDto {
+    return {
+      chat_id: chat.chat_id,
+      title: chat.title,
+      created_at: chat.created_at,
+      updated_at: chat.updated_at
+    };
   }
 }

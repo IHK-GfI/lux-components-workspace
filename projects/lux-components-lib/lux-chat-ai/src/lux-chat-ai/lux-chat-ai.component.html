@@ -1,4 +1,28 @@
 @if (luxChatData) {
+  <!-- @if (luxChatData.metadata.chat_id) {
+    <div class="lux-chat-ai-context-controls" aria-label="Kontextsteuerung">
+      @if (contextUsage; as context) {
+        @if (context.utilization !== null) {
+          <span>Kontextauslastung: {{ context.utilization * 100 | number: '1.0-0' }}%</span>
+        } @else {
+          <span>Kontextauslastung unbekannt</span>
+        }
+      } @else {
+        <span>Kontextauslastung unbekannt</span>
+      }
+      <button type="button" (click)="refreshContextUsage()">Kontext aktualisieren</button>
+      <button type="button" (click)="compactCurrentChat()" [disabled]="isTurnRunning || isCompacting">Verlauf zusammenfassen</button>
+    </div>
+  }
+  @if (isCompacting) {
+    <p role="status">Verlauf wird zusammengefasst …</p>
+  }
+  @if (isTurnRunning) {
+    <p role="status">Eine Antwort wird bereits erstellt.</p>
+  }
+  @if (timelineHasMore) {
+    <button type="button" (click)="loadOlderTimeline()">Ältere Chat-Einträge laden</button>
+  } -->
   <lux-chat
     [luxChatData]="luxChatData"
     [luxChatUserName]="luxUserName()"
@@ -19,29 +43,85 @@
             (click)="onChatContentReferenceClicked($event)"
           ></lux-markdown>
         } @else {
-          @for (msg of item.metadata.internal_messages; track $index) {
-            @if (msg.type === 'content') {
-              @if (msg.content) {
-                <lux-markdown
-                  [luxSanitizeConfig]="sanitizeConfig"
-                  [luxClass]="'test'"
-                  [luxData]="msg._visible_content || msg.content"
-                  (click)="onChatContentReferenceClicked($event)"
-                ></lux-markdown>
-              }
-            } @else if (msg._visible_name) {
-              <lux-chat-ai-json-viewer
-                class="lux-chat-ai-tool-call"
-                [data]="msg"
-                [key]="msg._visible_name"
-                [collapsable]="luxChatShowMetadata()"
-              ></lux-chat-ai-json-viewer>
-            }
-          }
+          <lux-chat-ai-step-viewer [luxMessageData]="item"></lux-chat-ai-step-viewer>
+        }
+
+        @if (item.metadata?._retryAvailable) {
+          <!-- TODO: pretty -->
+          <button type="button" (click)="retryLastMessage()">Erneut senden</button>
         }
 
         <div style="margin-top: 18px"></div>
       </ng-template>
     </lux-chat-entry>
+
+    <lux-chat-action>
+      <ng-template>
+        <div class="lux-flex lux-flex-col lux-flex-1">
+          <div class="lux-flex lux-flex-auto lux-flex-row lux-gap-2">
+            @if (luxAutoFocus()) {
+              <lux-textarea-ac
+                class="lux-chat-action-input lux-flex-1"
+                luxAriaLabel="{{ 'luxc.chat.input.arialabel' | transloco }}"
+                luxAriaLabelSelector="textarea"
+                luxTagId="chatInput"
+                [luxPlaceholder]="'luxc.chat.input.placeholder.default' | transloco"
+                [(luxValue)]="chatInput"
+                luxAutocomplete="off"
+                [luxNoTopLabel]="true"
+                [luxNoBottomLabel]="true"
+                [luxMaxRows]="4"
+                (keydown.enter)="onChatEntered($event)"
+                luxAutofocus
+              ></lux-textarea-ac>
+            } @else {
+              <lux-textarea-ac
+                class="lux-chat-action-input lux-flex-1"
+                luxAriaLabel="{{ 'luxc.chat.input.arialabel' | transloco }}"
+                luxAriaLabelSelector="textarea"
+                luxTagId="chatInput"
+                [luxPlaceholder]="'luxc.chat.input.placeholder.default' | transloco"
+                [(luxValue)]="chatInput"
+                luxAutocomplete="off"
+                [luxNoTopLabel]="true"
+                [luxNoBottomLabel]="true"
+                [luxMaxRows]="4"
+                (keydown.enter)="onChatEntered($event)"
+              ></lux-textarea-ac>
+            }
+
+            @if (chatInput) {
+              <lux-button
+                luxTagId="lux-chat-ai-input-button-send"
+                class="lux-chat-action-send"
+                [luxIconButton]="true"
+                [luxRaised]="true"
+                [luxRounded]="true"
+                luxIconName="lux-mail-send-email"
+                luxColor="primary"
+                (luxClicked)="onChatEnterButtonPressed()"
+              ></lux-button>
+            }
+          </div>
+
+          <div class="lux-flex lux-flex-row lux-pt-3">
+            <div class="lux-flex-1 lux-text-xs">Der Chatbot basiert auf KI und kann Fehler enthalten.</div>
+
+            <lux-progress
+              style="background: rgba(0, 0, 0, 0.1); border-radius: 100px"
+              luxType="Spinner"
+              luxTagId="lux-chat-ai-action-context"
+              [luxColor]="'gray'"
+              [luxValue]="(contextUsage?.utilization ?? 0) * 100"
+              [luxMode]="'determinate'"
+              [luxSize]="'small'"
+              luxTooltip="Token: {{ contextUsage?.context_tokens }} / {{ contextUsage?.max_context_tokens }}"
+              [luxTooltipShowDelay]="600"
+            >
+            </lux-progress>
+          </div>
+        </div>
+      </ng-template>
+    </lux-chat-action>
   </lux-chat>
 }

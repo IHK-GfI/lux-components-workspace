@@ -16,7 +16,10 @@ export class LuxMarkdownComponent {
 
   @Input()
   set luxData(markdownData: string) {
+    // console.log('LUX_MARKDOWN: [' + markdownData + ']');
     this._luxData = markdownData ? marked(markdownData, { async: false }) : '';
+
+    // console.log('LUX_MARKDOWN_MARKED: [' + this._luxData + ']');
   }
 
   get luxData() {

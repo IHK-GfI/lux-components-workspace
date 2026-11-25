@@ -41,49 +41,7 @@
 
   <!-- Chat action -->
   <div class="lux-chat-action-container">
-    @if (luxAutoFocus()) {
-      <lux-textarea-ac
-        class="lux-chat-action-input"
-        luxAriaLabel="{{ 'luxc.chat.input.arialabel' | transloco }}"
-        luxAriaLabelSelector="textarea"
-        luxTagId="chatInput"
-        [luxPlaceholder]="'luxc.chat.input.placeholder.default' | transloco"
-        [(luxValue)]="chatInput"
-        luxAutocomplete="off"
-        [luxNoTopLabel]="true"
-        [luxNoBottomLabel]="true"
-        [luxMaxRows]="4"
-        (keydown.enter)="onChatEntered($event)"
-        luxAutofocus
-      ></lux-textarea-ac>
-    } @else {
-      <lux-textarea-ac
-        class="lux-chat-action-input"
-        luxAriaLabel="{{ 'luxc.chat.input.arialabel' | transloco }}"
-        luxAriaLabelSelector="textarea"
-        luxTagId="chatInput"
-        [luxPlaceholder]="'luxc.chat.input.placeholder.default' | transloco"
-        [(luxValue)]="chatInput"
-        luxAutocomplete="off"
-        [luxNoTopLabel]="true"
-        [luxNoBottomLabel]="true"
-        [luxMaxRows]="4"
-        (keydown.enter)="onChatEntered($event)"
-      ></lux-textarea-ac>
-    }
-
-    @if (chatInput) {
-      <lux-button
-        luxTagId="lux-chat-ai-input-button-send"
-        class="lux-chat-action-send"
-        [luxIconButton]="true"
-        [luxRaised]="true"
-        [luxRounded]="true"
-        luxIconName="lux-mail-send-email"
-        luxColor="primary"
-        (luxClicked)="onChatEnterButtonPressed()"
-      ></lux-button>
-    }
+    <ng-container *ngTemplateOutlet="luxChatActionComponent()?.templateRef() || defaultChatAction"></ng-container>
   </div>
 </div>
 
@@ -124,4 +82,51 @@
 <!-- Default Entry Template -->
 <ng-template #defaultChatEntry let-item>
   <p class="lux-chat-entry-card-default-text">{{ item.content }}</p>
+</ng-template>
+
+<!-- Default Action Template -->
+<ng-template #defaultChatAction let-item>
+  @if (luxAutoFocus()) {
+    <lux-textarea-ac
+      class="lux-chat-action-input"
+      luxAriaLabel="{{ 'luxc.chat.input.arialabel' | transloco }}"
+      luxAriaLabelSelector="textarea"
+      luxTagId="chatInput"
+      [luxPlaceholder]="'luxc.chat.input.placeholder.default' | transloco"
+      [(luxValue)]="chatInput"
+      luxAutocomplete="off"
+      [luxNoTopLabel]="true"
+      [luxNoBottomLabel]="true"
+      [luxMaxRows]="4"
+      (keydown.enter)="onChatEntered($event)"
+      luxAutofocus
+    ></lux-textarea-ac>
+  } @else {
+    <lux-textarea-ac
+      class="lux-chat-action-input"
+      luxAriaLabel="{{ 'luxc.chat.input.arialabel' | transloco }}"
+      luxAriaLabelSelector="textarea"
+      luxTagId="chatInput"
+      [luxPlaceholder]="'luxc.chat.input.placeholder.default' | transloco"
+      [(luxValue)]="chatInput"
+      luxAutocomplete="off"
+      [luxNoTopLabel]="true"
+      [luxNoBottomLabel]="true"
+      [luxMaxRows]="4"
+      (keydown.enter)="onChatEntered($event)"
+    ></lux-textarea-ac>
+  }
+
+  @if (chatInput) {
+    <lux-button
+      luxTagId="lux-chat-ai-input-button-send"
+      class="lux-chat-action-send"
+      [luxIconButton]="true"
+      [luxRaised]="true"
+      [luxRounded]="true"
+      luxIconName="lux-mail-send-email"
+      luxColor="primary"
+      (luxClicked)="onChatEnterButtonPressed()"
+    ></lux-button>
+  }
 </ng-template>

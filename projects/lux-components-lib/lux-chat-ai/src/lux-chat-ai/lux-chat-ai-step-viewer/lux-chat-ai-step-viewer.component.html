@@ -1,0 +1,17 @@
+<details [open]="viewExpanded()">
+  <summary>{{ lastStepTitle() }}</summary>
+
+  @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
+    @if (msg.type === 'reasoning') {
+      <lux-chat-ai-data-viewer [summary]="stepTitle(msg)" [details]="msg.summary"></lux-chat-ai-data-viewer>
+    } @else if (msg.type === 'tool_result') {
+      <lux-chat-ai-data-viewer [summary]="msg.name" [details]="'TODO...'"></lux-chat-ai-data-viewer>
+    } @else {}
+  }
+</details>
+
+@for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
+  @if (msg.type === 'content' && msg.content) {
+    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxClass]="'test'" [luxData]="msg._visible_content || msg.content"></lux-markdown>
+  }
+}
