@@ -1,9 +1,8 @@
 import { NgClass } from '@angular/common';
-import { Component, inject, OnDestroy, model, effect, contentChild, DestroyRef } from '@angular/core';
+import { Component, inject, model, effect, contentChild, DestroyRef } from '@angular/core';
 import { MatFabButton } from '@angular/material/button';
 import { LuxIconComponent, LuxMediaQueryObserverService } from '@ihk-gfi/lux-components';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Unsubscribable } from 'rxjs';
 import { LuxChatController } from '../lux-chat/lux-chat-controller';
 import { outputToObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -33,27 +32,32 @@ export class LuxChatPopupComponent {
       });
 
     effect(() => {
-      const fullscreen = this.luxFullScreen();
       const childChat = this.childChat();
+      if (childChat) childChat._chatFullscreen = this.luxFullScreen();
+    });
 
+    effect((onCleanup) => {
+      const childChat = this.childChat();
       if (childChat) {
-        childChat._chatFullscreen = fullscreen;
-
         if (!childChat.chatPopupMode()) {
           childChat.chatPopupMode.set(true);
         }
 
-        outputToObservable(childChat.chatClose)
+        const closeSubscription = outputToObservable(childChat.chatClose)
           .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe(() => {
             this.luxChatOpened.set(false);
           });
 
-        outputToObservable(childChat.chatFullscreen)
+        const fullscreenSubscription = outputToObservable(childChat.chatFullscreen)
           .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe((value) => {
             this.luxFullScreen.set(value);
           });
+        onCleanup(() => {
+          closeSubscription.unsubscribe();
+          fullscreenSubscription.unsubscribe();
+        });
       }
     });
   }

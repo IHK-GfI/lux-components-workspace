@@ -78,11 +78,11 @@ export class LuxChatComponent extends LuxChatController {
     });
 
     //Init Chat Data for time splits
-    effect(() => {
+    effect((onCleanup) => {
       const _chatData = this.luxChatData();
       if (!_chatData) return;
 
-      _chatData.messageAddedEvents.subscribe((message) => {
+      const subscription = _chatData.messageAddedEvents.subscribe((message) => {
         message.metadata['_isUser'] = message.user === this.luxChatUserName();
 
         const _innerChatData = this.luxChatData();
@@ -90,6 +90,7 @@ export class LuxChatComponent extends LuxChatController {
 
         this.updateTimeSplits(message, _innerChatData.messages.length - 1);
       });
+      onCleanup(() => subscription.unsubscribe());
 
       for (let index = 0; index < _chatData.messages.length; index++) {
         const message = _chatData.messages[index];
@@ -158,13 +159,16 @@ export class LuxChatComponent extends LuxChatController {
   }
 
   public onFullscreenChatClicked(): void {
-    this._chatFullscreen = !this._chatFullscreen;
-    this.chatFullscreen.emit(this._chatFullscreen);
+    setTimeout(() => {
+      this._chatFullscreen = !this._chatFullscreen;
+      this.chatFullscreen.emit(this._chatFullscreen);
+    });
   }
 
   public scrollToBottom(): void {
     setTimeout(() => {
       const el = this.chatBase()?.nativeElement;
+      if (!el) return;
       el.scrollTo({
         top: el.scrollHeight - el.clientHeight,
         left: 0

@@ -20,6 +20,13 @@
 | Komponente | LuxChatPopup                                                                                                                        |
 | Zweck      | Layout und FAB-Button für das Anzeigen eines Chats in einem typischen Popup Fenster, sowie Management von Layout je nach Screensize |
 
+### Inputs und Outputs
+
+| Model | Typ | Beschreibung |
+| --- | --- | --- |
+| luxChatOpened | boolean | Öffnet oder schließt das Popup; Änderungen werden über `luxChatOpenedChange` gemeldet. |
+| luxFullScreen | boolean | Steuert die Vollbildansicht; Änderungen werden über `luxFullScreenChange` gemeldet. |
+
 ## Beispiele
 
 ### 1. Einfacher Chat Popup

@@ -118,6 +118,20 @@ describe('LuxChatComponent', () => {
       expect(msg.metadata['_isUser']).toBeTrue();
     }));
 
+    it('sollte nach einem Datenwechsel nicht mehr auf Nachrichten des alten Chats reagieren', fakeAsync(() => {
+      const oldChat = new LuxChatData('Alt', new Date());
+      const newChat = new LuxChatData('Neu', new Date());
+      fixture.componentRef.setInput('luxChatUserName', 'User1');
+      fixture.componentRef.setInput('luxChatData', oldChat);
+      fixture.detectChanges();
+      fixture.componentRef.setInput('luxChatData', newChat);
+      fixture.detectChanges();
+      const message = createMessage('User1', 'Alt', new Date());
+      oldChat.addMessage(message);
+      expect(message.metadata['_isUser']).toBeUndefined();
+      tick();
+    }));
+
     it('sollte eigene Nachrichten auf der rechten Seite rendern', fakeAsync(() => {
       const now = new Date();
       const luxChatData = new LuxChatData('Test', now);
@@ -207,28 +221,33 @@ describe('LuxChatComponent', () => {
   // onFullscreenChatClicked
   // ---------------------------------------------------------------------------
   describe('onFullscreenChatClicked', () => {
-    it('sollte _chatFullscreen von false auf true umschalten', () => {
+    it('sollte _chatFullscreen von false auf true umschalten', fakeAsync(() => {
       expect(component._chatFullscreen).toBeFalse();
       component.onFullscreenChatClicked();
+      tick();
       expect(component._chatFullscreen).toBeTrue();
-    });
+    }));
 
-    it('sollte _chatFullscreen beim zweiten Aufruf wieder auf false setzen', () => {
+    it('sollte _chatFullscreen beim zweiten Aufruf wieder auf false setzen', fakeAsync(() => {
       component.onFullscreenChatClicked();
+      tick();
       component.onFullscreenChatClicked();
+      tick();
       expect(component._chatFullscreen).toBeFalse();
-    });
+    }));
 
-    it('sollte chatFullscreen mit dem neuen Wert emittieren', () => {
+    it('sollte chatFullscreen mit dem neuen Wert emittieren', fakeAsync(() => {
       const emittedValues: boolean[] = [];
       component.chatFullscreen.subscribe((val: boolean) => emittedValues.push(val));
 
       component.onFullscreenChatClicked();
+      tick();
       expect(emittedValues).toEqual([true]);
 
       component.onFullscreenChatClicked();
+      tick();
       expect(emittedValues).toEqual([true, false]);
-    });
+    }));
   });
 
   // ---------------------------------------------------------------------------

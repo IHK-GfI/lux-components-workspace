@@ -153,6 +153,17 @@ describe('LuxChatPopupComponent', () => {
       tick();
       expect(popupComponent.luxFullScreen()).toBeFalse();
     }));
+
+    it('sollte nach Änderungen des Vollbildzustands nur einmal auf ein Child-Event reagieren', fakeAsync(() => {
+      popupComponent.luxFullScreen.set(true);
+      fixture.detectChanges();
+      popupComponent.luxFullScreen.set(false);
+      fixture.detectChanges();
+      const setFullscreen = spyOn(popupComponent.luxFullScreen, 'set').and.callThrough();
+      chatComponent.chatFullscreen.emit(true);
+      tick();
+      expect(setFullscreen).toHaveBeenCalledTimes(1);
+    }));
   });
 
   // ---------------------------------------------------------------------------

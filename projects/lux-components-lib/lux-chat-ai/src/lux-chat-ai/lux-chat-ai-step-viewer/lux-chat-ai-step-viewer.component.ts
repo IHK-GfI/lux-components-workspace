@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, input } from '@angular/core';
-import { LuxChatData, LuxChatMessageData } from '@ihk-gfi/lux-components/lux-chat';
-import { LuxChatAiDataViewerComponent } from '../lux-chat-ai-data-viewer/lux-chat-ai-data-viewer.component';
+import { Component, effect, input } from '@angular/core';
+import { LuxChatMessageData } from '@ihk-gfi/lux-components/lux-chat';
 import { LuxMarkdownComponent } from '@ihk-gfi/lux-components/lux-markdown';
 import { LuxSanitizeConfig } from '@ihk-gfi/lux-components/lux-html';
+import { LuxChatAiInternalMessage } from '../lux-chat-ai-projector';
 
 @Component({
   selector: 'lux-chat-ai-step-viewer',
   standalone: true,
-  imports: [CommonModule, LuxChatAiDataViewerComponent, LuxMarkdownComponent],
+  imports: [CommonModule, LuxMarkdownComponent],
   templateUrl: './lux-chat-ai-step-viewer.component.html'
 })
 export class LuxChatAiStepViewerComponent {
@@ -19,60 +19,62 @@ export class LuxChatAiStepViewerComponent {
 
   public luxMessageData = input<LuxChatMessageData>();
 
-  private internalMessages = computed(() => {
-    const data = this.luxMessageData();
-    if (!data) return null;
-    const internal_messages = data.metadata.internal_messages;
-
-    if (internal_messages) return internal_messages;
-    return [];
-  });
-
-  public lastStep = computed(() => {
-    const internal_messages = this.internalMessages();
-
-    if (internal_messages.length === 0) return null;
-
-    return internal_messages[internal_messages.length - 1];
-  });
-
-  public lastStepTitle = computed(() => {
-    const step = this.lastStep();
-    if (!step) return 'Thinking ...';
-
-    return this.stepTitle(step);
-  });
-
   constructor() {
     effect(() => {
-      console.log('MSG:', this.luxMessageData());
-    });
-
-    effect(() => {
-      console.log('lastStep:', this.lastStep());
-    });
-
-    effect(() => {
-      console.log('lastStepTitle:', this.lastStepTitle());
+      console.log(this.luxMessageData());
     });
   }
 
-  public stepTitle(step: any) {
+  private getInternalMessages() {
+    const data = this.luxMessageData();
+    if (!data) return null;
+    return data.metadata.internal_messages;
+  }
+
+  private getInternalMessagesLength() {
+    const internal_messages = this.getInternalMessages();
+    return internal_messages?.length ?? 0;
+  }
+
+  private getLastStep() {
+    const internal_messages = this.getInternalMessages();
+    if (!internal_messages || internal_messages.length === 0) return null;
+    return internal_messages[internal_messages.length - 1];
+  }
+
+  public getLastStepTitle() {
+    const lastStep = this.getLastStep();
+    if (!lastStep) return 'Gedanken';
+
+    return this.stepTitle(lastStep);
+  }
+
+  public stepTitle(step: LuxChatAiInternalMessage): string {
     if (step.type === 'content') {
-      return 'Finished ' + (this.internalMessages().length - 1) + ' steps...';
+      return this.getInternalMessagesLength() - 1 + ' Schritte abgeschlossen.';
     } else if (step.type === 'reasoning') {
-      const timeTookInSeconds = Math.floor((step._timeTook / 1000.0) * 10) / 10;
-
-      return 'Thinking ' + timeTookInSeconds + 's ...';
+      if (step._timeTook) {
+        const timeTookInSeconds = Math.floor((step._timeTook / 1000.0) * 10) / 10;
+        return 'Denke ' + timeTookInSeconds + 's nach ...';
+      } else {
+        return 'Gedanken';
+      }
     } else if (step.type === 'tool_result') {
-      return 'Tool: [' + step.name + ']';
+      const name = step.name ?? 'Unknown-Tool';
+      return step.status === 'error' ? 'Fehler bei ' + name : 'Ergebnis von ' + name;
+    } else if (step.type === 'tool_call') {
+      const name = step.name ?? 'Unknown-Tool';
+      return 'Rufe ' + name + ' auf ...';
+    } else if (step.type === 'compaction') {
+      return 'Verlauf zusammengefasst';
+    } else if (step.type === 'error') {
+      return 'Fehler bei der Antwort';
     }
-
-    return 'TODO: CHECK IF THIS STATE CANNOT BE REACHED.';
+    return '>> ' + step.type;
   }
 
   public viewExpanded() {
-    const lastMessage = this.lastStep();
+    const lastMessage = this.getLastStep();
     if (!lastMessage) return true;
     return lastMessage.type !== 'content';
   }

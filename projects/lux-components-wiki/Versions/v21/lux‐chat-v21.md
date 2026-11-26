@@ -28,12 +28,17 @@
 | --------------- | ----------- | ------------------------------------------------------------------------------- |
 | luxChatData     | LuxChatData | Das Datenobjekt für die Chat Daten.                                             |
 | luxChatUserName | string      | Namen für den aktiven Nutzer, der rechts in den Chatnachrichten angezeigt wird. |
+| luxAutoFocus | boolean | Aktiviert den Autofokus für das Eingabefeld. |
+| chatPopupMode | boolean | Aktiviert die Bedienelemente für die Verwendung im Popup; auch als Model bindbar. |
 
 ### @Output
 
 | Name          | Typ                    | Beschreibung                                                                                       |
 | ------------- | ---------------------- | -------------------------------------------------------------------------------------------------- |
 | luxChatOutput | EventEmitter\<string\> | EventEmitter für Chateingaben. Chateingaben müssen von dem Nutzer der Komponente verwaltet werden. |
+| chatClose | void | Wird beim Schließen über die Kopfzeile ausgelöst. |
+| chatFullscreen | boolean | Meldet Änderungen des Vollbildzustands. |
+| chatPopupModeChange | boolean | Meldet Änderungen des Popup-Modus. |
 
 ## Classes / Data
 

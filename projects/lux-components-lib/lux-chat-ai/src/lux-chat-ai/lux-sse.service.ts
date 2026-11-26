@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Observable, Subscriber } from 'rxjs';
 import { LuxChatAiStreamEvent } from './lux-chat-ai-data.dto';
 
@@ -37,7 +38,16 @@ export class LuxSseService {
       })
         .then(async (response) => {
           if (!response.ok) {
-            throw new Error(`Chat stream request failed with HTTP ${response.status}.`);
+            const body = await response.text();
+            let error: unknown = body;
+            if (body && response.headers.get('Content-Type')?.toLowerCase().includes('json')) {
+              try {
+                error = JSON.parse(body);
+              } catch (parseError) {
+                throw new Error(`Invalid JSON in HTTP ${response.status} error response.`, { cause: parseError });
+              }
+            }
+            throw new HttpErrorResponse({ error, status: response.status, statusText: response.statusText, url: response.url || url });
           }
 
           const contentType = response.headers.get('Content-Type') ?? '';

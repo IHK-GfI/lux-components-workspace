@@ -49,6 +49,10 @@
       "input.arialabel": "Chat Input",
       "input.placeholder.default": "Enter message...",
       "title.created_at": "Created at: ",
+      "button_send.arialabel": "Send message",
+      "turn_running": "A response is being generated.",
+      "compacting": "The conversation is being summarized.",
+      "retry": "Send again",
       "button_fullscreen.arialabel": "Fullscreen",
       "button_close.arialabel": "Close"
     },

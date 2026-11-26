@@ -1,17 +1,66 @@
-<details [open]="viewExpanded()">
-  <summary>{{ lastStepTitle() }}</summary>
-
-  @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
-    @if (msg.type === 'reasoning') {
-      <lux-chat-ai-data-viewer [summary]="stepTitle(msg)" [details]="msg.summary"></lux-chat-ai-data-viewer>
-    } @else if (msg.type === 'tool_result') {
-      <lux-chat-ai-data-viewer [summary]="msg.name" [details]="'TODO...'"></lux-chat-ai-data-viewer>
-    } @else {}
+<!-- @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
+  @if (msg.type === 'content' && msg.content) {
+    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxData]="msg._visible_content || msg.content"></lux-markdown>
+  } @else if (msg.type === 'reasoning') {
+    <details class="lux-chat-ai-step-viewer">
+      <summary>{{ stepTitle(msg) }}</summary>
+      <div class="lux-chat-ai-step-viewer-content">{{ msg.summary }}</div>
+    </details>
+  } @else if (msg.type === 'tool_result') {
+    <details class="lux-chat-ai-step-viewer">
+      <summary>{{ stepTitle(msg) }}</summary>
+      <div class="lux-chat-ai-step-viewer-content">
+        Args: {{ msg.args ?? '[]' }} <br />
+        Results: {{ msg.result?.length ?? 0 }}
+        @if (msg.error?.message) {
+          <div>{{ msg.error.message }}</div>
+        }
+      </div>
+    </details>
+  } @else if (msg.type === 'tool_call') {
+    <div class="lux-chat-ai-step-viewer">{{ stepTitle(msg) }}</div>
+  } @else if (msg.type === 'compaction') {
+    <div>Verlauf zusammengefasst: {{ msg.summary }}</div>
+  } @else if (msg.type === 'error') {
+    <div role="alert">{{ msg.error_message }}</div>
   }
-</details>
+} -->
+
+@if (luxMessageData()?.metadata.internal_messages.length >= 1) {
+  <details [open]="viewExpanded()" class="lux-chat-ai-step-viewer">
+    <summary>{{ getLastStepTitle() }}</summary>
+
+    <div class="lux-chat-ai-step-viewer-content">
+      @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
+        @if (msg.type === 'reasoning') {
+          <details class="lux-chat-ai-step-viewer">
+            <summary>{{ stepTitle(msg) }}</summary>
+            <div class="lux-chat-ai-step-viewer-content">
+              {{ msg.summary }}
+            </div>
+          </details>
+        } @else if (msg.type === 'tool_result') {
+          <details class="lux-chat-ai-step-viewer">
+            <summary>{{ stepTitle(msg) }}</summary>
+            <div class="lux-chat-ai-step-viewer-content">
+              Args: {{ msg.args ?? '[]' }} <br />
+              Results: {{ msg.result?.length ?? 0 }}
+            </div>
+          </details>
+        } @else if (msg.type === 'tool_call') {
+          <div>{{ stepTitle(msg) }}</div>
+        } @else if (msg.type === 'compaction') {
+          <div>Verlauf zusammengefasst: {{ msg.summary }}</div>
+        } @else if (msg.type === 'error') {
+          <div role="alert">{{ msg.error_message }}</div>
+        }
+      }
+    </div>
+  </details>
+}
 
 @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
   @if (msg.type === 'content' && msg.content) {
-    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxClass]="'test'" [luxData]="msg._visible_content || msg.content"></lux-markdown>
+    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxData]="msg._visible_content || msg.content"></lux-markdown>
   }
 }

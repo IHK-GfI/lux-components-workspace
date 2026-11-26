@@ -1,4 +1,5 @@
 import { LuxSseService } from './lux-sse.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 describe('LuxSseService', () => {
   let service: LuxSseService;
@@ -50,14 +51,34 @@ describe('LuxSseService', () => {
   });
 
   it('rejects a successful non-SSE response instead of parsing a login page', (done) => {
-    const fetchFn = jasmine.createSpy('fetch').and.returnValue(
-      Promise.resolve(new Response('<html>login</html>', { headers: { 'Content-Type': 'text/html' } }))
-    );
+    const fetchFn = jasmine
+      .createSpy('fetch')
+      .and.returnValue(Promise.resolve(new Response('<html>login</html>', { headers: { 'Content-Type': 'text/html' } })));
 
     service.postStream('/api/chats/chat1/messages', {}, { fetchFn }).subscribe({
       next: () => done.fail('Unexpected stream event'),
       error: (error: Error) => {
         expect(error.message).toContain('text/event-stream');
+        done();
+      },
+      complete: () => done.fail('Unexpected stream completion')
+    });
+  });
+
+  it('erhält Status und strukturierte Fehlerdaten bei HTTP-Fehlern', (done) => {
+    const fetchFn = jasmine.createSpy('fetch').and.returnValue(
+      Promise.resolve(
+        new Response(JSON.stringify({ code: 'TURN_ACTIVE', message: 'Aktiv' }), {
+          status: 409,
+          headers: { 'Content-Type': 'application/json' }
+        })
+      )
+    );
+    service.postStream('/api/chats/chat1/messages', {}, { fetchFn }).subscribe({
+      next: () => done.fail('Unexpected stream event'),
+      error: (error: HttpErrorResponse) => {
+        expect(error.status).toBe(409);
+        expect(error.error).toEqual({ code: 'TURN_ACTIVE', message: 'Aktiv' });
         done();
       },
       complete: () => done.fail('Unexpected stream completion')

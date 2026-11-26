@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectorRef, Component, DestroyRef, effect, inject, input, model, output, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -12,6 +13,7 @@ import {
 import { LuxChatAiService } from './lux-chat-ai.service';
 import {
   LuxAriaLabelDirective,
+  LuxAutofocusDirective,
   LuxButtonComponent,
   LuxProgressComponent,
   LuxSnackbarService,
@@ -25,64 +27,30 @@ import {
   LuxChatAiContextUsageDto,
   LuxChatAiDataDto,
   LuxChatAiSourceDto,
-  LuxChatAiStreamEvent,
   LuxChatAiTimelineItemDto,
-  LuxChatAiTurnDto,
-  LuxChatAiTurnStepDto,
-  LuxChatAiUserInputDto
+  LuxChatAiTurnDto
 } from './lux-chat-ai-data.dto';
-import { Subscription, switchMap, timer } from 'rxjs';
+import { defer, map, Subscription, switchMap, timer } from 'rxjs';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LuxChatAiStepViewerComponent } from './lux-chat-ai-step-viewer/lux-chat-ai-step-viewer.component';
-
-type InternalMessage = Record<string, unknown> & {
-  type: string;
-  step_id?: string;
-  step_index?: number;
-  content?: string;
-  summary?: string;
-  _visible_content?: string;
-  _visible_name?: string;
-  _startTime?: number;
-  _timeTook?: number;
-  id?: string;
-  name?: string;
-  args?: unknown;
-  result?: unknown;
-};
+import { LuxChatAiLiveTurn, LuxChatAiParsedEvent, parseChatAiStreamEvent, updateChatAiLiveTurn } from './lux-chat-ai-stream';
+import { LuxChatAiInternalMessage, projectAssistantTurn } from './lux-chat-ai-projector';
+import { v4 as uuidv4 } from 'uuid';
 
 interface PendingInput {
   content: string;
   clientMessageId: string;
+  turnId?: string;
+  errorMessage?: string;
 }
 
-interface StreamEventPayload {
-  input?: LuxChatAiUserInputDto;
-  turn?: LuxChatAiTurnDto;
-  turn_id?: string | null;
-  timeline_seq?: number;
-  step_id?: string;
-  step_index?: number;
-  delta?: string;
-  context_tokens?: number | null;
-  max_context_tokens?: number | null;
-  utilization?: number | null;
-  model?: string | null;
-  measured_at?: string | null;
-  message?: string;
-  code?: string;
-  tool_call_id?: string;
-  tool_name?: string;
-  args?: unknown;
-  status?: 'ok' | 'error';
-  origin?: 'tool' | 'user';
-  duration_ms?: number | null;
-  source_ids?: string[];
-  sources?: LuxChatAiSourceDto[];
-  error?: { code: string; message: string } | null;
-  compaction_id?: string;
-  covered_messages?: number;
-  summary?: string;
+interface StreamSession {
+  chatId: string;
+  version: number;
+  pending: PendingInput;
+  liveTurn?: LuxChatAiLiveTurn;
+  replyEntry?: LuxChatMessageData;
+  terminal: boolean;
 }
 
 @Component({
@@ -99,6 +67,7 @@ interface StreamEventPayload {
     LuxMarkdownComponent,
     LuxChatAiStepViewerComponent,
     LuxAriaLabelDirective,
+    LuxAutofocusDirective,
     TranslocoPipe,
     LuxTooltipDirective
   ],
@@ -118,6 +87,12 @@ export class LuxChatAiComponent extends LuxChatController {
   private recoveryPoll?: Subscription;
   private pendingInput?: PendingInput;
   private pendingUserMessage?: LuxChatMessageData;
+  private pendingByChat = new Map<string, PendingInput>();
+  private currentChatId?: string;
+  private chatVersion = 0;
+  private loadVersion = 0;
+  private contextVersion = 0;
+  private chatInitialized = false;
 
   public luxChat = viewChild<LuxChatComponent>('luxChat');
 
@@ -143,6 +118,8 @@ export class LuxChatAiComponent extends LuxChatController {
   public contextUsage?: LuxChatAiContextUsageDto;
   public isTurnRunning = false;
   public isCompacting = false;
+  public isLoading = false;
+  public chatLoadFailed = false;
 
   public luxAutoFocus = input<boolean>(false);
   public chatPopupMode = model<boolean>();
@@ -156,18 +133,26 @@ export class LuxChatAiComponent extends LuxChatController {
   constructor() {
     super();
 
-    effect(() => {
-      this.loadChat(this.luxChatId());
+    this.destroyRef.onDestroy(() => {
+      this.chatVersion++;
     });
 
     effect(() => {
+      this.selectChat(this.luxChatId());
+    });
+
+    effect((onCleanup) => {
       const luxChat = this.luxChat();
       if (!luxChat) {
         return;
       }
 
-      luxChat.chatClose.subscribe(() => this.chatClose.emit());
-      luxChat.chatFullscreen.subscribe((value: boolean) => this.chatFullscreen.emit(value));
+      const closeSubscription = luxChat.chatClose.subscribe(() => this.chatClose.emit());
+      const fullscreenSubscription = luxChat.chatFullscreen.subscribe((value: boolean) => this.chatFullscreen.emit(value));
+      onCleanup(() => {
+        closeSubscription.unsubscribe();
+        fullscreenSubscription.unsubscribe();
+      });
     });
   }
 
@@ -192,10 +177,15 @@ export class LuxChatAiComponent extends LuxChatController {
   }
 
   public onChatEntered(event: Event): void {
+    if (!this.canSendMessage()) {
+      event.preventDefault();
+      return;
+    }
     this.luxChat()?.onChatEntered(event);
   }
 
   public onChatEnterButtonPressed(): void {
+    if (!this.canSendMessage()) return;
     this.luxChat()?.onChatEnterButtonPressed();
   }
 
@@ -204,8 +194,7 @@ export class LuxChatAiComponent extends LuxChatController {
   }
 
   public onMessageEntered(input: string): void {
-    event?.stopPropagation();
-    if (input.trim().length === 0 || this.isTurnRunning || this.pendingInput) {
+    if (input.trim().length === 0 || input.length > 10_000 || !this.canSendMessage()) {
       return;
     }
 
@@ -219,281 +208,342 @@ export class LuxChatAiComponent extends LuxChatController {
     this.postPendingMessage();
   }
 
+  public canSendMessage(): boolean {
+    return (
+      !this.isTurnRunning &&
+      !this.isLoading &&
+      !this.chatLoadFailed &&
+      !this.activeStream &&
+      !this.pendingInput &&
+      (this.chatInput?.length ?? 0) <= 10_000
+    );
+  }
+
+  public onChatContentReferenceClicked(event: MouseEvent): void {
+    const target = event.target instanceof Element ? event.target.closest('a.lux-chat-ai-content-link') : null;
+    if (target) {
+      event.preventDefault();
+      const sourceLink = target.getAttribute('data-source-link');
+      if (sourceLink && /^https?:\/\//i.test(sourceLink)) {
+        window.open(sourceLink, '_blank', 'noopener');
+      }
+    }
+  }
+
+  // ========================= TMP SEPARATOR =========================
+
   public retryLastMessage(): void {
-    if (this.pendingInput && !this.isTurnRunning && this.luxChatData.metadata.chat_id) {
+    if (!this.pendingInput || this.isTurnRunning || this.isLoading || this.activeStream) return;
+    const chatId = this.luxChatData.metadata.chat_id;
+    if (!chatId) {
+      this.createNewChat(this.pendingInput.content);
+    } else if (this.chatLoadFailed) {
+      this.loadChat(chatId, () => this.postPendingMessage());
+    } else {
       this.postPendingMessage();
     }
   }
 
-  public cancelCurrentTurn(): void {
-    if (!this.activeStream) {
-      return;
-    }
-    this.activeStream.unsubscribe();
-    this.activeStream = undefined;
-    this.isTurnRunning = false;
-    this.reloadTimelineAfterInterruption();
-  }
+  // public cancelCurrentTurn(): void {
+  //   if (!this.activeStream) {
+  //     return;
+  //   }
+  //   this.activeStream.unsubscribe();
+  //   this.activeStream = undefined;
+  //   this.isTurnRunning = false;
+  //   this.reloadTimelineAfterInterruption();
+  // }
 
-  public loadOlderTimeline(): void {
-    const chatId = this.luxChatData?.metadata.chat_id;
-    const cursor = this.timelineNextCursor;
-    if (!chatId || !cursor || !this.timelineHasMore) {
-      return;
-    }
+  // public loadOlderTimeline(): void {
+  //   const chatId = this.luxChatData?.metadata.chat_id;
+  //   const cursor = this.timelineNextCursor;
+  //   if (!chatId || !cursor || !this.timelineHasMore) {
+  //     return;
+  //   }
 
-    this.luxChatAiService.getChatById(this.luxBaseUrl(), chatId, 50, cursor).subscribe({
-      next: (page) => {
-        this.timelineItems = [...page.items, ...this.timelineItems];
-        this.timelineHasMore = page.has_more;
-        this.timelineNextCursor = page.next_cursor;
-        this.refreshChatFromTimeline(page);
-      },
-      error: (error: unknown) => {
-        if (this.getErrorCode(error) === 'INVALID_CURSOR') {
-          this.loadChat(chatId);
-          return;
-        }
-        console.error('Fehler beim Laden älterer Timeline-Einträge:', error);
-        this.luxSnackbarService.openText('Ältere Chat-Einträge konnten nicht geladen werden.', 5000);
-      }
-    });
-  }
+  //   this.luxChatAiService.getChatById(this.luxBaseUrl(), chatId, 50, cursor).subscribe({
+  //     next: (page) => {
+  //       this.timelineItems = [...page.items, ...this.timelineItems];
+  //       this.timelineHasMore = page.has_more;
+  //       this.timelineNextCursor = page.next_cursor;
+  //       this.refreshChatFromTimeline(page);
+  //     },
+  //     error: (error: unknown) => {
+  //       if (this.getErrorCode(error) === 'INVALID_CURSOR') {
+  //         this.loadChat(chatId);
+  //         return;
+  //       }
+  //       console.error('Fehler beim Laden älterer Timeline-Einträge:', error);
+  //       this.luxSnackbarService.openText('Ältere Chat-Einträge konnten nicht geladen werden.', 5000);
+  //     }
+  //   });
+  // }
 
   public refreshContextUsage(): void {
     const chatId = this.luxChatData?.metadata.chat_id;
     if (!chatId) {
       return;
     }
-    this.luxChatAiService.getChatContext(this.luxBaseUrl(), chatId).subscribe({
-      next: (usage) => {
-        this.contextUsage = usage;
-        this.changeDetection.markForCheck();
-      },
-      error: (error: unknown) => {
-        console.error('Fehler beim Laden der Kontextauslastung:', error);
-        this.luxSnackbarService.openText('Die Kontextauslastung konnte nicht geladen werden.', 5000);
-      }
-    });
-  }
-
-  public compactCurrentChat(): void {
-    const chatId = this.luxChatData?.metadata.chat_id;
-    if (!chatId || this.isTurnRunning || this.isCompacting) {
-      return;
-    }
-    this.isCompacting = true;
-    this.luxChatAiService.compactChat(this.luxBaseUrl(), chatId).subscribe({
-      next: (result) => {
-        if (result.performed && result.marker) {
-          this.timelineItems = [...this.timelineItems, result.marker];
-          this.refreshChatFromTimeline({
-            chat_id: chatId,
-            title: this.luxChatData.title,
-            created_at: this.luxChatData.createdAt.toISOString(),
-            updated_at: new Date().toISOString(),
-            items: this.timelineItems,
-            has_more: this.timelineHasMore,
-            next_cursor: this.timelineNextCursor
-          });
+    const version = this.chatVersion;
+    const contextVersion = ++this.contextVersion;
+    defer(() => this.luxChatAiService.getChatContext(this.luxBaseUrl(), chatId))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (usage) => {
+          if (version !== this.chatVersion || contextVersion !== this.contextVersion) return;
+          this.contextUsage = usage;
+          this.changeDetection.markForCheck();
+        },
+        error: (error: unknown) => {
+          if (version !== this.chatVersion || contextVersion !== this.contextVersion) return;
+          console.error('Fehler beim Laden der Kontextauslastung:', error);
+          this.luxSnackbarService.openText('Die Kontextauslastung konnte nicht geladen werden.', 5000);
         }
-        this.refreshContextUsage();
-      },
-      error: (error: unknown) => {
-        this.isCompacting = false;
-        console.error('Fehler beim manuellen Zusammenfassen des Chatverlaufs:', error);
-        if (this.getErrorCode(error) === 'TURN_ACTIVE') {
-          this.isTurnRunning = true;
-          this.luxSnackbarService.openText('Der Verlauf kann nicht zusammengefasst werden, während eine Antwort erstellt wird.', 5000);
-          return;
-        }
-        this.luxSnackbarService.openText('Der Chatverlauf konnte nicht zusammengefasst werden.', 5000);
-      },
-      complete: () => {
-        this.isCompacting = false;
-      }
-    });
-  }
-
-  public onChatContentReferenceClicked(event: MouseEvent): void {
-    const target = event.target as HTMLElement;
-    if (target.tagName === 'A' && target.classList.contains('lux-chat-ai-content-link')) {
-      event.preventDefault();
-      const sourceLink = target.getAttribute('data-source-link');
-      if (sourceLink) {
-        window.open(sourceLink, '_blank', 'noopener');
-      }
-    }
+      });
   }
 
   private createNewChat(chatInput: string): void {
-    this.luxChatAiService.createNewChat(this.luxBaseUrl()).subscribe({
-      next: (response) => {
-        this.pendingInput = { content: chatInput, clientMessageId: this.createClientMessageId() };
-        this.loadChat(response.chat_id, () => {
-          this.postPendingMessage(() => this.luxChatId.set(response.chat_id));
-        });
-      },
-      error: (error: unknown) => {
-        console.error('Fehler beim Erstellen eines neuen Chats:', error);
-        this.luxSnackbarService.openText('Fehler beim Erstellen eines neuen Chats. (Eventuell keine Verbindung zum Server möglich)', 5000);
-      }
-    });
+    const version = this.chatVersion;
+    if (!this.pendingInput) this.pendingInput = { content: chatInput, clientMessageId: this.createClientMessageId() };
+    if (!this.pendingUserMessage) {
+      this.pendingUserMessage = new LuxChatMessageData(this.luxUserName(), chatInput, new Date());
+      this.luxChatData.addMessage(this.pendingUserMessage);
+    }
+    this.pendingUserMessage.metadata['_retryAvailable'] = false;
+    this.isLoading = true;
+    defer(() => this.luxChatAiService.createNewChat(this.luxBaseUrl()))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          if (version !== this.chatVersion) return;
+          this.currentChatId = response.chat_id;
+          this.luxChatId.set(response.chat_id);
+          this.loadChat(response.chat_id, () => this.postPendingMessage());
+        },
+        error: (error: unknown) => {
+          if (version !== this.chatVersion) return;
+          this.isLoading = false;
+          if (this.pendingUserMessage) this.pendingUserMessage.metadata['_retryAvailable'] = true;
+          console.error('Fehler beim Erstellen eines neuen Chats:', error);
+          this.luxSnackbarService.openText(
+            'Fehler beim Erstellen eines neuen Chats. (Eventuell keine Verbindung zum Server möglich)',
+            5000
+          );
+        }
+      });
   }
 
-  private postPendingMessage(onComplete?: () => void): void {
+  private postPendingMessage(): void {
     const chatId = this.luxChatData.metadata.chat_id as string | undefined;
     const pending = this.pendingInput;
     if (!chatId || !pending || this.isTurnRunning) {
       return;
     }
+    this.luxChatData.messages = this.luxChatData.messages.filter((message) => !message.metadata['_failedPending']);
 
     if (!this.pendingUserMessage || !this.luxChatData.messages.includes(this.pendingUserMessage)) {
       this.pendingUserMessage = new LuxChatMessageData(this.luxUserName(), pending.content, new Date());
       this.luxChatData.addMessage(this.pendingUserMessage);
     }
+
     this.pendingUserMessage.metadata['_retryAvailable'] = false;
     this.isTurnRunning = true;
-    let replyEntry: LuxChatMessageData | undefined;
-    let accepted = false;
+    pending.errorMessage = undefined;
+    pending.turnId = undefined;
+    const session: StreamSession = { chatId, version: this.chatVersion, pending, terminal: false };
+    const subscription = new Subscription();
+    this.activeStream = subscription;
 
-    this.activeStream = this.luxChatAiService
-      .postChatMessageStream(this.luxBaseUrl(), pending.content, chatId, pending.clientMessageId)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (streamEvent) => {
-          const payload = this.eventPayload(streamEvent);
-
-          switch (streamEvent.type) {
-            case 'turn_started':
-              accepted = true;
-              replyEntry = this.createAssistantEntry(payload.input?.created_at);
-              replyEntry.metadata.turn_id = payload.turn_id;
-              replyEntry.metadata.timeline_seq = payload.timeline_seq;
-              this.luxChatData.addMessage(replyEntry);
-              break;
-            case 'content_delta':
-              if (!replyEntry) break;
-              this.appendDelta(replyEntry, payload, 'content');
-              break;
-            case 'reasoning_delta':
-              if (!replyEntry) break;
-              this.appendDelta(replyEntry, payload, 'reasoning');
-              break;
-            case 'tool_call':
-              if (!replyEntry) break;
-              this.addToolCall(replyEntry, payload);
-              break;
-            case 'tool_result':
-              if (!replyEntry) break;
-              this.addToolResult(replyEntry, payload);
-              break;
-            case 'compaction_started':
-              this.isCompacting = true;
-              break;
-            case 'compaction':
-              if (replyEntry) {
-                this.insertStep(replyEntry, this.stepFromPayload(payload, 'compaction'));
-              }
-              this.isCompacting = false;
-              break;
-            case 'compaction_failed':
-              this.isCompacting = false;
-              break;
-            case 'context_usage':
-              this.contextUsage = {
-                ...(this.contextUsage ?? {
-                  source: 'measured',
-                  stale: false,
-                  compaction: { threshold: null, count: 0, last_at: null }
-                }),
-                context_tokens: payload.context_tokens ?? null,
-                max_context_tokens: payload.max_context_tokens ?? null,
-                utilization: payload.utilization ?? null,
-                model: payload.model ?? null,
-                measured_at: payload.measured_at ?? null,
-                source: 'measured'
-              };
-              break;
-            case 'done':
-              if (replyEntry && payload.turn) {
-                this.replaceAssistantEntry(replyEntry, payload.turn);
-                this.timelineItems = this.replaceTimelineTurn(this.timelineItems, payload.turn);
-                if (this.luxChatData.title === 'Kein Titel') {
-                  this.generateChatTitle(chatId);
-                }
-              }
-              this.isTurnRunning = false;
-              this.isCompacting = false;
-              this.pendingInput = undefined;
-              this.pendingUserMessage = undefined;
-              break;
-            case 'error':
-              this.isTurnRunning = false;
-              this.isCompacting = false;
-              if (payload.turn_id && replyEntry) {
-                this.addStreamError(replyEntry, payload.message ?? 'Die Antwort konnte nicht erstellt werden.');
-              } else {
-                this.removeAssistantEntry(replyEntry);
-                replyEntry = undefined;
-              }
-              this.pendingInput = { ...pending };
-              if (this.pendingUserMessage) {
-                this.pendingUserMessage.metadata['_retryAvailable'] = true;
-              }
-              if (payload.code === 'TURN_ACTIVE') {
-                this.isTurnRunning = true;
-                this.startRecoveryPolling(chatId);
-              }
-              this.luxSnackbarService.openText(payload.message ?? 'Die Nachricht konnte nicht gesendet werden.', 5000);
-              break;
-            default:
-              break;
-          }
-
-          this.scrollAndDetectChanges();
-        },
-        error: (error: unknown) => {
-          this.activeStream = undefined;
-          this.isTurnRunning = false;
-          this.isCompacting = false;
-          this.pendingInput = { ...pending };
-          if (this.pendingUserMessage) {
-            this.pendingUserMessage.metadata['_retryAvailable'] = true;
-          }
-          console.error('Fehler im Chat-Stream:', error);
-          this.luxSnackbarService.openText('Fehler beim Senden der Nachricht. Bitte versuchen Sie es erneut.', 5000);
-          if (accepted) {
-            this.reloadTimelineAfterInterruption();
-          }
-          onComplete?.();
-        },
-        complete: () => {
-          this.activeStream = undefined;
-          this.isTurnRunning = false;
-          this.isCompacting = false;
-          if (!accepted) {
-            this.removeAssistantEntry(replyEntry);
-            if (this.pendingInput && this.pendingUserMessage) {
-              this.pendingUserMessage.metadata['_retryAvailable'] = true;
-              this.luxSnackbarService.openText('Die Verbindung wurde vor der Annahme der Nachricht beendet.', 5000);
+    subscription.add(
+      defer(() => this.luxChatAiService.postChatMessageStream(this.luxBaseUrl(), pending.content, chatId, pending.clientMessageId))
+        .pipe(
+          map(parseChatAiStreamEvent),
+          map((event) => this.handleStreamEvent(session, event)),
+          takeUntilDestroyed(this.destroyRef)
+        )
+        .subscribe({
+          error: (error: unknown) => {
+            if (session.version !== this.chatVersion) return;
+            this.activeStream = undefined;
+            console.error('Fehler im Chat-Stream:', error);
+            const apiError = this.getHttpStreamError(error);
+            if (apiError && !session.liveTurn) {
+              this.handleStreamError(apiError, pending, session.replyEntry, chatId);
+            } else {
+              this.handleStreamInterruption(
+                pending,
+                !!session.liveTurn,
+                apiError?.message ?? 'Fehler beim Senden der Nachricht. Bitte versuchen Sie es erneut.'
+              );
             }
-          } else if (this.pendingInput && this.pendingUserMessage) {
-            this.pendingUserMessage.metadata['_retryAvailable'] = true;
-            this.luxSnackbarService.openText('Der Antwort-Stream wurde unerwartet beendet.', 5000);
-            this.reloadTimelineAfterInterruption();
+          },
+          complete: () => {
+            if (session.version !== this.chatVersion) return;
+            this.activeStream = undefined;
+            if (!session.terminal)
+              this.handleStreamInterruption(pending, !!session.liveTurn, 'Der Antwort-Stream wurde unerwartet beendet.');
+            this.changeDetection.markForCheck();
           }
-          this.scrollAndDetectChanges();
-          onComplete?.();
-        }
-      });
+        })
+    );
+  }
+
+  private handleStreamEvent(session: StreamSession, event?: LuxChatAiParsedEvent): void {
+    if (session.version !== this.chatVersion || !event || session.terminal) return;
+    const shouldScroll = this.isChatNearBottom();
+
+    if (event.type === 'started') {
+      this.startStreamTurn(session, event.turn);
+    } else if (event.type === 'error') {
+      if (session.liveTurn && !event.turnId) throw new Error('Ein Fehler ohne Turn-ID nach turn_started ist ungültig.');
+      if (event.turnId && event.turnId !== session.liveTurn?.turn_id) throw new Error('Der Fehler gehört zu einem anderen Turn.');
+      session.terminal = true;
+      this.handleStreamError(event, session.pending, session.replyEntry, session.chatId);
+    } else {
+      this.updateStreamTurn(session, event);
+    }
+
+    this.changeDetection.markForCheck();
+    if (shouldScroll) this.luxChat()?.scrollToBottom();
+  }
+
+  private startStreamTurn(session: StreamSession, turn: LuxChatAiLiveTurn): void {
+    if (session.liveTurn) throw new Error('turn_started wurde mehrfach empfangen.');
+    session.liveTurn = turn;
+    session.pending.turnId = turn.turn_id;
+    if (this.pendingUserMessage) {
+      this.pendingUserMessage.metadata.message_id = turn.input.message_id;
+      this.pendingUserMessage.metadata.turn_id = turn.turn_id;
+      this.pendingUserMessage.time = new Date(turn.input.created_at);
+    }
+    session.replyEntry = this.createAssistantEntry(turn.input.created_at);
+    this.luxChatData.addMessage(session.replyEntry);
+  }
+
+  private updateStreamTurn(session: StreamSession, event: Exclude<LuxChatAiParsedEvent, { type: 'started' | 'error' }>): void {
+    const liveTurn = session.liveTurn;
+    const replyEntry = session.replyEntry;
+    if (!liveTurn || !replyEntry) throw new Error('Stream-Ereignis vor turn_started empfangen.');
+    if (event.type === 'done') {
+      if (event.turn.turn_id !== liveTurn.turn_id) throw new Error('Der abgeschlossene Turn stimmt nicht mit dem Stream überein.');
+      session.terminal = true;
+      this.replaceAssistantEntry(replyEntry, event.turn);
+      this.timelineItems = this.replaceTimelineTurn(this.timelineItems, event.turn);
+      this.pendingInput = undefined;
+      this.pendingUserMessage = undefined;
+      this.isTurnRunning = false;
+      this.isCompacting = false;
+      if (this.luxChatData.title === 'Kein Titel') this.generateChatTitle(session.chatId);
+      return;
+    }
+    if (event.turnId !== liveTurn.turn_id) throw new Error('Das Stream-Ereignis gehört zu einem anderen Turn.');
+    if (event.type === 'delta' || event.type === 'step') {
+      session.liveTurn = updateChatAiLiveTurn(liveTurn, event);
+      this.replaceAssistantEntry(replyEntry, session.liveTurn);
+      if (event.type === 'delta') this.updateStepTiming(replyEntry, event.stepId);
+      if (event.type === 'step' && event.step.step_type === 'compaction') this.isCompacting = false;
+    } else if (event.type === 'context_usage') {
+      this.updateContextUsage(event);
+    } else {
+      this.isCompacting = event.type === 'compaction_started';
+    }
+  }
+
+  private updateStepTiming(entry: LuxChatMessageData, stepId: string): void {
+    const messages = entry.metadata.internal_messages as LuxChatAiInternalMessage[];
+    const message = messages.find((item) => item.step_id === stepId);
+    if (!message) return;
+    const now = Date.now();
+    message._startTime = message._startTime ?? now;
+    message._timeTook = now - message._startTime;
+  }
+
+  private getHttpStreamError(error: unknown): Extract<LuxChatAiParsedEvent, { type: 'error' }> | undefined {
+    if (!(error instanceof HttpErrorResponse) || !error.error || typeof error.error !== 'object') return undefined;
+    const body: unknown = error.error;
+    if (!body || typeof body !== 'object') return undefined;
+    if (!('code' in body) || !('message' in body) || typeof body.code !== 'string' || typeof body.message !== 'string') return undefined;
+    return { type: 'error', turnId: null, code: body.code, message: body.message };
+  }
+
+  private handleStreamError(
+    event: Extract<LuxChatAiParsedEvent, { type: 'error' }>,
+    pending: PendingInput,
+    replyEntry: LuxChatMessageData | undefined,
+    chatId: string
+  ): void {
+    this.isTurnRunning = event.code === 'TURN_ACTIVE';
+    this.isCompacting = false;
+    pending.errorMessage = event.message;
+    if (event.turnId && replyEntry) {
+      replyEntry.metadata['_failedPending'] = true;
+      this.addStreamError(replyEntry, event.message);
+    } else {
+      this.removeAssistantEntry(replyEntry);
+    }
+    if (this.pendingUserMessage) this.pendingUserMessage.metadata['_retryAvailable'] = !this.isTurnRunning;
+    if (this.isTurnRunning) this.startRecoveryPolling(chatId);
+    if (event.code === 'DUPLICATE_MESSAGE') this.reloadTimelineAfterInterruption();
+    this.luxSnackbarService.openText(event.message, 5000);
+    this.changeDetection.markForCheck();
+  }
+
+  private handleStreamInterruption(pending: PendingInput, accepted: boolean, message: string): void {
+    this.isTurnRunning = false;
+    this.isCompacting = false;
+    pending.errorMessage = message;
+    if (this.pendingUserMessage) this.pendingUserMessage.metadata['_retryAvailable'] = true;
+    this.luxSnackbarService.openText(message, 5000);
+    if (accepted) this.reloadTimelineAfterInterruption();
+    this.changeDetection.markForCheck();
+  }
+
+  private updateContextUsage(event: Extract<LuxChatAiParsedEvent, { type: 'context_usage' }>): void {
+    this.contextVersion++;
+    this.contextUsage = {
+      ...(this.contextUsage ?? {
+        source: 'measured',
+        stale: false,
+        compaction: { threshold: null, count: 0, last_at: null }
+      }),
+      context_tokens: event.contextTokens,
+      max_context_tokens: event.maxContextTokens,
+      utilization: event.utilization,
+      model: event.model,
+      measured_at: event.measuredAt,
+      source: 'measured',
+      stale: false
+    };
+  }
+
+  private selectChat(chatId?: string): void {
+    if (this.chatInitialized && this.currentChatId === chatId) return;
+    this.chatInitialized = true;
+    if (this.pendingInput) this.pendingByChat.set(this.currentChatId ?? '', this.pendingInput);
+    this.chatVersion++;
+    this.activeStream?.unsubscribe();
+    this.activeStream = undefined;
+    this.recoveryPoll?.unsubscribe();
+    this.recoveryPoll = undefined;
+    this.currentChatId = chatId;
+    this.pendingInput = this.pendingByChat.get(chatId ?? '');
+    this.pendingByChat.delete(chatId ?? '');
+    this.pendingUserMessage = undefined;
+    this.contextUsage = undefined;
+    this.isTurnRunning = false;
+    this.isCompacting = false;
+    this.chatLoadFailed = false;
+    this.loadChat(chatId);
   }
 
   private loadChat(chatId?: string, callback?: () => void): void {
     this.recoveryPoll?.unsubscribe();
     this.recoveryPoll = undefined;
 
+    const version = this.chatVersion;
+    const loadVersion = ++this.loadVersion;
     if (!chatId) {
+      this.isLoading = false;
       this.timelineItems = [];
       this.timelineHasMore = false;
       this.timelineNextCursor = null;
@@ -501,30 +551,66 @@ export class LuxChatAiComponent extends LuxChatController {
       this.isTurnRunning = false;
       this.pendingUserMessage = undefined;
       this.loadEmptyChat();
+      if (this.pendingInput) {
+        this.pendingUserMessage = new LuxChatMessageData(this.luxUserName(), this.pendingInput.content, new Date());
+        this.pendingUserMessage.metadata['_retryAvailable'] = true;
+        this.luxChatData.addMessage(this.pendingUserMessage);
+      }
       callback?.();
       return;
     }
 
-    this.luxChatAiService.getChatById(this.luxBaseUrl(), chatId).subscribe({
-      next: (response) => {
-        this.timelineItems = response.items;
-        this.timelineHasMore = response.has_more;
-        this.timelineNextCursor = response.next_cursor;
-        this.isTurnRunning = response.items.some((item) => item.item_type === 'turn' && item.status === 'running');
-        this.refreshChatFromTimeline(response);
-        this.refreshContextUsage();
-        if (this.isTurnRunning) {
-          this.startRecoveryPolling(chatId);
+    this.isLoading = true;
+    defer(() => this.luxChatAiService.getChatById(this.luxBaseUrl(), chatId))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          if (version !== this.chatVersion || loadVersion !== this.loadVersion) return;
+          this.isLoading = false;
+          this.chatLoadFailed = false;
+          this.timelineItems = response.items;
+          this.timelineHasMore = response.has_more;
+          this.timelineNextCursor = response.next_cursor;
+          this.isTurnRunning = response.items.some((item) => item.item_type === 'turn' && item.status === 'running');
+          this.reconcilePendingInput(response.items);
+          this.refreshChatFromTimeline(response);
+          this.refreshContextUsage();
+          if (this.isTurnRunning) {
+            this.startRecoveryPolling(chatId);
+          }
+          callback?.();
+        },
+        error: (error: unknown) => {
+          if (version !== this.chatVersion || loadVersion !== this.loadVersion) return;
+          this.isLoading = false;
+          this.chatLoadFailed = true;
+          this.showFailedChatLoad(chatId);
+          console.error('Fehler beim Laden eines Chats:', error);
+          this.luxSnackbarService.openText(`Chat mit der ID [${chatId}] konnte nicht geladen werden.`, 5000);
+          this.changeDetection.markForCheck();
         }
-      },
-      error: (error: unknown) => {
-        this.loadEmptyChat();
-        console.error('Fehler beim Laden eines Chats:', error);
-        this.luxSnackbarService.openText(`Chat mit der ID [${chatId}] konnte nicht geladen werden.`, 5000);
-        callback?.();
-      },
-      complete: () => callback?.()
-    });
+      });
+  }
+
+  private showFailedChatLoad(chatId: string): void {
+    const chatData = new LuxChatData('Chat konnte nicht geladen werden', new Date());
+    chatData.metadata.chat_id = chatId;
+    if (this.pendingInput) {
+      const message = new LuxChatMessageData(this.luxUserName(), this.pendingInput.content, new Date());
+      message.metadata['_retryAvailable'] = true;
+      chatData.addMessage(message);
+      this.pendingUserMessage = message;
+    }
+    this.luxChatData = chatData;
+  }
+
+  private reconcilePendingInput(items: LuxChatAiTimelineItemDto[]): void {
+    if (!this.pendingInput?.turnId) return;
+    const turn = items.find((item) => item.item_type === 'turn' && item.turn_id === this.pendingInput?.turnId);
+    if (turn?.item_type === 'turn' && turn.status === 'completed') {
+      this.pendingInput = undefined;
+      this.pendingUserMessage = undefined;
+    }
   }
 
   private refreshChatFromTimeline(page: LuxChatAiDataDto): void {
@@ -541,11 +627,20 @@ export class LuxChatAiComponent extends LuxChatController {
       }
     }
 
-    if (this.pendingInput) {
+    const pendingVisibleInTimeline =
+      this.pendingInput?.turnId &&
+      this.timelineItems.some((item) => item.item_type === 'turn' && item.turn_id === this.pendingInput?.turnId);
+    if (this.pendingInput && !pendingVisibleInTimeline) {
       const pendingMessage = this.pendingUserMessage ?? new LuxChatMessageData(this.luxUserName(), this.pendingInput.content, new Date());
       pendingMessage.metadata['_retryAvailable'] = !this.isTurnRunning;
       chatData.addMessage(pendingMessage);
       this.pendingUserMessage = pendingMessage;
+      if (this.pendingInput.errorMessage) {
+        const errorEntry = this.createAssistantEntry();
+        errorEntry.metadata['_failedPending'] = true;
+        this.addStreamError(errorEntry, this.pendingInput.errorMessage);
+        chatData.addMessage(errorEntry);
+      }
     } else {
       this.pendingUserMessage = undefined;
     }
@@ -574,201 +669,8 @@ export class LuxChatAiComponent extends LuxChatController {
     return reply;
   }
 
-  private replaceAssistantEntry(entry: LuxChatMessageData, turn: LuxChatAiTurnDto): void {
-    console.log('REPLACING THE ASSISTANT ENTRY: ', entry, 'WITH: ', turn);
-    const previousMessages = entry.metadata.internal_messages as InternalMessage[];
-    const previousByStepId = new Map(previousMessages.filter((message) => message.step_id).map((message) => [message.step_id, message]));
-
-    entry.content = '';
-    entry.time = new Date(turn.updated_at);
-    entry.metadata.turn_id = turn.turn_id;
-    entry.metadata.sources = turn.sources ?? [];
-    entry.metadata.internal_messages = [];
-
-    const steps = [...turn.steps].sort((a, b) => a.step_index - b.step_index);
-    for (const step of steps) {
-      this.insertStep(entry, step);
-    }
-
-    //Reconcile metadata generated when receiving the steps
-    const rebuiltMessages = entry.metadata.internal_messages as InternalMessage[];
-    for (const message of rebuiltMessages) {
-      if (!message.step_id) continue;
-
-      const previous = previousByStepId.get(message.step_id);
-      if (previous) {
-        message._startTime = previous._startTime;
-        message._timeTook = previous._timeTook;
-      }
-    }
-  }
-
-  private insertStep(entry: LuxChatMessageData, step: LuxChatAiTurnStepDto): void {
-    const messages = entry.metadata.internal_messages as InternalMessage[];
-    if (step.step_type === 'text') {
-      entry.content += step.text;
-      messages.push({
-        type: 'content',
-        step_id: step.step_id,
-        step_index: step.step_index,
-        content: step.text,
-        _visible_content: this.getChatContentWithLinks(entry, step.text)
-      });
-    } else if (step.step_type === 'reasoning') {
-      // console.log('reasoning step: ', step);
-      messages.push({
-        type: 'reasoning',
-        step_id: step.step_id,
-        step_index: step.step_index,
-        summary: step.summary
-      });
-    } else if (step.step_type === 'tool_call') {
-      messages.push({
-        type: 'tool_call',
-        step_id: step.step_id,
-        step_index: step.step_index,
-        id: step.tool_call_id,
-        name: step.tool_name,
-        args: step.args,
-        _visible_name: `Rufe ${this.getVisibleToolName(step.tool_name)} auf... `
-      });
-    } else if (step.step_type === 'tool_result') {
-      const call = messages.find((message) => message.id === step.tool_call_id);
-      if (call) {
-        call.type = 'tool_result';
-        call.result = this.sourcesForIds(entry, step.source_ids);
-        call._visible_name =
-          step.status === 'ok'
-            ? `Daten von ${this.getVisibleToolName(String(call.name ?? 'Tool'))} geholt.`
-            : `Fehler bei ${this.getVisibleToolName(String(call.name ?? 'Tool'))}.`;
-        if (step.error) {
-          call['error'] = step.error;
-        }
-      } else {
-        messages.push({
-          type: 'tool_result',
-          step_id: step.step_id,
-          step_index: step.step_index,
-          id: step.tool_call_id,
-          result: this.sourcesForIds(entry, step.source_ids),
-          error: step.error
-        });
-      }
-    } else if (step.step_type === 'compaction') {
-      messages.push({
-        type: 'compaction',
-        step_id: step.step_id,
-        step_index: step.step_index,
-        summary: step.summary,
-        covered_messages: step.covered_messages,
-        _visible_name: 'Verlauf zusammengefasst'
-      });
-    }
-  }
-
-  private appendDelta(entry: LuxChatMessageData, payload: StreamEventPayload, type: 'content' | 'reasoning'): void {
-    // if (type === 'reasoning') {
-    //   console.log('REASONING: ', payload.delta);
-    // } else if (type === 'content') {
-    //   console.log('CONTENT');
-    // } else {
-    //   console.log('ERROR!!!!!!!!!!!!!!!');
-    // }
-
-    const messages = entry.metadata.internal_messages as InternalMessage[];
-    const stepId = String(payload.step_id ?? '');
-    let message = messages.find((candidate) => candidate.step_id === stepId);
-    if (!message) {
-      message = {
-        type,
-        step_id: stepId,
-        step_index: Number(payload.step_index),
-        content: type === 'content' ? '' : undefined,
-        summary: type === 'reasoning' ? '' : undefined
-      };
-      messages.push(message);
-      messages.sort((a, b) => (a.step_index ?? 0) - (b.step_index ?? 0));
-    }
-
-    if (!message._startTime) {
-      message._startTime = Date.now();
-      message._timeTook = 0;
-    } else {
-      message._timeTook = Date.now() - message._startTime;
-    }
-
-    const delta = String(payload.delta ?? '');
-    if (type === 'content') {
-      message.content = `${message.content ?? ''}${delta}`;
-      const text = message.content;
-      entry.content = messages
-        .filter((item) => item.type === 'content')
-        .map((item) => item.content ?? '')
-        .join('');
-      message._visible_content = this.getChatContentWithLinks(entry, text);
-    } else {
-      message.summary = `${message.summary ?? ''}${delta}`;
-    }
-  }
-
-  private addToolCall(entry: LuxChatMessageData, payload: StreamEventPayload): void {
-    this.insertStep(entry, this.stepFromPayload(payload, 'tool_call'));
-  }
-
-  private addToolResult(entry: LuxChatMessageData, payload: StreamEventPayload): void {
-    const sources = payload.sources ?? [];
-    const currentSources = entry.metadata.sources as LuxChatAiSourceDto[];
-    for (const source of sources) {
-      if (!currentSources.some((candidate) => candidate.source_id === source.source_id)) {
-        currentSources.push(source);
-      }
-    }
-    this.insertStep(entry, this.stepFromPayload(payload, 'tool_result'));
-    const result = (entry.metadata.internal_messages as InternalMessage[]).find((message) => message.id === payload.tool_call_id);
-    if (result) {
-      result.result = sources;
-    }
-  }
-
-  private stepFromPayload(payload: StreamEventPayload, type: 'tool_call' | 'tool_result' | 'compaction'): LuxChatAiTurnStepDto {
-    const step_id = payload.step_id ?? '';
-    const step_index = payload.step_index ?? 0;
-    if (type === 'tool_call') {
-      return {
-        step_id,
-        step_index,
-        step_type: type,
-        tool_call_id: payload.tool_call_id ?? '',
-        tool_name: payload.tool_name ?? '',
-        args: payload.args
-      };
-    }
-    if (type === 'tool_result') {
-      return {
-        step_id,
-        step_index,
-        step_type: type,
-        tool_call_id: payload.tool_call_id ?? '',
-        status: payload.status ?? 'ok',
-        origin: payload.origin ?? 'tool',
-        duration_ms: payload.duration_ms,
-        source_ids: payload.source_ids ?? [],
-        error: payload.error
-      };
-    }
-    return {
-      step_id,
-      step_index,
-      step_type: type,
-      compaction_id: payload.compaction_id ?? '',
-      covered_messages: payload.covered_messages ?? 0,
-      summary: payload.summary ?? ''
-    };
-  }
-
-  private sourcesForIds(entry: LuxChatMessageData, ids: string[]): LuxChatAiSourceDto[] {
-    const sources = entry.metadata.sources as LuxChatAiSourceDto[];
-    return sources.filter((source) => ids.includes(source.source_id));
+  private replaceAssistantEntry(entry: LuxChatMessageData, turn: LuxChatAiTurnDto | LuxChatAiLiveTurn): void {
+    projectAssistantTurn(entry, turn, (content, sources) => this.getChatContentWithLinks(content, sources));
   }
 
   private createCompactionMessage(item: LuxChatAiCompactionTimelineItemDto): LuxChatMessageData {
@@ -795,7 +697,7 @@ export class LuxChatAiComponent extends LuxChatController {
   }
 
   private addStreamError(entry: LuxChatMessageData, message: string): void {
-    (entry.metadata.internal_messages as InternalMessage[]).push({
+    (entry.metadata.internal_messages as LuxChatAiInternalMessage[]).push({
       type: 'error',
       error_message: message,
       _visible_name: 'Fehler bei der Antwort'
@@ -803,20 +705,26 @@ export class LuxChatAiComponent extends LuxChatController {
   }
 
   private generateChatTitle(chatId: string): void {
-    this.luxChatAiService.generateTitleForChat(this.luxBaseUrl(), chatId).subscribe({
-      next: (summary) => {
-        this.luxChatData.title = summary.title ?? 'Neuer Chat';
-        this.changeDetection.markForCheck();
-      },
-      error: (error: unknown) => {
-        console.error('Fehler beim Generieren eines Titels:', error);
-        this.luxSnackbarService.openText('Der Chat-Titel konnte nicht erzeugt werden.', 5000);
-      }
-    });
+    const version = this.chatVersion;
+    defer(() => this.luxChatAiService.generateTitleForChat(this.luxBaseUrl(), chatId))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (summary) => {
+          if (version !== this.chatVersion) return;
+          this.luxChatData.title = summary.title ?? 'Neuer Chat';
+          this.changeDetection.markForCheck();
+        },
+        error: (error: unknown) => {
+          if (version !== this.chatVersion) return;
+          console.error('Fehler beim Generieren eines Titels:', error);
+          this.luxSnackbarService.openText('Der Chat-Titel konnte nicht erzeugt werden.', 5000);
+        }
+      });
   }
 
   private startRecoveryPolling(chatId: string): void {
     this.recoveryPoll?.unsubscribe();
+    const version = this.chatVersion;
     this.recoveryPoll = timer(4000, 4000)
       .pipe(
         switchMap(() => this.luxChatAiService.getChatById(this.luxBaseUrl(), chatId)),
@@ -824,7 +732,7 @@ export class LuxChatAiComponent extends LuxChatController {
       )
       .subscribe({
         next: (response) => {
-          if (this.luxChatData.metadata.chat_id !== chatId || this.activeStream) {
+          if (version !== this.chatVersion || this.currentChatId !== chatId) {
             this.recoveryPoll?.unsubscribe();
             return;
           }
@@ -832,6 +740,7 @@ export class LuxChatAiComponent extends LuxChatController {
           this.timelineHasMore = response.has_more;
           this.timelineNextCursor = response.next_cursor;
           this.isTurnRunning = response.items.some((item) => item.item_type === 'turn' && item.status === 'running');
+          this.reconcilePendingInput(response.items);
           this.refreshChatFromTimeline(response);
           if (!this.isTurnRunning) {
             this.recoveryPoll?.unsubscribe();
@@ -840,9 +749,12 @@ export class LuxChatAiComponent extends LuxChatController {
           }
         },
         error: (error: unknown) => {
+          if (version !== this.chatVersion) return;
           console.error('Fehler beim Wiederherstellen des laufenden Chats:', error);
           this.recoveryPoll?.unsubscribe();
           this.recoveryPoll = undefined;
+          this.luxSnackbarService.openText('Der laufende Chat konnte nicht aktualisiert werden.', 5000);
+          this.changeDetection.markForCheck();
         }
       });
   }
@@ -864,28 +776,8 @@ export class LuxChatAiComponent extends LuxChatController {
     return result;
   }
 
-  private eventPayload(event: LuxChatAiStreamEvent): StreamEventPayload {
-    if (event.payload && typeof event.payload === 'object' && !Array.isArray(event.payload)) {
-      return event.payload as StreamEventPayload;
-    }
-    return {};
-  }
-
-  private getErrorCode(error: unknown): string | undefined {
-    if (error && typeof error === 'object' && 'error' in error) {
-      const body = (error as { error?: unknown }).error;
-      if (body && typeof body === 'object' && 'code' in body) {
-        return String((body as { code: unknown }).code);
-      }
-    }
-    return undefined;
-  }
-
   private createClientMessageId(): string {
-    if (!globalThis.crypto?.randomUUID) {
-      throw new Error('crypto.randomUUID is required to send chat messages safely.');
-    }
-    return globalThis.crypto.randomUUID();
+    return uuidv4();
   }
 
   private loadEmptyChat(): void {
@@ -894,33 +786,36 @@ export class LuxChatAiComponent extends LuxChatController {
     this.luxChatData.addMessage(new LuxChatMessageData(this.luxAssistantName(), this.luxStandardWelcomeMessage(), new Date()));
   }
 
-  private getChatContentWithLinks(chatMessageData: LuxChatMessageData, content: string): string {
+  private getChatContentWithLinks(content: string, sources: LuxChatAiSourceDto[]): string {
     const replacedString = content.replace(this.luxChatReferenceRegex(), (match: string) => {
       let link = '#';
       let linkLabel = 'Invalid Link';
 
-      const sources = chatMessageData.metadata.sources as LuxChatAiSourceDto[] | undefined;
-      const source = sources?.find((candidate) => match === candidate.reference_code);
+      const source = sources.find((candidate) => match === candidate.reference_code);
       if (source) {
         link = source.link ?? '#';
         linkLabel = source.link_label ?? source.filename ?? `File: ${source.title ?? 'No File Name'}`;
       }
 
-      const safeLink = link.replaceAll('"', '&quot;');
-      const safeLabel = linkLabel.replaceAll('"', '&quot;');
-      return `<a class="lux-chat-ai-content-link" data-source-link="${safeLink}" href="#">${safeLabel}</a>`.replaceAll(/\s+/g, ' ');
+      const safeLink = this.escapeHtml(link);
+      const safeLabel = this.escapeHtml(linkLabel);
+      return `<a class="lux-chat-ai-content-link" data-source-link="${safeLink}" href="#">${safeLabel}</a>`;
     });
 
     return replacedString;
   }
 
-  private getVisibleToolName(name: string): string {
-    const words = name.replaceAll('_', ' ').replace(/(\b[a-z](?!\s))/g, (character) => character.toUpperCase());
-    return `[${words}]`;
+  private escapeHtml(value: string): string {
+    return value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
   }
 
-  private scrollAndDetectChanges(): void {
-    this.luxChat()?.scrollToBottom();
-    this.changeDetection.detectChanges();
+  private isChatNearBottom(): boolean {
+    const element = this.luxChat()?.chatBase()?.nativeElement as HTMLElement | undefined;
+    return !!element && element.scrollHeight - element.scrollTop - element.clientHeight < 100;
   }
 }

@@ -10,7 +10,7 @@ import {
   LuxChatAiTurnDto,
   LuxChatAiUserDto
 } from '@ihk-gfi/lux-components/lux-chat-ai';
-import { concatMap, Observable, of, throwError, timer } from 'rxjs';
+import { concatMap, defer, finalize, Observable, of, tap, throwError, timer } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -116,12 +116,12 @@ export class MockLuxChatAiService extends LuxChatAiService {
       {
         type: 'tool_call',
         data: '{}',
-        payload: { ...turn.steps[0] }
+        payload: { ...turn.steps[0], turn_id: turn.turn_id }
       },
       {
         type: 'tool_result',
         data: '{}',
-        payload: { ...turn.steps[1], sources: [source] }
+        payload: { ...turn.steps[1], turn_id: turn.turn_id, sources: [source] }
       },
       {
         type: 'content_delta',
@@ -137,11 +137,31 @@ export class MockLuxChatAiService extends LuxChatAiService {
     ];
 
     const delays = events.map((_, index) => (index === 0 ? 0 : 250));
-    this.chatDto.items = [...this.chatDto.items, turn];
-    this.chatDto.updated_at = now;
-    return of(...events).pipe(
-      concatMap((streamEvent, index) => timer(delays[index]).pipe(concatMap(() => of(streamEvent))))
-    );
+    const chat = this.chatDto;
+    return defer(() => {
+      let completed = false;
+      const runningTurn: LuxChatAiTurnDto = { ...turn, status: 'running', steps: [], sources: [] };
+      chat.items = [...chat.items, runningTurn];
+      chat.updated_at = now;
+      return of(...events).pipe(
+        concatMap((streamEvent, index) => timer(delays[index]).pipe(concatMap(() => of(streamEvent)))),
+        tap((streamEvent) => {
+          if (streamEvent.type === 'tool_call') runningTurn.steps = [turn.steps[0]];
+          if (streamEvent.type === 'tool_result') {
+            runningTurn.steps = [turn.steps[0], turn.steps[1]];
+            runningTurn.sources = turn.sources;
+          }
+          if (streamEvent.type === 'content_delta') runningTurn.steps = [...turn.steps];
+          if (streamEvent.type === 'done') {
+            chat.items = chat.items.map((item) => (item.item_type === 'turn' && item.turn_id === turn.turn_id ? turn : item));
+            completed = true;
+          }
+        }),
+        finalize(() => {
+          if (!completed) chat.items = chat.items.filter((item) => item.item_type !== 'turn' || item.turn_id !== turn.turn_id);
+        })
+      );
+    });
   }
 
   public override generateTitleForChat(_url: string | undefined, _chatId: string): Observable<LuxChatAiSummaryDto> {

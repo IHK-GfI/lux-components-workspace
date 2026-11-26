@@ -62,6 +62,7 @@
     <div class="lux-flex lux-gap-4">
       <lux-button
         luxColor="primary"
+        luxTagId="lux-chat-header-btn-fullscreen"
         [luxIconButton]="true"
         [luxIconName]="_chatFullscreen ? 'lux-interface-arrows-shrink-1' : 'lux-interface-arrows-expand-1'"
         (luxClicked)="onFullscreenChatClicked()"
@@ -70,6 +71,7 @@
 
       <lux-button
         luxColor="primary"
+        luxTagId="lux-chat-header-btn-close"
         [luxIconButton]="true"
         luxIconName="lux-interface-delete-1"
         (luxClicked)="onCloseChatClicked()"
@@ -126,6 +128,7 @@
       [luxRounded]="true"
       luxIconName="lux-mail-send-email"
       luxColor="primary"
+      [luxAriaLabel]="'luxc.chat.button_send.arialabel' | transloco"
       (luxClicked)="onChatEnterButtonPressed()"
     ></lux-button>
   }
