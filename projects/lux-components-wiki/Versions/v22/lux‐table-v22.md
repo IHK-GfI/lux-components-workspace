@@ -98,7 +98,7 @@
 
 | Name      | Typ              | Beschreibung                                                                                                                                                                                                                                                                                                             |
 | --------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| isLoading | Signal\<boolean> | Ist `true`, solange die Tabelle Daten lädt (`luxHttpDAO`) oder eine Filtereingabe verarbeitet. In dieser Zeit ist die Tabelle gesperrt. Innerhalb derselben Komponente (z. B. per Template-Referenz) nutzbar; für einen globalen Ladebalken siehe `luxLoadingChange`. Ersetzt das veraltete Property `isLoadingResults`. |
+| isLoading | Signal\<boolean> | Ist `true`, solange die Tabelle Daten lädt (`luxHttpDAO`) oder eine Filtereingabe verarbeitet. In dieser Zeit ist die Tabelle gesperrt und wird durch Skeleton-Platzhalter ersetzt. Innerhalb derselben Komponente (z. B. per Template-Referenz) nutzbar; für einen globalen Ladebalken siehe `luxLoadingChange`. Ersetzt das veraltete Property `isLoadingResults`. |
 
 Beispiel für einen globalen Ladebalken im Header:
 

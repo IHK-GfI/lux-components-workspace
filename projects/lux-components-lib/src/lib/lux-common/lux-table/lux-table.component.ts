@@ -41,6 +41,7 @@ import {
   MatTable
 } from '@angular/material/table';
 import { LuxPageEvent, LuxPaginatorComponent } from '@ihk-gfi/lux-components/lux-paginator';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { of, Subject, Subscription } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, finalize, tap } from 'rxjs/operators';
@@ -76,6 +77,7 @@ export interface LuxTableDoubleClickEventType<T> {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     LuxProgressComponent,
+    LuxSkeletonComponent,
     NgClass,
     LuxInputComponent,
     LuxInputPrefixComponent,

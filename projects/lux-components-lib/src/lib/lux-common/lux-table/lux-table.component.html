@@ -53,7 +53,17 @@
     <!-- Overlay, welches bei der Anzeige des Ladebalkens die Interaktion mit der Tabelle unterbindet -->
     <div class="lux-table-overlay" [ngClass]="{ 'lux-table-overlay-active': isLoading() }"></div>
 
-    <div class="lux-table-content" [ngClass]="{ 'lux-hide-borders': luxHideBorders(), 'lux-table-no-striping': hasHighlightedRows }">
+    <!-- während des Ladens Skeleton-Platzhalter anstelle der Tabelle anzeigen -->
+    @if (isLoading()) {
+      <div class="lux-table-skeleton lux-p-2">
+        <lux-skeleton luxVariant="rect" [luxCount]="5" />
+      </div>
+    }
+
+    <div
+      class="lux-table-content"
+      [ngClass]="{ 'lux-hide-borders': luxHideBorders(), 'lux-table-no-striping': hasHighlightedRows, 'lux-hide': isLoading() }"
+    >
       <table
         mat-table
         [dataSource]="dataSource"
