@@ -11,7 +11,7 @@ import { LuxMasterDetailComponent } from './lux-master-detail.component';
 
 @Component({
   template: `
-    <lux-master-detail [luxMasterIsLoading]="loading()">
+    <lux-master-detail [luxMasterIsLoading]="loading()" [luxMasterList]="items()">
       <lux-detail-view>
         <ng-template>Detail</ng-template>
       </lux-detail-view>
@@ -22,6 +22,7 @@ import { LuxMasterDetailComponent } from './lux-master-detail.component';
 })
 class MockMasterDetailComponent {
   readonly loading = signal(false);
+  readonly items = signal<object[]>([{ name: 'Eintrag 1' }]);
 }
 
 describe('LuxMasterDetailComponent', () => {
@@ -41,6 +42,29 @@ describe('LuxMasterDetailComponent', () => {
       providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideLuxTranslocoTesting()]
     });
     fixture = TestBed.createComponent(MockMasterDetailComponent);
+  });
+
+  describe('Ladestatus', () => {
+    const setItems = async (items: object[]) => {
+      fixture.componentInstance.items.set(items);
+      await LuxTestHelper.wait(fixture);
+    };
+
+    it('Sollte bei leerer Liste während des Ladens Skeleton-Platzhalter anzeigen', async () => {
+      await setItems([]);
+
+      await setLoading(true);
+
+      expect(fixture.nativeElement.querySelectorAll('.lux-skeleton__item').length).toBe(5);
+      expect(fixture.nativeElement.querySelector('.lux-list-empty-container')).toBeNull();
+    });
+
+    it('Sollte bei gefüllter Liste während des Ladens den Spinner statt Skeleton anzeigen', async () => {
+      await setLoading(true);
+
+      expect(fixture.nativeElement.querySelector('.lux-skeleton__item')).toBeNull();
+      expect(spinnerContainer()).toBeTruthy();
+    });
   });
 
   describe('Einblenden des Lade-Spinners', () => {
