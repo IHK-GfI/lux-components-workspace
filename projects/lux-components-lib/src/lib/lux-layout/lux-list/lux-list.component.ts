@@ -16,6 +16,7 @@ import {
   output,
   PLATFORM_ID
 } from '@angular/core';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LuxIconComponent } from '../../lux-icon/lux-icon/lux-icon.component';
 import { luxTranslateSignal } from '../../lux-util/lux-translate-signal';
@@ -48,19 +49,22 @@ const KEY_F2 = 'F2';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[attr.role]': 'role',
-    '[attr.tabindex]': 'tabindex',
+    '[attr.tabindex]': 'luxLoading() ? -1 : tabindex',
+    '[attr.aria-busy]': 'luxLoading() ? true : null',
     '[attr.aria-label]': 'label',
     '(focus)': 'onFocus($event)',
     '(keydown)': 'onKeydown($event)',
     '(focusout)': 'onFocusOut($event)'
   },
-  imports: [LuxIconComponent, TranslocoPipe]
+  imports: [LuxIconComponent, LuxSkeletonComponent, TranslocoPipe]
 })
 export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   readonly luxEmptyIconName = input('lux-interface-alert-information-circle');
   readonly luxEmptyIconSize = input('5x');
   readonly luxEmptyLabel = input('');
   readonly luxLabel = input<string | undefined>();
+  /** Zeigt während des Ladens Skeleton-Platzhalter anstelle der Einträge und des Leer-Hinweises an. */
+  readonly luxLoading = input(false);
   readonly luxSelectedPosition = input<number | undefined>(0);
 
   readonly luxFocusedItemChange = output<LuxListItemComponent>();
