@@ -12,8 +12,8 @@ Dieser Ordner enthält die Quellen der Token-Umbenennung (Issue #394, Component 
 
 ### Herkunft
 
-- `Token-Umbenennung.csv`: Git-Tag `token-umbenennung-v1.1` im Repository `design-system`, Commit `cd939cf` (26.11.2026). Der Hash steht hier, weil ein Tag verschoben werden kann.
-- Figma: Branch `token-umbenennung` der Datei LUX-Components, benannte Version `token-umbenennung-v1.1`. Werte, die es nur in Figma gab (z. B. Palette `secondary`, `neutral-variant`, Stufen 5 und 15, Markenfarben, Überschriften), stammen aus diesem Branch. Vor dem Export wurde der Fingerabdruck geprüft (`Skripte/figma-fingerabdruck.js`): `gesamt 7653e165`, `primitive 365:f0e34f7e`, `base 159:ac320c6c`, also derselbe Stand wie `Skripte/figma-snapshots/fingerabdruck.json`.
+- `Token-Umbenennung.csv`: Git-Tag `token-umbenennung-v1.4` im Repository `design-system`, Commit `cbce2f8` (30.11.2026). Der Hash steht hier, weil ein Tag verschoben werden kann. Gegenüber v1.1 (Commit `cd939cf`) betreffen die Änderungen vor allem Component Tokens (#395). Für #394 neu: Die sieben `primitive/font/style-*` stehen als „nur Figma“ ohne Code-Namen in der Tabelle, es gibt dafür bewusst keine `--lux-primitive-font-style-*` im Code (im Code gilt `--lux-primitive-font-weight-*`).
+- Figma: Branch `token-umbenennung` der Datei LUX-Components. Werte, die es nur in Figma gab (z. B. Palette `secondary`, `neutral-variant`, Stufen 5 und 15, Markenfarben, Überschriften), stammen aus diesem Branch. Fingerabdruck laut `Skripte/figma-snapshots/fingerabdruck.json` vom 30.11.2026: `gesamt b9122455`, `primitive 365:f0e34f7e`, `base 159:ac320c6c`. Die Stufen `primitive` und `base` sind damit gleich zum Stand v1.1 (`gesamt 7653e165`), geändert hat sich nur `component`.
 
 Der Figma-MCP und der Dev Mode lesen immer den aktuellen Stand des Branches, nicht die benannte Version. Vor jedem neuen Abgleich deshalb zuerst den Fingerabdruck vergleichen (Kurzanleitung im Doku-Repository, Abschnitt 9).
 

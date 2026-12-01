@@ -24,9 +24,8 @@ export default {
   },
 
   // Neue Namen aus der Tabelle, die es im Code bewusst nicht gibt (Präfix oder genauer Name).
-  notInCode: {
-    '--lux-primitive-font-style-': 'Schriftschnitt als Text (z. B. "Semibold"), laut Tabelle nur Figma; im Code gilt font-weight'
-  },
+  // Aktuell leer: Namen, die nur in Figma existieren (z. B. primitive/font/style-*), führt die Tabelle ohne Code-Namen.
+  notInCode: {},
 
   // Bestandsnamen, die in der Tabelle fehlen. Sie gehören nicht zu primitive/base und bleiben bis zur Ergänzung der Tabelle unverändert.
   unmapped: {
