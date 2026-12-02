@@ -393,6 +393,12 @@ Das Theme verwendet `!important` nur noch, wo es Inline-Styles übersteuern muss
 
 Die irrtümlich erzeugte Klasse `lux-flex-col-revers` entfällt, auch mit Breakpoint-Präfix. Stattdessen `lux-flex-col-reverse` verwenden (siehe [Layout-Klassen](NewLayoutClasses-v22)).
 
+**Überschriften ohne Margins:** `h1` bis `h6` haben keine eigenen Außenabstände mehr, der Abstand gehört zum Layout. Das betrifft alle Seiten der Anwendung und auch Überschriften in LUX-Komponenten. Außerdem haben `h1` bis `h6` und `.lux-h1` bis `.lux-h6` die Zeilenhöhe 1.5 (150 %) und bis Breakpoint `sm` (959 px) kleinere Größen für h1 bis h3 (28, 22 und 18 px statt 32, 24 und 20 px).
+
+- Empfehlung: 24 px unter einer Überschrift, kein Abstand nach oben. Im Flex- oder Grid-Container als Gap (`lux-row-gap-6` bzw. `lux-gap-6`), sonst an der Überschrift mit der neuen Klasse `lux-mb-space-6` (siehe [Layout-Klassen](NewLayoutClasses-v22), Abschnitt „Margin über die Spacing-Skala“). Die bisherigen Klassen `lux-mb-0` bis `lux-mb-6` sind Zweierpotenzen (2 bis 64 px), keine davon ergibt 24 px.
+- Abstand zwischen Abschnitten (bisher durch den oberen Margin der Überschrift) ebenfalls über den Container setzen, z. B. `lux-row-gap-8` (32 px).
+- Bisherige Werte zur Orientierung: oben 1,2 em bei `h1` bis `h4` (38,4 px bei h1, 28,8 px bei h2, 24 px bei h3, 19,2 px bei h4) und 2 em bei `h5` (28 px) und `h6` (24 px), unten 0,8 rem (12,8 px). Wer das alte Aussehen braucht, setzt diese Werte im eigenen Style.
+
 ##### Design-Tokens
 
 Die CSS-Variablen des Themes haben neue Namen nach dem Schema `--lux-{primitive|base|component}-…`. Die Zuordnung alter zu neuer Namen steht in der Tabelle [`Token-Umbenennung.csv`](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“), eine Übersicht in der README des Themes. Die bisherigen Namen `--lux-theme-*` und `--lux-z-*` bleiben bis Version 23 als Aliase erhalten und sind **deprecated**.

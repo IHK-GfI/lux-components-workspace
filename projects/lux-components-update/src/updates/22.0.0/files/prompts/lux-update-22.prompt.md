@@ -133,6 +133,7 @@ Das Theme verwendet kaum noch `!important`.
 
 - Die Klassen `lux-bold`, `lux-uppercase`, `lux-lowercase` und `lux-vertical-align-baseline` setzen sich nicht mehr gegen spezifischere Regeln durch. Nur wenn die Darstellung sich dadurch ändert, die eigene Regel spezifischer machen oder einen eigenen Style setzen.
 - Eigenes `!important`, das nur LUX-Styles übersteuern sollte, ist oft nicht mehr nötig. Nur entfernen, wenn klar ist, dass es nichts anderes übersteuert. Im Zweifel stehen lassen und melden.
+- Überschriften `h1` bis `h6` haben keine eigenen Margins mehr. In den Templates der Anwendung unter Überschriften 24 px Abstand setzen: im Flex- oder Grid-Container `lux-row-gap-6` (bzw. `lux-gap-6`), sonst `lux-mb-space-6` an der Überschrift. Keinen Abstand nach oben ergänzen; Abstände zwischen Abschnitten über den Container setzen. Eigene Styles, die die alten Margins zurücksetzen (z. B. `margin-top: 0` an Überschriften), sind überflüssig und können entfallen. Stellen, an denen das Layout ohne Sichtprüfung unklar ist, dem Nutzer melden statt zu raten.
 
 ### Design-Tokens
 

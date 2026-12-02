@@ -78,6 +78,8 @@
   - Der Kalender im Green-Theme zeigt für Vor und Zurück Pfeil-Icons statt der Zeichen „<“ und „>“.
   - Das Label der Formularfelder (und von `lux-quill`) hat kein führendes Leerzeichen mehr und steht bündig mit dem Feldrand.
   - Die Liste der Snackbar fängt außerhalb der Nachrichten keine Klicks auf die Seite mehr ab (Ausnahme: aufgeklappte, scrollbare Liste).
+- Issue #398: Überschriften `h1` bis `h6` ohne Margins, Zeilenhöhe 150 % (Theme 22.0.0, siehe Theme-Changelog)
+  - **Breaking Change:** Überschriften in Anwendungen und in den Komponenten haben keine eigenen Außenabstände mehr. Empfehlung: 24 px unter der Überschrift mit `lux-row-gap-6` am Container oder `lux-mb-space-6` an der Überschrift (siehe Update-Guide v22, Abschnitt „Styling“).
 
 ## Version 21.11.0
 

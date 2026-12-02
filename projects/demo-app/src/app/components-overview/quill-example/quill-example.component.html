@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3>Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
       <lux-quill
         luxTagId="quill_signalForm"
         [formField]="signalForm.quillValue"
@@ -24,7 +24,7 @@
     </div>
 
     <div class="lux-flex lux-flex-col" [formGroup]="form">
-      <h3>Reactive-Form &mdash; <code>formControlName</code></h3>
+      <h3 class="lux-mb-space-6">Reactive-Form &mdash; <code>formControlName</code></h3>
       <lux-quill
         luxTagId="quill_withForm"
         [formControlName]="controlBinding"
@@ -46,7 +46,7 @@
     </div>
 
     <div class="lux-flex lux-flex-col">
-      <h3>Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code></h3>
       <lux-quill
         luxTagId="quill_withoutForm"
         [(value)]="value"
@@ -73,7 +73,7 @@
     </div>
 
     <div class="lux-flex lux-flex-col">
-      <h3>Ausgabe mit lux-html</h3>
+      <h3 class="lux-mb-space-6">Ausgabe mit lux-html</h3>
       <lux-html [luxData]="value()" luxClass="lux-quill-content" [luxSanitizeConfig]="{ addAllowedAttrs: ['target'] }"></lux-html>
     </div>
   </example-base-content>

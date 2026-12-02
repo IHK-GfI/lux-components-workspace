@@ -21,7 +21,7 @@
     }
     @if (currentArea() === 'Übersicht') {
       <div>
-        <h4>Übersicht</h4>
+        <h4 class="lux-mb-space-6">Übersicht</h4>
         <ul>
           <li><lux-link-plain luxLabel="Berufliche Bildung" (luxClicked)="onSwitchArea('Berufliche Bildung')" /></li>
           <li>...</li>
@@ -30,7 +30,7 @@
     }
     @if (currentArea() === 'Berufliche Bildung') {
       <div>
-        <h4>Berufliche Bildung</h4>
+        <h4 class="lux-mb-space-6">Berufliche Bildung</h4>
         <p>
           Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam
           erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata
@@ -46,7 +46,7 @@
     }
     @if (currentArea() === 'Ausbildung') {
       <div>
-        <h4>Ausbildung</h4>
+        <h4 class="lux-mb-space-6">Ausbildung</h4>
         <p>
           Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam
           erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata
@@ -82,7 +82,7 @@
     />
     @for (item of entries(); track item.name; let i = $index) {
       <div>
-        <h3>Breadcrumb Eintrag #{{ i + 1 }}</h3>
+        <h3 class="lux-mb-space-6">Breadcrumb Eintrag #{{ i + 1 }}</h3>
         <lux-input [(value)]="item.name" luxLabel="Name" (valueChange)="updateView()" />
         <lux-input [(value)]="item.url" luxLabel="Url" (valueChange)="updateView()" />
       </div>
