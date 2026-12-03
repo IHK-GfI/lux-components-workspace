@@ -5,7 +5,7 @@ import { of, Subject, throwError } from 'rxjs';
 import { provideLuxTranslocoTesting } from '../../../src/testing/transloco-test.provider';
 import { LuxChatAiComponent } from './lux-chat-ai.component';
 import { LuxChatAiContextUsageDto, LuxChatAiDataDto, LuxChatAiStreamEvent, LuxChatAiTurnDto } from './lux-chat-ai-data.dto';
-import { LuxChatAiService } from './lux-chat-ai.service';
+import { LuxChatAiService } from './lux-chat-ai-api-connection/service/lux-chat-ai.service';
 
 const time = '2026-01-01T00:00:00Z';
 

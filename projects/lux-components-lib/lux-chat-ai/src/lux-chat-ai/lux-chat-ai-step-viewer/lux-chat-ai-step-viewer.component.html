@@ -1,58 +1,31 @@
-<!-- @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
-  @if (msg.type === 'content' && msg.content) {
-    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxData]="msg._visible_content || msg.content"></lux-markdown>
-  } @else if (msg.type === 'reasoning') {
-    <details class="lux-chat-ai-step-viewer">
-      <summary>{{ stepTitle(msg) }}</summary>
-      <div class="lux-chat-ai-step-viewer-content">{{ msg.summary }}</div>
-    </details>
-  } @else if (msg.type === 'tool_result') {
-    <details class="lux-chat-ai-step-viewer">
-      <summary>{{ stepTitle(msg) }}</summary>
-      <div class="lux-chat-ai-step-viewer-content">
-        Args: {{ msg.args ?? '[]' }} <br />
-        Results: {{ msg.result?.length ?? 0 }}
-        @if (msg.error?.message) {
-          <div>{{ msg.error.message }}</div>
-        }
-      </div>
-    </details>
-  } @else if (msg.type === 'tool_call') {
-    <div class="lux-chat-ai-step-viewer">{{ stepTitle(msg) }}</div>
-  } @else if (msg.type === 'compaction') {
-    <div>Verlauf zusammengefasst: {{ msg.summary }}</div>
-  } @else if (msg.type === 'error') {
-    <div role="alert">{{ msg.error_message }}</div>
-  }
-} -->
-
-@if (luxMessageData()?.metadata.internal_messages.length >= 1) {
-  <details [open]="viewExpanded()" class="lux-chat-ai-step-viewer">
-    <summary>{{ getLastStepTitle() }}</summary>
+@if (luxMessageData()?.metadata._showSteps) {
+  <details
+    [open]="luxMessageData()?.metadata._expandSteps"
+    [ngClass]="{ 'lux-chat-ai-step-viewer': true, 'details-disabled': !canOpenSteps() }"
+  >
+    <summary>{{ luxMessageData()?.metadata._stepTitle }}</summary>
 
     <div class="lux-chat-ai-step-viewer-content">
       @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
-        @if (msg.type === 'reasoning') {
-          <details class="lux-chat-ai-step-viewer">
-            <summary>{{ stepTitle(msg) }}</summary>
+        @if (msg._showStep) {
+          <details [ngClass]="{ 'lux-chat-ai-step-viewer': true, 'details-disabled': !canOpenStep(msg) }">
+            <summary>{{ msg._stepTitle }}</summary>
             <div class="lux-chat-ai-step-viewer-content">
-              {{ msg.summary }}
+              @if (msg.step_type === 'reasoning') {
+                {{ msg.summary }}
+              } @else if (msg.step_type === 'compaction') {
+                {{ msg.summary }}
+              } @else if (msg.step_type === 'tool_result') {
+                <!-- TODO: Tool result showing -->
+                Args: {{ msg.args ?? '[]' }} <br />
+                Results: {{ msg.result?.length ?? 0 }}
+              } @else if (msg.step_type === 'compaction') {
+                <div>Verlauf zusammengefasst: {{ msg.summary }}</div>
+              } @else if (msg.step_type === 'error') {
+                <div role="alert">{{ msg.error_message }}</div>
+              }
             </div>
           </details>
-        } @else if (msg.type === 'tool_result') {
-          <details class="lux-chat-ai-step-viewer">
-            <summary>{{ stepTitle(msg) }}</summary>
-            <div class="lux-chat-ai-step-viewer-content">
-              Args: {{ msg.args ?? '[]' }} <br />
-              Results: {{ msg.result?.length ?? 0 }}
-            </div>
-          </details>
-        } @else if (msg.type === 'tool_call') {
-          <div>{{ stepTitle(msg) }}</div>
-        } @else if (msg.type === 'compaction') {
-          <div>Verlauf zusammengefasst: {{ msg.summary }}</div>
-        } @else if (msg.type === 'error') {
-          <div role="alert">{{ msg.error_message }}</div>
         }
       }
     </div>
@@ -60,7 +33,7 @@
 }
 
 @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
-  @if (msg.type === 'content' && msg.content) {
-    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxData]="msg._visible_content || msg.content"></lux-markdown>
+  @if (msg.step_type === 'text' && msg.text) {
+    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxData]="msg._visible_content || msg.text"></lux-markdown>
   }
 }

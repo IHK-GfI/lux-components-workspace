@@ -1,33 +1,6 @@
 @if (luxChatData) {
-  @if (isCompacting) {
-    <p role="status">{{ 'luxc.chat.compacting' | transloco }}</p>
-  } @else if (isTurnRunning) {
-    <p role="status">{{ 'luxc.chat.turn_running' | transloco }}</p>
-  }
-  <!-- @if (luxChatData.metadata.chat_id) {
-    <div class="lux-chat-ai-context-controls" aria-label="Kontextsteuerung">
-      @if (contextUsage; as context) {
-        @if (context.utilization !== null) {
-          <span>Kontextauslastung: {{ context.utilization * 100 | number: '1.0-0' }}%</span>
-        } @else {
-          <span>Kontextauslastung unbekannt</span>
-        }
-      } @else {
-        <span>Kontextauslastung unbekannt</span>
-      }
-      <button type="button" (click)="refreshContextUsage()">Kontext aktualisieren</button>
-      <button type="button" (click)="compactCurrentChat()" [disabled]="isTurnRunning || isCompacting">Verlauf zusammenfassen</button>
-    </div>
-  }
-  @if (isCompacting) {
-    <p role="status">Verlauf wird zusammengefasst …</p>
-  }
-  @if (isTurnRunning) {
-    <p role="status">Eine Antwort wird bereits erstellt.</p>
-  }
-  @if (timelineHasMore) {
-    <button type="button" (click)="loadOlderTimeline()">Ältere Chat-Einträge laden</button>
-  } -->
+  <!-- TODO: SHOW PREVIOUS MESSAGES -->
+
   <lux-chat
     [luxChatData]="luxChatData"
     [luxChatUserName]="luxUserName()"
@@ -37,17 +10,54 @@
     (luxChatTitleClicked)="onChatTitleClicked()"
     #luxChat
   >
+    <lux-chat-header>
+      <ng-template>
+        <p class="lux-chat-header-title" tabindex="0">
+          <span class="lux-chat-header-title-text"> {{ luxChatData.title }} ---- TITLE </span>
+
+          <br />
+          <span class="lux-chat-header-sub-title">
+            {{ 'luxc.chat.title.created_at' | transloco }}{{ luxChatData.createdAt | date: 'dd.MM HH:mm' }}
+          </span>
+        </p>
+
+        @if (chatPopupMode()) {
+          <div class="lux-flex lux-gap-4">
+            <lux-button
+              luxColor="primary"
+              luxTagId="lux-chat-header-btn-fullscreen"
+              [luxIconButton]="true"
+              [luxIconName]="_chatFullscreen ? 'lux-interface-arrows-shrink-1' : 'lux-interface-arrows-expand-1'"
+              (luxClicked)="luxChat.onFullscreenChatClicked()"
+              [luxAriaLabel]="'luxc.chat.button_fullscreen.arialabel' | transloco"
+            ></lux-button>
+
+            <lux-button
+              luxColor="primary"
+              luxTagId="lux-chat-header-btn-close"
+              [luxIconButton]="true"
+              luxIconName="lux-interface-delete-1"
+              (luxClicked)="luxChat.onCloseChatClicked()"
+              [luxAriaLabel]="'luxc.chat.button_close.arialabel' | transloco"
+            ></lux-button>
+          </div>
+        }
+      </ng-template>
+    </lux-chat-header>
+
     <lux-chat-entry>
       <ng-template let-item>
         <div style="margin-bottom: 18px"></div>
 
         @if (!item.metadata?.internal_messages) {
+          <!-- For User Messages -->
           <lux-markdown
             [luxSanitizeConfig]="sanitizeConfig"
             [luxData]="item.content ?? 'Invalid content'"
             (click)="onChatContentReferenceClicked($event)"
           ></lux-markdown>
         } @else {
+          <!-- For Assistant Messages -->
           @if (!item.metadata?.internal_messages?.length) {
             <lux-progress
               luxType="Spinner"
@@ -58,14 +68,17 @@
             >
             </lux-progress>
           } @else {
-            <lux-chat-ai-step-viewer [luxMessageData]="item" (click)="onChatContentReferenceClicked($event)"></lux-chat-ai-step-viewer>
+            <lux-chat-ai-step-viewer
+              [luxMessageData]="item"
+              [canOpenSteps]="canOpenSteps"
+              [canViewStepReasoning]="canViewStepReasoning"
+              [canViewStepMetadata]="canViewStepMetadata"
+              (click)="onChatContentReferenceClicked($event)"
+            ></lux-chat-ai-step-viewer>
           }
         }
 
-        @if (item.metadata?._retryAvailable) {
-          <!-- TODO: pretty -->
-          <button type="button" (click)="retryLastMessage()">{{ 'luxc.chat.retry' | transloco }}</button>
-        }
+        <!-- TODO: RETRY LOGIC IF SEND FAILED -->
 
         <div style="margin-top: 18px"></div>
       </ng-template>
@@ -126,19 +139,6 @@
 
           <div class="lux-flex lux-flex-row lux-pt-3">
             <div class="lux-flex-1 lux-text-xs">Der Chatbot basiert auf KI und kann Fehler enthalten.</div>
-
-            <lux-progress
-              style="background: rgba(0, 0, 0, 0.1); border-radius: 100px"
-              luxType="Spinner"
-              luxTagId="lux-chat-ai-action-context"
-              [luxColor]="'gray'"
-              [luxValue]="(contextUsage?.utilization ?? 0) * 100"
-              [luxMode]="contextUsage?.utilization === null ? 'indeterminate' : 'determinate'"
-              [luxSize]="'small'"
-              luxTooltip="Token: {{ contextUsage?.context_tokens }} / {{ contextUsage?.max_context_tokens }}"
-              [luxTooltipShowDelay]="600"
-            >
-            </lux-progress>
           </div>
         </div>
       </ng-template>

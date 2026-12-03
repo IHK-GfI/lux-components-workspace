@@ -17,6 +17,11 @@
   font-weight: lighter;
   color: #667;
 
+  &.details-disabled {
+    pointer-events: none;
+    cursor: default;
+  }
+
   > summary {
     list-style: none;
     cursor: pointer;

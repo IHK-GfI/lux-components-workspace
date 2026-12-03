@@ -159,10 +159,8 @@ export class LuxChatComponent extends LuxChatController {
   }
 
   public onFullscreenChatClicked(): void {
-    setTimeout(() => {
-      this._chatFullscreen = !this._chatFullscreen;
-      this.chatFullscreen.emit(this._chatFullscreen);
-    });
+    this._chatFullscreen = !this._chatFullscreen;
+    this.chatFullscreen.emit(this._chatFullscreen);
   }
 
   public scrollToBottom(): void {
