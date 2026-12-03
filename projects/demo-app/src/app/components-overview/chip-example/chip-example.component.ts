@@ -4,6 +4,7 @@ import { disabled, form, FormField, readonly, required, validate } from '@angula
 import {
   LuxAccordionComponent,
   LuxAutofocusDirective,
+  LuxChipColor,
   LuxChipComponent,
   LuxChipGroupComponent,
   LuxChipsComponent,
@@ -15,7 +16,6 @@ import {
   LuxPanelHeaderTitleComponent,
   luxRequiredArray,
   LuxSelectComponent,
-  LuxThemePalette,
   LuxToggleComponent
 } from '@ihk-gfi/lux-components';
 import { ExampleBaseContentComponent } from '../../example-base/example-base-root/example-base-subcomponents/example-base-content/example-base-content.component';
@@ -63,9 +63,9 @@ export class ChipExampleComponent {
 
   readonly showOutputEvents = signal(false);
   readonly log = logResult;
-  readonly colors = ['Keine Farbe', 'warn', 'accent', 'primary'];
-  readonly chips = signal<{ label: string; color: LuxThemePalette; removable: boolean; disabled: boolean }[]>([
-    { label: 'Chip #1', color: undefined, removable: true, disabled: false },
+  readonly colors: LuxChipColor[] = ['neutral', 'warn', 'accent', 'primary'];
+  readonly chips = signal<{ label: string; color: LuxChipColor | undefined; removable: boolean; disabled: boolean }[]>([
+    { label: 'Chip #1', color: 'neutral', removable: true, disabled: false },
     { label: 'Chip #2', color: 'primary', removable: true, disabled: false },
     { label: 'Chip #3', color: 'warn', removable: true, disabled: false },
     { label: 'Chip #4', color: 'accent', removable: true, disabled: false }
@@ -92,7 +92,7 @@ export class ChipExampleComponent {
   readonly requiredValidatorFn = Validators.required;
   readonly groupRemovable = signal(true);
   readonly groupDisabled = signal(false);
-  readonly groupColor = signal<LuxThemePalette | undefined>(undefined);
+  readonly groupColor = signal<LuxChipColor | undefined>('neutral');
   readonly groupLabels = ['Group Chip #1', 'Group Chip #2', 'Group Chip #3'];
   readonly labelLongFormat = signal(false);
   readonly denseFormat = signal(false);
@@ -133,7 +133,10 @@ export class ChipExampleComponent {
     setRequiredValidatorForFormControl(required, this.form, this.controlBinding);
   }
 
-  updateChip(chipIndex: number, changes: Partial<{ label: string; color: LuxThemePalette; removable: boolean; disabled: boolean }>) {
+  updateChip(
+    chipIndex: number,
+    changes: Partial<{ label: string; color: LuxChipColor | undefined; removable: boolean; disabled: boolean }>
+  ) {
     this.chips.update((chips) => chips.map((chip, index) => (index === chipIndex ? { ...chip, ...changes } : chip)));
   }
 

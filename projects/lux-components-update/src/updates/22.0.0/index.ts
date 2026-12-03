@@ -35,6 +35,7 @@ export function updateProject(options: Options): Rule {
       updatePackageJson(options),
       renameMaxSize(options),
       renameFlexColReverse(options),
+      renameChipColorDefault(options),
       updateTranslations(options),
       migrateConfigProvider(options),
       removeCardIconName(options),
@@ -128,6 +129,23 @@ export function renameFlexColReverse(options: Options): Rule {
         `lux-flex-col-revers wurde in "${ending}"-Dateien umbenannt.`,
         ending,
         new ReplaceItem(/lux-flex-col-revers\b/g, 'lux-flex-col-reverse')
+      )
+    )
+  );
+}
+
+/**
+ * Die Klasse für Chips ohne Farbe heißt jetzt lux-chip-color-neutral (Variante Neutral, Issue #399).
+ */
+export function renameChipColorDefault(options: Options): Rule {
+  return chain(
+    ['.html', '.ts', '.scss', '.css'].map((ending) =>
+      replaceRule(
+        options,
+        `lux-chip-color-default wird in "${ending}"-Dateien in lux-chip-color-neutral umbenannt...`,
+        `lux-chip-color-default wurde in "${ending}"-Dateien umbenannt.`,
+        ending,
+        new ReplaceItem(/\blux-chip-color-default\b/g, 'lux-chip-color-neutral')
       )
     )
   );

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, contentChild, input, model, output } from '@angular/core';
-import { LuxThemePalette } from '../../../lux-util/lux-colors.enum';
+import { LuxChipColor, LuxChipColors } from '../../../lux-util/lux-colors.enum';
 
 @Component({
   selector: 'lux-chip-group, lux-chip-ac-group',
@@ -19,8 +19,11 @@ export class LuxChipGroupComponent {
   readonly luxDisabled = model(false);
   readonly luxRemovable = input(true);
 
-  readonly luxColor = input<LuxThemePalette, LuxThemePalette>('primary', {
-    transform: (color) => (color === 'primary' || color === 'accent' || color === 'warn' ? color : undefined)
+  /**
+   * Farbe der Chips. Ohne Farbe (undefined) oder bei einem unbekannten Wert werden die Chips neutral dargestellt.
+   */
+  readonly luxColor = input<LuxChipColor, LuxChipColor | undefined>('primary', {
+    transform: (value: LuxChipColor | undefined) => LuxChipColors.find((entry) => entry === value) ?? 'neutral'
   });
 
   readonly luxChipClicked = output<number>();
