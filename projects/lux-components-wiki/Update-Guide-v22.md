@@ -30,6 +30,7 @@ In diesem Update-Guide wird beschrieben, wie man die LUX-Components aktualisiere
         - [Dateigröße in MiB](#dateigröße-in-mib)
         - [Entfernte Optionen](#entfernte-optionen)
         - [Styling](#styling)
+        - [Design-Tokens](#design-tokens)
         - [Test-Utilities](#test-utilities)
       - [Update](#update)
       - [Nach dem Update](#nach-dem-update)
@@ -382,6 +383,7 @@ Folgende Optionen hatten keine Wirkung und entfallen:
 
 - `luxIconName` von `lux-card`
 - `alignIconWithLabel` in `ILuxStepperButtonConfig` (`lux-stepper`) und `LuxStepperLargeButtonInfo` (`lux-stepper-large`)
+- `luxColor` von `lux-slider` (und `lux-slider-ac`) mit dem Typ `LuxSliderColor` (`LuxSliderAcColor`). Der Slider hat nur noch die Primary-Darstellung, das Theme hat die Spur schon bisher fest in Primary gezeichnet. Der Updater entfernt das Attribut in HTML-Templates.
 
 Außerdem entfallen bei der `LuxTooltipDirective` (`luxTooltip`) die öffentlichen Felder `luxButton`, `luxLink`, `luxLinkPlain`, `luxMenu`, `luxActionNav` und `luxActionNavAc`. Sie waren nur für die interne Anmeldung des Tooltips an der jeweiligen Komponente gedacht. Der Tooltip meldet sich jetzt nur noch bei der Komponente an, auf der er selbst sitzt (z.B. `<lux-button luxTooltip="...">`), und nicht mehr bei umgebenden Komponenten. Ein Tooltip an einem Menüeintrag ändert dadurch nicht mehr den Tooltip am Auslöser des Menüs.
 
@@ -390,6 +392,30 @@ Außerdem entfallen bei der `LuxTooltipDirective` (`luxTooltip`) die öffentlich
 Das Theme verwendet `!important` nur noch, wo es Inline-Styles übersteuern muss, und bei den Klassen `lux-display-none-important` und `lux-hidden-important`. Eigene Styles der Anwendung setzen sich dadurch meist ohne `!important` durch. Umgekehrt setzen sich die Hilfsklassen `lux-bold`, `lux-uppercase`, `lux-lowercase` und `lux-vertical-align-baseline` nicht mehr gegen spezifischere Regeln durch. Das Gleiche gilt für die Fokus-, Hover- und Auswahl-Styles und die CSS-Variablen `--lux-theme-outline-dark` und `--lux-theme-outline-bright`.
 
 Die irrtümlich erzeugte Klasse `lux-flex-col-revers` entfällt, auch mit Breakpoint-Präfix. Stattdessen `lux-flex-col-reverse` verwenden (siehe [Layout-Klassen](NewLayoutClasses-v22)).
+
+##### Design-Tokens
+
+Die CSS-Variablen des Themes haben neue Namen nach dem Schema `--lux-{primitive|base|component}-…`. Die Zuordnung alter zu neuer Namen steht in der Tabelle [`Token-Umbenennung.csv`](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“), eine Übersicht in der README des Themes. Die bisherigen Namen `--lux-theme-*` und `--lux-z-*` bleiben bis Version 23 als Aliase erhalten und sind **deprecated**.
+
+- **Überschreibungen in der Anwendung auf die neuen Namen umstellen.** Die Komponenten Button, Button-Toggle, Link, Divider, die Formulare (Input bis Slider, Optionen, Datepicker, Lookup), Messagebox, Textbox, Badge, Progress, Spinner und Snackbar lesen nur noch die neuen Namen `--lux-component-*`. Eine Überschreibung eines alten Namens (z.B. `--lux-theme-button-flat-primary-container-color` oder `--lux-theme-form-min-height`) wirkt bei diesen Komponenten nicht mehr. Der Updater meldet alte Namen in `.scss`-, `.css`-, `.ts`- und `.html`-Dateien im Bericht.
+- **Werte, die sich ändern (Figma führt):**
+  - Rot in Authentic `#c00013` statt `#ba1a1a` (Buttons der Farbe `warn`, Fehlerrahmen der Formulare, Messagebox, Textbox, Badge)
+  - Formularfelder: Höhe 48 px (Green 51 px) statt 50 px (Green 44 px), dense 40 px (Green 43 px) statt 38 px (Green 34 px). Die Zeilen der Auswahllisten sind so hoch wie ein Feld (Green 51 px statt 48 px).
+  - Formulare in Green: Rahmen `#003366` statt grau, Platzhalter grün, Fehlerfarbe `#ad000f` statt `#ec2125`, Readonly-Fläche `#f4f0ef` statt `#eff3f6`
+  - Formularfelder: Innenabstand seitlich 16 px statt 8 px (dense 12 px), 12 px zwischen Eingabetext und Buttons (Präfix und Suffix weiterhin ohne Abstand), Icons im Feld 20 px (dense 16 px), im dense-Modus 2 px zwischen Label, Feld und Hinweis. Label, Hinweis und Fehlermeldung beginnen in Authentic bündig mit dem Rahmen (bisher 8 px eingerückt). Die Textarea hat die Zeilenhöhe des Eingabetexts (24 px, Green 27 px), mehrzeiliger Text steht dadurch etwas weiter auseinander. Der Editor von `lux-quill` hat denselben Innenabstand wie die Textarea (oben und unten 11 px, dense 7 px, seitlich 16 px bzw. 12 px statt 8 px). Deaktivierte Felder haben einen helleren Rahmen (Authentic `#e5e2e1`, Green `#eff3f6`).
+  - Divider in Authentic `#e5e2e1` statt `#003366` mit 10 %, Link-Plain in Authentic unterstrichen
+  - Textbox: Fläche statt Verlauf, Titel mit Schriftgewicht 500, in Green größere Schrift (18 und 22 px)
+  - Progress: Grün `#56bd66` statt `#198939`, Orange `#fc791f` statt `#c55500`; der Ring des Spinners ist in allen Farben gleich
+  - Badge in Green: Rot `#ad000f`, Gelb `#fdc600`, Text auf Grün `#003366`; muted Hellblau über die Palette `lightblue`
+  - Messagebox: Rot in Authentic `#c00013` statt `#ad000f`, in Green Gelb `#fdc600` und Text auf Grün `#003366`, Text der weißen Messagebox `#003366` statt `#1c1b1b`
+  - Snackbar: Radius 4 px statt 8 px
+  - Button-Toggle in Green: Höhe 45 px, Radius 18 px, Schrift 22 px wie der Button
+  - Slider: Spur `primary-50` mit 24 % Deckkraft
+  - Green: Die Überschriften-Schrift ist der Stack `Korb, "Blogger Sans", Helvetica, Arial, sans-serif`. Ohne eingebundene Schrift Korb zeigen Überschriften und Tabs jetzt Blogger Sans statt Source Sans Pro.
+  - Fokus-Schicht der Auswahllisten und der Buttons 10 % statt 12 %
+  - `lux-menu`: Einträge mit 16 px Abstand statt 12 px, in Green 51 px hoch
+  - Lösch-Button im Eingabefeld in Authentic `#1c1b1b` (Farbe des Iconbuttons) statt Primary, Warn-Einträge in `lux-menu` im neuen Rot
+- **Entfallene Variablen:** `--lux-theme-badge-white`, `--lux-theme-badge-on-white`, `--lux-theme-form-control-buffer`, `--lux-theme-panel-option-min-height` und `--lux-theme-panel-option-padding` wurden nirgends gelesen. `--lux-theme-form-control-textarea-padding` und `--lux-theme-form-control-textarea-dense-padding` entfallen, weil sich der Innenabstand von `lux-textarea` und `lux-quill` aus Feldhöhe und Zeilenhöhe ergibt. Die mit 22.0.0 neuen Variablen der Snackbar heißen `--lux-component-snackbar-width` und `--lux-component-snackbar-border-radius` (statt `--lux-theme-snackbar-…`).
 
 ##### Test-Utilities
 

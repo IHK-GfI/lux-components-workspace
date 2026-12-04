@@ -4,25 +4,25 @@ lux-button.lux-raised,
 lux-link.lux-raised {
   @include mat.button-overrides(
     (
-      protected-label-text-tracking: var(--lux-theme-button-raised-text-tracking),
-      protected-label-text-font: var(--lux-theme-button-raised-font),
-      protected-label-text-size: var(--lux-theme-button-raised-text-size),
-      protected-label-text-weight: var(--lux-theme-button-raised-text-weight),
-      protected-container-shape: var(--lux-theme-button-raised-container-shape),
+      protected-label-text-tracking: var(--lux-component-button-raised-letter-spacing),
+      protected-label-text-font: var(--lux-component-button-raised-font-family),
+      protected-label-text-size: var(--lux-component-button-container-font-size),
+      protected-label-text-weight: var(--lux-component-button-container-font-weight),
+      protected-container-shape: var(--lux-component-button-border-radius),
       protected-horizontal-padding: 16px,
-      protected-container-height: var(--lux-theme-button-raised-container-height),
-      protected-label-text-color: var(--lux-theme-button-raised-default-text-color),
-      protected-container-color: var(--lux-theme-button-raised-default-container-color),
-      protected-focus-state-layer-opacity: var(--lux-theme-focus-state-layer-opacity),
-      protected-hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+      protected-container-height: var(--lux-component-button-height),
+      protected-label-text-color: var(--lux-component-button-raised-default-text-color),
+      protected-container-color: var(--lux-component-button-raised-default-background-color),
+      protected-focus-state-layer-opacity: var(--lux-base-focus-state-layer-opacity),
+      protected-hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
     )
   );
 
   .mat-primary {
     @include mat.button-overrides(
       (
-        protected-label-text-color: var(--lux-theme-button-raised-primary-text-color),
-        protected-container-color: var(--lux-theme-button-raised-primary-container-color),
+        protected-label-text-color: var(--lux-component-button-raised-primary-text-color),
+        protected-container-color: var(--lux-component-button-raised-primary-background-color),
         protected-focus-state-layer-opacity: 0,
         protected-hover-state-layer-opacity: 0
       )
@@ -32,7 +32,7 @@ lux-link.lux-raised {
     &:focus {
       @include mat.button-overrides(
         (
-          protected-container-color: color-mix(in srgb, var(--lux-theme-button-raised-primary-container-color) 90%, transparent)
+          protected-container-color: color-mix(in srgb, var(--lux-component-button-raised-primary-background-color) 90%, transparent)
         )
       );
     }
@@ -41,8 +41,8 @@ lux-link.lux-raised {
   .mat-accent {
     @include mat.button-overrides(
       (
-        protected-label-text-color: var(--lux-theme-button-raised-accent-text-color),
-        protected-container-color: var(--lux-theme-button-raised-accent-container-color),
+        protected-label-text-color: var(--lux-component-button-raised-accent-text-color),
+        protected-container-color: var(--lux-component-button-raised-accent-background-color),
         protected-focus-state-layer-opacity: 0,
         protected-hover-state-layer-opacity: 0
       )
@@ -52,7 +52,7 @@ lux-link.lux-raised {
     &:focus {
       @include mat.button-overrides(
         (
-          protected-container-color: color-mix(in srgb, var(--lux-theme-button-raised-accent-container-color) 90%, transparent)
+          protected-container-color: color-mix(in srgb, var(--lux-component-button-raised-accent-background-color) 90%, transparent)
         )
       );
     }
@@ -61,8 +61,8 @@ lux-link.lux-raised {
   .mat-warn {
     @include mat.button-overrides(
       (
-        protected-label-text-color: var(--lux-theme-button-raised-warn-text-color),
-        protected-container-color: var(--lux-theme-button-raised-warn-container-color),
+        protected-label-text-color: var(--lux-component-button-raised-warn-text-color),
+        protected-container-color: var(--lux-component-button-raised-warn-background-color),
         protected-focus-state-layer-opacity: 0,
         protected-hover-state-layer-opacity: 0
       )
@@ -72,7 +72,7 @@ lux-link.lux-raised {
     &:focus {
       @include mat.button-overrides(
         (
-          protected-container-color: color-mix(in srgb, var(--lux-theme-button-raised-warn-container-color) 90%, transparent)
+          protected-container-color: color-mix(in srgb, var(--lux-component-button-raised-warn-background-color) 90%, transparent)
         )
       );
     }

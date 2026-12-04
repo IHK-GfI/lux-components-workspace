@@ -5,7 +5,7 @@
 .lux-select-panel-ac-multiple {
   @include mat.select-overrides(
     (
-      panel-background-color: var(--lux-theme-panel-bg-color),
+      panel-background-color: var(--lux-component-dropdown-background-color),
       container-elevation-shadow: 0 0 0 1px var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant))
     )
   );
@@ -16,7 +16,7 @@
     z-index: 2;
     display: block;
     box-sizing: border-box;
-    background-color: var(--lux-theme-panel-bg-color);
+    background-color: var(--lux-component-dropdown-background-color);
     border-bottom: 1px solid var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant));
   }
 
@@ -24,7 +24,7 @@
     display: block;
     box-sizing: border-box;
     padding: 8px 8px 4px;
-    background-color: var(--lux-theme-panel-bg-color);
+    background-color: var(--lux-component-dropdown-background-color);
   }
 
   .lux-select-panel-filter-option {
@@ -55,8 +55,8 @@ lux-select-ac,
 lux-select {
   @include mat.select-overrides(
     (
-      enabled-arrow-color: var(--lux-theme-primary-color),
-      trigger-text-size: var(--lux-theme-form-control-font-size)
+      enabled-arrow-color: var(--lux-base-primary-color),
+      trigger-text-size: var(--lux-component-form-input-font-size)
     )
   );
 
@@ -68,7 +68,7 @@ lux-select {
   // nur greifen würde, wenn das mat-select-Element in einem mat-form-field verwendet wird.
   [aria-disabled="true"] {
     .mat-mdc-select-arrow {
-      color: var(--lux-theme-dark-disabled-text);
+      color: var(--lux-base-text-disabled-color);
     }
   }
 }

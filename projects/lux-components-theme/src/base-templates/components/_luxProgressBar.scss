@@ -5,13 +5,13 @@ $progressColorNames: ("red", "green", "purple", "blue", "gray", "orange", "yello
 lux-progress {
   .lux-progress-content {
     display: flex;
-    gap: var(--lux-theme-spacing-md);
+    gap: var(--lux-primitive-spacing-4);
   }
 
   .lux-progress-text-position-bottom,
   .lux-progress-text-position-top {
     flex-direction: column;
-    gap: var(--lux-theme-spacing-sm);
+    gap: var(--lux-primitive-spacing-2);
   }
 
   .lux-progress-text-position-left {
@@ -35,30 +35,30 @@ lux-progress {
   }
 
   .lux-progress-text {
-    color: var(--lux-theme-dark-primary-text);
-    font-family: var(--lux-theme-app-font-family);
-    font-size: var(--lux-theme-font-size-lg);
+    color: var(--lux-base-text-primary-color);
+    font-family: var(--lux-base-text-body-font-family);
+    font-size: var(--lux-primitive-font-size-4-5);
     font-weight: 600;
     line-height: normal;
     overflow-wrap: anywhere;
   }
 
   .lux-progress-small .lux-progress-text {
-    font-size: var(--lux-theme-font-size-md);
+    font-size: var(--lux-primitive-font-size-4);
   }
 
   // Standard ohne luxColor (z. B. lux-file-progress oder Anwendungen ohne Farbangabe)
   .lux-progress-bar {
     @include mat.progress-bar-overrides(
       (
-        track-color: var(--lux-theme-progress-track-default)
+        track-color: var(--lux-component-progress-default-track-color)
       )
     );
     &.lux-progress-muted {
       @include mat.progress-bar-overrides(
         (
-          active-indicator-color: var(--lux-theme-progress-muted-default),
-          track-color: var(--lux-theme-progress-muted-track-default)
+          active-indicator-color: var(--lux-component-progress-default-muted-indicator-color),
+          track-color: var(--lux-component-progress-default-muted-track-color)
         )
       );
     }
@@ -69,15 +69,15 @@ lux-progress {
     .lux-color-#{$colorName} {
       @include mat.progress-bar-overrides(
         (
-          active-indicator-color: var(--lux-theme-progress-#{$colorName}),
-          track-color: var(--lux-theme-progress-track-#{$colorName})
+          active-indicator-color: var(--lux-component-progress-#{$colorName}-indicator-color),
+          track-color: var(--lux-component-progress-#{$colorName}-track-color)
         )
       );
       &.lux-progress-muted {
         @include mat.progress-bar-overrides(
           (
-            active-indicator-color: var(--lux-theme-progress-muted-#{$colorName}),
-            track-color: var(--lux-theme-progress-muted-track-#{$colorName})
+            active-indicator-color: var(--lux-component-progress-#{$colorName}-muted-indicator-color),
+            track-color: var(--lux-component-progress-#{$colorName}-muted-track-color)
           )
         );
       }

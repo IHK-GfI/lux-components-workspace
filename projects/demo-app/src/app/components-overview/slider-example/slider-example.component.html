@@ -10,7 +10,6 @@
         [luxLabel]="label()"
         [luxHint]="hint()"
         [luxHintShowOnlyOnFocus]="hintShowOnlyOnFocus()"
-        [luxColor]="color()"
         [luxShowThumbLabel]="showThumbLabel()"
         [formField]="signalForm.sliderValue"
         [luxMax]="max()"
@@ -38,7 +37,6 @@
         [luxHint]="hint()"
         [luxHintShowOnlyOnFocus]="hintShowOnlyOnFocus()"
         [luxControlBinding]="controlBinding"
-        [luxColor]="color()"
         [(luxDisabled)]="disabled"
         [luxShowThumbLabel]="showThumbLabel()"
         [luxMax]="max()"
@@ -67,7 +65,6 @@
         [luxHint]="hint()"
         [luxHintShowOnlyOnFocus]="hintShowOnlyOnFocus()"
         [luxControlValidators]="controlValidators()"
-        [luxColor]="color()"
         [luxDisabled]="disabled()"
         [luxShowThumbLabel]="showThumbLabel()"
         [(value)]="plainValue"
@@ -96,7 +93,6 @@
         [luxHint]="hint()"
         [luxHintShowOnlyOnFocus]="hintShowOnlyOnFocus()"
         [luxControlValidators]="controlValidators()"
-        [luxColor]="color()"
         [(luxDisabled)]="disabled"
         [luxShowThumbLabel]="showThumbLabel()"
         [(luxValue)]="value"
@@ -176,14 +172,6 @@
       luxLabel="luxDense"
       luxHint="Diese Property veringert das Padding innerhalb des Controls."
       [luxNoTopLabel]="true"
-    />
-    <lux-select
-      [luxOptions]="colorOptions"
-      luxOptionLabelProp="label"
-      luxLabel="luxColor"
-      luxHint="Diese Property bestimmt das Farbschema des Sliders."
-      [value]="colorOptions[0]"
-      (valueChange)="colorChanged($event)"
     />
     <lux-input
       [(value)]="min"

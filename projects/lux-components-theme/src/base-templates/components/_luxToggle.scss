@@ -4,8 +4,34 @@ lux-toggle-ac,
 lux-toggle {
   @include mat.slide-toggle-overrides(
     (
-      label-text-size: var(--lux-theme-form-control-font-size),
-      disabled-label-text-color: var(--lux-theme-dark-disabled-text)
+      label-text-size: var(--lux-component-form-input-font-size),
+      label-text-color: var(--lux-component-form-input-text-color),
+      disabled-label-text-color: var(--lux-component-form-disabled-text-color),
+      // Farben über component/toggle/* (Komponente-Formulare.md, Abschnitt 6)
+      selected-track-color: var(--lux-component-toggle-selected-track-color),
+      selected-hover-track-color: var(--lux-component-toggle-selected-track-color),
+      selected-focus-track-color: var(--lux-component-toggle-selected-track-color),
+      selected-pressed-track-color: var(--lux-component-toggle-selected-track-color),
+      selected-handle-color: var(--lux-component-toggle-selected-handle-color),
+      selected-hover-handle-color: var(--lux-component-toggle-selected-handle-hover-color),
+      selected-focus-handle-color: var(--lux-component-toggle-selected-handle-hover-color),
+      selected-pressed-handle-color: var(--lux-component-toggle-selected-handle-hover-color),
+      unselected-track-color: var(--lux-component-toggle-unselected-track-color),
+      unselected-hover-track-color: var(--lux-component-toggle-unselected-track-color),
+      unselected-focus-track-color: var(--lux-component-toggle-unselected-track-color),
+      unselected-pressed-track-color: var(--lux-component-toggle-unselected-track-color),
+      track-outline-color: var(--lux-component-toggle-unselected-track-border-color),
+      unselected-handle-color: var(--lux-component-toggle-unselected-handle-color),
+      unselected-hover-handle-color: var(--lux-component-toggle-unselected-handle-hover-color),
+      unselected-focus-handle-color: var(--lux-component-toggle-unselected-handle-hover-color),
+      unselected-pressed-handle-color: var(--lux-component-toggle-unselected-handle-hover-color),
+      // Die Deckkraft steckt in den Tokens, Material würde die Spur sonst zusätzlich abschwächen.
+      disabled-track-opacity: 1,
+      disabled-selected-track-color: var(--lux-component-toggle-disabled-track-color),
+      disabled-unselected-track-color: var(--lux-component-toggle-disabled-unselected-track-color),
+      disabled-unselected-track-outline-color: var(--lux-component-toggle-disabled-track-color),
+      disabled-selected-handle-color: var(--lux-component-toggle-disabled-selected-handle-color),
+      disabled-unselected-handle-color: var(--lux-component-toggle-disabled-unselected-handle-color)
     )
   );
 

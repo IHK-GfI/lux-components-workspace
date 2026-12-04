@@ -7,24 +7,27 @@ lux-button-toggle {
 
   @include mat.button-toggle-overrides(
     (
-      shape: var(--lux-theme-button-toggle-shape),
-      text-color: var(--lux-theme-button-toggle-text-color),
-      selected-state-text-color: var(--lux-theme-button-toggle-selected-state-text-color),
-      selected-state-background-color: var(--lux-theme-button-toggle-selected-state-background-color),
-      hover-state-layer-opacity: var(--lux-theme-button-toggle-hover-state-layer-opacity),
-      disabled-selected-state-text-color: var(--lux-theme-button-toggle-disabled-selected-state-text-color),
-      disabled-selected-state-background-color: var(--lux-theme-button-toggle-disabled-selected-state-background-color),
-      disabled-state-text-color: var(--lux-theme-button-toggle-disabled-state-text-color),
-      disabled-state-background-color: var(--lux-theme-button-toggle-disabled-state-background-color),
-      height: var(--lux-theme-button-toggle-height),
-      divider-color: var(--lux-theme-button-toggle-divider-color)
+      shape: var(--lux-component-button-toggle-border-radius),
+      text-color: var(--lux-component-button-toggle-content-color),
+      selected-state-text-color: var(--lux-component-button-toggle-content-color),
+      selected-state-background-color: var(--lux-component-button-toggle-selected-background-color),
+      hover-state-layer-opacity: var(--lux-component-button-toggle-hover-state-layer-opacity),
+      disabled-selected-state-text-color: var(--lux-component-button-toggle-disabled-content-color),
+      disabled-selected-state-background-color: var(--lux-component-button-toggle-selected-disabled-background-color),
+      disabled-state-text-color: var(--lux-component-button-toggle-disabled-content-color),
+      disabled-state-background-color: var(--lux-component-button-toggle-disabled-background-color),
+      height: var(--lux-component-button-toggle-height),
+      divider-color: var(--lux-component-button-toggle-divider-color),
+      // Die Schrift folgt dem Button (Komponente-Button.md, Abschnitt 4), Green 22 px mit Gewicht 400.
+      label-text-size: var(--lux-component-button-container-font-size),
+      label-text-weight: var(--lux-component-button-container-font-weight)
     )
   );
 
   mat-button-toggle-group[aria-disabled="true"] {
     @include mat.button-toggle-overrides(
       (
-        divider-color: var(--lux-theme-button-toggle-disabled-divider-color)
+        divider-color: var(--lux-component-button-toggle-disabled-divider-color)
       )
     );
   }
@@ -32,7 +35,7 @@ lux-button-toggle {
   &.lux-dense {
     @include mat.button-toggle-overrides(
       (
-        height: var(--lux-theme-button-toggle-height-dense)
+        height: var(--lux-component-button-toggle-dense-height)
       )
     );
   }
@@ -78,10 +81,11 @@ lux-button-toggle {
 
   .lux-button-toggle-misc {
     display: flex;
-    margin-left: 12px;
+    // Hinweis und Fehlermeldung beginnen bündig mit dem Rahmen (wie bei den Formularfeldern, Figma 345:1181)
+    margin-left: 0;
     font-size: 0.75rem;
     line-height: 1.2rem;
-    color: var(--lux-theme-dark-secondary-text);
+    color: var(--lux-base-text-secondary-color);
     word-wrap: break-word;
   }
 
@@ -90,9 +94,9 @@ lux-button-toggle {
     align-items: center;
     justify-content: center;
     text-align: center;
-    background-color: var(--lux-theme-form-error-msg-background);
+    background-color: var(--lux-component-form-error-message-background-color);
     border-radius: 4px;
     padding-right: 2px;
-    color: var(--mat-sys-on-error-container);
+    color: var(--lux-component-form-error-message-text-color);
   }
 }

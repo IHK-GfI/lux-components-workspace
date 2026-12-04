@@ -104,7 +104,7 @@ lux-file-upload {
       border: 1px solid var(--lux-theme-warn-20);
       border-radius: var(--lux-theme-app-border-radius);
       color: var(--lux-theme-warn-20);
-      background-color: var(--lux-theme-form-error-msg-background);
+      background-color: var(--lux-component-form-error-message-background-color);
       padding: 18px 15px 15px 26px;
       margin-top: 16px;
       margin-bottom: 0;
@@ -150,11 +150,11 @@ lux-file-upload {
 
       margin: 2px 5px;
       font-size: 0.75rem;
-      background-color: var(--lux-theme-form-error-msg-background);
+      background-color: var(--lux-component-form-error-message-background-color);
       border-radius: 4px;
       padding-left: 2px;
       padding-right: 2px;
-      color: var(--mat-sys-on-error-container);
+      color: var(--lux-component-form-error-message-text-color);
     }
 
     .lux-file-upload-hint-container {

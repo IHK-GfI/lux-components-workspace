@@ -4,13 +4,13 @@
 
 $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "yellow", "pink", "lightblue", "white");
 
-@mixin lux-message-color-mixin($prefix) {
+@mixin lux-message-color-mixin() {
   @each $colorName in $componentColorNames {
     .lux-messagebox-#{$colorName} {
-      background-color: var(#{$prefix}-#{$colorName});
+      background-color: var(--lux-component-message-box-#{$colorName}-background-color);
     }
     .lux-messagebox-on-#{$colorName} {
-      color: var(#{$prefix}-on-#{$colorName});
+      color: var(--lux-component-message-box-#{$colorName}-content-color);
     }
   }
 }
@@ -20,7 +20,7 @@ lux-message-box {
   overflow: hidden;
   border-radius: 4px;
 
-  @include lux-message-color-mixin("--lux-theme-messagebox");
+  @include lux-message-color-mixin();
 
   &.mat-elevation-z4 {
     @include luxelevations.lux-elevation-z0();
@@ -36,7 +36,7 @@ lux-message-box {
       grid-template-columns: 52px 1fr 36px;
       align-items: center;
 
-      padding: var(--lux-theme-outline-width) 24px;
+      padding: var(--lux-base-focus-outline-width) 24px;
       border-radius: 4px;
 
       transition: opacity 300ms ease-out;
@@ -52,13 +52,13 @@ lux-message-box {
 
       &.lux-messagebox-white {
         // da im Theme authentic der Schatten entfernt wurde, muss eine Weiße Messagebox eine Border erhalten.
-        border: 1px solid var(--lux-theme-primary-color);
+        border: 1px solid var(--lux-base-primary-color);
         box-sizing: border-box;
       }
 
       & lux-button {
         // Der Schließen-Button hat in allen Varianten (auch weiß) die Inhaltsfarbe der Messagebox,
-        // wie Text und Icon (--lux-theme-messagebox-on-<farbe>).
+        // wie Text und Icon (--lux-component-message-box-<farbe>-content-color).
         button.lux-button.mat-mdc-fab.lux-fab-rounded-default:not([class*="mat-elevation-z"]) {
           color: inherit;
           @include luxelevations.lux-elevation-z0();
@@ -107,6 +107,8 @@ lux-message-box {
     }
 
     & .lux-message-container:not(.lux-messagebox-white) {
+      // Alter Name, weil _luxfocus.scss ihn liest: Eine lokale Überschreibung des neuen Namens erreicht den Alias nicht.
+      // stylelint-disable-next-line custom-property-pattern -- bis _luxfocus.scss auf die Base Tokens umgestellt ist
       --lux-theme-outline-color-dark: #ffffff;
       & .lux-message-text:focus-visible {
         @include luxfocus.focus-bright-mixin;

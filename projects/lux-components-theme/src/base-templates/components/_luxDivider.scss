@@ -3,7 +3,7 @@
 lux-divider {
   @include mat.divider-overrides(
     (
-      color: var(--lux-theme-dark-dividers),
+      color: var(--lux-component-divider-color),
       width: 1px
     )
   );

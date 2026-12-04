@@ -4,14 +4,14 @@ lux-button.lux-rounded.lux-stroked,
 lux-link.lux-rounded.lux-stroked {
   @include mat.fab-overrides(
     (
-      container-shape: var(--lux-theme-button-rounded-stroked-container-shape),
+      container-shape: var(--lux-component-button-rounded-border-radius),
       container-elevation-shadow: none,
       hover-container-elevation-shadow: none,
       focus-container-elevation-shadow: none,
       pressed-container-elevation-shadow: none,
-      foreground-color: var(--lux-theme-button-rounded-stroked-default-text-color),
+      foreground-color: var(--lux-component-button-rounded-stroked-default-text-color),
       container-color: transparent,
-      touch-target-size: var(--lux-theme-button-rounded-stroked-container-height)
+      touch-target-size: var(--lux-component-button-rounded-height)
     )
   );
 
@@ -19,9 +19,9 @@ lux-link.lux-rounded.lux-stroked {
     &.mat-primary {
       @include mat.fab-overrides(
         (
-          foreground-color: var(--lux-theme-button-rounded-stroked-primary-text-color),
+          foreground-color: var(--lux-component-button-rounded-stroked-primary-text-color),
           container-color: transparent,
-          hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+          hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
         )
       );
     }
@@ -29,9 +29,9 @@ lux-link.lux-rounded.lux-stroked {
     &.mat-accent {
       @include mat.fab-overrides(
         (
-          foreground-color: var(--lux-theme-button-rounded-stroked-accent-text-color),
+          foreground-color: var(--lux-component-button-rounded-stroked-accent-text-color),
           container-color: transparent,
-          hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+          hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
         )
       );
     }
@@ -39,22 +39,22 @@ lux-link.lux-rounded.lux-stroked {
     &.mat-warn {
       @include mat.fab-overrides(
         (
-          foreground-color: var(--lux-theme-button-rounded-stroked-warn-text-color),
+          foreground-color: var(--lux-component-button-rounded-stroked-warn-text-color),
           container-color: transparent,
-          hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+          hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
         )
       );
     }
   }
 
   .mat-mdc-fab-base {
-    width: var(--lux-theme-button-rounded-stroked-container-height);
-    height: var(--lux-theme-button-rounded-stroked-container-height);
+    width: var(--lux-component-button-rounded-height);
+    height: var(--lux-component-button-rounded-height);
   }
 
   .lux-icon {
-    width: var(--lux-theme-button-rounded-stroked-text-size);
-    height: var(--lux-theme-button-rounded-stroked-text-size);
+    width: var(--lux-component-button-rounded-icon-size);
+    height: var(--lux-component-button-rounded-icon-size);
   }
 
   .lux-stroked {
@@ -66,18 +66,18 @@ lux-link.lux-rounded.lux-stroked {
   }
 
   .lux-stroked:not(:disabled) {
-    border-color: var(--lux-theme-button-rounded-stroked-default-text-color);
+    border-color: var(--lux-component-button-rounded-stroked-default-text-color);
 
     &.mat-primary {
-      border-color: var(--lux-theme-button-rounded-stroked-primary-text-color);
+      border-color: var(--lux-component-button-rounded-stroked-primary-text-color);
     }
 
     &.mat-accent {
-      border-color: var(--lux-theme-button-rounded-stroked-accent-text-color);
+      border-color: var(--lux-component-button-rounded-stroked-accent-text-color);
     }
 
     &.mat-warn {
-      border-color: var(--lux-theme-button-rounded-stroked-warn-text-color);
+      border-color: var(--lux-component-button-rounded-stroked-warn-text-color);
     }
   }
 }

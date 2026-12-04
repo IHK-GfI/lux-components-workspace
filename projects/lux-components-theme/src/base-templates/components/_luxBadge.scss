@@ -1,50 +1,51 @@
 $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "yellow", "pink", "lightblue", "black");
 
-@mixin lux-badge-color-mixin($prefix) {
+@mixin lux-badge-color-mixin() {
   @each $colorName in $componentColorNames {
     &.lux-badge-#{$colorName} {
-      background-color: var(#{$prefix}-#{$colorName});
+      background-color: var(--lux-component-badge-#{$colorName}-background-color);
     }
     &.lux-badge-on-#{$colorName} {
-      color: var(#{$prefix}-on-#{$colorName});
+      color: var(--lux-component-badge-#{$colorName}-content-color);
     }
   }
 }
 
-@mixin lux-badge-muted-color-mixin($prefix) {
+@mixin lux-badge-muted-color-mixin() {
   @each $colorName in $componentColorNames {
     &.lux-badge-#{$colorName} {
-      background-color: var(#{$prefix}-#{$colorName});
-      box-shadow: inset 0 0 0 1px var(#{$prefix}-stroke-#{$colorName});
+      background-color: var(--lux-component-badge-#{$colorName}-muted-background-color);
+      box-shadow: inset 0 0 0 var(--lux-primitive-border-width-0-25) var(--lux-component-badge-#{$colorName}-muted-border-color);
     }
     &.lux-badge-on-#{$colorName} {
-      color: var(#{$prefix}-on-#{$colorName});
+      color: var(--lux-component-badge-#{$colorName}-muted-content-color);
     }
   }
 }
 
 .lux-badge {
-  border-radius: 8px;
+  border-radius: var(--lux-component-badge-border-radius);
   display: inline-flex;
   align-items: center;
   flex: initial;
 
-  @include lux-badge-color-mixin("--lux-theme-badge");
+  @include lux-badge-color-mixin();
 
   &.lux-badge-muted {
-    @include lux-badge-muted-color-mixin("--lux-theme-badge-muted");
+    @include lux-badge-muted-color-mixin();
   }
 
+  // xsmall gibt es nur als Token (--lux-component-badge-xsmall-font-size), die Größe folgt mit der Komponentenerweiterung.
   &.lux-badge-size-small {
-    font-size: 0.75rem;
+    font-size: var(--lux-component-badge-small-font-size);
   }
 
   &.lux-badge-size-medium {
-    font-size: 1rem;
+    font-size: var(--lux-component-badge-medium-font-size);
   }
 
   &.lux-badge-size-large {
-    font-size: 1.25rem;
+    font-size: var(--lux-component-badge-large-font-size);
   }
 }
 

@@ -38,6 +38,7 @@ export function updateProject(options: Options): Rule {
       updateTranslations(options),
       migrateConfigProvider(options),
       removeCardIconName(options),
+      removeSliderColor(options),
       addPrompt(options),
       checkBreakingChanges(options),
       messageSuccessRule(`LUX-Components ${updateMajorVersion} wurden aktualisiert.`)
@@ -215,6 +216,38 @@ export function removeCardIconName(options: Options): Rule {
       );
     },
     messageSuccessRule(`luxIconName wurde an lux-card entfernt.`)
+  ]);
+}
+
+/**
+ * Entfernt luxColor an lux-slider und lux-slider-ac (nur im Start-Tag). Der Slider hat nur noch die Primary-Darstellung.
+ */
+export function removeSliderColor(options: Options): Rule {
+  return chain([
+    messageInfoRule(`luxColor wird an lux-slider entfernt...`),
+    (tree: Tree, _context: SchematicContext) => {
+      iterateFilesAndModifyContent(
+        tree,
+        options.path,
+        !!options.verbose,
+        (filePath: string, content: string) => {
+          if (!content.includes('<lux-slider') || !content.includes('luxColor')) {
+            return;
+          }
+
+          let result = content;
+          for (const selector of ['lux-slider', 'lux-slider-ac']) {
+            result = HtmlManipulator.transform(result, selector, removeAttrInStartTagFn('luxColor'));
+          }
+          if (result !== content) {
+            tree.overwrite(filePath, result);
+            logInfo(`${filePath} wurde angepasst.`);
+          }
+        },
+        '.html'
+      );
+    },
+    messageSuccessRule(`luxColor wurde an lux-slider entfernt.`)
   ]);
 }
 

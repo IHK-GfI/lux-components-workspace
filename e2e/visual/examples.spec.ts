@@ -1,7 +1,7 @@
 import { expect, Locator, Page, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { openStable, screenshotSoft } from './vrt-helper';
+import { fitViewportToContent, openStable, screenshotSoft } from './vrt-helper';
 
 /**
  * Screenshot-Test für jede Beispielseite unter /components-overview/example/*.
@@ -43,7 +43,21 @@ const READY: Record<string, (exampleArea: Locator) => Locator> = {
   list: (exampleArea) => exampleArea.locator('lux-list-item').first(),
   'table-server': (exampleArea) => exampleArea.locator('lux-table .lux-row').first(),
   // Der Quill-Editor entsteht erst nach dem ersten Rendern (afterNextRender).
-  quill: (exampleArea) => exampleArea.locator('lux-quill .ql-editor').first()
+  quill: (exampleArea) => exampleArea.locator('lux-quill .ql-editor').first(),
+  // Die Kundennummer wird per setTimeout (5 s) gesetzt, erst danach lädt das Label seine Bezeichnung.
+  // Vorher ist der span leer (nicht sichtbar).
+  'lookup-label': (exampleArea) => exampleArea.locator('lux-lookup-label span')
+};
+
+/**
+ * Pro Seite Aktionen nach dem Laden, damit die Beispielkomponente überhaupt etwas zeigt.
+ */
+const PREPARE: Record<string, (page: Page, exampleArea: Locator) => Promise<void>> = {
+  // Ohne Fehler bleibt lux-http-error leer, die Optionen spielen Beispielfehler ein.
+  'http-error': async (page, exampleArea) => {
+    await page.getByRole('button', { name: 'Als Map', exact: true }).click();
+    await expect(exampleArea.locator('lux-http-error lux-message-box > *').first()).toBeVisible();
+  }
 };
 
 function readExampleRoutes(): string[] {
@@ -67,6 +81,11 @@ for (const route of readExampleRoutes()) {
     const exampleArea = page.locator('.example-base-content');
     const ready = READY[route]?.(exampleArea) ?? exampleArea.locator(':scope > router-outlet + *');
     await openStable(page, `/components-overview/example/${route}`, ready, STYLES[route]);
+    if (PREPARE[route]) {
+      await PREPARE[route](page, exampleArea);
+      await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+      await fitViewportToContent(page);
+    }
 
     // Bevorzugt nur die Beispielkarte ohne Konfiguration. Seiten ohne Beispielkarte
     // (nur Optionen oder eigenes Layout) werden komplett aufgenommen.

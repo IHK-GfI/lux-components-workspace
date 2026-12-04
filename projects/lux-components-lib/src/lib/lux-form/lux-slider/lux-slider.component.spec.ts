@@ -10,7 +10,7 @@ import { LuxA11yTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
 import { LuxConsoleService } from '../../lux-util/lux-console.service';
-import { LuxDisplayWithFnType, LuxSliderColor, LuxSliderComponent } from './lux-slider.component';
+import { LuxDisplayWithFnType, LuxSliderComponent } from './lux-slider.component';
 
 describe('LuxSliderComponent', () => {
   beforeEach(async () => {
@@ -305,7 +305,6 @@ describe('LuxSliderComponent', () => {
 @Component({
   template: `<lux-slider
     luxLabel="Lorem ipsum"
-    [luxColor]="color()"
     [luxDisabled]="disabled()"
     [luxShowThumbLabel]="showThumbLabel()"
     [(luxValue)]="value"
@@ -321,7 +320,6 @@ describe('LuxSliderComponent', () => {
   imports: [LuxSliderComponent]
 })
 class MockSliderNoFormComponent {
-  color = signal<LuxSliderColor>('primary');
   disabled = signal(false);
   showThumbLabel = signal(true);
   value = signal(0);

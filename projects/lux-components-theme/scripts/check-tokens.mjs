@@ -8,6 +8,11 @@
 //  3. Kein Lux-Token verweist auf eine unbekannte Variable oder enthält einen Zyklus.
 //  4. Jeder Bestandsname (--lux-theme-*, --lux-z-*) steht in der Token-Tabelle (Ausnahmen: token-config.mjs).
 //  5. Kein alter Name mit Alias wird zusätzlich in einer Media Query auf :root gesetzt (der Alias würde das verdecken).
+//  6. Jedes Component Token der Übergabe (Issue #395) existiert in beiden Themes und hat aufgelöst den Wert aus Figma
+//     bzw. der Übergabe (Korrekturen: token-config.mjs, handoverOverrides). Farben werden als RGBA verglichen.
+//  7. Jedes Primitive und Base Token aus dem Figma-Export (tokens/figma-export), das es im Code gibt, hat in beiden Themes
+//     den Wert aus Figma. Bekannte Abweichungen stehen mit Begründung in token-config.mjs (figmaDeviations).
+//  Bewusst geänderte alte Namen (token-config.mjs, changed) werden in Punkt 1 mit dem neuen Wert verglichen.
 //
 // --out schreibt die aufgelösten Werte im Format von extract-code-tokens.js aus dem Doku-Repository ({name: {A, G, Ar, Gr}}),
 // damit dort zusätzlich check-alias-values.js laufen kann.
@@ -15,7 +20,20 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildAliases, isOldLuxName, isPrimitiveOrBase, readBaseline, readConfig, readTable, themeDir, themes } from './token-table.mjs';
+import {
+  buildAliases,
+  componentTokens,
+  isOldLuxName,
+  isPrimitiveOrBase,
+  readBaseline,
+  readConfig,
+  readFigmaExport,
+  readHandover,
+  readTable,
+  themeDir,
+  themes
+} from './token-table.mjs';
+import { canonical, sameValue } from './token-values.mjs';
 
 const root = path.resolve(themeDir, '../..');
 const sass = path.join(root, 'node_modules', 'sass', 'sass.js');
@@ -107,7 +125,8 @@ const norm = (v) =>
 const rows = readTable();
 const baseline = readBaseline();
 const config = await readConfig();
-const { shared, perTheme } = buildAliases(rows, baseline, config);
+const components = componentTokens(readHandover(), config);
+const { shared, perTheme } = buildAliases(rows, baseline, config, components);
 const aliasNames = new Set([...shared, ...Object.values(perTheme).flat()].map(([old]) => old));
 
 const errors = [];
@@ -150,12 +169,15 @@ const key = { authentic: 'Ar', green: 'Gr' };
 let compared = 0;
 for (const [name, before] of Object.entries(baseline)) {
   for (const theme of themes) {
-    const expected = norm(before[key[theme]]);
+    // Bewusst geänderte alte Namen (token-config.mjs, changed) werden mit dem neuen Wert verglichen.
+    const expected = norm(config.changed?.[name]?.[theme] ?? before[key[theme]]);
     if (expected === undefined) continue;
     compared++;
     const actual = norm(resolved[theme][name]);
-    if (actual === undefined) errors.push(`[${theme}] ${name} fehlt (vorher: ${expected})`);
-    else if (actual !== expected) errors.push(`[${theme}] ${name}: Wert geändert, vorher ${expected}, jetzt ${actual}`);
+    if (actual === undefined) {
+      if (!config.removed[name]) errors.push(`[${theme}] ${name} fehlt (vorher: ${expected})`);
+    } else if (actual !== expected && canonical(actual) !== canonical(expected))
+      errors.push(`[${theme}] ${name}: Wert geändert, vorher ${expected}, jetzt ${actual}`);
   }
 }
 
@@ -169,14 +191,62 @@ for (const name of expectedNew) {
 // 4. Bestand vollständig in der Tabelle
 const mapped = new Set(rows.map((r) => r.codeOld).filter(Boolean));
 for (const name of Object.keys(baseline)) {
-  if (isOldLuxName(name) && !mapped.has(name) && !config.unmapped[name]) errors.push(`${name} steht nicht in der Token-Tabelle`);
+  if (isOldLuxName(name) && !mapped.has(name) && !config.unmapped[name] && !config.removed[name])
+    errors.push(`${name} steht nicht in der Token-Tabelle`);
 }
 
 // Neue Namen ohne Eintrag in der Tabelle (z. B. Tippfehler im SCSS)
 const known = new Set(rows.map((r) => r.codeNew).filter(Boolean));
 for (const theme of themes) {
   for (const name of Object.keys(raw[theme])) {
-    if (isPrimitiveOrBase(name) && !known.has(name)) errors.push(`[${theme}] ${name} steht nicht in der Token-Tabelle`);
+    if (isPrimitiveOrBase(name) && !known.has(name) && !config.notInTable[name])
+      errors.push(`[${theme}] ${name} steht nicht in der Token-Tabelle`);
+  }
+}
+
+// 6. Component Tokens mit dem Wert aus Figma bzw. der Übergabe
+const componentNames = new Set(components.map((c) => c.name));
+for (const c of components) {
+  for (const theme of themes) {
+    const actual = resolved[theme][c.name];
+    if (actual === undefined) errors.push(`[${theme}] Component Token ${c.name} fehlt`);
+    else if (!sameValue(actual, c.value[theme])) {
+      errors.push(`[${theme}] ${c.name}: ${canonical(actual)}, erwartet laut Übergabe ${canonical(c.value[theme])}`);
+    }
+  }
+}
+for (const theme of themes) {
+  for (const name of Object.keys(raw[theme])) {
+    if (name.startsWith('--lux-component-') && !componentNames.has(name)) errors.push(`[${theme}] ${name} steht nicht in der Übergabe`);
+  }
+}
+
+// 7. Primitives und Base Tokens mit dem Wert aus dem Figma-Export
+const fontFamilies = (v) =>
+  v.split(',').map((f) =>
+    f
+      .trim()
+      .replace(/^["']|["']$/g, '')
+      .toLowerCase()
+  );
+/** Wert aus Figma im Format des Codes: Deckkraft in Prozent als Faktor, Dauer in ms, Schrift als einzelner Name. */
+function sameAsFigma(token, code, figmaValue) {
+  if (typeof figmaValue === 'number' && /\/opacity\/|-opacity$/.test(token.figma)) return sameValue(code, String(figmaValue / 100));
+  if (typeof figmaValue === 'number' && /\/duration\//.test(token.figma)) return code.trim() === `${figmaValue}ms`;
+  // Figma kennt keinen Schrift-Stack: Die Schrift aus Figma muss im Stack des Codes stehen.
+  if (token.type === 'S' && /font[-/]family/.test(token.figma)) return fontFamilies(code).includes(String(figmaValue).toLowerCase());
+  return sameValue(code, String(figmaValue));
+}
+let figmaCompared = 0;
+for (const token of readFigmaExport(['primitive', 'base'])) {
+  if (token.hidden) continue;
+  for (const theme of themes) {
+    const actual = resolved[theme][token.name];
+    if (actual === undefined || config.figmaDeviations?.[token.name]?.[theme]) continue;
+    figmaCompared++;
+    if (!sameAsFigma(token, actual, token.value[theme])) {
+      errors.push(`[${theme}] ${token.name}: ${canonical(actual)}, in Figma ${canonical(String(token.value[theme]))}`);
+    }
   }
 }
 
@@ -190,9 +260,11 @@ if (outFile) {
   fs.writeFileSync(outFile, JSON.stringify(out));
 }
 
-console.log(`Token-Prüfung: ${compared} Werte gegen den Bestand verglichen, ${expectedNew.length} neue Namen, ${aliasNames.size} Aliase`);
+console.log(
+  `Token-Prüfung: ${compared} Werte gegen den Bestand und ${figmaCompared} gegen Figma verglichen, ${expectedNew.length} neue Namen, ${components.length} Component Tokens, ${aliasNames.size} Aliase`
+);
 for (const n of notes) console.log(`  Hinweis: ${n}`);
-for (const e of errors.slice(0, 50)) console.error(`  Fehler: ${e}`);
-if (errors.length > 50) console.error(`  … und ${errors.length - 50} weitere`);
+for (const e of errors.slice(0, process.env.TOKENS_ALL ? Infinity : 50)) console.error(`  Fehler: ${e}`);
+if (!process.env.TOKENS_ALL && errors.length > 50) console.error(`  … und ${errors.length - 50} weitere`);
 console.log(errors.length ? `${errors.length} Fehler` : 'Keine Abweichungen');
 process.exit(errors.length ? 1 : 0);

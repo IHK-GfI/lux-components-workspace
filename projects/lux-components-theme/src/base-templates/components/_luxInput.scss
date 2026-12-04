@@ -14,8 +14,22 @@ lux-form-control-wrapper {
     max-width: 100%;
     vertical-align: bottom;
     text-align: inherit;
-    font-size: var(--lux-theme-form-control-font-size);
+    font-size: var(--lux-component-form-input-font-size);
   }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--lux-component-form-placeholder-text-color);
+    opacity: 1;
+  }
+
+  // mat-select (lux-select, lux-lookup-combobox) hat einen eigenen Platzhalter und einen eigenen Disabled-Text.
+  @include mat.select-overrides(
+    (
+      placeholder-text-color: var(--lux-component-form-placeholder-text-color),
+      disabled-trigger-text-color: var(--lux-component-form-disabled-text-color)
+    )
+  );
 }
 
 lux-input-ac,
@@ -28,17 +42,28 @@ lux-input {
     display: flex;
     white-space: nowrap;
   }
+
+  // Nicht klickbare Icons vor und nach dem Eingabetext (Komponente-Formulare.md, Abschnitt 7)
+  lux-input-ac-prefix lux-icon,
+  lux-input-prefix lux-icon {
+    color: var(--lux-component-form-prefix-icon-color);
+  }
+
+  lux-input-ac-suffix lux-icon,
+  lux-input-suffix lux-icon {
+    color: var(--lux-component-form-suffix-icon-color);
+  }
 }
 
-@mixin input-clear-button($touchSize, $containerSize) {
+@mixin input-clear-button($touchSize, $containerSize, $iconSize) {
   lux-button.lux-icon-button.lux-input-clear-btn {
     display: flex;
 
     @include mat.icon-button-overrides(
       (
-        container-shape: var(--lux-theme-button-icon-container-shape),
-        icon-color: var(--lux-theme-primary-color),
-        icon-size: var(--mat-icon-button-icon-size),
+        container-shape: var(--lux-component-button-rounded-border-radius),
+        icon-color: var(--lux-component-form-suffix-icon-button-color),
+        icon-size: #{$iconSize},
         state-layer-size: #{$containerSize},
         state-layer-color: var(--mat-sys-on-surface-variant),
         touch-target-size: #{$touchSize}
@@ -47,8 +72,8 @@ lux-input {
 
     lux-icon,
     .lux-icon {
-      width: var(--mat-icon-button-icon-size);
-      height: var(--mat-icon-button-icon-size);
+      width: #{$iconSize};
+      height: #{$iconSize};
     }
 
     button:not([disabled]):focus,
@@ -58,9 +83,17 @@ lux-input {
   }
 }
 
-//Clear-Button für Input-Felder
-@include input-clear-button(calc(var(--lux-theme-form-min-height) - 2 * var(--lux-theme-form-border-width)), "40px");
+// Clear-Button für Input-Felder, Icon wie die übrigen Icons im Feld 20 px, dense 16 px (Komponente-Formulare.md, Abschnitt 2)
+@include input-clear-button(
+  calc(var(--lux-component-form-height) - 2 * var(--lux-component-form-border-width)),
+  "40px",
+  var(--lux-primitive-sizing-5)
+);
 
 .lux-dense-authentic {
-  @include input-clear-button(calc(var(--lux-theme-form-dense-min-height) - 2 * var(--lux-theme-form-border-width)), "36px");
+  @include input-clear-button(
+    calc(var(--lux-component-form-dense-height) - 2 * var(--lux-component-form-border-width)),
+    "36px",
+    var(--lux-primitive-sizing-4)
+  );
 }
