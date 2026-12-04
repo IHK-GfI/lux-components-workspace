@@ -5,23 +5,23 @@ lux-link.lux-rounded:not(.lux-stroked) {
   @include mat.fab-overrides(
     (
       extended-container-height: 50px,
-      extended-label-text-size: var(--lux-theme-button-rounded-text-size),
-      container-shape: var(--lux-theme-button-rounded-container-shape),
+      extended-label-text-size: var(--lux-component-button-rounded-icon-size),
+      container-shape: var(--lux-component-button-rounded-border-radius),
       container-elevation-shadow: none,
       hover-container-elevation-shadow: none,
       focus-container-elevation-shadow: none,
       pressed-container-elevation-shadow: none,
-      foreground-color: var(--lux-theme-button-rounded-default-text-color),
+      foreground-color: var(--lux-component-button-rounded-default-text-color),
       container-color: transparent,
-      touch-target-size: var(--lux-theme-button-rounded-container-height)
+      touch-target-size: var(--lux-component-button-rounded-height)
     )
   );
 
   .mat-primary {
     @include mat.fab-overrides(
       (
-        foreground-color: var(--lux-theme-button-rounded-primary-text-color),
-        container-color: var(--lux-theme-button-rounded-primary-container-color),
+        foreground-color: var(--lux-component-button-rounded-primary-text-color),
+        container-color: var(--lux-component-button-rounded-primary-background-color),
         hover-state-layer-opacity: 0
       )
     );
@@ -29,7 +29,7 @@ lux-link.lux-rounded:not(.lux-stroked) {
     &:hover {
       @include mat.fab-overrides(
         (
-          container-color: color-mix(in srgb, var(--lux-theme-button-rounded-primary-container-color) 90%, transparent)
+          container-color: color-mix(in srgb, var(--lux-component-button-rounded-primary-background-color) 90%, transparent)
         )
       );
     }
@@ -38,8 +38,8 @@ lux-link.lux-rounded:not(.lux-stroked) {
   .mat-accent {
     @include mat.fab-overrides(
       (
-        foreground-color: var(--lux-theme-button-rounded-accent-text-color),
-        container-color: var(--lux-theme-button-rounded-accent-container-color),
+        foreground-color: var(--lux-component-button-rounded-accent-text-color),
+        container-color: var(--lux-component-button-rounded-accent-background-color),
         hover-state-layer-opacity: 0
       )
     );
@@ -47,7 +47,7 @@ lux-link.lux-rounded:not(.lux-stroked) {
     &:hover {
       @include mat.fab-overrides(
         (
-          container-color: color-mix(in srgb, var(--lux-theme-button-rounded-accent-container-color) 90%, transparent)
+          container-color: color-mix(in srgb, var(--lux-component-button-rounded-accent-background-color) 90%, transparent)
         )
       );
     }
@@ -56,8 +56,8 @@ lux-link.lux-rounded:not(.lux-stroked) {
   .mat-warn {
     @include mat.fab-overrides(
       (
-        foreground-color: var(--lux-theme-button-rounded-warn-text-color),
-        container-color: var(--lux-theme-button-rounded-warn-container-color),
+        foreground-color: var(--lux-component-button-rounded-warn-text-color),
+        container-color: var(--lux-component-button-rounded-warn-background-color),
         hover-state-layer-opacity: 0
       )
     );
@@ -65,19 +65,19 @@ lux-link.lux-rounded:not(.lux-stroked) {
     &:hover {
       @include mat.fab-overrides(
         (
-          container-color: color-mix(in srgb, var(--lux-theme-button-rounded-warn-container-color) 90%, transparent)
+          container-color: color-mix(in srgb, var(--lux-component-button-rounded-warn-background-color) 90%, transparent)
         )
       );
     }
   }
 
   .mat-mdc-fab-base {
-    width: var(--lux-theme-button-rounded-container-height);
-    height: var(--lux-theme-button-rounded-container-height);
+    width: var(--lux-component-button-rounded-height);
+    height: var(--lux-component-button-rounded-height);
   }
 
   .lux-icon {
-    width: var(--lux-theme-button-rounded-text-size);
-    height: var(--lux-theme-button-rounded-text-size);
+    width: var(--lux-component-button-rounded-icon-size);
+    height: var(--lux-component-button-rounded-icon-size);
   }
 }

@@ -72,6 +72,12 @@
   - **Breaking Change:** Die Snackbar liegt im neuen Entry Point `@ihk-gfi/lux-components/lux-snackbar` (`LuxSnackbarService`, `LuxSnackbarConfig`, `LuxSnackbarComponent`). `provideLuxSnackbar()` muss registriert werden, damit `lux-stepper-large` seine Meldung "Schritt unvollständig" als Snackbar anzeigt.
   - **Breaking Change:** Die Snackbar basiert nicht mehr auf `MatSnackBar`. `LuxSnackbarService.onAction()` und `afterDismissed()` entfallen; stattdessen liefern `open()`, `openText()` und `openComponent()` eine `LuxSnackbarRef` (`onAction()`, `afterDismissed()`, `dismiss()`). `dismiss()` am Service schließt alle Nachrichten. Komponenten für `openComponent()` injizieren `LUX_SNACKBAR_DATA` und `LuxSnackbarRef` statt `MAT_SNACK_BAR_DATA` und `MatSnackBarRef`; `afterDismissed()` liefert `LuxSnackbarDismiss` statt `MatSnackBarDismiss`.
   - Das Snackbar-Styling im Theme nutzt keine Material-Snackbar-Selektoren (`.mat-mdc-snack-bar-container`) mehr. Eigene Styles sollten `.lux-snackbar` verwenden.
+- Issue #395: Component Tokens der Wellen 1 bis 3 nach neuer Namenskonvention (Theme 22.0.0, siehe Theme-Changelog)
+  - **Breaking Change:** Die Property `luxColor` von `lux-slider` (`lux-slider-ac`) und der Typ `LuxSliderColor` (`LuxSliderAcColor`) entfallen. Der Slider hat nur noch die Primary-Darstellung; das Theme hat die Spur schon bisher fest in Primary gezeichnet. Das Update-Schematic entfernt `luxColor` in HTML-Templates und meldet Inline-Templates und Verwendungen des Typs.
+  - Neu: `lux-lookup-autocomplete` unterstützt `lux-input-prefix` und `lux-input-suffix` wie `lux-autocomplete`.
+  - Der Kalender im Green-Theme zeigt für Vor und Zurück Pfeil-Icons statt der Zeichen „<“ und „>“.
+  - Das Label der Formularfelder (und von `lux-quill`) hat kein führendes Leerzeichen mehr und steht bündig mit dem Feldrand.
+  - Die Liste der Snackbar fängt außerhalb der Nachrichten keine Klicks auf die Seite mehr ab (Ausnahme: aufgeklappte, scrollbare Liste).
 
 ## Version 21.11.0
 

@@ -24,18 +24,18 @@ lux-chips {
 
   // Primär-Farbvariante
   .lux-chip-color-primary {
-    --mat-chip-elevated-container-color: var(--lux-theme-custom-blue);
+    --mat-chip-elevated-container-color: var(--lux-base-extended-blue-color);
     @include mat.chips-overrides(
       (
-        label-text-color: var(--lux-theme-custom-on-blue),
-        with-trailing-icon-trailing-icon-color: var(--lux-theme-custom-on-blue)
+        label-text-color: var(--lux-base-extended-blue-content-color),
+        with-trailing-icon-trailing-icon-color: var(--lux-base-extended-blue-content-color)
       )
     );
   }
 
   // Akzent-Farbvariante
   .lux-chip-color-accent {
-    --mat-chip-elevated-container-color: var(--lux-theme-custom-green);
+    --mat-chip-elevated-container-color: var(--lux-base-extended-green-color);
     @include mat.chips-overrides(
       (
         label-text-color: var(--lux-theme-custom-on-green),
@@ -49,8 +49,8 @@ lux-chips {
     --mat-chip-elevated-container-color: var(--lux-theme-custom-red);
     @include mat.chips-overrides(
       (
-        label-text-color: var(--lux-theme-custom-on-red),
-        with-trailing-icon-trailing-icon-color: var(--lux-theme-custom-on-red)
+        label-text-color: var(--lux-base-extended-red-content-color),
+        with-trailing-icon-trailing-icon-color: var(--lux-base-extended-red-content-color)
       )
     );
   }
@@ -120,13 +120,13 @@ lux-chips {
   // Disabled: Placeholder
   .lux-chips-autocomplete-input:disabled {
     &::placeholder {
-      color: var(--lux-theme-dark-disabled-text);
+      color: var(--lux-base-text-disabled-color);
     }
   }
 
   // Disabled: Icon
   .lux-chips-autocomplete-icon.lux-disabled {
-    color: var(--lux-theme-dark-disabled-text);
+    color: var(--lux-base-text-disabled-color);
     cursor: default;
   }
 
@@ -139,11 +139,11 @@ lux-chips {
 
   // Fokus
   mat-chip-row.cdk-focused:not(.cdk-mouse-focused):not(.cdk-program-focused) {
-    --mat-chip-elevated-container-color: var(--lux-theme-custom-on-blue);
+    --mat-chip-elevated-container-color: var(--lux-base-extended-blue-content-color);
     @include mat.chips-overrides(
       (
-        label-text-color: var(--lux-theme-custom-blue),
-        with-trailing-icon-trailing-icon-color: var(--lux-theme-custom-blue)
+        label-text-color: var(--lux-base-extended-blue-color),
+        with-trailing-icon-trailing-icon-color: var(--lux-base-extended-blue-color)
       )
     );
   }

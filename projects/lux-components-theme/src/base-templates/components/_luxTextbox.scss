@@ -1,13 +1,13 @@
 @mixin lux-textbox($color) {
-  color: var(--lux-theme-textbox-#{$color}-on-color);
-  background: var(--lux-theme-textbox-#{$color}-color);
-  border: 1px solid var(--lux-theme-textbox-#{$color}-border-color);
+  color: var(--lux-component-textbox-#{$color}-text-color);
+  background: var(--lux-component-textbox-#{$color}-background-color);
+  border: var(--lux-primitive-border-width-0-25) solid var(--lux-component-textbox-#{$color}-border-color);
   lux-icon.lux-textbox-icon {
-    color: var(--lux-theme-textbox-#{$color}-icon-color);
+    color: var(--lux-component-textbox-#{$color}-icon-color);
   }
 
   .lux-textbox-content {
-    color: var(--lux-theme-textbox-#{$color}-on-color);
+    color: var(--lux-component-textbox-#{$color}-text-color);
   }
 }
 
@@ -17,7 +17,7 @@ lux-textbox {
     grid-template-columns: 1.5em 1fr;
     gap: 1.5em;
     row-gap: 1em;
-    border-radius: 4px;
+    border-radius: var(--lux-primitive-radius-1);
     padding: 1.5em;
 
     h1.lux-textbox-title,
@@ -27,13 +27,14 @@ lux-textbox {
     h5.lux-textbox-title,
     h6.lux-textbox-title {
       margin: 0;
-      font-size: 1.125rem;
-      font-weight: 600;
+      font-size: var(--lux-base-text-body-large-font-size);
+      // Blogger Sans hat keinen Schnitt 600 (Status-Feedback, Abschnitt 2)
+      font-weight: var(--lux-primitive-font-weight-500);
     }
 
     .lux-textbox-icon {
-      width: 24px;
-      height: 24px;
+      width: var(--lux-primitive-sizing-6);
+      height: var(--lux-primitive-sizing-6);
       justify-self: start;
       align-self: start;
       mat-icon.mat-icon.lux-icon {
@@ -42,9 +43,9 @@ lux-textbox {
     }
 
     .lux-textbox-content {
-      color: var(--lux-theme-textbox-default-on-color);
+      color: var(--lux-component-textbox-default-text-color);
       grid-column-start: 2;
-      font-size: 1rem;
+      font-size: var(--lux-base-text-body-font-size);
       p {
         padding: 0;
         margin: 0;

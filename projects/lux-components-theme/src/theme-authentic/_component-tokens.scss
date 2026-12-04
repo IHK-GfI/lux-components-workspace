@@ -1,0 +1,333 @@
+// GENERIERT von scripts/generate-tokens.mjs aus tokens/Uebergabe-Component-Tokens.csv – nicht von Hand ändern.
+// Neu erzeugen: npm run generate:tokens (im Theme-Paket). Korrekturen zur Übergabe: tokens/token-config.mjs.
+//
+// Component Tokens der Wellen 1–3 (Issue #395), Theme authentic. Das Mixin wird in :root von _variables.scss
+// eingebunden, damit _variablesPreferContrast.scss die Werte in der Media Query überschreiben kann.
+
+@mixin lux-component-tokens() {
+  // button (Welle 1)
+  --lux-component-button-border-radius: var(--lux-primitive-radius-1);
+  --lux-component-button-container-font-size: var(--lux-primitive-font-size-3-5);
+  --lux-component-button-container-font-weight: var(--lux-primitive-font-weight-600);
+  --lux-component-button-disabled-background-color: color-mix(in srgb, #1c1b1b 12%, transparent);
+  --lux-component-button-disabled-border-color: color-mix(in srgb, #1c1b1b 12%, transparent);
+  --lux-component-button-disabled-text-color: color-mix(in srgb, #1c1b1b 38%, transparent);
+  --lux-component-button-flat-accent-background-color: var(--lux-base-tertiary-color);
+  --lux-component-button-flat-accent-text-color: var(--lux-base-tertiary-content-color);
+  --lux-component-button-flat-default-background-color: var(--lux-primitive-palette-neutral-100);
+  --lux-component-button-flat-default-text-color: var(--lux-base-text-primary-color);
+  --lux-component-button-flat-font-family: "Source Sans Pro", Helvetica, Arial, sans-serif;
+  --lux-component-button-flat-letter-spacing: 0.078125rem;
+  --lux-component-button-flat-primary-background-color: var(--lux-base-primary-color);
+  --lux-component-button-flat-primary-text-color: var(--lux-base-primary-content-color);
+  --lux-component-button-flat-warn-background-color: var(--lux-base-error-color);
+  --lux-component-button-flat-warn-text-color: var(--lux-base-error-content-color);
+  --lux-component-button-font-family: "Source Sans Pro", Helvetica, Arial, sans-serif;
+  --lux-component-button-height: var(--lux-primitive-sizing-9);
+  --lux-component-button-raised-accent-background-color: var(--lux-base-tertiary-color);
+  --lux-component-button-raised-accent-text-color: var(--lux-base-tertiary-content-color);
+  --lux-component-button-raised-default-background-color: var(--lux-primitive-palette-neutral-100);
+  --lux-component-button-raised-default-text-color: var(--lux-base-text-primary-color);
+  --lux-component-button-raised-font-family: "Source Sans Pro", Helvetica, Arial, sans-serif;
+  --lux-component-button-raised-letter-spacing: 0.078125rem;
+  --lux-component-button-raised-primary-background-color: var(--lux-base-primary-color);
+  --lux-component-button-raised-primary-text-color: var(--lux-base-primary-content-color);
+  --lux-component-button-raised-warn-background-color: var(--lux-base-error-color);
+  --lux-component-button-raised-warn-text-color: var(--lux-base-error-content-color);
+  --lux-component-button-rounded-accent-background-color: var(--lux-base-tertiary-color);
+  --lux-component-button-rounded-accent-text-color: var(--lux-base-tertiary-content-color);
+  --lux-component-button-rounded-border-radius: var(--lux-primitive-radius-full);
+  --lux-component-button-rounded-default-background-color: var(--lux-primitive-palette-neutral-100);
+  --lux-component-button-rounded-default-text-color: var(--lux-base-text-primary-color);
+  --lux-component-button-rounded-height: var(--lux-primitive-sizing-9);
+  --lux-component-button-rounded-icon-size: 18px;
+  --lux-component-button-rounded-primary-background-color: var(--lux-base-primary-color);
+  --lux-component-button-rounded-primary-text-color: var(--lux-base-primary-content-color);
+  --lux-component-button-rounded-stroked-accent-text-color: var(--lux-base-tertiary-container-content-color);
+  --lux-component-button-rounded-stroked-default-text-color: var(--lux-base-text-primary-color);
+  --lux-component-button-rounded-stroked-primary-text-color: var(--lux-base-primary-color);
+  --lux-component-button-rounded-stroked-warn-text-color: var(--lux-base-error-color);
+  --lux-component-button-rounded-warn-background-color: var(--lux-base-error-color);
+  --lux-component-button-rounded-warn-text-color: var(--lux-base-error-content-color);
+  --lux-component-button-stroked-accent-text-color: var(--lux-base-tertiary-container-content-color);
+  --lux-component-button-stroked-default-text-color: var(--lux-base-text-primary-color);
+  --lux-component-button-stroked-font-family: "Source Sans Pro", Helvetica, Arial, sans-serif;
+  --lux-component-button-stroked-letter-spacing: 0.078125rem;
+  --lux-component-button-stroked-primary-text-color: var(--lux-base-primary-color);
+  --lux-component-button-stroked-warn-text-color: var(--lux-base-error-color);
+  --lux-component-button-text-accent-text-color: var(--lux-base-tertiary-container-content-color);
+  --lux-component-button-text-default-text-color: var(--lux-base-text-primary-color);
+  --lux-component-button-text-letter-spacing: 0.078125rem;
+  --lux-component-button-text-primary-text-color: var(--lux-base-primary-color);
+  --lux-component-button-text-warn-text-color: var(--lux-base-error-color);
+
+  // button-icon (Welle 1)
+  --lux-component-button-icon-state-layer-color: #3a5f94;
+
+  // button-toggle (Welle 1)
+  --lux-component-button-toggle-border-radius: var(--lux-component-button-border-radius);
+  --lux-component-button-toggle-content-color: var(--lux-base-primary-color);
+  --lux-component-button-toggle-dense-height: 24px;
+  --lux-component-button-toggle-disabled-background-color: transparent;
+  --lux-component-button-toggle-disabled-content-color: var(--lux-base-text-disabled-color);
+  --lux-component-button-toggle-disabled-divider-color: var(--lux-base-border-color);
+  --lux-component-button-toggle-divider-color: var(--lux-base-primary-color);
+  --lux-component-button-toggle-height: var(--lux-component-button-height);
+  --lux-component-button-toggle-hover-state-layer-color: var(--lux-base-hover-state-layer-color);
+  --lux-component-button-toggle-hover-state-layer-opacity: 0.08;
+  --lux-component-button-toggle-selected-background-color: var(--lux-base-surface-container-high-color);
+  --lux-component-button-toggle-selected-disabled-background-color: var(--lux-base-border-color);
+
+  // link-plain (Welle 1)
+  --lux-component-link-plain-background-color: transparent;
+  --lux-component-link-plain-hover-background-color: var(--lux-base-primary-container-color);
+  --lux-component-link-plain-hover-text-color: var(--lux-base-primary-container-content-color);
+  --lux-component-link-plain-icon-color: var(--lux-primitive-palette-primary-40);
+  --lux-component-link-plain-text-color: var(--lux-primitive-palette-primary-40);
+  --lux-component-link-plain-text-decoration: inherit;
+
+  // divider (Welle 1)
+  --lux-component-divider-color: var(--lux-base-border-color);
+  --lux-component-divider-inverse-color: rgba(255, 255, 255, 0.2);
+
+  // form (Welle 2)
+  --lux-component-form-autofill-background-color: var(--lux-primitive-palette-primary-95);
+  --lux-component-form-background-color: var(--lux-base-surface-container-lowest-color);
+  --lux-component-form-border-color: var(--lux-base-border-outline-color);
+  --lux-component-form-border-radius: var(--lux-primitive-radius-1);
+  --lux-component-form-border-width: var(--lux-primitive-border-width-0-25);
+  --lux-component-form-dense-height: 40px;
+  --lux-component-form-disabled-border-color: var(--lux-base-border-color);
+  --lux-component-form-disabled-text-color: var(--lux-base-text-disabled-color);
+  --lux-component-form-error-border-color: var(--lux-base-error-color);
+  --lux-component-form-error-box-shadow: 0 0 0 1px var(--lux-component-form-error-border-color) inset;
+  --lux-component-form-error-message-background-color: var(--lux-base-error-container-color);
+  --lux-component-form-error-message-text-color: var(--lux-base-error-container-content-color);
+  --lux-component-form-focus-border-color: var(--lux-base-primary-color);
+  --lux-component-form-focus-box-shadow: 0 0 0 1px #003366 inset;
+  --lux-component-form-height: 48px;
+  --lux-component-form-hint-text-color: var(--lux-base-text-secondary-color);
+  --lux-component-form-hover-border-color: var(--lux-primitive-palette-neutral-10);
+  --lux-component-form-input-font-size: var(--lux-primitive-font-size-4);
+  --lux-component-form-input-line-height: 24px;
+  --lux-component-form-input-text-color: var(--lux-base-text-primary-color);
+  --lux-component-form-label-font-size: var(--lux-primitive-font-size-3);
+  --lux-component-form-label-line-height: 14.4px;
+  --lux-component-form-label-margin: 0 0 0.25rem 0;
+  --lux-component-form-label-text-color: var(--lux-base-primary-color);
+  --lux-component-form-message-margin: 0.25rem 0 0 0;
+  --lux-component-form-placeholder-text-color: var(--lux-base-text-secondary-color);
+  --lux-component-form-prefix-icon-color: var(--lux-base-extended-black-color);
+  --lux-component-form-readonly-background-color: var(--lux-primitive-palette-neutral-95);
+  --lux-component-form-readonly-text-color: var(--lux-base-text-primary-color);
+  --lux-component-form-selection-border-color: var(--lux-base-text-secondary-color);
+  --lux-component-form-selection-disabled-color: var(--lux-base-surface-content-color);
+  --lux-component-form-selection-hover-border-color: var(--lux-base-text-primary-color);
+  --lux-component-form-selection-selected-color: var(--lux-base-primary-color);
+  --lux-component-form-selection-selected-content-color: var(--lux-base-primary-content-color);
+  --lux-component-form-suffix-icon-button-color: var(--lux-component-button-rounded-stroked-default-text-color);
+  --lux-component-form-suffix-icon-color: var(--lux-base-extended-black-color);
+
+  // option (Welle 2)
+  --lux-component-option-label-font-size: var(--lux-primitive-font-size-4);
+  --lux-component-option-label-line-height: var(--lux-component-form-input-line-height);
+  --lux-component-option-label-text-color: var(--lux-base-primary-container-content-color);
+  --lux-component-option-min-height: var(--lux-component-form-height);
+  --lux-component-option-selected-checkmark-color: #003366;
+  --lux-component-option-selected-disabled-checkmark-color: #929090;
+
+  // dropdown (Welle 2)
+  --lux-component-dropdown-background-color: var(--lux-base-surface-container-medium-color);
+
+  // datepicker (Welle 2)
+  --lux-component-datepicker-icon-color: var(--lux-base-primary-color);
+  --lux-component-datepicker-panel-border-radius: var(--lux-base-border-radius);
+  --lux-component-datepicker-panel-date-background-color: var(--lux-component-dropdown-background-color);
+  --lux-component-datepicker-panel-date-border-radius: var(--lux-primitive-radius-full);
+  --lux-component-datepicker-panel-date-hover-background-color: var(--lux-base-hover-state-layer-color);
+  --lux-component-datepicker-panel-date-selected-background-color: var(--lux-base-primary-color);
+  --lux-component-datepicker-panel-date-selected-text-color: var(--lux-base-primary-content-color);
+  --lux-component-datepicker-panel-font-size: var(--lux-primitive-font-size-4);
+  --lux-component-datepicker-panel-text-color: var(--lux-base-primary-color);
+
+  // lookup (Welle 2)
+  --lux-component-lookup-invalid-option-font-weight: var(--lux-primitive-font-weight-300);
+  --lux-component-lookup-invalid-option-text-color: var(--lux-base-error-container-content-color);
+
+  // toggle (Welle 2)
+  --lux-component-toggle-disabled-selected-handle-color: var(--lux-base-surface-color);
+  --lux-component-toggle-disabled-track-color: color-mix(in srgb, var(--lux-primitive-palette-neutral-10) 10%, transparent);
+  --lux-component-toggle-disabled-unselected-handle-color: var(--lux-base-surface-content-color);
+  --lux-component-toggle-disabled-unselected-track-color: color-mix(in srgb, var(--lux-primitive-palette-neutral-40) 10%, transparent);
+  --lux-component-toggle-selected-handle-color: var(--lux-base-primary-content-color);
+  --lux-component-toggle-selected-handle-hover-color: var(--lux-base-primary-container-color);
+  --lux-component-toggle-selected-track-color: var(--lux-base-primary-color);
+  --lux-component-toggle-unselected-handle-color: var(--lux-base-border-outline-color);
+  --lux-component-toggle-unselected-handle-hover-color: var(--lux-base-surface-variant-content-color);
+  --lux-component-toggle-unselected-track-border-color: var(--lux-base-border-outline-color);
+  --lux-component-toggle-unselected-track-color: var(--lux-base-surface-variant-color);
+
+  // slider (Welle 2)
+  --lux-component-slider-disabled-active-color: color-mix(in srgb, var(--lux-primitive-palette-neutral-10) 38%, transparent);
+  --lux-component-slider-disabled-inactive-track-color: color-mix(in srgb, var(--lux-primitive-palette-neutral-10) 12%, transparent);
+  --lux-component-slider-inactive-track-color: color-mix(in srgb, var(--lux-primitive-palette-primary-50) 24%, transparent);
+
+  // message-box (Welle 3)
+  --lux-component-message-box-blue-background-color: var(--lux-base-extended-blue-color);
+  --lux-component-message-box-blue-content-color: var(--lux-base-extended-blue-content-color);
+  --lux-component-message-box-gray-background-color: var(--lux-base-extended-gray-color);
+  --lux-component-message-box-gray-content-color: var(--lux-base-extended-gray-content-color);
+  --lux-component-message-box-green-background-color: var(--lux-base-extended-green-color);
+  --lux-component-message-box-green-content-color: var(--lux-base-extended-green-content-color);
+  --lux-component-message-box-lightblue-background-color: var(--lux-base-extended-lightblue-color);
+  --lux-component-message-box-lightblue-content-color: var(--lux-base-extended-lightblue-content-color);
+  --lux-component-message-box-orange-background-color: var(--lux-base-extended-orange-color);
+  --lux-component-message-box-orange-content-color: var(--lux-base-extended-orange-content-color);
+  --lux-component-message-box-pink-background-color: var(--lux-base-extended-pink-color);
+  --lux-component-message-box-pink-content-color: var(--lux-base-extended-pink-content-color);
+  --lux-component-message-box-purple-background-color: var(--lux-base-extended-purple-color);
+  --lux-component-message-box-purple-content-color: var(--lux-base-extended-purple-content-color);
+  --lux-component-message-box-red-background-color: var(--lux-base-extended-red-color);
+  --lux-component-message-box-red-content-color: var(--lux-base-extended-red-content-color);
+  --lux-component-message-box-white-background-color: var(--lux-base-extended-white-color);
+  --lux-component-message-box-white-content-color: var(--lux-base-extended-blue-container-content-color);
+  --lux-component-message-box-yellow-background-color: var(--lux-base-extended-yellow-color);
+  --lux-component-message-box-yellow-content-color: var(--lux-base-extended-yellow-content-color);
+
+  // textbox (Welle 3)
+  --lux-component-textbox-blue-background-color: var(--lux-primitive-palette-primary-95);
+  --lux-component-textbox-blue-border-color: var(--lux-primitive-palette-primary-50);
+  --lux-component-textbox-blue-icon-color: var(--lux-base-extended-blue-color);
+  --lux-component-textbox-blue-text-color: var(--lux-base-text-primary-color);
+  --lux-component-textbox-default-background-color: #ffffff;
+  --lux-component-textbox-default-border-color: var(--lux-base-primary-color);
+  --lux-component-textbox-default-icon-color: var(--lux-base-primary-color);
+  --lux-component-textbox-default-text-color: var(--lux-base-text-primary-color);
+  --lux-component-textbox-green-background-color: var(--lux-primitive-palette-tertiary-98);
+  --lux-component-textbox-green-border-color: var(--lux-base-extended-green-color);
+  --lux-component-textbox-green-icon-color: var(--lux-base-extended-green-color);
+  --lux-component-textbox-green-text-color: var(--lux-base-text-primary-color);
+  --lux-component-textbox-red-background-color: var(--lux-base-extended-red-container-color);
+  --lux-component-textbox-red-border-color: var(--lux-base-extended-red-color);
+  --lux-component-textbox-red-icon-color: var(--lux-base-extended-red-color);
+  --lux-component-textbox-red-text-color: var(--lux-base-text-primary-color);
+  --lux-component-textbox-yellow-background-color: var(--lux-base-extended-yellow-container-color);
+  --lux-component-textbox-yellow-border-color: var(--lux-base-extended-yellow-color);
+  --lux-component-textbox-yellow-icon-color: var(--lux-base-extended-yellow-color);
+  --lux-component-textbox-yellow-text-color: var(--lux-base-text-primary-color);
+
+  // badge (Welle 3)
+  --lux-component-badge-black-background-color: var(--lux-base-extended-black-color);
+  --lux-component-badge-black-content-color: var(--lux-base-extended-black-content-color);
+  --lux-component-badge-black-muted-background-color: var(--lux-base-extended-black-container-color);
+  --lux-component-badge-black-muted-border-color: var(--lux-base-extended-black-color);
+  --lux-component-badge-black-muted-content-color: var(--lux-base-extended-black-container-content-color);
+  --lux-component-badge-blue-background-color: var(--lux-base-extended-blue-color);
+  --lux-component-badge-blue-content-color: var(--lux-base-extended-blue-content-color);
+  --lux-component-badge-blue-muted-background-color: var(--lux-base-extended-blue-container-color);
+  --lux-component-badge-blue-muted-border-color: var(--lux-base-extended-blue-color);
+  --lux-component-badge-blue-muted-content-color: var(--lux-base-extended-blue-container-content-color);
+  --lux-component-badge-border-radius: var(--lux-primitive-radius-2);
+  --lux-component-badge-gray-background-color: var(--lux-base-extended-gray-color);
+  --lux-component-badge-gray-content-color: var(--lux-base-extended-gray-content-color);
+  --lux-component-badge-gray-muted-background-color: var(--lux-base-extended-gray-container-color);
+  --lux-component-badge-gray-muted-border-color: var(--lux-primitive-palette-neutral-80);
+  --lux-component-badge-gray-muted-content-color: var(--lux-base-extended-gray-container-content-color);
+  --lux-component-badge-green-background-color: var(--lux-base-extended-green-color);
+  --lux-component-badge-green-content-color: var(--lux-base-extended-green-content-color);
+  --lux-component-badge-green-muted-background-color: var(--lux-primitive-palette-tertiary-98);
+  --lux-component-badge-green-muted-border-color: var(--lux-primitive-palette-tertiary-80);
+  --lux-component-badge-green-muted-content-color: var(--lux-base-extended-green-container-content-color);
+  --lux-component-badge-large-font-size: var(--lux-primitive-font-size-5);
+  --lux-component-badge-lightblue-background-color: var(--lux-base-extended-lightblue-color);
+  --lux-component-badge-lightblue-content-color: var(--lux-base-extended-lightblue-content-color);
+  --lux-component-badge-lightblue-muted-background-color: var(--lux-base-extended-lightblue-container-color);
+  --lux-component-badge-lightblue-muted-border-color: var(--lux-primitive-palette-lightblue-80);
+  --lux-component-badge-lightblue-muted-content-color: var(--lux-base-extended-lightblue-container-content-color);
+  --lux-component-badge-medium-font-size: var(--lux-primitive-font-size-4);
+  --lux-component-badge-orange-background-color: var(--lux-base-extended-orange-color);
+  --lux-component-badge-orange-content-color: var(--lux-base-extended-orange-content-color);
+  --lux-component-badge-orange-muted-background-color: var(--lux-base-extended-orange-container-color);
+  --lux-component-badge-orange-muted-border-color: var(--lux-primitive-palette-orange-80);
+  --lux-component-badge-orange-muted-content-color: var(--lux-base-extended-orange-container-content-color);
+  --lux-component-badge-pink-background-color: var(--lux-base-extended-pink-color);
+  --lux-component-badge-pink-content-color: var(--lux-base-extended-pink-content-color);
+  --lux-component-badge-pink-muted-background-color: var(--lux-base-extended-pink-container-color);
+  --lux-component-badge-pink-muted-border-color: var(--lux-primitive-palette-pink-80);
+  --lux-component-badge-pink-muted-content-color: var(--lux-base-extended-pink-container-content-color);
+  --lux-component-badge-purple-background-color: var(--lux-base-extended-purple-color);
+  --lux-component-badge-purple-content-color: var(--lux-base-extended-purple-content-color);
+  --lux-component-badge-purple-muted-background-color: var(--lux-base-extended-purple-container-color);
+  --lux-component-badge-purple-muted-border-color: var(--lux-primitive-palette-purple-80);
+  --lux-component-badge-purple-muted-content-color: var(--lux-base-extended-purple-container-content-color);
+  --lux-component-badge-red-background-color: var(--lux-base-extended-red-color);
+  --lux-component-badge-red-content-color: var(--lux-base-extended-red-content-color);
+  --lux-component-badge-red-muted-background-color: var(--lux-base-extended-red-container-color);
+  --lux-component-badge-red-muted-border-color: var(--lux-primitive-palette-error-80);
+  --lux-component-badge-red-muted-content-color: var(--lux-base-extended-red-container-content-color);
+  --lux-component-badge-small-font-size: var(--lux-primitive-font-size-3);
+  --lux-component-badge-xsmall-font-size: var(--lux-primitive-font-size-2-5);
+  --lux-component-badge-yellow-background-color: var(--lux-base-extended-yellow-color);
+  --lux-component-badge-yellow-content-color: var(--lux-base-extended-yellow-content-color);
+  --lux-component-badge-yellow-muted-background-color: var(--lux-base-extended-yellow-container-color);
+  --lux-component-badge-yellow-muted-border-color: var(--lux-primitive-palette-yellow-80);
+  --lux-component-badge-yellow-muted-content-color: var(--lux-base-extended-yellow-container-content-color);
+
+  // progress (Welle 3)
+  --lux-component-progress-blue-indicator-color: var(--lux-base-extended-blue-color);
+  --lux-component-progress-blue-muted-indicator-color: var(--lux-primitive-palette-primary-80);
+  --lux-component-progress-blue-muted-track-color: var(--lux-primitive-palette-primary-95);
+  --lux-component-progress-blue-track-color: var(--lux-primitive-palette-primary-90);
+  --lux-component-progress-default-muted-indicator-color: #a7c8ff;
+  --lux-component-progress-default-muted-track-color: #ecf1ff;
+  --lux-component-progress-default-track-color: #d5e3ff;
+  --lux-component-progress-gray-indicator-color: var(--lux-base-extended-gray-color);
+  --lux-component-progress-gray-muted-indicator-color: var(--lux-primitive-palette-neutral-80);
+  --lux-component-progress-gray-muted-track-color: var(--lux-primitive-palette-neutral-95);
+  --lux-component-progress-gray-track-color: var(--lux-primitive-palette-neutral-90);
+  --lux-component-progress-green-indicator-color: var(--lux-base-extended-green-color);
+  --lux-component-progress-green-muted-indicator-color: var(--lux-primitive-palette-tertiary-80);
+  --lux-component-progress-green-muted-track-color: var(--lux-primitive-palette-tertiary-98);
+  --lux-component-progress-green-track-color: var(--lux-base-extended-green-container-color);
+  --lux-component-progress-lightblue-indicator-color: #007eb8;
+  --lux-component-progress-lightblue-muted-indicator-color: #91cdff;
+  --lux-component-progress-lightblue-muted-track-color: #e6f2ff;
+  --lux-component-progress-lightblue-track-color: #cce5ff;
+  --lux-component-progress-orange-indicator-color: var(--lux-base-extended-orange-color);
+  --lux-component-progress-orange-muted-indicator-color: var(--lux-primitive-palette-orange-80);
+  --lux-component-progress-orange-muted-track-color: var(--lux-primitive-palette-orange-95);
+  --lux-component-progress-orange-track-color: var(--lux-primitive-palette-orange-90);
+  --lux-component-progress-pink-indicator-color: #e50087;
+  --lux-component-progress-pink-muted-indicator-color: #ffb0ce;
+  --lux-component-progress-pink-muted-track-color: #ffecf2;
+  --lux-component-progress-pink-track-color: #ffd8e6;
+  --lux-component-progress-purple-indicator-color: var(--lux-base-extended-purple-color);
+  --lux-component-progress-purple-muted-indicator-color: var(--lux-primitive-palette-purple-80);
+  --lux-component-progress-purple-muted-track-color: var(--lux-primitive-palette-purple-95);
+  --lux-component-progress-purple-track-color: var(--lux-primitive-palette-purple-90);
+  --lux-component-progress-red-indicator-color: var(--lux-base-extended-red-color);
+  --lux-component-progress-red-muted-indicator-color: var(--lux-primitive-palette-error-80);
+  --lux-component-progress-red-muted-track-color: var(--lux-primitive-palette-error-95);
+  --lux-component-progress-red-track-color: var(--lux-primitive-palette-error-90);
+  --lux-component-progress-spinner-track-color: var(--lux-base-hover-state-layer-color);
+  --lux-component-progress-yellow-indicator-color: #947200;
+  --lux-component-progress-yellow-muted-indicator-color: #f5bf00;
+  --lux-component-progress-yellow-muted-track-color: #ffefd3;
+  --lux-component-progress-yellow-track-color: #ffdf9f;
+
+  // snackbar (Welle 3)
+  --lux-component-snackbar-background-color: var(--lux-base-surface-inverse-color);
+  --lux-component-snackbar-blue-content-color: var(--lux-primitive-palette-primary-80);
+  --lux-component-snackbar-blue-high-contrast-content-color: var(--lux-primitive-palette-primary-80);
+  --lux-component-snackbar-border-radius: var(--lux-primitive-radius-1);
+  --lux-component-snackbar-green-content-color: #53b12b;
+  --lux-component-snackbar-green-high-contrast-content-color: var(--lux-primitive-palette-tertiary-80);
+  --lux-component-snackbar-orange-content-color: #ec9c1b;
+  --lux-component-snackbar-orange-high-contrast-content-color: #fbd12c;
+  --lux-component-snackbar-red-content-color: #f17474;
+  --lux-component-snackbar-red-high-contrast-content-color: var(--lux-primitive-palette-error-80);
+  --lux-component-snackbar-white-content-color: var(--lux-base-text-inverse-primary-color);
+  --lux-component-snackbar-width: 400px;
+  --lux-component-snackbar-yellow-content-color: var(--lux-base-extended-yellow-color);
+  --lux-component-snackbar-yellow-high-contrast-content-color: #fbd12c;
+}

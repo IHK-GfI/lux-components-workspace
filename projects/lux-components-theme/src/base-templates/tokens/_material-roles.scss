@@ -6,24 +6,23 @@
 // Gleich in allen Themes, die Werte unterscheiden sich über --mat-sys-* je Theme.
 // Nicht hier: base-primary-color, base-surface-color und base-surface-container-lowest-color
 // (Zusammenführungen mit bisherigen Lux-Tokens, stehen mit deren Wert in _variables.scss).
+// Ebenfalls nicht hier, weil Figma je Theme einen eigenen Wert setzt (Issue #395): base-border-outline-color,
+// base-error-color, base-error-container-content-color, base-surface-container-high-color und base-surface-variant-color.
 // =============================================================================
 
 @mixin lux-material-roles() {
-  --lux-base-border-outline-color: var(--mat-sys-outline);
   --lux-base-border-outline-variant-color: var(--mat-sys-outline-variant);
   --lux-base-elevation-shadow-color: var(--mat-sys-shadow);
-  --lux-base-error-color: var(--mat-sys-error);
   --lux-base-error-container-color: var(--mat-sys-error-container);
-  --lux-base-error-container-content-color: var(--mat-sys-on-error-container);
   --lux-base-error-content-color: var(--mat-sys-on-error);
   --lux-base-primary-container-color: var(--mat-sys-primary-container);
   --lux-base-primary-container-content-color: var(--mat-sys-on-primary-container);
   --lux-base-primary-content-color: var(--mat-sys-on-primary);
   --lux-base-secondary-container-color: var(--mat-sys-secondary-container);
-  --lux-base-surface-container-high-color: var(--mat-sys-surface-container-high);
   --lux-base-surface-container-highest-color: var(--mat-sys-surface-container-highest);
   --lux-base-surface-container-medium-color: var(--mat-sys-surface-container);
   --lux-base-surface-content-color: var(--mat-sys-on-surface);
+  --lux-base-surface-inverse-color: var(--mat-sys-inverse-surface);
   --lux-base-surface-variant-content-color: var(--mat-sys-on-surface-variant);
   --lux-base-tertiary-color: var(--mat-sys-tertiary);
   --lux-base-tertiary-container-color: var(--mat-sys-tertiary-container);

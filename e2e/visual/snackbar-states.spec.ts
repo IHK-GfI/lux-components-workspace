@@ -2,8 +2,11 @@ import { expect, Page, test } from '@playwright/test';
 import { FormExamplePage } from '../form/support/form-example';
 import { openExample, prepareScreenshot } from './vrt-helper';
 
-/** Rand um die Snackbar im Screenshot, damit der Schatten der Nachrichten mit im Bild ist. */
-const SHADOW_MARGIN = 16;
+/**
+ * Rand um die Snackbar im Screenshot, damit der Schatten der Nachrichten mit im Bild ist
+ * (Elevation-Level 3: ca. 18 px zur Seite, 19 px nach unten).
+ */
+const SHADOW_MARGIN = 20;
 
 test.beforeEach(async ({ page }) => {
   await openExample(page, 'snackbar');

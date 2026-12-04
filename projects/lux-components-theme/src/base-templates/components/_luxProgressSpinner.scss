@@ -4,15 +4,17 @@ $progressColorNames: ("red", "green", "purple", "blue", "gray", "orange", "yello
 
 // Größe und Strichstärke setzt LuxProgressComponent über [diameter] und [strokeWidth],
 // die Werte für den Track-Ring kommen als CSS-Variablen aus der Komponente.
-@mixin lux-progress-spinner-color($active-color, $track-color, $muted-active-color, $muted-track-color) {
-  --lux-progress-spinner-track-color: #{$track-color};
+// Die Spur (Ring) ist in allen Farben --lux-component-progress-spinner-track-color, nur der Bogen trägt die Farbe.
+// --lux-progress-spinner-* sind interne Laufzeitvariablen (keine Tokens), die Komponente setzt sie per [style.--…].
+@mixin lux-progress-spinner-color($active-color, $muted-active-color) {
+  // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
+  --lux-progress-spinner-track-color: var(--lux-component-progress-spinner-track-color);
   @include mat.progress-spinner-overrides(
     (
       active-indicator-color: $active-color
     )
   );
   &.lux-progress-muted {
-    --lux-progress-spinner-track-color: #{$muted-track-color};
     @include mat.progress-spinner-overrides(
       (
         active-indicator-color: $muted-active-color
@@ -36,18 +38,20 @@ lux-progress {
 
   // Track-Ring nur, wenn eine Farbe bzw. luxMuted gesetzt ist (z. B. nicht im lux-button).
   .lux-progress-spinner::before {
+    // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariablen, kein Token
     border: var(--lux-progress-spinner-stroke-width) solid var(--lux-progress-spinner-track-color);
     border-radius: 50%;
     content: "";
+    // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
     inset: var(--lux-progress-spinner-track-inset, 0);
     pointer-events: none;
     position: absolute;
   }
 
   .lux-progress-spinner-text {
-    color: var(--lux-theme-dark-primary-text);
-    font-family: var(--lux-theme-app-font-family);
-    font-size: 0.875rem;
+    color: var(--lux-base-text-primary-color);
+    font-family: var(--lux-base-text-body-font-family);
+    font-size: var(--lux-primitive-font-size-3-5);
     font-weight: 600;
     line-height: normal;
     pointer-events: none;
@@ -55,21 +59,22 @@ lux-progress {
   }
 
   .lux-progress-large .lux-progress-spinner-text {
-    font-size: var(--lux-theme-font-size-2xl);
+    font-size: var(--lux-primitive-font-size-6);
   }
 
   // Im kleinen Spinner (24px) ist kein Platz für den Text, er steht deshalb darunter.
   .lux-progress-small .lux-progress-spinner-text {
     grid-area: 2 / 1;
-    margin-top: var(--lux-theme-spacing-xs);
+    margin-top: var(--lux-primitive-spacing-1);
   }
 
   // Standard ohne luxColor: nur die Muted-Variante wird eingefärbt.
   .lux-progress-spinner.lux-progress-muted {
-    --lux-progress-spinner-track-color: var(--lux-theme-progress-muted-track-default);
+    // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
+    --lux-progress-spinner-track-color: var(--lux-component-progress-spinner-track-color);
     @include mat.progress-spinner-overrides(
       (
-        active-indicator-color: var(--lux-theme-progress-muted-default)
+        active-indicator-color: var(--lux-component-progress-default-muted-indicator-color)
       )
     );
   }
@@ -78,10 +83,8 @@ lux-progress {
   @each $colorName in $progressColorNames {
     .lux-color-#{$colorName} {
       @include lux-progress-spinner-color(
-        var(--lux-theme-progress-#{$colorName}),
-        var(--lux-theme-progress-track-#{$colorName}),
-        var(--lux-theme-progress-muted-#{$colorName}),
-        var(--lux-theme-progress-muted-track-#{$colorName})
+        var(--lux-component-progress-#{$colorName}-indicator-color),
+        var(--lux-component-progress-#{$colorName}-muted-indicator-color)
       );
     }
   }

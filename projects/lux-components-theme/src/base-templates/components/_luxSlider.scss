@@ -4,12 +4,21 @@ lux-slider-ac,
 lux-slider {
   @include mat.slider-overrides(
     (
-      value-indicator-width: 20px,
-      value-indicator-height: 20px,
-      active-track-color: var(--lux-theme-primary-20),
-      inactive-track-color: var(--lux-theme-primary-50)
+      value-indicator-width: var(--lux-primitive-sizing-5),
+      value-indicator-height: var(--lux-primitive-sizing-5),
+      // Nur noch die Primary-Darstellung (luxColor entfällt), Spur primary-50 mit 24 % (Komponente-Formulare.md, Abschnitt 7)
+      active-track-color: var(--lux-base-primary-color),
+      handle-color: var(--lux-base-primary-color),
+      focus-handle-color: var(--lux-base-primary-color),
+      hover-handle-color: var(--lux-base-primary-color),
+      label-container-color: var(--lux-base-primary-color),
+      label-label-text-color: var(--lux-base-primary-content-color),
+      inactive-track-color: var(--lux-component-slider-inactive-track-color)
     )
   );
+  // Disabled: Die Tokens --lux-component-slider-disabled-* enthalten die Deckkraft schon (38 % und 12 %). Material
+  // schwächt deaktivierte Slider zusätzlich ab, deshalb bleiben hier die Material-Standardwerte. Sie ergeben auf Weiß
+  // die in Figma gemessenen Farben (#a9a8a8 für Wert-Spur und Daumen, #e3e3e3 für die Spur).
 
   // lux-form-control-wrapper .lux-form-control-wrapper .lux-form-control-container-authentic.lux-no-input-row {
   //   padding-top: 2px;

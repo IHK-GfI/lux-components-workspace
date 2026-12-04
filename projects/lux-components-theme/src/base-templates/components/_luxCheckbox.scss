@@ -4,7 +4,29 @@ lux-checkbox-ac,
 lux-checkbox {
   @include mat.checkbox-overrides(
     (
-      label-text-size: var(--lux-theme-form-control-font-size)
+      label-text-size: var(--lux-component-form-input-font-size),
+      label-text-color: var(--lux-component-form-input-text-color),
+      disabled-label-color: var(--lux-component-form-disabled-text-color),
+      // Rahmen und Füllung über component/form/selection-* (Komponente-Formulare.md, Abschnitt 6).
+      // Der Rahmen bleibt auch im Zustand Error in der Standardfarbe.
+      unselected-icon-color: var(--lux-component-form-selection-border-color),
+      unselected-hover-icon-color: var(--lux-component-form-selection-hover-border-color),
+      unselected-focus-icon-color: var(--lux-component-form-selection-hover-border-color),
+      selected-icon-color: var(--lux-component-form-selection-selected-color),
+      selected-hover-icon-color: var(--lux-component-form-selection-selected-color),
+      selected-focus-icon-color: var(--lux-component-form-selection-selected-color),
+      selected-pressed-icon-color: var(--lux-component-form-selection-selected-color),
+      selected-checkmark-color: var(--lux-component-form-selection-selected-content-color),
+      // State-Layer in der Primärfarbe wie bei lux-toggle (Material-Standard teilweise on-surface).
+      selected-hover-state-layer-color: var(--lux-base-primary-color),
+      selected-focus-state-layer-color: var(--lux-base-primary-color),
+      selected-pressed-state-layer-color: var(--lux-base-primary-color),
+      unselected-hover-state-layer-color: var(--lux-base-primary-color),
+      unselected-focus-state-layer-color: var(--lux-base-primary-color),
+      unselected-pressed-state-layer-color: var(--lux-base-primary-color),
+      disabled-selected-icon-color: color-mix(in srgb, var(--lux-component-form-selection-disabled-color) 38%, transparent),
+      disabled-unselected-icon-color: color-mix(in srgb, var(--lux-component-form-selection-disabled-color) 38%, transparent),
+      disabled-selected-checkmark-color: var(--lux-component-form-selection-selected-content-color)
     )
   );
 

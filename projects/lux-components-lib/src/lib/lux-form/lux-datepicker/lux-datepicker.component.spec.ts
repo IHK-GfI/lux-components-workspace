@@ -981,6 +981,27 @@ describe('LuxDatepickerComponent', () => {
       await LuxTestHelper.wait(fixture);
     });
 
+    it('sollte im Green-Theme Vor/Zurück als Icon-Buttons mit Aria-Label darstellen', async () => {
+      vi.useRealTimers();
+      vi.spyOn(TestBed.inject(LuxThemeService), 'getTheme').mockReturnValue({ name: 'green', styleUrl: '' });
+      testComponent.value.set('2026-06-10');
+      testComponent.opened.set(true);
+      await LuxTestHelper.wait(fixture);
+
+      const previousButton = overlayHelper.selectOneFromOverlay('.lux-datepicker-prev-month button');
+      const nextButton = overlayHelper.selectOneFromOverlay('.lux-datepicker-next-month button');
+
+      expect(previousButton.querySelector('lux-icon')).not.toBeNull();
+      expect(nextButton.querySelector('lux-icon')).not.toBeNull();
+      expect(previousButton.textContent?.trim()).not.toContain('<');
+      expect(nextButton.textContent?.trim()).not.toContain('>');
+      expect(previousButton.getAttribute('aria-label')).toBeTruthy();
+      expect(nextButton.getAttribute('aria-label')).toBeTruthy();
+
+      testComponent.opened.set(false);
+      await LuxTestHelper.wait(fixture);
+    });
+
     it('sollte im Green-Theme über den Perioden-Button zwischen Monats- und Jahresansicht umschalten', async () => {
       // Die Header-Buttons drosseln Klicks (luxThrottleTime) per Timer; mit Fake-Timern käme whenStable() nicht zur Ruhe.
       vi.useRealTimers();

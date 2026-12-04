@@ -50,7 +50,7 @@ lux-menu {
 
     &.lux-vertical-divider {
       margin-left: 0;
-      border-color: var(--lux-theme-dark-dividers);
+      border-color: var(--lux-component-divider-color);
     }
   }
 
@@ -76,13 +76,13 @@ lux-menu {
     }
     &.lux-menu-item button.lux-icon-button .lux-button-content-container > lux-progress.lux-button-spinner {
       display: inline-flex;
-      flex: 0 0 var(--lux-theme-button-text-text-size);
+      flex: 0 0 var(--lux-component-button-container-font-size);
       justify-content: center;
 
       .lux-progress-small mat-progress-spinner {
         // !important ist nötig: MatProgressSpinner setzt width/height als Inline-Style.
-        width: var(--lux-theme-button-text-text-size) !important;
-        height: var(--lux-theme-button-text-text-size) !important;
+        width: var(--lux-component-button-container-font-size) !important;
+        height: var(--lux-component-button-container-font-size) !important;
       }
     }
   }
@@ -110,13 +110,13 @@ lux-menu {
 /* Menu-Overlay-Panel anpassen */
 .lux-menu-panel:not(.lux-menu-section-panel) {
   .lux-menu-item-color-warn:not([disabled]) {
-    --mat-menu-item-label-text-color: var(--lux-theme-button-text-warn-text-color);
-    --mat-menu-item-icon-color: var(--lux-theme-button-text-warn-text-color);
+    --mat-menu-item-label-text-color: var(--lux-component-button-text-warn-text-color);
+    --mat-menu-item-icon-color: var(--lux-component-button-text-warn-text-color);
   }
 
   .lux-menu-item-color-accent:not([disabled]) {
-    --mat-menu-item-label-text-color: var(--lux-theme-button-text-accent-text-color);
-    --mat-menu-item-icon-color: var(--lux-theme-button-text-accent-text-color);
+    --mat-menu-item-label-text-color: var(--lux-component-button-text-accent-text-color);
+    --mat-menu-item-icon-color: var(--lux-component-button-text-accent-text-color);
   }
 }
 
@@ -125,15 +125,26 @@ lux-menu {
     (
       container-shape: var(--lux-theme-app-border-radius),
       container-elevation-shadow: 0 0 0 1px var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant)),
-      container-color: var(--lux-theme-panel-bg-color),
+      container-color: var(--lux-component-dropdown-background-color),
       item-hover-state-layer-color: color-mix(in srgb, var(--mat-sys-secondary-container) 8%, transparent),
       item-focus-state-layer-color: color-mix(in srgb, var(--mat-sys-secondary-container) 12%, transparent),
       item-label-text-size: var(--lux-theme-menu-item-font-size),
       item-label-text-color: var(--lux-theme-menu-item-font-color),
       item-icon-color: var(--lux-theme-menu-item-font-color),
-      divider-color: var(--lux-theme-dark-dividers)
+      divider-color: var(--lux-component-divider-color),
+      // Abstände wie die Optionszeile in Figma (Komponente-Formulare.md, Abschnitt 2): 16 px statt 12 px
+      item-spacing: var(--lux-primitive-spacing-4),
+      item-leading-spacing: var(--lux-primitive-spacing-4),
+      item-trailing-spacing: var(--lux-primitive-spacing-4),
+      item-with-icon-leading-spacing: var(--lux-primitive-spacing-4),
+      item-with-icon-trailing-spacing: var(--lux-primitive-spacing-4)
     )
   );
+
+  // Zeile so hoch wie eine Option (Authentic 48 px wie der Material-Standard, Green 51 px).
+  .mat-mdc-menu-item {
+    min-height: var(--lux-component-option-min-height);
+  }
 
   .lux-selected-item-ac {
     font-weight: 600;
@@ -323,22 +334,22 @@ lux-menu {
   }
 
   .lux-menu-item-color-warn:not([disabled]) {
-    --mat-menu-item-icon-color: var(--lux-theme-button-text-warn-text-color);
-    --mat-menu-item-label-text-color: var(--lux-theme-button-text-warn-text-color);
+    --mat-menu-item-icon-color: var(--lux-component-button-text-warn-text-color);
+    --mat-menu-item-label-text-color: var(--lux-component-button-text-warn-text-color);
 
     .lux-button-label,
     .lux-button-label-subtitle {
-      color: var(--lux-theme-button-text-warn-text-color);
+      color: var(--lux-component-button-text-warn-text-color);
     }
   }
 
   .lux-menu-item-color-accent:not([disabled]) {
-    --mat-menu-item-icon-color: var(--lux-theme-button-text-accent-text-color);
-    --mat-menu-item-label-text-color: var(--lux-theme-button-text-accent-text-color);
+    --mat-menu-item-icon-color: var(--lux-component-button-text-accent-text-color);
+    --mat-menu-item-label-text-color: var(--lux-component-button-text-accent-text-color);
 
     .lux-button-label,
     .lux-button-label-subtitle {
-      color: var(--lux-theme-button-text-accent-text-color);
+      color: var(--lux-component-button-text-accent-text-color);
     }
   }
 

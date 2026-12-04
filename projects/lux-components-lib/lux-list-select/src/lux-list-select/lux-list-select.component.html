@@ -20,7 +20,12 @@
   }
 </ng-template>
 
-<div class="lux-list-select-container lux-flex lux-flex-col lux-gap-4" luxTagIdHandler [luxTagId]="luxTagId()" [style.max-height]="luxMaxHeight()">
+<div
+  class="lux-list-select-container lux-flex lux-flex-col lux-gap-4"
+  luxTagIdHandler
+  [luxTagId]="luxTagId()"
+  [style.max-height]="luxMaxHeight()"
+>
   @if (luxShowSearch()) {
     <lux-input-ac
       class="lux-list-select-search lux-flex-shrink-0"
@@ -33,7 +38,7 @@
       [luxValue]="luxSearchValue()"
       (luxValueChange)="luxSearchValue.set($event ?? '')"
     >
-      <lux-input-ac-prefix class="lux-mr-3">
+      <lux-input-ac-prefix>
         <lux-icon luxIconName="lux-interface-search"></lux-icon>
       </lux-input-ac-prefix>
     </lux-input-ac>

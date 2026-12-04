@@ -4,7 +4,23 @@ lux-radio-ac,
 lux-radio {
   @include mat.radio-overrides(
     (
-      label-text-size: var(--lux-theme-form-control-font-size)
+      label-text-size: var(--lux-component-form-input-font-size),
+      label-text-color: var(--lux-component-form-input-text-color),
+      disabled-label-color: var(--lux-component-form-disabled-text-color),
+      // Icons über component/form/selection-* (Komponente-Formulare.md, Abschnitt 6), Disabled mit Deckkraft 38 %.
+      unselected-icon-color: var(--lux-component-form-selection-border-color),
+      unselected-hover-icon-color: var(--lux-component-form-selection-hover-border-color),
+      unselected-focus-icon-color: var(--lux-component-form-selection-hover-border-color),
+      unselected-pressed-icon-color: var(--lux-component-form-selection-hover-border-color),
+      selected-icon-color: var(--lux-component-form-selection-selected-color),
+      selected-hover-icon-color: var(--lux-component-form-selection-selected-color),
+      selected-focus-icon-color: var(--lux-component-form-selection-selected-color),
+      selected-pressed-icon-color: var(--lux-component-form-selection-selected-color),
+      // State-Layer (Ripple) in der Primärfarbe wie bei lux-toggle (Material-Standard ungewählt on-surface).
+      ripple-color: var(--lux-base-primary-color),
+      checked-ripple-color: var(--lux-base-primary-color),
+      disabled-selected-icon-color: var(--lux-component-form-selection-disabled-color),
+      disabled-unselected-icon-color: var(--lux-component-form-selection-disabled-color)
     )
   );
 

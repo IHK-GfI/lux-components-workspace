@@ -1,49 +1,70 @@
 # Design-Tokens: Quellen und Werkzeuge
 
-Dieser Ordner enthält die Quellen der Token-Umbenennung (Issue #394, Component Tokens folgen mit #395). Er wird nicht mit dem npm-Paket ausgeliefert.
+Dieser Ordner enthält die Quellen der Token-Umbenennung (Issue #394: Primitives und Base Tokens, Issue #395: Component Tokens der Wellen 1 bis 3). Er wird nicht mit dem npm-Paket ausgeliefert.
 
 ## Dateien
 
-| Datei                     | Inhalt                                                                                                                                                                          |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Token-Umbenennung.csv`   | Zuordnung alter zu neuer Namen mit Art der Änderung. Kopie aus dem Doku-Repository `design-system`, Ordner `6 Exploration/Design-System-Neuaufstellung`. Nicht von Hand ändern. |
-| `code-tokens-vorher.json` | Aufgelöste Werte aller Tokens beider Themes vor der Umbenennung (Stand Branch `Issue_394-design-tokens` vor dem Umbau). Referenz für `check-tokens.mjs`.                        |
-| `token-config.mjs`        | Ausnahmen zur Tabelle, jeweils mit Begründung (Aliase ohne Ziel, Alias-Ziel je Theme, Namen nur in Figma, fehlende Zeilen).                                                     |
+| Datei                            | Inhalt                                                                                                                                                                                                                                                         |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Token-Umbenennung.csv`          | Zuordnung alter zu neuer Namen mit Art der Änderung. Kopie aus dem Doku-Repository `design-system`, Ordner `6 Exploration/Design-System-Neuaufstellung`. Nicht von Hand ändern.                                                                                |
+| `Uebergabe-Component-Tokens.csv` | Component Tokens der Wellen 1 bis 3 mit Art, alten Namen, Werten und Verweisen je Theme (Kopie von `Übergabe-Component-Tokens.csv` aus demselben Ordner, Erläuterung dort in `Übergabe-Component-Tokens.md`). Quelle für den Generator. Nicht von Hand ändern. |
+| `figma-export/`                  | Export aller Figma-Variablen des Stands `token-umbenennung-v1.4` (`tokens-primitive.jsonl`, `tokens-base.jsonl`, `tokens-component.jsonl`, Feldbeschreibung in `tokens-export.json`). Kopie aus `Skripte/figma-snapshots/`. Nicht von Hand ändern.             |
+| `code-tokens-vorher.json`        | Aufgelöste Werte aller Tokens beider Themes vor der Umbenennung (Stand Branch `Issue_394-design-tokens` vor dem Umbau). Referenz für `check-tokens.mjs`.                                                                                                       |
+| `token-config.mjs`               | Ausnahmen und Korrekturen zu den Tabellen, jeweils mit Begründung (siehe unten).                                                                                                                                                                               |
 
 ### Herkunft
 
-- `Token-Umbenennung.csv`: Git-Tag `token-umbenennung-v1.4` im Repository `design-system`, Commit `cbce2f8` (30.11.2026). Der Hash steht hier, weil ein Tag verschoben werden kann. Gegenüber v1.1 (Commit `cd939cf`) betreffen die Änderungen vor allem Component Tokens (#395). Für #394 neu: Die sieben `primitive/font/style-*` stehen als „nur Figma“ ohne Code-Namen in der Tabelle, es gibt dafür bewusst keine `--lux-primitive-font-style-*` im Code (im Code gilt `--lux-primitive-font-weight-*`).
-- Figma: Branch `token-umbenennung` der Datei LUX-Components. Werte, die es nur in Figma gab (z. B. Palette `secondary`, `neutral-variant`, Stufen 5 und 15, Markenfarben, Überschriften), stammen aus diesem Branch. Fingerabdruck laut `Skripte/figma-snapshots/fingerabdruck.json` vom 30.11.2026: `gesamt b9122455`, `primitive 365:f0e34f7e`, `base 159:ac320c6c`. Die Stufen `primitive` und `base` sind damit gleich zum Stand v1.1 (`gesamt 7653e165`), geändert hat sich nur `component`.
+- `Token-Umbenennung.csv`, `Uebergabe-Component-Tokens.csv` und `figma-export/`: Git-Tag `token-umbenennung-v1.4` des Repositorys `design-system`, Commit `cbce2f8` (30.11.2026). Der Hash steht hier, weil ein Tag verschoben werden kann. Gegenüber v1.1 führt die Übergabe Badge, Messagebox und den Leuchtrand der Formulare mit Quelle „Entscheidung“ und Verweis, `form/readonly-background-color` statt `form/disabled-background-color`, die Snackbar-Tokens `width` und `border-radius` und die FAB-Tokens als „Zurückgestellt“ (Issue #334, im Code nicht angelegt, alles v1.2). Seit v1.3 beginnen Label, Hinweis und Fehlermeldung in Authentic bündig mit dem Rahmen (`form/label-margin`, `form/message-margin`), mit v1.4 entfallen `form/textarea-padding` und `form/dense-textarea-padding`. Die sieben `primitive/font/style-*` stehen als „nur Figma“ ohne Code-Namen in der Tabelle, es gibt dafür bewusst keine `--lux-primitive-font-style-*` im Code (im Code gilt `--lux-primitive-font-weight-*`).
+- Figma: Branch `token-umbenennung` der Datei LUX-Components, benannte Version `token-umbenennung-v1.4`. Fingerabdruck laut `fingerabdruck.json`: `gesamt b9122455`, `primitive 365:f0e34f7e`, `base 159:ac320c6c`, `component 304:de97478d`.
 
 Der Figma-MCP und der Dev Mode lesen immer den aktuellen Stand des Branches, nicht die benannte Version. Vor jedem neuen Abgleich deshalb zuerst den Fingerabdruck vergleichen (Kurzanleitung im Doku-Repository, Abschnitt 9).
 
 ## Aufbau im SCSS
 
-| Datei                                                | Inhalt                                                                                             |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `src/base-templates/tokens/_primitives.scss`         | Mixin mit allen `--lux-primitive-*` (modusfrei). Paletten aus den Sass-Maps des Themes.            |
-| `src/base-templates/tokens/_material-roles.scss`     | Mixin mit den Base Tokens, die bis zum Ticket „Brücke“ die Material-Rollen `--mat-sys-*` lesen.    |
-| `src/theme-*/_variables.scss`                        | Oben die Base Tokens mit den Werten des Themes, darunter die Component Tokens mit den alten Namen. |
-| `src/base-templates/tokens/_deprecated-aliases.scss` | **Generiert:** alte Namen als Aliase, gleich in allen Themes.                                      |
-| `src/theme-*/_deprecated-aliases-theme.scss`         | **Generiert:** Aliase mit eigenem Ziel je Theme (z. B. `--lux-theme-radius-lg`).                   |
-| `src/base-templates/common/_luxutilities.scss`       | `--lux-base-layer-*-z-index` (vorher `--lux-z-*`).                                                 |
+| Datei                                                | Inhalt                                                                                                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/base-templates/tokens/_primitives.scss`         | Mixin mit allen `--lux-primitive-*` (modusfrei). Paletten aus den Sass-Maps des Themes, Stufen mit abweichendem Figma-Wert in `$figma-overrides`.       |
+| `src/base-templates/tokens/_material-roles.scss`     | Mixin mit den Base Tokens, die bis zum Ticket „Brücke“ die Material-Rollen `--mat-sys-*` lesen.                                                         |
+| `src/theme-*/_variables.scss`                        | Base Tokens mit den Werten des Themes, das Mixin der Component Tokens, die alten Namen mit bisherigem Wert und die Component Tokens der Wellen 4 bis 6. |
+| `src/theme-*/_component-tokens.scss`                 | **Generiert:** `--lux-component-*` der Wellen 1 bis 3 mit den Werten bzw. Verweisen aus der Übergabe.                                                   |
+| `src/base-templates/tokens/_deprecated-values.scss`  | Alte Namen, deren neuer Name seit #395 einen anderen Wert hat. Sie behalten ihren bisherigen Wert (@deprecated).                                        |
+| `src/base-templates/tokens/_deprecated-aliases.scss` | **Generiert:** alte Namen als Aliase, gleich in allen Themes.                                                                                           |
+| `src/theme-*/_deprecated-aliases-theme.scss`         | **Generiert:** Aliase mit eigenem Ziel je Theme (z. B. `--lux-theme-radius-lg`).                                                                        |
+| `src/theme-*/_variablesPreferContrast.scss`          | Überschreibungen für `prefers-contrast: more`, mit den neuen Namen.                                                                                     |
+| `src/base-templates/common/_luxutilities.scss`       | `--lux-base-layer-*-z-index` (vorher `--lux-z-*`).                                                                                                      |
 
 Regeln für die Aliase:
 
-- Ein Alias entsteht für jede Zeile mit neuem Namen `--lux-primitive-*` oder `--lux-base-*`, deren alter Name im Bestand vorkommt.
-- Das gilt auch für die Arten Abgleich, Ersatz, Wertänderung und Zusammenführung: Der neue Name hat in #394 den bisherigen Code-Wert, der Wert aus Figma folgt mit #395 (Entscheidung vom 26.11.2026).
-- Haben zusammengeführte alte Namen verschiedene Werte, bekommt der abweichende Name keinen Alias und bleibt eigenständig (`token-config.mjs`, `noAlias`).
+- Primitives und Base Tokens: Ein Alias entsteht für jede Zeile mit neuem Namen `--lux-primitive-*` oder `--lux-base-*`, deren alter Name im Bestand vorkommt. Das gilt auch für die Arten Abgleich, Ersatz, Wertänderung und Zusammenführung (Entscheidung vom 26.11.2026).
+- Component Tokens: Ein Alias entsteht nur für die Arten Rename und Zusammenführung. Bei Wertänderung und Abgleich behält der alte Name in `_variables.scss` seinen bisherigen Wert und ist mit `@deprecated (#395)` markiert.
+- Folgt ein neuer Name seit #395 dem Figma-Wert, wird sein alter Name eigenständig (`noAlias`) und behält in `_deprecated-values.scss` den bisherigen Wert. So ändern sich Komponenten, die noch alte Namen lesen, und Anwendungen nicht.
 - Die Alias-Dateien werden nach den Theme-Variablen geladen. Ein alter Name darf deshalb nicht zusätzlich in einer Media Query auf `:root` gesetzt werden (z. B. in `_variablesPreferContrast.scss`), sonst verdeckt der Alias diese Überschreibung. Solche Überschreibungen setzen den neuen Namen.
+- Eine lokale Überschreibung eines neuen Namens (z. B. in einer Komponente) erreicht den alten Alias nicht, weil der Alias auf `:root` aufgelöst wird. Liest eine Komponente noch den alten Namen, muss die lokale Überschreibung den alten Namen setzen (Beispiel: `--lux-theme-outline-color-dark` in `_luxMessagebox.scss`, gelesen von `_luxfocus.scss`).
+
+### `token-config.mjs`
+
+| Schlüssel           | Bedeutung                                                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `noAlias`           | Alte Namen ohne Alias: verschiedene Werte bei einer Zusammenführung oder der neue Name folgt seit #395 Figma.                                                      |
+| `themeAliases`      | Alias-Ziel je Theme, wenn die Themes verschiedene Primitive-Stufen brauchen.                                                                                       |
+| `notInCode`         | Namen aus der Tabelle, die es im Code bewusst nicht gibt (nur Figma).                                                                                              |
+| `handoverOverrides` | Korrekturen zur Übergabe: Verweis, CSS-Wert, erwarteter Wert und Art. Zurzeit nur der Leuchtrand der Formulare (Verweis innerhalb eines zusammengesetzten Werts).  |
+| `extendedRefs`      | Badge-Farben ohne Verweis in der Übergabe zeigen auf `--lux-base-extended-*` (wie in Figma).                                                                       |
+| `notInTable`        | Neue Base Tokens, die in der Tabelle keinen CSS-Namen haben (`--lux-base-surface-variant-color`).                                                                  |
+| `figmaDeviations`   | Primitives und Base Tokens, die bewusst vom Figma-Export abweichen (je Theme, mit Grund). Zurzeit nur die drei Material-Rollen in Green bis zum Ticket „Brücke“.   |
+| `changed`           | Alte Namen, deren Wert sich bewusst ändert (Entscheidung des Designs, z. B. Überschriften-Schrift in Green). `check-tokens.mjs` vergleicht sie mit dem neuen Wert. |
+| `removed`           | Mit #395 gelöschte alte Namen (Art „Entfällt“, nirgends gelesen, oder in 22.0.0 eingeführt und nie ausgeliefert).                                                  |
+| `unmapped`          | Bestandsnamen, die in der Tabelle fehlen.                                                                                                                          |
 
 ## Befehle (im Theme-Paket)
 
-| Befehl                               | Wirkung                                                                                                         |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `npm run generate:tokens`            | Alias-Dateien aus der Tabelle neu erzeugen.                                                                     |
-| `npm run generate:tokens -- --check` | Prüft nur, ob die Alias-Dateien aktuell sind.                                                                   |
-| `npm run check:tokens`               | Kompiliert beide Themes und vergleicht alle Werte mit `code-tokens-vorher.json`, prüft neue Namen und Verweise. |
-| `npm run lint:styles`                | Stylelint, Regel `custom-property-pattern`. Legacy-Dateien stehen in `.stylelintrc.json` unter `overrides`.     |
-| `npm run test`                       | Build, Stylelint, Token-Prüfung und Generator-Check (läuft auch in der CI über `npm run test:theme`).           |
+| Befehl                               | Wirkung                                                                                                                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run generate:tokens`            | Component Tokens und Alias-Dateien aus den Tabellen neu erzeugen.                                                                                                                                                  |
+| `npm run generate:tokens -- --check` | Prüft nur, ob die generierten Dateien aktuell sind.                                                                                                                                                                |
+| `npm run check:tokens`               | Kompiliert beide Themes, vergleicht alle alten Werte mit `code-tokens-vorher.json`, jedes Component Token mit der Übergabe und jedes Primitive und Base Token mit dem Figma-Export, prüft neue Namen und Verweise. |
+| `npm run lint:styles`                | Stylelint, Regel `custom-property-pattern`. Legacy-Dateien stehen in `.stylelintrc.json` unter `overrides`.                                                                                                        |
+| `npm run test`                       | Build, Stylelint, Token-Prüfung und Generator-Check (läuft auch in der CI über `npm run test:theme`).                                                                                                              |
 
 Zusätzlich lässt sich das Prüfskript des Design-Teams ausführen. `check-tokens.mjs --out` schreibt dafür die Werte im Format von `extract-code-tokens.js`:
 
@@ -52,11 +73,12 @@ node scripts/check-tokens.mjs --out code-tokens-nachher.json
 node <design-system>/Skripte/check-alias-values.js tokens/Token-Umbenennung.csv tokens/code-tokens-vorher.json code-tokens-nachher.json
 ```
 
-Solange #395 offen ist, meldet `check-alias-values.js` die noch fehlenden `--lux-component-*`-Namen. Für `--lux-primitive-*` und `--lux-base-*` darf es keine Meldung geben.
+`check-alias-values.js` meldet die Component Tokens der Wellen 4 bis 6, die noch fehlen, und die Wertänderungen aus #395 (sie stehen in der Übergabe und werden von `check-tokens.mjs` gegen Figma geprüft).
 
 ## Neue Tabelle übernehmen
 
 1. Fingerabdruck des Figma-Branches prüfen (siehe oben). Weicht er ab, beim Design nachfragen.
-2. `Token-Umbenennung.csv` aus dem Doku-Repository kopieren, Tag und Commit oben eintragen.
+2. `Token-Umbenennung.csv` und `Uebergabe-Component-Tokens.csv` aus dem Doku-Repository kopieren, Tag und Commit oben eintragen.
 3. `npm run generate:tokens`, danach `npm run test`.
-4. Neue Base Tokens in beiden `_variables.scss` anlegen, neue Primitives in `_primitives.scss`.
+4. Neue Base Tokens in beiden `_variables.scss` anlegen, neue Primitives in `_primitives.scss`. Folgt ein bestehendes Token einem neuen Figma-Wert, den alten Namen in `noAlias` und `_deprecated-values.scss` eintragen.
+5. Nach einem Release `code-tokens-vorher.json` bewusst neu erzeugen (`check-tokens.mjs --out`), damit die nächsten Änderungen gegen den ausgelieferten Stand geprüft werden.

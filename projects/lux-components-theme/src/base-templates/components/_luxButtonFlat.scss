@@ -4,27 +4,27 @@ lux-button.lux-flat,
 lux-link.lux-flat {
   @include mat.button-overrides(
     (
-      filled-label-text-tracking: var(--lux-theme-button-flat-text-tracking),
-      filled-label-text-font: var(--lux-theme-button-flat-font),
-      filled-label-text-size: var(--lux-theme-button-flat-text-size),
-      filled-label-text-weight: var(--lux-theme-button-flat-text-weight),
-      filled-container-shape: var(--lux-theme-button-flat-container-shape),
-      filled-horizontal-padding: 16px,
-      filled-container-height: var(--lux-theme-button-flat-container-height),
-      filled-label-text-color: var(--lux-theme-button-flat-default-text-color),
-      filled-container-color: var(--lux-theme-button-flat-default-container-color),
-      filled-focus-state-layer-opacity: var(--lux-theme-focus-state-layer-opacity),
-      filled-hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+      filled-label-text-tracking: var(--lux-component-button-flat-letter-spacing),
+      filled-label-text-font: var(--lux-component-button-flat-font-family),
+      filled-label-text-size: var(--lux-component-button-container-font-size),
+      filled-label-text-weight: var(--lux-component-button-container-font-weight),
+      filled-container-shape: var(--lux-component-button-border-radius),
+      filled-horizontal-padding: var(--lux-primitive-spacing-4),
+      filled-container-height: var(--lux-component-button-height),
+      filled-label-text-color: var(--lux-component-button-flat-default-text-color),
+      filled-container-color: var(--lux-component-button-flat-default-background-color),
+      filled-focus-state-layer-opacity: var(--lux-base-focus-state-layer-opacity),
+      filled-hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
     )
   );
 
   .mat-primary {
     @include mat.button-overrides(
       (
-        filled-label-text-color: var(--lux-theme-button-flat-primary-text-color),
-        filled-container-color: var(--lux-theme-button-flat-primary-container-color),
-        filled-focus-state-layer-opacity: var(--lux-theme-focus-state-layer-opacity),
-        filled-hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+        filled-label-text-color: var(--lux-component-button-flat-primary-text-color),
+        filled-container-color: var(--lux-component-button-flat-primary-background-color),
+        filled-focus-state-layer-opacity: var(--lux-base-focus-state-layer-opacity),
+        filled-hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
       )
     );
   }
@@ -32,10 +32,10 @@ lux-link.lux-flat {
   .mat-accent {
     @include mat.button-overrides(
       (
-        filled-label-text-color: var(--lux-theme-button-flat-accent-text-color),
-        filled-container-color: var(--lux-theme-button-flat-accent-container-color),
-        filled-focus-state-layer-opacity: var(--lux-theme-focus-state-layer-opacity),
-        filled-hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+        filled-label-text-color: var(--lux-component-button-flat-accent-text-color),
+        filled-container-color: var(--lux-component-button-flat-accent-background-color),
+        filled-focus-state-layer-opacity: var(--lux-base-focus-state-layer-opacity),
+        filled-hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
       )
     );
   }
@@ -43,10 +43,10 @@ lux-link.lux-flat {
   .mat-warn {
     @include mat.button-overrides(
       (
-        filled-label-text-color: var(--lux-theme-button-flat-warn-text-color),
-        filled-container-color: var(--lux-theme-button-flat-warn-container-color),
-        filled-focus-state-layer-opacity: var(--lux-theme-focus-state-layer-opacity),
-        filled-hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+        filled-label-text-color: var(--lux-component-button-flat-warn-text-color),
+        filled-container-color: var(--lux-component-button-flat-warn-background-color),
+        filled-focus-state-layer-opacity: var(--lux-base-focus-state-layer-opacity),
+        filled-hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
       )
     );
   }

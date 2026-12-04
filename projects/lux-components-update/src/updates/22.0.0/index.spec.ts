@@ -6,6 +6,7 @@ import {
   addPrompt,
   migrateConfigProvider,
   removeCardIconName,
+  removeSliderColor,
   renameFlexColReverse,
   renameMaxSize,
   updatePackageJson,
@@ -216,6 +217,29 @@ describe('update220000', () => {
     });
   });
 
+  describe('[Rule] removeSliderColor', () => {
+    it('Sollte luxColor nur an lux-slider und lux-slider-ac entfernen', async () => {
+      appTree.create(
+        file('slider.component.html'),
+        [
+          '<lux-slider luxLabel="Wert" [luxColor]="color" [(value)]="value" />',
+          '<lux-slider-ac luxColor="warn" luxLabel="Alt"></lux-slider-ac>',
+          '<lux-progress luxColor="green"></lux-progress>'
+        ].join('\n')
+      );
+
+      const tree = await run(removeSliderColor);
+
+      expect(tree.readText(file('slider.component.html'))).toEqual(
+        [
+          '<lux-slider luxLabel="Wert" [(value)]="value" />',
+          '<lux-slider-ac luxLabel="Alt"></lux-slider-ac>',
+          '<lux-progress luxColor="green"></lux-progress>'
+        ].join('\n')
+      );
+    });
+  });
+
   describe('[Rule] addPrompt', () => {
     it('Sollte den KI-Prompt im Projekt anlegen', async () => {
       const tree = await run(addPrompt);
@@ -291,6 +315,48 @@ describe('update220000', () => {
       const findings = findV22Findings(appTree, testOptions.path).filter((finding) => finding.category === 'options');
 
       expect(findings.map((finding) => finding.line)).toEqual([1, 2, 3]);
+    });
+
+    it('Sollte alte Token-Namen in Styles und den Slider-Farbtyp melden', () => {
+      appTree.create(
+        file('styles.scss'),
+        [':root {', '  --lux-theme-form-min-height: 40px;', '  --lux-component-form-height: 40px;', '}'].join('\n')
+      );
+      appTree.create(file('slider.component.ts'), "import { LuxSliderAcColor } from '@ihk-gfi/lux-components';");
+
+      const findings = findV22Findings(appTree, testOptions.path);
+
+      expect(findings.filter((finding) => finding.category === 'tokens').map((finding) => finding.line)).toEqual([2]);
+      const options = findings.filter((finding) => finding.category === 'options');
+      expect(options.map((finding) => [finding.filePath.endsWith('slider.component.ts'), finding.line])).toEqual([[true, 1]]);
+    });
+
+    it('Sollte luxColor in mehrzeiligen Inline-Templates und alte Token-Namen in .ts und .html melden', () => {
+      appTree.create(
+        file('wert.component.ts'),
+        [
+          '@Component({',
+          '  template: `<lux-slider',
+          '    luxLabel="Wert"',
+          '    luxColor="warn"',
+          '  />`,',
+          "  styles: [':host { --lux-z-header: 5; }']",
+          '})',
+          'export class WertComponent {}'
+        ].join('\n')
+      );
+      appTree.create(file('wert.component.html'), '<div [style.--lux-theme-form-min-height]="hoehe"></div>');
+      appTree.create(file('progress.component.ts'), 'const t = `<lux-progress luxColor="green"></lux-progress>`;');
+
+      const findings = findV22Findings(appTree, testOptions.path);
+
+      const options = findings.filter((finding) => finding.category === 'options');
+      expect(options.map((finding) => [finding.filePath.endsWith('wert.component.ts'), finding.line])).toEqual([[true, 4]]);
+      const tokens = findings.filter((finding) => finding.category === 'tokens');
+      expect(tokens.map((finding) => [finding.filePath.split('/').pop(), finding.line]).sort()).toEqual([
+        ['wert.component.html', 1],
+        ['wert.component.ts', 6]
+      ]);
     });
 
     it('Sollte einen Bericht ohne Stellen erzeugen', () => {

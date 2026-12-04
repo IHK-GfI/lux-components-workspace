@@ -7,37 +7,42 @@
 }
 
 @mixin form-label {
-  min-height: 1.2em;
-  font-size: 0.75em;
-  line-height: 1.2em;
-  color: var(--lux-theme-dark-secondary-text);
+  min-height: var(--lux-component-form-label-line-height);
+  font-size: var(--lux-component-form-label-font-size);
+  line-height: var(--lux-component-form-label-line-height);
+  color: var(--lux-component-form-hint-text-color);
 }
 
 @mixin form-error-icon {
-  color: var(--mat-sys-on-error-container);
+  color: var(--lux-component-form-error-message-text-color);
   mat-icon.mat-icon {
     box-sizing: border-box;
   }
 }
 
+// Breite des Warn-Icons vor der Meldung: 0.875rem (inkl. 1px Padding, box-sizing: border-box) plus 2px Abstand
+// (luxIconSize/luxMargin im Template). Die Fläche hinter dem Icon wird über den Schatten nach links verlängert
+// und beginnt so bündig mit dem Icon bzw. dem Feldrand.
+$form-error-icon-offset: calc(-0.875rem - 2px);
+
 @mixin form-error-label {
   display: flex;
   flex: 0 1 auto;
-  background-color: var(--lux-theme-form-error-msg-background);
-  border-radius: 4px;
-  padding-right: 2px;
-  color: var(--mat-sys-on-error-container);
+  background-color: var(--lux-component-form-error-message-background-color);
+  border-radius: var(--lux-component-form-border-radius);
+  padding-right: var(--lux-primitive-spacing-0-5);
+  color: var(--lux-component-form-error-message-text-color);
   box-shadow:
-    -18px 0px 0 0 var(--lux-theme-form-error-msg-background),
-    -18px -1px 0 0 var(--lux-theme-form-error-msg-background),
-    0 -1px 0 0 var(--lux-theme-form-error-msg-background);
+    #{$form-error-icon-offset} 0px 0 0 var(--lux-component-form-error-message-background-color),
+    #{$form-error-icon-offset} -1px 0 0 var(--lux-component-form-error-message-background-color),
+    0 -1px 0 0 var(--lux-component-form-error-message-background-color);
 }
 
 @mixin lux-form-control-min-height($min-height) {
   input,
   mat-select,
   .lux-file-container {
-    min-height: calc(#{$min-height} - (2 * var(--lux-theme-form-border-width)));
+    min-height: calc(#{$min-height} - (2 * var(--lux-component-form-border-width)));
   }
 
   .lux-toggle,
@@ -68,19 +73,36 @@
 // Textarea kann über luxMaxRows und luxMinRows in der Höhe variieren,
 // aus diesem Grund wird hier kein min-height für die .lux-form-control-container-authentic gesetzt,
 // sondern nur das Padding angepasst.
+// Zeilenhöhe wie der Eingabetext (Figma: Textstil Form/Value). Der Innenabstand oben und unten ergibt sich aus der
+// Feldhöhe, damit eine Zeile wie bei den übrigen Feldern mittig steht (Authentic und Green je 11 px, dense 7 px).
+// Die Tokens form/textarea-padding und form/dense-textarea-padding sind deshalb entfallen (Übergabe v1.4).
 lux-textarea-ac lux-form-control-wrapper .lux-form-control-wrapper,
 lux-textarea lux-form-control-wrapper .lux-form-control-wrapper {
+  textarea {
+    line-height: var(--lux-component-form-input-line-height);
+  }
+
   .lux-form-control-container-authentic {
-    padding-top: var(--lux-theme-form-control-textarea-padding);
-    padding-bottom: var(--lux-theme-form-control-textarea-padding);
-    min-height: var(--lux-theme-form-min-height);
+    $padding: calc(
+      (var(--lux-component-form-height) - 2 * var(--lux-component-form-border-width) - var(--lux-component-form-input-line-height)) / 2
+    );
+    padding-top: $padding;
+    padding-bottom: $padding;
+    min-height: var(--lux-component-form-height);
   }
 
   &.lux-dense-authentic {
     .lux-form-control-container-authentic {
-      padding-top: var(--lux-theme-form-control-textarea-dense-padding);
-      padding-bottom: var(--lux-theme-form-control-textarea-dense-padding);
-      min-height: var(--lux-theme-form-dense-min-height);
+      $padding: calc(
+        (
+            var(--lux-component-form-dense-height) - 2 *
+              var(--lux-component-form-border-width) - var(--lux-component-form-input-line-height)
+          ) /
+          2
+      );
+      padding-top: $padding;
+      padding-bottom: $padding;
+      min-height: var(--lux-component-form-dense-height);
     }
   }
 }
@@ -107,11 +129,11 @@ lux-file-input,
 lux-textarea {
   lux-form-control-wrapper .lux-form-control-wrapper:not(.lux-form-control-disabled-authentic).lux-form-control-readonly-authentic {
     .lux-form-control-container-authentic {
-      color: var(--lux-theme-form-readonly-color);
-      background-color: var(--lux-theme-form-readonly-bg-color);
+      color: var(--lux-component-form-readonly-text-color);
+      background-color: var(--lux-component-form-readonly-background-color);
 
       .mat-mdc-select-arrow {
-        color: var(--lux-theme-dark-disabled-text);
+        color: var(--lux-base-text-disabled-color);
       }
     }
   }
@@ -127,13 +149,13 @@ lux-form-control-wrapper,
     display: flex;
     box-sizing: border-box;
     flex-direction: column;
-    font-size: var(--lux-theme-form-control-font-size);
-    color: var(--lux-theme-dark-primary-text);
+    font-size: var(--lux-component-form-input-font-size);
+    color: var(--lux-component-form-input-text-color);
 
     .lux-form-control-label-authentic {
       @include form-label;
-      color: var(--lux-theme-primary-20);
-      margin: var(--lux-theme-form-control-label-margin);
+      color: var(--lux-component-form-label-text-color);
+      margin: var(--lux-component-form-label-margin);
       > * {
         @include crop;
       }
@@ -146,15 +168,17 @@ lux-form-control-wrapper,
       }
     }
 
+    // Innenabstand seitlich 16 px, dense 12 px (Figma, Komponente-Formulare.md, Abschnitt 2). Die Höhe ergibt sich
+    // aus form/height bzw. form/dense-height (12 px bzw. 8 px oben und unten plus Zeilenhöhe).
     .lux-form-control-container-authentic {
       flex: 1 1 auto;
       box-sizing: border-box;
-      padding: 0 0.5rem;
-      font-size: var(--lux-theme-form-control-font-size);
-      color: var(--lux-theme-dark-primary-text);
-      background-color: #fff;
-      border: var(--lux-theme-form-border-width) solid var(--lux-theme-form-border-color);
-      border-radius: 4px;
+      padding: 0 var(--lux-primitive-spacing-4);
+      font-size: var(--lux-component-form-input-font-size);
+      color: var(--lux-component-form-input-text-color);
+      background-color: var(--lux-component-form-background-color);
+      border: var(--lux-component-form-border-width) solid var(--lux-component-form-border-color);
+      border-radius: var(--lux-component-form-border-radius);
     }
 
     .lux-form-control-misc-authentic {
@@ -162,7 +186,7 @@ lux-form-control-wrapper,
       place-content: flex-start space-between;
       align-items: flex-start;
       box-sizing: border-box;
-      margin: var(--lux-theme-form-control-error-margin);
+      margin: var(--lux-component-form-message-margin);
       @include form-label;
       word-wrap: break-word;
 
@@ -171,9 +195,9 @@ lux-form-control-wrapper,
         box-sizing: border-box;
       }
       .lux-form-control-character-counter-authentic {
-        min-width: 40px;
-        margin-left: 2px;
-        color: var(--lux-theme-dark-secondary-text);
+        min-width: var(--lux-primitive-sizing-10);
+        margin-left: var(--lux-primitive-spacing-0-5);
+        color: var(--lux-component-form-hint-text-color);
         text-align: end;
 
         &:only-child {
@@ -185,45 +209,130 @@ lux-form-control-wrapper,
     // DENSE Modus
     &.lux-dense-authentic {
       .lux-form-control-container-authentic {
-        @include lux-form-control-min-height(var(--lux-theme-form-dense-min-height));
+        @include lux-form-control-min-height(var(--lux-component-form-dense-height));
+      }
+
+      // Dense: 12 px seitlich, 2 px zwischen Label, Feld und Hinweis, Icons 16 px (Komponente-Formulare.md, Abschnitt 2)
+      .lux-form-control-container-authentic:not(.lux-no-input-row) {
+        padding-left: var(--lux-primitive-spacing-3);
+        padding-right: var(--lux-primitive-spacing-3);
+      }
+
+      .lux-form-control-label-authentic {
+        margin-bottom: var(--lux-primitive-spacing-0-5);
+      }
+
+      .lux-form-control-misc-authentic {
+        margin-top: var(--lux-primitive-spacing-0-5);
+      }
+
+      .lux-input-row-authentic {
+        .lux-input-prefix-container,
+        .lux-input-suffix-container {
+          mat-icon.lux-icon {
+            width: var(--lux-primitive-sizing-4);
+            height: var(--lux-primitive-sizing-4);
+          }
+        }
       }
 
       @include mat.checkbox-overrides(
         (
-          touch-target-size: var(--lux-theme-form-dense-min-height),
-          state-layer-size: var(--lux-theme-form-dense-min-height)
+          touch-target-size: var(--lux-component-form-dense-height),
+          state-layer-size: var(--lux-component-form-dense-height)
         )
       );
 
       @include mat.radio-overrides(
         (
-          touch-target-size: var(--lux-theme-form-dense-min-height),
-          state-layer-size: var(--lux-theme-form-dense-min-height)
+          touch-target-size: var(--lux-component-form-dense-height),
+          state-layer-size: var(--lux-component-form-dense-height)
         )
       );
 
       @include mat.icon-button-overrides(
         (
-          touch-target-size: calc(var(--lux-theme-form-dense-min-height) - (2 * var(--lux-theme-form-border-width))),
-          state-layer-size: calc(var(--lux-theme-form-dense-min-height) - (2 * var(--lux-theme-form-border-width)))
+          touch-target-size: calc(var(--lux-component-form-dense-height) - (2 * var(--lux-component-form-border-width))),
+          state-layer-size: calc(var(--lux-component-form-dense-height) - (2 * var(--lux-component-form-border-width)))
         )
       );
     }
 
     .lux-form-control-container-authentic {
-      @include lux-form-control-min-height(var(--lux-theme-form-min-height));
+      @include lux-form-control-min-height(var(--lux-component-form-height));
     }
 
     // zusätzlicher Container für Elemente, die einen input-prefix/input-suffix haben
     // aktuell: lux-autocomplete-ac und lux-input-ac
+    // Abstand zwischen Eingabetext und Buttons im Feld 12 px, Icons im Feld 20 px (dense 16 px, siehe oben).
     .lux-input-row-authentic {
       display: flex;
       flex-direction: row;
       box-sizing: border-box;
       place-content: center flex-start;
       align-items: center;
-      font-size: var(--lux-theme-form-control-font-size);
+      gap: var(--lux-primitive-spacing-3);
+      font-size: var(--lux-component-form-input-font-size);
       padding: 0;
+
+      // Unsichtbare Hosts der Overlays dürfen keinen Abstand (gap) erzeugen.
+      > mat-datepicker,
+      > mat-timepicker,
+      > mat-autocomplete {
+        display: none;
+      }
+
+      // Icon-Buttons am Ende des Felds: Das Icon (nicht die Schaltfläche) schließt mit dem Innenabstand ab,
+      // die Luft des Buttons um das Icon wird mit negativem Rand ausgeglichen.
+      > mat-datepicker-toggle,
+      > mat-timepicker-toggle {
+        // Icon 24 px in der Schaltfläche (Material-Standard 40 px, dense über icon-button-overrides)
+        margin-right: calc((var(--lux-primitive-sizing-6) - var(--mat-icon-button-state-layer-size, 40px)) / 2);
+      }
+
+      > .lux-input-clear-btn-container {
+        // Icon 20 px in 40 px bzw. 16 px in 36 px (siehe _luxInput.scss)
+        margin-right: calc(-1 * var(--lux-primitive-spacing-2-5));
+      }
+
+      > .lux-file-menu-container {
+        margin-right: calc(-1 * var(--lux-primitive-spacing-2));
+      }
+
+      // Präfix und Suffix (lux-input, lux-autocomplete, lux-lookup-autocomplete) stehen wie die Buttons im Feld
+      // mit 12 px Abstand (gap) zum Eingabetext und sind vertikal zentriert.
+      .lux-input-prefix-container,
+      .lux-input-suffix-container {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        white-space: nowrap;
+
+        > *,
+        lux-icon {
+          display: flex;
+          align-items: center;
+        }
+
+        mat-icon.lux-icon {
+          width: var(--lux-primitive-sizing-5);
+          height: var(--lux-primitive-sizing-5);
+
+          // Das SVG steht sonst inline auf der Grundlinie der Schrift und wird bei großer Schrift
+          // (Green 18 px) im kleineren Icon unten abgeschnitten.
+          svg {
+            display: block;
+          }
+        }
+      }
+
+      .lux-input-prefix-container lux-icon {
+        color: var(--lux-component-form-prefix-icon-color);
+      }
+
+      .lux-input-suffix-container lux-icon {
+        color: var(--lux-component-form-suffix-icon-color);
+      }
     }
 
     .lux-no-input-row {
@@ -238,31 +347,45 @@ lux-form-control-wrapper,
     // HOVER
     &:hover:not(.lux-form-control-disabled-authentic):not(.lux-focused-authentic):not(.lux-form-control-error-authentic) {
       .lux-form-control-container-authentic:not(.lux-no-input-row) {
-        border-color: var(--lux-theme-form-hover-border-color);
+        border-color: var(--lux-component-form-hover-border-color);
       }
     }
     // FOCUS
     &.lux-focused-authentic {
       .lux-form-control-label-authentic > * {
-        color: var(--lux-theme-primary-30);
+        color: var(--lux-primitive-palette-primary-30);
       }
       .lux-form-control-container-authentic:not(.lux-no-input-row) {
-        border-color: var(--lux-theme-form-focus-border-color);
-        box-shadow: var(--lux-theme-form-focus-box-shadow);
+        border-color: var(--lux-component-form-focus-border-color);
+        box-shadow: var(--lux-component-form-focus-box-shadow);
       }
     }
     // ERROR
     &.lux-form-control-error-authentic:not(.lux-form-control-disabled-authentic) {
       .lux-form-control-container-authentic:not(.lux-no-input-row) {
-        border-color: var(--lux-theme-form-error-border-color);
-        box-shadow: var(--lux-theme-form-error-box-shadow);
+        border-color: var(--lux-component-form-error-border-color);
+        box-shadow: var(--lux-component-form-error-box-shadow);
       }
       .lux-form-control-misc-authentic {
+        // Die Fläche liegt auf dem Container (Icon, Meldung und ggf. Schließen-Button) und beginnt so
+        // bündig mit dem Feldrand, unabhängig von der Breite des Icons.
+        .lux-form-control-error-container {
+          background-color: var(--lux-component-form-error-message-background-color);
+          border-radius: var(--lux-component-form-border-radius);
+          padding-right: var(--lux-primitive-spacing-0-5);
+          color: var(--lux-component-form-error-message-text-color);
+        }
         .lux-alert-icon {
           @include form-error-icon;
         }
         .mat-mdc-form-field-error {
-          @include form-error-label;
+          display: flex;
+          flex: 0 1 auto;
+          color: var(--lux-component-form-error-message-text-color);
+        }
+        // Mit Schließen-Button (z. B. lux-file-input), wie in lux-file-list.
+        .lux-form-control-error-container:has(> .lux-error-icon) .lux-error-icon {
+          margin-left: var(--lux-primitive-spacing-1);
         }
       }
     }
@@ -271,7 +394,15 @@ lux-form-control-wrapper,
       .lux-form-control-container-authentic,
       .lux-form-control-label-authentic,
       .lux-form-control-misc-authentic > * {
-        color: var(--lux-theme-dark-disabled-text);
+        color: var(--lux-component-form-disabled-text-color);
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--lux-component-form-disabled-text-color);
+      }
+      // Der Hintergrund bleibt weiß (form/background-color), nur der Rahmen wird heller (Figma v1.2, 30.11.2026).
+      .lux-form-control-container-authentic:not(.lux-no-input-row) {
+        border-color: var(--lux-component-form-disabled-border-color);
       }
     }
     // READONLY
@@ -290,8 +421,8 @@ lux-form-control-wrapper,
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-    box-shadow: 0 0 1000px 0 var(--lux-theme-form-autofill-background-color) inset;
-    -webkit-box-shadow: 0 0 1000px 0 var(--lux-theme-form-autofill-background-color) inset;
+    box-shadow: 0 0 1000px 0 var(--lux-component-form-autofill-background-color) inset;
+    -webkit-box-shadow: 0 0 1000px 0 var(--lux-component-form-autofill-background-color) inset;
     transition: background-color 5000s ease-in-out 0s;
   }
 }
@@ -299,7 +430,7 @@ lux-form-control-wrapper,
 .lux-form-error-container {
   display: flex;
   flex: 0 1 auto;
-  font-size: 0.75rem;
+  font-size: var(--lux-primitive-font-size-3);
 }
 
 .lux-form-error-icon {

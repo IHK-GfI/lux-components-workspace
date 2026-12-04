@@ -3,7 +3,7 @@
 lux-link-plain {
   display: inline-flex;
   align-items: baseline;
-  background-color: var(--lux-theme-link-plain-background-color);
+  background-color: var(--lux-component-link-plain-background-color);
   .link-wrapper {
     display: flex;
     gap: 0.25em;
@@ -13,7 +13,7 @@ lux-link-plain {
       font-family: inherit;
       font-size: inherit;
       font-weight: inherit;
-      text-decoration: var(--lux-theme-link-plain-text-decoration);
+      text-decoration: var(--lux-component-link-plain-text-decoration);
       color: inherit;
       display: flex;
     }
@@ -21,7 +21,7 @@ lux-link-plain {
     lux-icon {
       font-size: inherit;
       display: flex;
-      color: var(--lux-theme-link-plain-icon-color);
+      color: var(--lux-component-link-plain-icon-color);
       mat-icon.mat-icon.lux-icon {
         padding: 0px;
         width: 0.8em;
@@ -32,39 +32,39 @@ lux-link-plain {
 
     &:focus-visible:not(.lux-disabled) {
       @include luxfocus.focus-dark-mixin;
-      border-radius: 2px;
+      border-radius: var(--lux-primitive-radius-0-5);
     }
   }
 
   &.default-style {
-    color: var(--lux-theme-link-plain-color);
+    color: var(--lux-component-link-plain-text-color);
     font-family: inherit;
     lux-icon {
       mat-icon {
-        color: var(--lux-theme-link-plain-icon-color);
+        color: var(--lux-component-link-plain-icon-color);
       }
     }
   }
 
   &.lux-disabled {
-    color: var(--lux-theme-dark-disabled-text);
+    color: var(--lux-base-text-disabled-color);
     cursor: text;
     text-decoration: none;
     lux-icon {
       mat-icon {
-        color: var(--lux-theme-dark-disabled-text);
+        color: var(--lux-base-text-disabled-color);
       }
     }
   }
 
   &:hover:not(.lux-disabled) {
-    color: var(--lux-theme-link-plain-hover-color);
+    color: var(--lux-component-link-plain-hover-text-color);
     text-decoration: underline;
-    background-color: var(--lux-theme-link-plain-hover-background-color);
+    background-color: var(--lux-component-link-plain-hover-background-color);
     cursor: pointer;
     lux-icon {
       mat-icon {
-        color: var(--lux-theme-link-plain-hover-color);
+        color: var(--lux-component-link-plain-hover-text-color);
       }
     }
   }

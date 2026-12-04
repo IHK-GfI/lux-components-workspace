@@ -1,0 +1,26 @@
+{
+  "datum": "2026-11-30",
+  "figmaDatei": "VbB2xsyN1G73Zbe7fJUTUO",
+  "branch": "token-umbenennung",
+  "figmaVersion": "token-umbenennung-v1.4",
+  "fingerabdruck": "b9122455",
+  "skript": "figma-export-tokens.js",
+  "dateien": {
+    "tokens-primitive.jsonl": { "zeilen": 365, "modi": "Value (ein Modus)", "hinweis": "alle ausgeblendet (hiddenFromPublishing)" },
+    "tokens-base.jsonl": { "zeilen": 159, "modi": "Authentic, Green" },
+    "tokens-component.jsonl": { "zeilen": 304, "modi": "Authentic, Green" }
+  },
+  "zeile": {
+    "n": "Variablenname in Figma, CSS-Name = Pfad mit - verbunden und Präfix --lux-",
+    "t": "Typ: C Farbe, F Zahl (px, Schriftgewicht, Deckkraft in %), S Text",
+    "a": "[Verweis, Wert] für Authentic (bei primitive der einzige Modus). Verweis = erste Variable der Kette, null bei festem Wert, Wert = aufgelöst",
+    "g": "[Verweis, Wert] für Green, 0 wenn gleich wie Authentic",
+    "h": "1 = ausgeblendet (nur Figma, kein Code-Token), nur bei base und component",
+    "d": "Beschreibung, falls vorhanden"
+  },
+  "hinweise": [
+    "Nicht in Figma, nur im Code: 211 Tokens der Tabelle Token-Umbenennung.csv (Spalte Figma neu) haben noch keine Figma-Variable, darunter base/elevation, base/layer, base/overlay, base/focus (Teile), base/gradient und viele Component-Tokens (message-box, badge, icon, chat, file-upload, accordion-aria). Ihre Werte stehen im bisherigen Code (Token-Mapping.csv).",
+    "Nur in Figma, kein CSS-Name: primitive/alpha/*, primitive/color/transparent, primitive/font/style-*, component/snackbar/icon-size-*, component/button/*focusindicator-height und einige Material-Rollen in base (siehe Token-Umbenennung.csv, Spalte Code neu leer).",
+    "Alle Variablen in Figma stehen in der Tabelle Token-Umbenennung.csv (0 fehlen)."
+  ]
+}

@@ -1,0 +1,39 @@
+@use "sass:map";
+
+// =============================================================================
+// Alte Namen mit ihrem bisherigen Wert (@deprecated, entfallen mit Version 23)
+// =============================================================================
+// Mit Issue #395 folgen einige Primitives und Base Tokens den Werten aus Figma (z. B. Error-Palette, Rot in
+// Authentic, Rahmen und Hover in Green). Die alten Namen, die bisher Aliase dieser Tokens waren, behalten ihren
+// bisherigen Wert. So ändern sich Komponenten, die noch die alten Namen lesen (Wellen 4-6), und Anwendungen nicht.
+// Diese Namen stehen in tokens/token-config.mjs unter noAlias, der Generator legt für sie keinen Alias an.
+// =============================================================================
+
+// stylelint-disable custom-property-pattern -- alte Namen, @deprecated
+
+/// Bisherige Werte, gleich in allen Themes. Aufruf je Theme in :root.
+@mixin lux-deprecated-values($luxPalettes) {
+  // Error-Palette wie von Material erzeugt (die Primitives folgen jetzt der Figma-Palette, error-40 = #c00013)
+  @each $stop in 20, 25, 30, 35, 40, 60, 70 {
+    --lux-theme-warn-#{$stop}: #{map.get($luxPalettes, error, $stop)};
+  }
+  --lux-theme-contrast-custom-red: #{map.get($luxPalettes, error, 35)};
+  --lux-theme-contrast-custom-purple: var(--lux-primitive-palette-neutral-10);
+  --lux-theme-contrast-custom-yellow: var(--lux-primitive-palette-yellow-80);
+  // Tonwerte von Material; Figma setzt an diesen Stufen die Ausgangsfarben der Sonderfarben bzw. einen eigenen Wert
+  --lux-theme-accent-90: #{map.get($luxPalettes, tertiary, 90)};
+  --lux-theme-custom-lightblue-70: #33b5ff;
+  --lux-theme-custom-orange-60: #ed6900;
+  --lux-theme-custom-pink-60: #ff45a0;
+  --lux-theme-custom-purple-40: #664db2;
+  --lux-theme-focus-color: color-mix(in srgb, var(--lux-base-secondary-container-color) 12%, transparent);
+  --lux-theme-panel-option-focus-state-layer-color: color-mix(in srgb, var(--lux-base-secondary-container-color) 12%, transparent);
+  --lux-theme-focus-state-layer-opacity: 0.12;
+  --lux-theme-custom-red: var(--lux-primitive-brand-red-aaa);
+  --lux-theme-custom-yellow: var(--lux-primitive-palette-yellow-80);
+  --lux-theme-custom-yellow-80: #f5bf00;
+  --lux-theme-custom-on-green: var(--lux-primitive-palette-neutral-10);
+  --lux-theme-app-border-color: var(--lux-base-border-outline-variant-color);
+  --lux-theme-hover-color: color-mix(in srgb, var(--lux-base-secondary-container-color) 8%, transparent);
+  --lux-theme-panel-option-hover-state-layer-color: color-mix(in srgb, var(--lux-base-secondary-container-color) 8%, transparent);
+}
