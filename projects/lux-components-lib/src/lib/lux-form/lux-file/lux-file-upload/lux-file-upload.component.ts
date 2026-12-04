@@ -18,6 +18,7 @@ import { MatProgressBar } from '@angular/material/progress-bar';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LuxButtonComponent } from '../../../lux-action/lux-button/lux-button.component';
 import { LuxLinkPlainComponent } from '../../../lux-action/lux-link-plain/lux-link-plain.component';
+import { LuxAriaDescribedbyDirective } from '../../../lux-directives/lux-aria/lux-aria-describedby.directive';
 import { LuxAriaLabelDirective } from '../../../lux-directives/lux-aria/lux-aria-label.directive';
 import { LuxTooltipDirective } from '../../../lux-directives/lux-tooltip/lux-tooltip.directive';
 import { LuxIconComponent } from '../../../lux-icon/lux-icon/lux-icon.component';
@@ -83,6 +84,7 @@ const defaultDownloadActionConfig: ILuxFileActionConfig = {
     NgStyle,
     LuxFileCaptureDirective,
     LuxAriaLabelDirective,
+    LuxAriaDescribedbyDirective,
     LuxButtonComponent,
     LuxIconComponent,
     LuxLinkPlainComponent,

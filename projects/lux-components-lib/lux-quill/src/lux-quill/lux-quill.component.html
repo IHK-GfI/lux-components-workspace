@@ -41,9 +41,10 @@
     <div #editor class="lux-quill-editor" [style.min-height]="luxMinHeight() ?? null" [style.max-height]="luxMaxHeight() ?? null"></div>
   </div>
 
+  @let messageId = errorId();
   @if (!luxNoBottomLabel()) {
     <div class="lux-form-control-misc-authentic">
-      @if (showError()) {
+      @if (messageId) {
         <div class="lux-form-control-error-container">
           <lux-icon
             class="lux-color-red lux-alert-icon"
@@ -52,12 +53,14 @@
             luxPadding="1px"
             luxMargin="0px 2px 0px 0px"
           ></lux-icon>
-          <mat-error [id]="uid() + '-error'">{{ errorText() }}</mat-error>
+          <mat-error [id]="messageId">{{ errorText() }}</mat-error>
         </div>
       } @else if (luxHint()) {
         <mat-hint [id]="uid() + '-hint'" [attr.aria-disabled]="isDisabled() || null">{{ luxHint() }}</mat-hint>
       }
     </div>
+  } @else if (messageId) {
+    <mat-error class="lux-sr-only" [id]="messageId">{{ errorText() }}</mat-error>
   }
 
   @if (keyboardHintId()) {

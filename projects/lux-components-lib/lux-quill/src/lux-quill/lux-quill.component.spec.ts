@@ -176,6 +176,13 @@ describe('LuxQuillComponent', () => {
       expect(error.textContent!.trim()).toEqual(TestBed.inject(TranslocoService).translate('luxc.util.error_message.required'));
       expect(editorRoot(fixture).getAttribute('aria-invalid')).toEqual('true');
       expect(editorRoot(fixture).getAttribute('aria-describedby')).toContain(error.id);
+
+      host.noBottomLabel.set(true);
+      fixture.detectChanges();
+
+      const hiddenError: HTMLElement = fixture.nativeElement.querySelector('mat-error.lux-sr-only');
+      expect(hiddenError.id).toBe(error.id);
+      expect(editorRoot(fixture).getAttribute('aria-describedby')?.split(' ')).toContain(hiddenError.id);
     });
 
     it('Sollte luxErrorMessage vor der Standardmeldung verwenden', () => {
@@ -1093,6 +1100,7 @@ describe('LuxQuillComponent', () => {
       [(value)]="value"
       luxLabel="Kommentar"
       [luxHint]="hint()"
+      [luxNoBottomLabel]="noBottomLabel()"
       [luxPlaceholder]="placeholder()"
       [luxRequired]="required()"
       [luxDisabled]="disabled()"
@@ -1110,6 +1118,7 @@ describe('LuxQuillComponent', () => {
 class StandaloneHostComponent {
   value = signal('');
   hint = signal('');
+  noBottomLabel = signal(false);
   placeholder = signal('');
   required = signal(false);
   disabled = signal(false);
