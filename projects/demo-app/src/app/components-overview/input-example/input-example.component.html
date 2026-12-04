@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3>Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
       <lux-input
         luxAutofocus
         [luxAutocomplete]="autocomplete()"
@@ -47,7 +47,7 @@
       <example-signal-form-value [field]="signalForm.inputValue" />
     </div>
     <div class="lux-flex lux-flex-col" [formGroup]="form">
-      <h3 class="deprecated">Reactive-Form &mdash; <code>luxControlBinding</code></h3>
+      <h3 class="deprecated lux-mb-space-6">Reactive-Form &mdash; <code>luxControlBinding</code></h3>
       <lux-input
         [(luxDisabled)]="disabled"
         [luxReadonly]="readonly()"
@@ -90,7 +90,7 @@
       <example-form-value [form]="form" [controlBinding]="controlBinding" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3>Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code></h3>
       <lux-input
         [luxRequired]="required()"
         [readonly]="readonly()"
@@ -135,7 +135,7 @@
       <example-value [value]="plainValue()" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="deprecated">Freistehend &mdash; <code>[(luxValue)] @deprecated</code></h3>
+      <h3 class="deprecated lux-mb-space-6">Freistehend &mdash; <code>[(luxValue)] @deprecated</code></h3>
       <lux-input
         [(luxDisabled)]="disabled"
         [luxRequired]="required()"

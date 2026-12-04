@@ -68,6 +68,11 @@
       - Der Schatten wird nicht mehr abgeschnitten.
       - Die Buttons haben Radius und Höhe der LUX-Buttons.
       - Der Hinweis „und X weitere Nachrichten“ ist ein weißer Button auf der Fläche der Snackbar, ohne zusätzlichen Rand.
+- Issue #398: Überschriften `h1` bis `h6` und `.lux-h1` bis `.lux-h6` auf Typografie-Tokens umstellen, Margins entfallen
+  - **Breaking Change:** Überschriften haben keine eigenen Außenabstände mehr (`margin: 0` an `h1` bis `h6`). Bisher oben 1,2 em bei `h1` bis `h4` (38,4 px bei h1, 19,2 px bei h4) und 2 em bei `h5` (28 px) und `h6` (24 px), unten 0,8 rem (12,8 px). Der Abstand gehört zum Layout. Empfehlung: 24 px unter der Überschrift, kein Abstand nach oben, als Gap im Container (`lux-row-gap-6`, `lux-gap-6`) oder als `lux-mb-space-6` an der Überschrift. Das gilt auch für Überschriften in Komponenten.
+  - **Breaking Change:** Zeilenhöhe 1.5 (150 %) statt `normal`. Bis Breakpoint `sm` (959 px) gelten die mobilen Größen `--lux-base-text-mobile-headline-*` (h1 28 px, h2 22 px, h3 18 px statt 32, 24 und 20 px; h4 bis h6 unverändert).
+  - Schrift, Größe und Gewicht lesen die Tokens `--lux-base-text-headline-font-family`, `--lux-base-text-headline-N-font-size` und `--lux-base-text-headline-N-font-weight` (Werte unverändert).
+  - Neue Margin-Klassen über die Spacing-Skala: `lux-m-space-N` und `lux-m[t,b,l,r]-space-N` (auch mit Breakpoint-Präfix) mit dem Wert `--lux-primitive-spacing-N`, z. B. `lux-mb-space-6` = 24 px. Die bisherigen Klassen `lux-m*-0` bis `-6` (2 bis 64 px, Zweierpotenzen) bleiben unverändert; keine davon ergibt 24 px.
 
 ## Version 21.11.0
 

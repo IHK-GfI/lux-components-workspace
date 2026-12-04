@@ -42,7 +42,7 @@
               <lux-step-header> Step #{{ i }} </lux-step-header>
             }
             <lux-step-content>
-              <h3>Bitte tragen Sie alle Werte ein</h3>
+              <h3 class="lux-mb-space-6">Bitte tragen Sie alle Werte ein</h3>
               <form [formGroup]="step.stepControl" class="lux-flex lux-flex-col lux-gap-4">
                 <lux-input luxLabel="Lorem ipsum" luxAutocomplete="off" luxName="stepper.username.{{ i }}" luxControlBinding="control1" />
                 <lux-input luxLabel="Dolor sit" luxAutocomplete="off" luxName="stepper.password.{{ i }}" luxControlBinding="control2" />
@@ -57,7 +57,7 @@
             <lux-step-header> Step #3 </lux-step-header>
           }
           <lux-step-content [formGroup]="newStepsForm1">
-            <h3>Adresse</h3>
+            <h3 class="lux-mb-space-6">Adresse</h3>
             <p>
               Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna
               aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea
@@ -80,7 +80,7 @@
             <lux-step-header> Step #4 </lux-step-header>
           }
           <lux-step-content [formGroup]="newStepsForm2">
-            <h3>Bankverbindung</h3>
+            <h3 class="lux-mb-space-6">Bankverbindung</h3>
             <p>
               Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla
               facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te
@@ -129,7 +129,7 @@
         luxTagId="stepper.openDialog"
       />
       <section class="lux-mt-6">
-        <h3>Stepper mit ausgelagertem Step</h3>
+        <h3 class="lux-mb-space-6">Stepper mit ausgelagertem Step</h3>
         <p>
           Dieses Beispiel zeigt den unterstützten Fall, in dem ein Step von <code>LuxStepComponent</code> erbt und Header sowie Content per
           <code>#header</code> und <code>#content</code> bereitstellt.
@@ -231,7 +231,7 @@
   <example-base-advanced-options class="lux-flex lux-flex-col lux-gap-4">
     <!-- Mögliche Input-Properties für die einzelnen Steps -->
     <div class="lux-flex lux-flex-col">
-      <h3>LuxStepComponents</h3>
+      <h3 class="lux-mb-space-6">LuxStepComponents</h3>
       <lux-accordion class="lux-mb-5" luxMode="flat" [luxMulti]="false">
         @for (step of steps; track step; let i = $index) {
           <lux-panel>

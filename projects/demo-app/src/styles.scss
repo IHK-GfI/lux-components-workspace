@@ -11,16 +11,23 @@ $basepath: "https://cdn.gfi.ihk.de/lux-components/icons-and-fonts/v1.11.0/";
   width: 100%;
   max-width: 1400px;
   box-sizing: border-box;
+}
 
-  & > h1:first-child,
-  & > h2:first-child,
-  & > h3:first-child,
-  & > h4:first-child,
-  & > h5:first-child,
-  & > h6:first-child {
-    margin-top: 0;
-    padding-top: 0;
-  }
+// Abschnitte der Beispielseiten mit 24 px Abstand (Empfehlung für Überschriften: Gap im Container).
+// :where() hält die Spezifität bei 0, damit eigene Layout- und Gap-Klassen am Host gewinnen.
+:where(example-base-content, example-base-simple-options, example-base-advanced-options):not([class*="lux-flex"]) {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(example-base-content, example-base-simple-options, example-base-advanced-options) {
+  row-gap: var(--lux-primitive-spacing-6);
+}
+
+// Den Abstand unter einer Überschrift setzt die Überschrift (lux-mb-space-6). Der obere Margin
+// eines direkt folgenden Absatzes kommt nicht hinzu, auch nicht im Flex-Layout ohne Margin-Collapsing.
+:is(h1, h2, h3, h4, h5, h6) + :is(p, pre) {
+  margin-top: 0;
 }
 
 .lux-theme-authentic {
