@@ -355,7 +355,6 @@ export class MenuExampleComponent {
   readonly displayMenuLeft = signal(true);
   readonly maximumExtended = signal(5);
   readonly iconName = signal('lux-interface-setting-menu-1');
-  readonly menuTriggerIconShowRight = signal(false);
   readonly menuLabel = signal('');
   readonly className = signal('');
 

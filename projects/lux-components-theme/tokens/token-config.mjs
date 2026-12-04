@@ -123,7 +123,7 @@ export default {
     }
   },
 
-  // Bestandsnamen, die mit Issue #395 gelöscht sind (Art "Entfällt" in der Tabelle, im Code nirgends gelesen).
+  // Bestandsnamen, die mit Issue #395 oder #404 gelöscht sind (Art "Entfällt" in der Tabelle, im Code nicht mehr gelesen).
   removed: {
     '--lux-theme-badge-white': 'kein weißes Badge in SCSS und Figma, LuxBadgeColor kennt white nicht',
     '--lux-theme-badge-on-white': 'kein weißes Badge in SCSS und Figma, LuxBadgeColor kennt white nicht',
@@ -137,7 +137,12 @@ export default {
     '--lux-theme-snackbar-border-radius':
       'mit Issue #386 in 22.0.0 eingeführt und nie ausgeliefert; ersetzt durch --lux-component-snackbar-border-radius (4 px statt 8 px, v1.2)',
     '--lux-theme-snackbar-width':
-      'mit Issue #386 in 22.0.0 eingeführt und nie ausgeliefert; ersetzt durch --lux-component-snackbar-width (v1.2)'
+      'mit Issue #386 in 22.0.0 eingeführt und nie ausgeliefert; ersetzt durch --lux-component-snackbar-width (v1.2)',
+    // Issue #404 (Welle 4)
+    '--lux-theme-menu-panel-option-min-height':
+      'v1.6 (Entscheidung 02.12.2026): Die Menüzeile folgt der Optionszeile, Mindesthöhe aus --lux-component-option-min-height',
+    '--lux-theme-menu-panel-option-padding':
+      'v1.6 (Entscheidung 02.12.2026): kein vertikales Padding mehr, Inhalt zentriert; luxMenuPanelLarge behält 12 px (--lux-primitive-spacing-3)'
   },
 
   // Bestandsnamen, die in der Tabelle fehlen. Sie gehören nicht zu primitive/base und bleiben bis zur Ergänzung der Tabelle unverändert.

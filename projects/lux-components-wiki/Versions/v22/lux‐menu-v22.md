@@ -37,7 +37,7 @@
 
 | Name                        | Typ     | Beschreibung                                                                                                                                                                                                                                                                                                                                                       |
 | --------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| luxMenuIconName             | string  | Ein Iconname (z.B. "lux-interface-user-single"). Default: 'lux-interface-setting-menu-1'.                                                                                                                                                                                                                                                                          |
+| luxMenuIconName             | string  | Icon des Default-Triggers, eines runden Icon-Buttons (z.B. "lux-interface-user-single"). Ohne Icon gilt das Default. Default: 'lux-interface-setting-menu-1'.                                                                                                                                                                                                      |
 | luxTagId                    | string  | [LUX-Tag-Id](luxTagId-v22#direkte-konfiguration) für die automatischen Tests.                                                                                                                                                                                                                                                                                      |
 | luxDisplayMenuLeft          | boolean | Bestimmt die Anordnung von Menü-Button und horizontaler Navigation (siehe luxDisplayExtended): Bei true stehen die Einträge der horizontalen Navigation links und der Menü-Button rechts davon, bei false steht der Menü-Button links. Default: true.                                                                                                              |
 | luxDisplayExtended          | boolean | Bestimmt, ob nicht nur das normale Menu (ausklappbar über einen Button), sondern auch eine horizontale Navigation angeboten wird. Default: false.                                                                                                                                                                                                                  |
@@ -45,8 +45,8 @@
 | luxClassName                | string  | Ermöglicht es, dem Menu eigene CSS-Klassen mitzugeben (nützlich, wenn man das Styling nachträglich anpassen möchte). Default: ''.                                                                                                                                                                                                                                  |
 | luxAriaMenuTriggerLabel     | string  | Aria-Label für den Menütriggerbutton. Default: ''.                                                                                                                                                                                                                                                                                                                 |
 | luxToggleDisabled           | boolean | Deaktiviert den Menü-Button. Default: false.                                                                                                                                                                                                                                                                                                                       |
-| luxMenuLabel                | string  | Label für den Menütriggerbutton. Tipp, man kann das Icon mit 'luxMenuIconName=""' ausblenden, damit nur das Label sichtbar ist. Default: ''.                                                                                                                                                                                                                       |
-| luxMenuTriggerIconShowRight | boolean | Gibt an, ob das Icon im Menü-Button rechts vom Label (luxMenuLabel) angezeigt wird. Default: false.                                                                                                                                                                                                                                                                |
+| luxMenuLabel                | string  | Beschriftung des Default-Triggers für Screenreader, wenn luxAriaMenuTriggerLabel nicht gesetzt ist. Das Label ist seit Version 22 nicht mehr sichtbar. Für einen Trigger mit sichtbarem Text siehe [Eigener Trigger](#6-eigener-trigger). Default: ''.                                                                                                              |
+| luxMenuTriggerIconShowRight | boolean | **Deprecated**, seit Version 22 ohne Wirkung (der Default-Trigger hat kein sichtbares Label). Default: false.                                                                                                                                                                                                                                                     |
 | luxMenuItemFixWidth         | number  | Über diese Property kann die Menüitembreite fix gesetzt werden. Normalerweise wird die Breite dynamisch berechnet, aber wenn z.B. das Menü ausschließlich aus einheitlichen Buttons besteht, kann man die Berechnung einsparen. Default: 0 (dynamische Berechnung).                                                                                                |
 | luxShowSections             | boolean | Diese Property gibt an ob in dem Menü LuxDivider und Überschriften angezeigt werden können. Dafür muss die Property luxDisplayExtended auf False gesetzt werden. Das Menü unterstützt nicht eine horizontale Navigation außerhalb des Panels. Damit die einzelnen Elemente angezeigt werden muss an jedes Element #menuSection hinzugefügt werden. Default: false. |
 | luxMenuPanelLarge           | boolean | Über diese Property kann die Darstellung des Menü-Panels geändert werden. Dies funktioniert jedoch nur wenn luxShowSections auf true gesetzt wird. Die Icons werden größer angezeigt und die MenüItems können eine zweite Unterzeile haben. Damit die einzelnen Elemente angezeigt werden muss an jedes Element #menuSection hinzugefügt werden. Default: false.   |
@@ -280,6 +280,38 @@ Html
     luxMenuItemSubtitle="Item-Subtitle 2"
     #menuSection
   />
+</lux-menu>
+```
+
+### 6. Eigener Trigger
+
+Ohne eigenen Trigger zeigt das Menü einen runden Icon-Button (`luxMenuIconName`). Soll der Trigger einen sichtbaren Text haben, z.B. für eine Auswahl wie „IHK“ mit Pfeil, wird er mit `lux-menu-trigger` selbst gesetzt. Beschriftung und Tooltip gehören dann an den Button.
+
+Ts
+
+```typescript
+log(msg: string) {
+  console.log(msg);
+}
+```
+
+Html
+
+```html
+<lux-menu [luxDisplayExtended]="false">
+  <lux-menu-item luxLabel="IHK 101" luxIconName="lux-factory" (luxClicked)="log('IHK 101')" />
+  <lux-menu-item luxLabel="IHK 106" luxIconName="lux-factory" (luxClicked)="log('IHK 106')" />
+  <lux-menu-trigger>
+    <lux-button
+      luxLabel="IHK"
+      luxIconName="lux-interface-arrows-button-down"
+      [luxIconShowRight]="true"
+      luxAriaLabel="IHK wechseln"
+      luxAriaLabelSelector="button"
+      aria-haspopup="true"
+      luxTooltip="IHK wechseln"
+    />
+  </lux-menu-trigger>
 </lux-menu>
 ```
 

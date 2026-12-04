@@ -1,7 +1,7 @@
 // GENERIERT von scripts/generate-tokens.mjs aus tokens/Uebergabe-Component-Tokens.csv – nicht von Hand ändern.
 // Neu erzeugen: npm run generate:tokens (im Theme-Paket). Korrekturen zur Übergabe: tokens/token-config.mjs.
 //
-// Component Tokens der Wellen 1–3 (Issue #395), Theme authentic. Das Mixin wird in :root von _variables.scss
+// Component Tokens der Wellen 1–4 (Issues #395 und #404), Theme authentic. Das Mixin wird in :root von _variables.scss
 // eingebunden, damit _variablesPreferContrast.scss die Werte in der Media Query überschreiben kann.
 
 @mixin lux-component-tokens() {
@@ -330,4 +330,31 @@
   --lux-component-snackbar-width: 400px;
   --lux-component-snackbar-yellow-content-color: var(--lux-base-extended-yellow-color);
   --lux-component-snackbar-yellow-high-contrast-content-color: #fbd12c;
+
+  // tabs (Welle 4)
+  --lux-component-tabs-border-radius: var(--lux-primitive-radius-1);
+  --lux-component-tabs-font-family: var(--lux-base-text-body-font-family);
+  --lux-component-tabs-label-font-size: var(--lux-primitive-font-size-4);
+  --lux-component-tabs-label-font-weight: 600;
+
+  // breadcrumb (Welle 4)
+  --lux-component-breadcrumb-padding-bottom: var(--lux-primitive-spacing-0);
+
+  // menu (Welle 4)
+  --lux-component-menu-button-item-font-size: var(--lux-primitive-font-size-3-5);
+  --lux-component-menu-button-text-border-radius: var(--lux-component-button-rounded-border-radius);
+  --lux-component-menu-height: var(--lux-component-button-rounded-height);
+
+  // menu-item (Welle 4)
+  --lux-component-menu-item-font-size: var(--lux-primitive-font-size-4);
+  --lux-component-menu-item-icon-large-size: 40px;
+  --lux-component-menu-item-icon-size: 20px;
+  --lux-component-menu-item-subtitle-font-size: var(--lux-primitive-font-size-3-5);
+  --lux-component-menu-item-subtitle-text-color: var(--lux-base-secondary-container-color);
+  --lux-component-menu-item-text-color: var(--lux-base-primary-color);
+
+  // menu-panel-header (Welle 4)
+  --lux-component-menu-panel-header-font-size: var(--lux-primitive-font-size-4);
+  --lux-component-menu-panel-header-font-weight: var(--lux-primitive-font-weight-600);
+  --lux-component-menu-panel-header-text-color: var(--lux-base-text-secondary-color);
 }

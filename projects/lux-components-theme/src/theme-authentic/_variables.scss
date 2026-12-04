@@ -190,7 +190,7 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
     0px 7px 8px -4px rgba(0, 0, 0, 0.2), 0px 12px 17px 2px rgba(0, 0, 0, 0.14), 0px 5px 22px 4px rgba(0, 0, 0, 0.12);
 
   // ===========================================================================
-  // Component Tokens der Wellen 1-3 (generiert aus tokens/Uebergabe-Component-Tokens.csv, Issue #395)
+  // Component Tokens der Wellen 1-4 (generiert aus tokens/Uebergabe-Component-Tokens.csv, Issues #395 und #404)
   // ===========================================================================
   @include component-tokens.lux-component-tokens();
 
@@ -203,9 +203,9 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   --lux-theme-selected-bg-color: var(--mat-option-selected-state-layer-color);
 
   // ===========================================================================
-  // Component Tokens mit bisherigen Namen (Wellen 4-6). Wellen 1-3: nur noch alte Namen mit geändertem Wert (@deprecated)
+  // Component Tokens mit bisherigen Namen (Wellen 5-6). Wellen 1-4: nur noch alte Namen mit geändertem Wert (@deprecated)
   // ===========================================================================
-  // stylelint-disable custom-property-pattern -- Legacy-Namen bis zur Umstellung der Wellen 4-6
+  // stylelint-disable custom-property-pattern -- Legacy-Namen bis zur Umstellung der Wellen 5-6
 
   // Trennlinien
   // @deprecated (#395): Wertänderung, neuer Name --lux-component-divider-color
@@ -318,9 +318,6 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   --lux-theme-badge-muted-on-lightblue: var(--lux-theme-primary-20);
   // @deprecated (#395): Wertänderung, neuer Name --lux-component-badge-lightblue-muted-border-color
   --lux-theme-badge-muted-stroke-lightblue: var(--lux-theme-primary-80);
-
-  // LUX-Breadcrumb
-  --lux-theme-breadcrumb-hover-color: var(--lux-theme-link-plain-hover-color);
 
   // LUX-Button
   // @deprecated (#395): Wertänderung, neuer Name --lux-component-button-text-warn-text-color
@@ -461,20 +458,20 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   --lux-theme-lookup-invalid-option-text-color: var(--mat-sys-on-error-container);
 
   // LUX-Menu
-  --lux-theme-menu-item-font-color: var(--lux-theme-primary-color);
+  // @deprecated (#404): Wertänderung, neuer Name --lux-component-menu-item-subtitle-text-color
   --lux-theme-menu-item-subtitle-font-color: var(--mat-sys-secondary-container);
+  // @deprecated (#404): Abgleich, neuer Name --lux-component-menu-item-subtitle-font-size
   --lux-theme-menu-item-subtitle-font-size: 0.875rem;
-  --lux-theme-menu-panel-header-font-color: var(--lux-theme-dark-secondary-text);
-  --lux-theme-menu-panel-header-font-weight: 600;
+  // @deprecated (#404): Abgleich, neuer Name --lux-component-menu-panel-header-font-size
   --lux-theme-menu-panel-header-font-size: 1rem;
-  --lux-theme-menu-item-icon-size: 20px;
-  --lux-theme-menu-item-icon-size-large: 40px;
+  // @deprecated (#404): Abgleich, neuer Name --lux-component-menu-item-font-size
   --lux-theme-menu-item-font-size: 1rem;
+  // @deprecated (#404): Abgleich, neuer Name --lux-component-menu-button-item-font-size
   --lux-theme-menu-button-item-font-size: 0.875rem;
+  // @deprecated (#404): Wertänderung, neuer Name --lux-component-menu-button-text-border-radius
   --lux-theme-menu-button-text-container-shape: 4px;
+  // @deprecated (#404): Wertänderung, neuer Name --lux-component-menu-height
   --lux-theme-menu-container-height: 36px;
-  --lux-theme-menu-panel-option-min-height: 24px;
-  --lux-theme-menu-panel-option-padding: 12px 0;
 
   // LUX-Messagebox
   // @deprecated (#395): Wertänderung, neuer Name --lux-component-message-box-red-background-color
@@ -544,10 +541,8 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   --lux-theme-tabble-alternate-row-bg-color: var(--mat-sys-surface-container-high);
 
   // LUX-Tabs
+  // @deprecated (#404): Wertänderung, neuer Name --lux-component-tabs-font-family
   --lux-theme-tabs-text-font: var(--lux-theme-app-font-family);
-  --lux-theme-tabs-label-text-size: 1rem;
-  --lux-theme-tabs-label-text-weight: 600;
-  --lux-theme-tabs-border-radius: var(--lux-theme-card-shape);
 
   // LUX-Textbox
   // @deprecated (#395): Wertänderung, neuer Name --lux-component-textbox-default-icon-color

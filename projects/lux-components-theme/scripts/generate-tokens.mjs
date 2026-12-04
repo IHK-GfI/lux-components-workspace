@@ -1,5 +1,5 @@
 // Erzeugt die Alias-Dateien der alten Token-Namen aus tokens/Token-Umbenennung.csv (Issue #394) und die
-// Component Tokens der Wellen 1–3 aus tokens/Uebergabe-Component-Tokens.csv (Issue #395).
+// Component Tokens der Wellen 1–4 aus tokens/Uebergabe-Component-Tokens.csv (Issues #395 und #404).
 // Aufruf: node scripts/generate-tokens.mjs           schreibt die Dateien
 //         node scripts/generate-tokens.mjs --check   prüft nur, ob die Dateien aktuell sind (Exit-Code 1 sonst)
 //
@@ -45,7 +45,7 @@ const componentHeader = (
 ) => `// GENERIERT von scripts/generate-tokens.mjs aus tokens/Uebergabe-Component-Tokens.csv – nicht von Hand ändern.
 // Neu erzeugen: npm run generate:tokens (im Theme-Paket). Korrekturen zur Übergabe: tokens/token-config.mjs.
 //
-// Component Tokens der Wellen 1–3 (Issue #395), Theme ${theme}. Das Mixin wird in :root von _variables.scss
+// Component Tokens der Wellen 1–4 (Issues #395 und #404), Theme ${theme}. Das Mixin wird in :root von _variables.scss
 // eingebunden, damit _variablesPreferContrast.scss die Werte in der Media Query überschreiben kann.
 `;
 

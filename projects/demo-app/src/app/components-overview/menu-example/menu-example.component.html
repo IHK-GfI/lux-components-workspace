@@ -6,7 +6,6 @@
     <lux-menu
       [luxMenuLabel]="menuLabel()"
       [luxMenuIconName]="iconName()"
-      [luxMenuTriggerIconShowRight]="menuTriggerIconShowRight()"
       [luxDisplayExtended]="displayExtended()"
       [luxClassName]="className()"
       [luxDisplayMenuLeft]="displayMenuLeft()"
@@ -51,7 +50,6 @@
     <lux-menu
       [luxMenuLabel]="menuLabel()"
       [luxMenuIconName]="iconName()"
-      [luxMenuTriggerIconShowRight]="menuTriggerIconShowRight()"
       [luxDisplayExtended]="false"
       [luxClassName]="className()"
       [luxDisplayMenuLeft]="displayMenuLeft()"
@@ -133,7 +131,6 @@
     <lux-menu
       [luxMenuLabel]="menuLabel()"
       [luxMenuIconName]="iconName()"
-      [luxMenuTriggerIconShowRight]="menuTriggerIconShowRight()"
       [luxDisplayExtended]="false"
       [luxClassName]="className()"
       [luxDisplayMenuLeft]="displayMenuLeft()"
@@ -228,13 +225,12 @@
       [(checked)]="showOutputEvents"
       [luxNoTopLabel]="true"
     />
-    <lux-input luxLabel="luxMenuLabel" luxHint="Diese Property ermöglicht es, das Label für das Menu zu ändern." [(value)]="menuLabel" />
-    <lux-input luxLabel="luxMenuIconName" luxHint="Diese Property ermöglicht es, das Icon für das Menu zu ändern." [(value)]="iconName" />
-    <lux-toggle
-      luxLabel="luxMenuTriggerIconShowRight"
-      luxHint="Die Property ermöglicht es, das Triggericon des Menüs rechts vom Label (siehe luxMenuLabel) darzustellen."
-      [(checked)]="menuTriggerIconShowRight"
+    <lux-input
+      luxLabel="luxMenuLabel"
+      luxHint="Beschriftung des Default-Triggers für Screenreader (nicht sichtbar), wenn luxAriaMenuTriggerLabel fehlt."
+      [(value)]="menuLabel"
     />
+    <lux-input luxLabel="luxMenuIconName" luxHint="Diese Property ermöglicht es, das Icon für das Menu zu ändern." [(value)]="iconName" />
     <lux-input luxLabel="luxClassName" [(value)]="className">
       <lux-form-hint>
         Über diese Property lassen sich CSS-Klassen für das ausgeklappte Menu setzen.
