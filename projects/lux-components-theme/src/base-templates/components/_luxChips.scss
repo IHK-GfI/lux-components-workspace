@@ -2,57 +2,73 @@
 
 lux-chips-ac,
 lux-chips {
+  // Werte wie in Figma (Komponente Chip-ac). Disabled: keine Fläche, Rahmen base/border,
+  // Text und Icon base/text/disabled ohne zusätzliche Deckkraft.
   @include mat.chips-overrides(
     (
-      container-shape-radius: 20px,
+      container-shape-radius: var(--lux-primitive-radius-full),
       outline-color: transparent,
       hover-state-layer-opacity: 0,
       trailing-action-hover-state-layer-opacity: 0,
-      outline-width: 1px
+      outline-width: 1px,
+      disabled-outline-color: var(--lux-base-border-color),
+      disabled-label-text-color: var(--lux-base-text-disabled-color),
+      with-trailing-icon-disabled-trailing-icon-color: var(--lux-base-text-disabled-color),
+      with-trailing-icon-disabled-trailing-icon-opacity: 1
     )
   );
 
-  // Default-Farbvariante
-  .lux-chip-color-default {
+  // Neutral: weiße Fläche mit Rahmen
+  .lux-chip-color-neutral {
+    --mat-chip-elevated-container-color: var(--lux-base-surface-container-lowest-color);
     @include mat.chips-overrides(
       (
-        outline-color: var(--mat-chip-label-text-color, var(--mat-sys-on-surface-variant)),
-        outline-width: 1px
+        outline-color: var(--lux-base-surface-variant-content-color),
+        label-text-color: var(--lux-base-surface-content-color),
+        with-trailing-icon-trailing-icon-color: var(--lux-base-surface-content-color),
+        elevated-disabled-container-color: var(--lux-base-surface-container-lowest-color),
+        disabled-outline-color: var(--lux-base-border-outline-variant-color)
       )
     );
   }
 
   // Primär-Farbvariante
   .lux-chip-color-primary {
-    --mat-chip-elevated-container-color: var(--lux-base-extended-blue-color);
+    --mat-chip-elevated-container-color: var(--lux-base-primary-color);
     @include mat.chips-overrides(
       (
-        label-text-color: var(--lux-base-extended-blue-content-color),
-        with-trailing-icon-trailing-icon-color: var(--lux-base-extended-blue-content-color)
+        label-text-color: var(--lux-base-primary-content-color),
+        with-trailing-icon-trailing-icon-color: var(--lux-base-primary-content-color)
       )
     );
   }
 
   // Akzent-Farbvariante
   .lux-chip-color-accent {
-    --mat-chip-elevated-container-color: var(--lux-base-extended-green-color);
+    --mat-chip-elevated-container-color: var(--lux-base-tertiary-color);
     @include mat.chips-overrides(
       (
-        label-text-color: var(--lux-theme-custom-on-green),
-        with-trailing-icon-trailing-icon-color: var(--lux-theme-custom-on-green)
+        label-text-color: var(--lux-base-tertiary-content-color),
+        with-trailing-icon-trailing-icon-color: var(--lux-base-tertiary-content-color)
       )
     );
   }
 
   // Warn-Farbvariante
   .lux-chip-color-warn {
-    --mat-chip-elevated-container-color: var(--lux-theme-custom-red);
+    --mat-chip-elevated-container-color: var(--lux-base-error-color);
     @include mat.chips-overrides(
       (
-        label-text-color: var(--lux-base-extended-red-content-color),
-        with-trailing-icon-trailing-icon-color: var(--lux-base-extended-red-content-color)
+        label-text-color: var(--lux-base-error-content-color),
+        with-trailing-icon-trailing-icon-color: var(--lux-base-error-content-color)
       )
     );
+  }
+
+  // Abstand zwischen Text und Lösch-Icon 12 px (Figma, 4er-Raster). Material setzt 8 px.
+  // Die zusätzlichen Klassen heben die Regel über Materials Padding der Entfernen-Aktion.
+  .mat-mdc-standard-chip.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--secondary {
+    padding-inline-start: var(--lux-primitive-spacing-3);
   }
 
   // Lösch-Icon mittig ausrichten
@@ -122,12 +138,6 @@ lux-chips {
     &::placeholder {
       color: var(--lux-base-text-disabled-color);
     }
-  }
-
-  // Disabled: Icon
-  .lux-chips-autocomplete-icon.lux-disabled {
-    color: var(--lux-base-text-disabled-color);
-    cursor: default;
   }
 
   // Readonly: Verbleibende Chips bleiben lesbar, aber nicht mehr bedienbar (kein Hinzufügen/Entfernen)

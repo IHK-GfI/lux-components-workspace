@@ -10,6 +10,7 @@ export declare type LuxProgressColor = LuxBgBaseColor;
 export declare type LuxSnackbarColor = LuxBgBaseColor | 'white';
 export declare type LuxTextboxColor = 'red' | 'blue' | 'green' | 'yellow';
 export declare type LuxAccordionColor = 'primary' | 'accent' | 'warn' | 'neutral';
+export declare type LuxChipColor = 'primary' | 'accent' | 'warn' | 'neutral';
 
 export const LuxBgAllColors: LuxBgAllColor[] = [
   'red',
@@ -31,3 +32,4 @@ export const LuxProgressColors: LuxProgressColor[] = ['red', 'green', 'purple', 
 export const LuxSnackbarColors: LuxSnackbarColor[] = ['white', 'red', 'blue', 'green', 'orange', 'yellow'];
 export const LuxTextboxColors: LuxTextboxColor[] = ['red', 'blue', 'green', 'yellow'];
 export const LuxAccordionColors: LuxAccordionColor[] = ['primary', 'accent', 'warn', 'neutral'];
+export const LuxChipColors: LuxChipColor[] = ['primary', 'accent', 'warn', 'neutral'];

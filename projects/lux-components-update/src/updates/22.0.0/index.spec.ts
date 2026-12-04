@@ -7,6 +7,7 @@ import {
   migrateConfigProvider,
   removeCardIconName,
   removeSliderColor,
+  renameChipColorDefault,
   renameFlexColReverse,
   renameMaxSize,
   updatePackageJson,
@@ -133,6 +134,20 @@ describe('update220000', () => {
         '<div class="lux-flex-col-reverse md:lux-flex-col-reverse"></div>\n<div class="lux-flex-col-reverse"></div>'
       );
       expect(tree.readText(file('layout.component.scss'))).toEqual('.a { @extend .lux-flex-col-reverse; }');
+    });
+  });
+
+  describe('[Rule] renameChipColorDefault', () => {
+    it('Sollte lux-chip-color-default in lux-chip-color-neutral umbenennen', async () => {
+      appTree.create(file('chips.component.scss'), 'lux-chips .lux-chip-color-default, .lux-chip-color-defaults { color: red; }');
+      appTree.create(file('chips.component.ts'), "const selector = 'mat-chip-row.lux-chip-color-default';");
+
+      const tree = await run(renameChipColorDefault);
+
+      expect(tree.readText(file('chips.component.scss'))).toEqual(
+        'lux-chips .lux-chip-color-neutral, .lux-chip-color-defaults { color: red; }'
+      );
+      expect(tree.readText(file('chips.component.ts'))).toEqual("const selector = 'mat-chip-row.lux-chip-color-neutral';");
     });
   });
 

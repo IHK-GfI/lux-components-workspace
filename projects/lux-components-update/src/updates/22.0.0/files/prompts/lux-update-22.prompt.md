@@ -140,7 +140,7 @@ Das Theme verwendet kaum noch `!important`.
 Die CSS-Variablen des Themes heißen jetzt `--lux-primitive-*`, `--lux-base-*` und `--lux-component-*`. Die alten Namen `--lux-theme-*` und `--lux-z-*` sind deprecated (Aliase bis Version 23).
 
 - Fundstellen von `--lux-theme-*` in eigenen `.scss`- und `.css`-Dateien (siehe Bericht) auf die neuen Namen umstellen. Die Zuordnung steht in der Tabelle [Token-Umbenennung.csv](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“, sie ist nicht Teil des npm-Pakets).
-- Wichtig bei Überschreibungen (eigene Werte für eine Variable): Button, Button-Toggle, Link, Divider, die Formulare, Messagebox, Textbox, Badge, Progress und Snackbar lesen nur noch die neuen Namen. Ein überschriebener alter Name wirkt dort nicht mehr. Überschreibungen deshalb auf den neuen Namen umstellen, nicht nur Lesezugriffe.
+- Wichtig bei Überschreibungen (eigene Werte für eine Variable): Button, Button-Toggle, Link, Divider, die Formulare, Messagebox, Textbox, Badge, Progress, Snackbar und Chips lesen nur noch die neuen Namen. Ein überschriebener alter Name wirkt dort nicht mehr. Überschreibungen deshalb auf den neuen Namen umstellen, nicht nur Lesezugriffe.
 - Hat ein alter Name keinen neuen Namen (Art „Entfällt“) oder ist die Zuordnung unklar, die Stelle stehen lassen und dem Nutzer melden.
 
 ### Test-Utilities

@@ -12,7 +12,7 @@ import { LuxToggleComponent } from '../../lux-form/lux-toggle/lux-toggle.compone
 import { LuxLookupAutocompleteComponent } from '../../lux-lookup/lux-lookup-autocomplete/lux-lookup-autocomplete.component';
 import { LuxLookupComboboxComponent } from '../../lux-lookup/lux-lookup-combobox/lux-lookup-combobox.component';
 import { LuxLookupComponent } from '../../lux-lookup/lux-lookup-model/lux-lookup-component';
-import { LuxThemePalette } from '../../lux-util/lux-colors.enum';
+import { LuxChipColor } from '../../lux-util/lux-colors.enum';
 import { LuxFilterableFormComponent, LuxFilterItem } from './lux-filter-item';
 
 export declare type LuxFilterRenderFnType<T = any> = (filter: LuxFilterItem<T>, value: T) => string;
@@ -20,7 +20,7 @@ export declare type LuxFilterRenderFnType<T = any> = (filter: LuxFilterItem<T>, 
 @Directive({ selector: '[luxFilterItem]' })
 export class LuxFilterItemDirective implements OnInit {
   readonly luxFilterLabel = input('');
-  readonly luxFilterColor = input<LuxThemePalette>('primary');
+  readonly luxFilterColor = input<LuxChipColor | undefined>('primary');
   readonly luxFilterDefaultValues = input([...LuxFilterItem.DEFAULT_VALUES]);
   readonly luxFilterRenderFn = input<LuxFilterRenderFnType | undefined>(undefined);
   readonly luxFilterHidden = input(false);

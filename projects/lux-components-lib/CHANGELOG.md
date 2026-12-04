@@ -80,6 +80,10 @@
   - Die Liste der Snackbar fängt außerhalb der Nachrichten keine Klicks auf die Seite mehr ab (Ausnahme: aufgeklappte, scrollbare Liste).
 - Issue #398: Überschriften `h1` bis `h6` ohne Margins, Zeilenhöhe 150 % (Theme 22.0.0, siehe Theme-Changelog)
   - **Breaking Change:** Überschriften in Anwendungen und in den Komponenten haben keine eigenen Außenabstände mehr. Empfehlung: 24 px unter der Überschrift mit `lux-row-gap-6` am Container oder `lux-mb-space-6` an der Überschrift (siehe Update-Guide v22, Abschnitt „Styling“).
+- Issue #399: `lux-chips`: Radius, Textfarbe auf Accent, Variante Neutral und Warn-Füllung an Figma angleichen (Theme 22.0.0, siehe Theme-Changelog)
+  - Neu: `luxColor` von `lux-chip` und `lux-chip-group` sowie `luxFilterColor` am Filter kennen den Wert `'neutral'` (weiß mit Rahmen). Ohne Farbe (`undefined`) oder bei einem unbekannten Wert ist der Chip wie bisher farblos, jetzt in der Variante Neutral. Default bleibt `'primary'`.
+  - Neuer Typ `LuxChipColor` (`'primary' | 'accent' | 'warn' | 'neutral'`) und die Liste `LuxChipColors`. `luxColor` an `lux-chip` und `lux-chip-group` liefert jetzt `LuxChipColor` statt `LuxThemePalette` (`'neutral'` statt `undefined`). `LuxFilterItem.color` hat den Typ `LuxChipColor | undefined`.
+  - **Breaking Change:** Die CSS-Klasse `lux-chip-color-default` am `mat-chip-row` heißt `lux-chip-color-neutral`. Das Update-Schematic benennt sie in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien um.
 
 ## Version 21.11.0
 

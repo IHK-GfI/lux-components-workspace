@@ -73,6 +73,12 @@
   - **Breaking Change:** Zeilenhöhe 1.5 (150 %) statt `normal`. Bis Breakpoint `sm` (959 px) gelten die mobilen Größen `--lux-base-text-mobile-headline-*` (h1 28 px, h2 22 px, h3 18 px statt 32, 24 und 20 px; h4 bis h6 unverändert).
   - Schrift, Größe und Gewicht lesen die Tokens `--lux-base-text-headline-font-family`, `--lux-base-text-headline-N-font-size` und `--lux-base-text-headline-N-font-weight` (Werte unverändert).
   - Neue Margin-Klassen über die Spacing-Skala: `lux-m-space-N` und `lux-m[t,b,l,r]-space-N` (auch mit Breakpoint-Präfix) mit dem Wert `--lux-primitive-spacing-N`, z. B. `lux-mb-space-6` = 24 px. Die bisherigen Klassen `lux-m*-0` bis `-6` (2 bis 64 px, Zweierpotenzen) bleiben unverändert; keine davon ergibt 24 px.
+- Issue #399: `lux-chips`: Radius, Textfarbe auf Accent, Variante Neutral und Warn-Füllung an Figma angleichen
+  - **Breaking Change, Werte geändert (Figma führt):** Chips sind Pillen (`--lux-primitive-radius-full`) statt 20 px Radius. Warn-Chips nutzen `--lux-base-error-color` (Authentic `#c00013` statt `#ad000f`, Green unverändert `#ad000f`). Text und Icon auf Accent folgen `--lux-base-tertiary-content-color` (Green `#003366` statt `#1c1b1b`, Authentic unverändert). Chips ohne Farbe (Variante Neutral) sind weiß mit Rahmen `--lux-base-surface-variant-content-color` und Text `--lux-base-surface-content-color` (`#1c1b1b` statt `#605e5e`, bisher ohne Fläche).
+  - **Disabled:** Text und Lösch-Icon `--lux-base-text-disabled-color` ohne zusätzliche Deckkraft (bisher Material-Default mit 38 %), Rahmen `--lux-base-border-color`. Neutral behält die weiße Fläche, Rahmen `--lux-base-border-outline-variant-color`.
+  - **Breaking Change:** Die Klasse `lux-chip-color-default` heißt `lux-chip-color-neutral`. Das Update-Schematic benennt die Klasse in eigenen Styles um.
+  - Die Chip-Farben lesen nur noch Base Tokens (`--lux-base-primary-*`, `--lux-base-tertiary-*`, `--lux-base-error-*`, `--lux-base-surface-*`). Überschreibungen von `--lux-theme-custom-red` und `--lux-theme-custom-on-green` wirken an Chips nicht mehr.
+  - **Wert geändert:** Der Abstand zwischen Text und Lösch-Icon beträgt 12 px (`--lux-primitive-spacing-3`) statt 14 px. Er liegt jetzt im Theme statt als Inline-Margin am Icon. Die übrigen Maße (Höhe 32 px, Schrift 14 px, links 12 px, rechts 8 px) und die Filter-Chips bleiben unverändert.
 
 ## Version 21.11.0
 

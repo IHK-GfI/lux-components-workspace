@@ -27,7 +27,6 @@
         "src/base-templates/components/_luxChat.scss",
         "src/base-templates/components/_luxChatPopup.scss",
         "src/base-templates/components/_luxCheckboxContainer.scss",
-        "src/base-templates/components/_luxChips.scss",
         "src/base-templates/components/_luxDialog.scss",
         "src/base-templates/components/_luxFileinput.scss",
         "src/base-templates/components/_luxFileList.scss",

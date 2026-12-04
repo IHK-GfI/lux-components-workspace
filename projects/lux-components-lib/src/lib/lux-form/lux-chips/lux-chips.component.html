@@ -26,14 +26,14 @@
             [luxTooltip]="''"
             [ngClass]="{
               'lux-chip-disabled': chip.luxDisabled(),
-              'lux-chip-color-default': !chip.luxColor(),
+              'lux-chip-color-neutral': chip.luxColor() === 'neutral',
               'lux-chip-color-primary': chip.luxColor() === 'primary',
               'lux-chip-color-accent': chip.luxColor() === 'accent',
               'lux-chip-color-warn': chip.luxColor() === 'warn'
             }"
             [removable]="chip.luxRemovable() && !isReadonly()"
             [disabled]="chip.luxDisabled()"
-            [color]="chip.luxColor()"
+            [color]="chip.luxColor() === 'neutral' ? null : chip.luxColor()"
             [disableRipple]="true"
             (keydown.delete)="!isReadonly() && chip.remove(i)"
             (click)="chip.click(i)"
@@ -46,7 +46,6 @@
                 matChipRemove
                 aria-label="{{ 'luxc.chips.remove' | transloco }}"
                 luxIconName="lux-interface-delete-circle"
-                luxMargin="0 0 0 0.375rem"
                 luxPadding="0"
                 class="lux-chip-icon lux-cursor-pointer"
                 (click)="chip.remove(i)"
@@ -67,7 +66,7 @@
               [luxTooltip]="''"
               [ngClass]="{
                 'lux-chip-disabled': chipGroup.luxDisabled(),
-                'lux-chip-color-default': !chipGroup.luxColor(),
+                'lux-chip-color-neutral': chipGroup.luxColor() === 'neutral',
                 'lux-chip-color-primary': chipGroup.luxColor() === 'primary',
                 'lux-chip-color-accent': chipGroup.luxColor() === 'accent',
                 'lux-chip-color-warn': chipGroup.luxColor() === 'warn'
@@ -75,7 +74,7 @@
               [removable]="chipGroup.luxRemovable() && !isReadonly()"
               [disabled]="chipGroup.luxDisabled()"
               [disableRipple]="true"
-              [color]="chipGroup.luxColor()"
+              [color]="chipGroup.luxColor() === 'neutral' ? null : chipGroup.luxColor()"
               (keydown.delete)="!isReadonly() && onChipGroupRemove(chipGroup, i)"
               (click)="chipGroup.click(i)"
             >
@@ -87,7 +86,6 @@
                   matChipRemove
                   aria-label="{{ 'luxc.chips.remove' | transloco }}"
                   luxIconName="lux-interface-delete-circle"
-                  luxMargin="0 0 0 6px"
                   luxPadding="0px"
                   class="lux-chip-icon lux-cursor-pointer"
                   (click)="onChipGroupRemove(chipGroup, i)"

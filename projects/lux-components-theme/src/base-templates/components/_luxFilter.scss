@@ -23,15 +23,9 @@ lux-filter-form {
       padding-inline-start: 6px;
     }
 
-    lux-icon {
-      // !important ist nötig: lux-chips setzt den Abstand des Icons per luxMargin als Inline-Style.
-      margin: 0 !important;
-    }
-
-    // Die zusätzlichen Klassen heben die Regel über Materials Padding der Entfernen-Aktion.
+    // Die zusätzlichen Klassen heben die Regel über das Padding der Entfernen-Aktion aus Material und _luxChips.scss.
     lux-icon.mat-mdc-chip-remove.mdc-evolution-chip__action--secondary {
-      padding-left: 4px;
-      padding-right: 4px;
+      padding-inline: 4px;
     }
   }
 
