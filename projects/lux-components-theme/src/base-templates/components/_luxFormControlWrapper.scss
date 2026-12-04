@@ -25,7 +25,7 @@
   flex: 0 1 auto;
   background-color: var(--lux-component-form-error-message-background-color);
   border-radius: var(--lux-component-form-border-radius);
-  padding-right: 2px;
+  padding-right: var(--lux-primitive-spacing-0-5);
   color: var(--lux-component-form-error-message-text-color);
   box-shadow:
     -18px 0px 0 0 var(--lux-component-form-error-message-background-color),
@@ -190,8 +190,8 @@ lux-form-control-wrapper,
         box-sizing: border-box;
       }
       .lux-form-control-character-counter-authentic {
-        min-width: 40px;
-        margin-left: 2px;
+        min-width: var(--lux-primitive-sizing-10);
+        margin-left: var(--lux-primitive-spacing-0-5);
         color: var(--lux-component-form-hint-text-color);
         text-align: end;
 
@@ -403,7 +403,7 @@ lux-form-control-wrapper,
 .lux-form-error-container {
   display: flex;
   flex: 0 1 auto;
-  font-size: 0.75rem;
+  font-size: var(--lux-primitive-font-size-3);
 }
 
 .lux-form-error-icon {

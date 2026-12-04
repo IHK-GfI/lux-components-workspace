@@ -36,7 +36,7 @@ $componentColorNames: ("white", "red", "blue", "green", "orange", "yellow");
 .lux-snackbar-container {
   // Volle Breite auf kleinen Bildschirmen (abzüglich des Abstands zum Rand, siehe LuxSnackbarService).
   @media (max-width: 599.98px) {
-    width: calc(100vw - 8px);
+    width: calc(100vw - var(--lux-primitive-spacing-2));
     align-items: stretch;
 
     .lux-snackbar-list {
@@ -50,10 +50,10 @@ $componentColorNames: ("white", "red", "blue", "green", "orange", "yellow");
 .lux-snackbar {
   @include lux-snackbar-surface;
   width: var(--lux-component-snackbar-width);
-  max-width: calc(100vw - 8px);
-  padding: 14px 16px;
+  max-width: calc(100vw - var(--lux-primitive-spacing-2));
+  padding: var(--lux-primitive-spacing-3-5) var(--lux-primitive-spacing-4);
   font-family: var(--mat-sys-body-medium-font);
-  font-size: 1rem;
+  font-size: var(--lux-primitive-font-size-4);
   line-height: 1.5rem;
   font-weight: 600;
 
@@ -77,12 +77,12 @@ $componentColorNames: ("white", "red", "blue", "green", "orange", "yellow");
   @include lux-snackbar-surface;
   display: flex;
   justify-content: flex-end;
-  padding: 2px 8px;
+  padding: var(--lux-primitive-spacing-0-5) var(--lux-primitive-spacing-2);
 }
 
 @media (forced-colors: active) {
   .lux-snackbar,
   .lux-snackbar-more {
-    outline: solid 1px;
+    outline: solid var(--lux-primitive-border-width-0-25);
   }
 }

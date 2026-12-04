@@ -9,7 +9,7 @@ lux-link.lux-stroked {
       outlined-label-text-size: var(--lux-component-button-container-font-size),
       outlined-label-text-weight: var(--lux-component-button-container-font-weight),
       outlined-container-shape: var(--lux-component-button-border-radius),
-      outlined-horizontal-padding: 16px,
+      outlined-horizontal-padding: var(--lux-primitive-spacing-4),
       outlined-container-height: var(--lux-component-button-height),
       outlined-label-text-color: var(--lux-component-button-stroked-primary-text-color),
       outlined-outline-color: var(--lux-component-button-stroked-primary-text-color)

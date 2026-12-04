@@ -32,7 +32,7 @@ lux-link-plain {
 
     &:focus-visible:not(.lux-disabled) {
       @include luxfocus.focus-dark-mixin;
-      border-radius: 2px;
+      border-radius: var(--lux-primitive-radius-0-5);
     }
   }
 

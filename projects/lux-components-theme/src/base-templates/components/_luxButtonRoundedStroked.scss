@@ -58,7 +58,7 @@ lux-link.lux-rounded.lux-stroked {
   }
 
   .lux-stroked {
-    border: 1px solid;
+    border: var(--lux-primitive-border-width-0-25) solid;
 
     &:disabled {
       border-color: transparent;

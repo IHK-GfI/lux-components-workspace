@@ -17,13 +17,13 @@
     display: block;
     box-sizing: border-box;
     background-color: var(--lux-component-dropdown-background-color);
-    border-bottom: 1px solid var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant));
+    border-bottom: var(--lux-primitive-border-width-0-25) solid var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant));
   }
 
   .lux-select-panel-filter {
     display: block;
     box-sizing: border-box;
-    padding: 8px 8px 4px;
+    padding: var(--lux-primitive-spacing-2) var(--lux-primitive-spacing-2) var(--lux-primitive-spacing-1);
     background-color: var(--lux-component-dropdown-background-color);
   }
 
@@ -43,10 +43,13 @@
 
   &.lux-select-panel-ac-filter {
     padding-top: 0;
+    // --lux-select-filter-offset setzt LuxSelectFilterNavigator zur Laufzeit (interne Variable, kein Token).
+    // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
     scroll-padding-top: var(--lux-select-filter-offset, 0px);
   }
 
   &.lux-select-panel-ac-filter .mat-mdc-option {
+    // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
     scroll-margin-top: var(--lux-select-filter-offset, 0px);
   }
 }

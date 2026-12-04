@@ -4,7 +4,7 @@ lux-divider {
   @include mat.divider-overrides(
     (
       color: var(--lux-component-divider-color),
-      width: 1px
+      width: var(--lux-primitive-border-width-0-25)
     )
   );
 }

@@ -43,7 +43,7 @@ lux-button-toggle {
   .lux-button-toggle-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: var(--lux-primitive-spacing-1);
     min-width: 0;
   }
 
@@ -74,7 +74,7 @@ lux-button-toggle {
       .mat-button-toggle-label-content {
         white-space: normal;
         line-height: 1.25;
-        padding-block: 0.375rem;
+        padding-block: var(--lux-primitive-spacing-1-5);
       }
     }
   }
@@ -83,7 +83,7 @@ lux-button-toggle {
     display: flex;
     // Hinweis und Fehlermeldung beginnen bündig mit dem Rahmen (wie bei den Formularfeldern, Figma 345:1181)
     margin-left: 0;
-    font-size: 0.75rem;
+    font-size: var(--lux-primitive-font-size-3);
     line-height: 1.2rem;
     color: var(--lux-base-text-secondary-color);
     word-wrap: break-word;
@@ -95,8 +95,8 @@ lux-button-toggle {
     justify-content: center;
     text-align: center;
     background-color: var(--lux-component-form-error-message-background-color);
-    border-radius: 4px;
-    padding-right: 2px;
+    border-radius: var(--lux-primitive-radius-1);
+    padding-right: var(--lux-primitive-spacing-0-5);
     color: var(--lux-component-form-error-message-text-color);
   }
 }

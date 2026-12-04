@@ -18,7 +18,7 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "yell
 lux-message-box {
   display: block;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--lux-primitive-radius-1);
 
   @include lux-message-color-mixin();
 
@@ -36,8 +36,8 @@ lux-message-box {
       grid-template-columns: 52px 1fr 36px;
       align-items: center;
 
-      padding: var(--lux-base-focus-outline-width) 24px;
-      border-radius: 4px;
+      padding: var(--lux-base-focus-outline-width) var(--lux-primitive-spacing-6);
+      border-radius: var(--lux-primitive-radius-1);
 
       transition: opacity 300ms ease-out;
 
@@ -52,7 +52,7 @@ lux-message-box {
 
       &.lux-messagebox-white {
         // da im Theme authentic der Schatten entfernt wurde, muss eine Weiße Messagebox eine Border erhalten.
-        border: 1px solid var(--lux-base-primary-color);
+        border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-primary-color);
         box-sizing: border-box;
       }
 
@@ -73,8 +73,8 @@ lux-message-box {
         display: contents;
 
         mat-icon.lux-icon {
-          width: 20px;
-          height: 20px;
+          width: var(--lux-primitive-sizing-5);
+          height: var(--lux-primitive-sizing-5);
         }
       }
     }
@@ -87,7 +87,7 @@ lux-message-box {
 
   mat-paginator {
     & .mat-paginator-container {
-      padding: 0 20px;
+      padding: 0 var(--lux-primitive-spacing-5);
     }
   }
 }
@@ -102,7 +102,7 @@ lux-message-box {
     & .lux-message-container.lux-messagebox-white {
       & .lux-message-text:focus-visible {
         @include luxfocus.focus-dark-mixin;
-        border-radius: 4px;
+        border-radius: var(--lux-primitive-radius-1);
       }
     }
 
@@ -112,7 +112,7 @@ lux-message-box {
       --lux-theme-outline-color-dark: #ffffff;
       & .lux-message-text:focus-visible {
         @include luxfocus.focus-bright-mixin;
-        border-radius: 4px;
+        border-radius: var(--lux-primitive-radius-1);
       }
     }
   }
@@ -121,7 +121,7 @@ lux-message-box {
 @media (prefers-contrast: more) {
   lux-message-box {
     .lux-message-container {
-      font-size: 1rem;
+      font-size: var(--lux-primitive-font-size-4);
       font-style: normal;
       font-weight: 600;
       line-height: normal;

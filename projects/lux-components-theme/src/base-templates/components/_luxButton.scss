@@ -17,14 +17,14 @@ lux-link {
       text-label-text-size: var(--lux-component-button-container-font-size),
       text-label-text-weight: var(--lux-component-button-container-font-weight),
       text-container-shape: var(--lux-component-button-border-radius),
-      text-horizontal-padding: 16px,
+      text-horizontal-padding: var(--lux-primitive-spacing-4),
       text-container-height: var(--lux-component-button-height),
       text-label-text-color: var(--lux-component-button-text-default-text-color),
-      filled-label-text-tracking: 0.078125rem,
-      outlined-label-text-tracking: 0.078125rem,
-      protected-label-text-tracking: 0.078125rem,
+      filled-label-text-tracking: var(--lux-primitive-font-letter-spacing-1-25),
+      outlined-label-text-tracking: var(--lux-primitive-font-letter-spacing-1-25),
+      protected-label-text-tracking: var(--lux-primitive-font-letter-spacing-1-25),
       text-label-text-tracking: var(--lux-component-button-text-letter-spacing),
-      tonal-label-text-tracking: 0.078125rem,
+      tonal-label-text-tracking: var(--lux-primitive-font-letter-spacing-1-25),
       // Disabled (die Werte entsprechen den Material-Standardwerten: on-surface mit 12 bzw. 38 %)
       filled-disabled-container-color: var(--lux-component-button-disabled-background-color),
       filled-disabled-label-text-color: var(--lux-component-button-disabled-text-color),
@@ -80,7 +80,7 @@ lux-link {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: var(--lux-primitive-spacing-2);
     flex-wrap: nowrap;
   }
 
@@ -90,9 +90,9 @@ lux-link {
   }
 
   .lux-button-badge {
-    color: #fff;
-    border-radius: 4px;
-    padding: 1px 4px;
+    color: var(--lux-base-extended-white-color);
+    border-radius: var(--lux-primitive-radius-1);
+    padding: 1px var(--lux-primitive-spacing-1);
     font-size: 0.6875rem;
     line-height: normal;
     max-width: 38px;

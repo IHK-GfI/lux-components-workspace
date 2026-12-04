@@ -5,7 +5,9 @@ $progressColorNames: ("red", "green", "purple", "blue", "gray", "orange", "yello
 // Größe und Strichstärke setzt LuxProgressComponent über [diameter] und [strokeWidth],
 // die Werte für den Track-Ring kommen als CSS-Variablen aus der Komponente.
 // Die Spur (Ring) ist in allen Farben --lux-component-progress-spinner-track-color, nur der Bogen trägt die Farbe.
+// --lux-progress-spinner-* sind interne Laufzeitvariablen (keine Tokens), die Komponente setzt sie per [style.--…].
 @mixin lux-progress-spinner-color($active-color, $muted-active-color) {
+  // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
   --lux-progress-spinner-track-color: var(--lux-component-progress-spinner-track-color);
   @include mat.progress-spinner-overrides(
     (
@@ -36,9 +38,11 @@ lux-progress {
 
   // Track-Ring nur, wenn eine Farbe bzw. luxMuted gesetzt ist (z. B. nicht im lux-button).
   .lux-progress-spinner::before {
+    // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariablen, kein Token
     border: var(--lux-progress-spinner-stroke-width) solid var(--lux-progress-spinner-track-color);
     border-radius: 50%;
     content: "";
+    // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
     inset: var(--lux-progress-spinner-track-inset, 0);
     pointer-events: none;
     position: absolute;
@@ -47,7 +51,7 @@ lux-progress {
   .lux-progress-spinner-text {
     color: var(--lux-base-text-primary-color);
     font-family: var(--lux-base-text-body-font-family);
-    font-size: 0.875rem;
+    font-size: var(--lux-primitive-font-size-3-5);
     font-weight: 600;
     line-height: normal;
     pointer-events: none;
@@ -66,6 +70,7 @@ lux-progress {
 
   // Standard ohne luxColor: nur die Muted-Variante wird eingefärbt.
   .lux-progress-spinner.lux-progress-muted {
+    // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
     --lux-progress-spinner-track-color: var(--lux-component-progress-spinner-track-color);
     @include mat.progress-spinner-overrides(
       (

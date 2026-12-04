@@ -9,7 +9,7 @@ lux-link.lux-raised {
       protected-label-text-size: var(--lux-component-button-container-font-size),
       protected-label-text-weight: var(--lux-component-button-container-font-weight),
       protected-container-shape: var(--lux-component-button-border-radius),
-      protected-horizontal-padding: 16px,
+      protected-horizontal-padding: var(--lux-primitive-spacing-4),
       protected-container-height: var(--lux-component-button-height),
       protected-label-text-color: var(--lux-component-button-raised-default-text-color),
       protected-container-color: var(--lux-component-button-raised-default-background-color),

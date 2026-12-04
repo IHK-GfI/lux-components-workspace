@@ -61,13 +61,13 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "yell
 
 @media (prefers-contrast: more) {
   .lux-badge {
-    font-size: 1rem;
+    font-size: var(--lux-primitive-font-size-4);
     font-style: normal;
     font-weight: 600;
     line-height: normal;
 
     &.lux-badge-size-small {
-      font-size: 1rem;
+      font-size: var(--lux-primitive-font-size-4);
     }
   }
 }

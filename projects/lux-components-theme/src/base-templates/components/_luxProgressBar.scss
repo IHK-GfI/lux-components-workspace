@@ -88,8 +88,8 @@ lux-progress {
   .lux-progress-small {
     @include mat.progress-bar-overrides(
       (
-        track-height: 6px,
-        active-indicator-height: 6px
+        track-height: var(--lux-primitive-sizing-1-5),
+        active-indicator-height: var(--lux-primitive-sizing-1-5)
       )
     );
   }
@@ -97,8 +97,8 @@ lux-progress {
   .lux-progress-medium {
     @include mat.progress-bar-overrides(
       (
-        track-height: 12px,
-        active-indicator-height: 12px
+        track-height: var(--lux-primitive-sizing-3),
+        active-indicator-height: var(--lux-primitive-sizing-3)
       )
     );
   }
@@ -106,8 +106,8 @@ lux-progress {
   .lux-progress-large {
     @include mat.progress-bar-overrides(
       (
-        track-height: 24px,
-        active-indicator-height: 24px
+        track-height: var(--lux-primitive-sizing-6),
+        active-indicator-height: var(--lux-primitive-sizing-6)
       )
     );
   }

@@ -86,14 +86,14 @@ lux-input {
 // Clear-Button für Input-Felder, Icon wie die übrigen Icons im Feld 20 px, dense 16 px (Komponente-Formulare.md, Abschnitt 2)
 @include input-clear-button(
   calc(var(--lux-component-form-height) - 2 * var(--lux-component-form-border-width)),
-  "40px",
+  var(--lux-primitive-sizing-10),
   var(--lux-primitive-sizing-5)
 );
 
 .lux-dense-authentic {
   @include input-clear-button(
     calc(var(--lux-component-form-dense-height) - 2 * var(--lux-component-form-border-width)),
-    "36px",
+    var(--lux-primitive-sizing-9),
     var(--lux-primitive-sizing-4)
   );
 }

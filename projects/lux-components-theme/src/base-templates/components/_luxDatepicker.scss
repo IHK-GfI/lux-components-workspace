@@ -51,7 +51,7 @@ lux-datepicker {
   display: grid;
   grid-template-columns: 70px auto 70px;
   justify-items: anchor-center;
-  padding: 4px 0 4px 0;
+  padding: var(--lux-primitive-spacing-1) 0 var(--lux-primitive-spacing-1) 0;
   color: var(--lux-component-datepicker-panel-text-color);
 
   lux-button.lux-datepicker-button {

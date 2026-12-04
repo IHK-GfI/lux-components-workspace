@@ -9,7 +9,7 @@ lux-link.lux-flat {
       filled-label-text-size: var(--lux-component-button-container-font-size),
       filled-label-text-weight: var(--lux-component-button-container-font-weight),
       filled-container-shape: var(--lux-component-button-border-radius),
-      filled-horizontal-padding: 16px,
+      filled-horizontal-padding: var(--lux-primitive-spacing-4),
       filled-container-height: var(--lux-component-button-height),
       filled-label-text-color: var(--lux-component-button-flat-default-text-color),
       filled-container-color: var(--lux-component-button-flat-default-background-color),
