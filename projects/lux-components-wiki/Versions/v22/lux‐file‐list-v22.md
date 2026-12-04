@@ -37,6 +37,8 @@
 
 **Diese Komponente ist veraltet. Bitte die Komponente LUX-File-Upload verwenden!**
 
+Die fokussierbare Dateiliste verweist per `aria-describedby` auf den angezeigten Fehler oder, falls keiner angezeigt wird, auf den Hinweis.
+
 ### @Input
 
 | Name                    | Typ                            | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                       |

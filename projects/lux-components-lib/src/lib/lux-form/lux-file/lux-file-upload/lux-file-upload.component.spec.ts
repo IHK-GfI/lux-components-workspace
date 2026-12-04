@@ -169,18 +169,30 @@ describe('LuxFileUploadComponent', () => {
       expect(fileComponent.errorMessage()).toEqual('Es darf nur eine Datei hochgeladen werden.');
     });
 
-    it('sollte bei form().reset() den Berührt-Zustand zurücksetzen', () => {
+    it('sollte nach dem Zurücksetzen statt des Fehlers wieder den Hinweis verknüpfen', () => {
+      fileComponent.theme.set('authentic');
+      fixture.detectChanges();
+      const dropZone: HTMLElement = fixture.debugElement.query(By.css('.lux-file-upload-drop-container')).nativeElement;
+      const uploadLink: HTMLElement = fixture.debugElement.query(By.css('lux-link-plain.lux-file-upload-link a')).nativeElement;
+      const getHint = (): HTMLElement => fixture.debugElement.query(By.css('mat-hint')).nativeElement;
+      expect(dropZone.getAttribute('aria-describedby')).toBe(getHint().id);
+      expect(uploadLink.getAttribute('aria-describedby')).toBe(getHint().id);
+
       testComponent.required.set(true);
       fixture.detectChanges();
       fileComponent.markAsTouched();
       fixture.detectChanges();
       expect(fileComponent.showError()).toBe(true);
+      const error: HTMLElement = fixture.debugElement.query(By.css('mat-error')).nativeElement;
+      expect(dropZone.getAttribute('aria-describedby')).toBe(error.id);
+      expect(uploadLink.getAttribute('aria-describedby')).toBe(error.id);
 
       testComponent.testForm().reset();
       fixture.detectChanges();
 
       expect(fileComponent.isTouched()).toBe(false);
       expect(fileComponent.showError()).toBe(false);
+      expect(dropZone.getAttribute('aria-describedby')).toBe(getHint().id);
     });
 
     it('sollte per focusout touched werden, ohne dass zuvor eine Datei ausgewählt wurde', () => {
@@ -223,7 +235,7 @@ describe('LuxFileUploadComponent', () => {
 
 @Component({
   selector: 'lux-formfield-file-host',
-  template: `<lux-file-upload [formField]="testForm" />`,
+  template: `<lux-file-upload luxHint="Bitte Datei auswählen" [formField]="testForm" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LuxFileUploadComponent, FormField]
 })

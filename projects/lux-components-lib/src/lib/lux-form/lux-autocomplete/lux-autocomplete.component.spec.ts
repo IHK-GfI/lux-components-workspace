@@ -978,6 +978,33 @@ describe('LuxAutocompleteComponent', () => {
 
       await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
     });
+
+    it('sollte aria-describedby nur setzen, wenn es eine gerenderte Fehler- oder Hinweiszeile gibt', async () => {
+      const input: HTMLInputElement = fixture.debugElement.query(By.css('input')).nativeElement;
+      const autocomplete: LuxAutocompleteComponent<TestOption> = fixture.debugElement.query(
+        By.directive(LuxAutocompleteComponent)
+      ).componentInstance;
+
+      expect(input.hasAttribute('aria-describedby')).toBe(false);
+
+      testComponent.hint.set('Ein Hinweis');
+      await LuxTestHelper.wait(fixture);
+      const hint: HTMLElement = fixture.debugElement.query(By.css('mat-hint')).nativeElement;
+      expect(input.getAttribute('aria-describedby')).toBe(hint.id);
+
+      testComponent.required.set(true);
+      await LuxTestHelper.wait(fixture);
+      autocomplete.formControl.markAsTouched();
+      autocomplete.formControl.updateValueAndValidity();
+      await LuxTestHelper.wait(fixture);
+      const error: HTMLElement = fixture.debugElement.query(By.css('mat-error')).nativeElement;
+      expect(input.getAttribute('aria-describedby')).toBe(error.id);
+
+      testComponent.readonly.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(fixture.debugElement.query(By.css('mat-error'))).toBeNull();
+      expect(input.getAttribute('aria-describedby')).toBe(autocomplete.uid() + '-hint');
+    });
   });
 });
 
@@ -1399,6 +1426,7 @@ class LuxAutoCompleteSignalFormComponent {
       [luxDisabled]="disabled()"
       [luxReadonly]="readonly()"
       [luxRequired]="required()"
+      [luxHint]="hint()"
       [luxValue]="value()"
     ></lux-autocomplete>
   `,
@@ -1408,6 +1436,7 @@ class LuxAutoCompleteSignalFormComponent {
 class LuxAutocompleteA11yComponent {
   options: TestOption[] = [{ label: 'Meine Aufgaben', value: 'A' }];
 
+  hint = signal('');
   disabled = signal(false);
   readonly = signal(false);
   required = signal(false);

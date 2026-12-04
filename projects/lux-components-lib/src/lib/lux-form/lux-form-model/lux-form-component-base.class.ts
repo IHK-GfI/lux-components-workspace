@@ -219,12 +219,16 @@ export abstract class LuxFormComponentBase<T = any> implements OnInit, DoCheck, 
 
   // Gemeinsame Schnittstelle mit LuxFormControlBase, damit LuxFormControlWrapperComponent beide
   // Basisklassen bedienen kann (siehe LuxFormControlWrapperHost).
-  readonly wrapperState = computed<LuxFormControlWrapperState>(() => ({
-    disabled: this.luxDisabled(),
-    readonly: this.luxReadonly(),
-    required: this.luxRequired(),
-    showError: !!this.errorMessage() && this.touched() && !this.luxReadonly()
-  }));
+  readonly wrapperState = computed<LuxFormControlWrapperState>(() => {
+    const showError = !!this.errorMessage() && this.touched() && !this.luxReadonly();
+    return {
+      disabled: this.luxDisabled(),
+      readonly: this.luxReadonly(),
+      required: this.luxRequired(),
+      showError,
+      showHiddenError: showError && (this.luxNoBottomLabel() || this.luxNoLabels())
+    };
+  });
 
   constructor() {
     // Eine bereits angezeigte Fehlermeldung folgt einem Sprachwechsel zur Laufzeit. Eine per

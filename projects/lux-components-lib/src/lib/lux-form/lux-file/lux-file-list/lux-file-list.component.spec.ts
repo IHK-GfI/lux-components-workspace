@@ -178,6 +178,25 @@ describe('LuxFileListComponent', () => {
       fixture.detectChanges();
     });
 
+    it('Sollte bei leerer Liste den Fehler vor dem Hinweis verknüpfen, ohne die Id doppelt zu vergeben', async () => {
+      const card: HTMLElement = fixture.debugElement.query(By.css('lux-card.lux-file-list')).nativeElement;
+      expect(card.hasAttribute('aria-describedby')).toBe(false);
+
+      testComponent.hint.set('Bitte Datei auswählen');
+      await LuxTestHelper.wait(fixture);
+      const hint: HTMLElement = fixture.debugElement.query(By.css('mat-hint')).nativeElement;
+      expect(card.getAttribute('aria-describedby')).toBe(hint.id);
+
+      testComponent.required.set(true);
+      await LuxTestHelper.wait(fixture);
+      fileComponent.markAsTouched();
+      await LuxTestHelper.wait(fixture);
+
+      const error: HTMLElement = fixture.debugElement.query(By.css('mat-error')).nativeElement;
+      expect(card.getAttribute('aria-describedby')).toBe(error.id);
+      expect(hint.id).not.toBe(error.id);
+    });
+
     it('wenn zusätzliche Punkt im Dateinamen sind', async () => {
       // Vorbedingungen testen
       await LuxTestHelper.wait(fixture);

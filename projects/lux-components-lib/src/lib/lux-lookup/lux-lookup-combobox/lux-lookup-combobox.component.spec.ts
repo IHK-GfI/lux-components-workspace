@@ -245,6 +245,25 @@ describe('LuxLookupComboboxComponent', () => {
       expect(combobox.formControl.valid).toBeFalsy();
     });
 
+    it('Sollte aria-describedby nur auf den angezeigten Hinweis oder Fehler verweisen', async () => {
+      await LuxTestHelper.wait(fixture);
+      const selectEl: HTMLElement = fixture.debugElement.query(By.css(`[id="${combobox.uid()}"]`)).nativeElement;
+      expect(selectEl.hasAttribute('aria-describedby')).toBe(false);
+
+      component.hint.set('Ein Hinweis');
+      await LuxTestHelper.wait(fixture);
+      const hint: HTMLElement = fixture.debugElement.query(By.css('mat-hint')).nativeElement;
+      expect(selectEl.getAttribute('aria-describedby')).toBe(hint.id);
+
+      component.validators.set(Validators.compose([Validators.required]));
+      await LuxTestHelper.wait(fixture);
+      combobox.formControl.markAsTouched();
+      combobox.formControl.updateValueAndValidity();
+      await LuxTestHelper.wait(fixture);
+      const error: HTMLElement = fixture.debugElement.query(By.css('mat-error')).nativeElement;
+      expect(selectEl.getAttribute('aria-describedby')).toBe(error.id);
+    });
+
     it('Sollte den luxValue beibehalten, wenn luxRequired geändert wird', async () => {
       // Vorbedingungen testen
       component.value.set({ value: 'test', label: 'test' });
@@ -965,12 +984,14 @@ describe('LuxLookupComboboxComponent', () => {
       [luxParameters]="params()"
       [luxLabel]="'Label'"
       [luxRequired]="required()"
+      [luxHint]="hint()"
     ></lux-lookup-combobox>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LuxLookupComboboxComponent]
 })
 class LuxNoFormComponent {
+  hint = signal('');
   params = signal(
     new LuxLookupParameters({
       knr: 101,

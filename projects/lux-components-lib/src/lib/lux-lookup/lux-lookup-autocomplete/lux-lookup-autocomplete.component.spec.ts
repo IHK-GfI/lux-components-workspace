@@ -94,6 +94,24 @@ describe('LuxLookupAutocompleteComponent', () => {
       expect(autocomplete.formControl.valid).toBeFalsy();
     });
 
+    it('Sollte aria-describedby nur auf den angezeigten Hinweis oder Fehler verweisen', async () => {
+      const inputEl: HTMLInputElement = fixture.debugElement.query(By.css('input')).nativeElement;
+      expect(inputEl.hasAttribute('aria-describedby')).toBe(false);
+
+      component.hint.set('Ein Hinweis');
+      await LuxTestHelper.wait(fixture);
+      const hint: HTMLElement = fixture.debugElement.query(By.css('mat-hint')).nativeElement;
+      expect(inputEl.getAttribute('aria-describedby')).toBe(hint.id);
+
+      component.validators.set(Validators.compose([Validators.required]));
+      await LuxTestHelper.wait(fixture);
+      autocomplete.formControl.markAsTouched();
+      autocomplete.formControl.updateValueAndValidity();
+      await LuxTestHelper.wait(fixture);
+      const error: HTMLElement = fixture.debugElement.query(By.css('mat-error')).nativeElement;
+      expect(inputEl.getAttribute('aria-describedby')).toBe(error.id);
+    });
+
     it('Sollte die Optionen ausgeben wie sie geladen wurden', async () => {
       expect(autocomplete.matInput()!.nativeElement.value).toEqual('');
       expect(autocomplete.formControl.dirty).toBe(false);
@@ -239,12 +257,14 @@ class LuxPrefixSuffixComponent {
       [(luxValue)]="value"
       luxLookupId="test"
       [luxLabel]="'Label'"
+      [luxHint]="hint()"
     ></lux-lookup-autocomplete>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LuxLookupAutocompleteComponent]
 })
 class LuxNoFormComponent {
+  hint = signal('');
   params = signal(
     new LuxLookupParameters({
       knr: 101,

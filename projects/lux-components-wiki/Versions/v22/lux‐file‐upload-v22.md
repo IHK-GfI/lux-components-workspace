@@ -28,6 +28,8 @@
 | -------- | --------------- |
 | selector | lux-file-upload |
 
+Der Upload-Bereich und sein Upload-Link verweisen per `aria-describedby` auf den angezeigten Hinweis oder Fehler.
+
 ### @Input
 
 | Name                    | Typ                              | Beschreibung                                                                                                                                                                                                                                                                                                                                                              |
