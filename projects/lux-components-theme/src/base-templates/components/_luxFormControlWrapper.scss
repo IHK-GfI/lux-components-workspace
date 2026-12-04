@@ -20,6 +20,11 @@
   }
 }
 
+// Breite des Warn-Icons vor der Meldung: 0.875rem (inkl. 1px Padding, box-sizing: border-box) plus 2px Abstand
+// (luxIconSize/luxMargin im Template). Die Fläche hinter dem Icon wird über den Schatten nach links verlängert
+// und beginnt so bündig mit dem Icon bzw. dem Feldrand.
+$form-error-icon-offset: calc(-0.875rem - 2px);
+
 @mixin form-error-label {
   display: flex;
   flex: 0 1 auto;
@@ -28,8 +33,8 @@
   padding-right: var(--lux-primitive-spacing-0-5);
   color: var(--lux-component-form-error-message-text-color);
   box-shadow:
-    -18px 0px 0 0 var(--lux-component-form-error-message-background-color),
-    -18px -1px 0 0 var(--lux-component-form-error-message-background-color),
+    #{$form-error-icon-offset} 0px 0 0 var(--lux-component-form-error-message-background-color),
+    #{$form-error-icon-offset} -1px 0 0 var(--lux-component-form-error-message-background-color),
     0 -1px 0 0 var(--lux-component-form-error-message-background-color);
 }
 
@@ -294,22 +299,39 @@ lux-form-control-wrapper,
         margin-right: calc(-1 * var(--lux-primitive-spacing-2));
       }
 
-      // Präfix und Suffix sind freier Inhalt und schließen wie bisher direkt an den Eingabetext an (z. B. "0" + ".00 EUR").
-      // Einen Abstand setzt die Anwendung selbst (z. B. &nbsp;). Zu Buttons im Feld bleibt der Abstand 12 px.
-      > .lux-input-prefix-container {
-        margin-right: calc(-1 * var(--lux-primitive-spacing-3));
-      }
-
-      > .lux-input-suffix-container {
-        margin-left: calc(-1 * var(--lux-primitive-spacing-3));
-      }
-
+      // Präfix und Suffix (lux-input, lux-autocomplete, lux-lookup-autocomplete) stehen wie die Buttons im Feld
+      // mit 12 px Abstand (gap) zum Eingabetext und sind vertikal zentriert.
       .lux-input-prefix-container,
       .lux-input-suffix-container {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        white-space: nowrap;
+
+        > *,
+        lux-icon {
+          display: flex;
+          align-items: center;
+        }
+
         mat-icon.lux-icon {
           width: var(--lux-primitive-sizing-5);
           height: var(--lux-primitive-sizing-5);
+
+          // Das SVG steht sonst inline auf der Grundlinie der Schrift und wird bei großer Schrift
+          // (Green 18 px) im kleineren Icon unten abgeschnitten.
+          svg {
+            display: block;
+          }
         }
+      }
+
+      .lux-input-prefix-container lux-icon {
+        color: var(--lux-component-form-prefix-icon-color);
+      }
+
+      .lux-input-suffix-container lux-icon {
+        color: var(--lux-component-form-suffix-icon-color);
       }
     }
 
@@ -345,20 +367,25 @@ lux-form-control-wrapper,
         box-shadow: var(--lux-component-form-error-box-shadow);
       }
       .lux-form-control-misc-authentic {
+        // Die Fläche liegt auf dem Container (Icon, Meldung und ggf. Schließen-Button) und beginnt so
+        // bündig mit dem Feldrand, unabhängig von der Breite des Icons.
+        .lux-form-control-error-container {
+          background-color: var(--lux-component-form-error-message-background-color);
+          border-radius: var(--lux-component-form-border-radius);
+          padding-right: var(--lux-primitive-spacing-0-5);
+          color: var(--lux-component-form-error-message-text-color);
+        }
         .lux-alert-icon {
           @include form-error-icon;
         }
         .mat-mdc-form-field-error {
-          @include form-error-label;
+          display: flex;
+          flex: 0 1 auto;
+          color: var(--lux-component-form-error-message-text-color);
         }
-        // Mit Schließen-Button (z. B. lux-file-input) umfasst die Fläche die ganze Zeile, wie in lux-file-list.
-        .lux-form-control-error-container:has(> .lux-error-icon) {
-          background-color: var(--lux-component-form-error-message-background-color);
-          border-radius: var(--lux-component-form-border-radius);
-
-          .lux-error-icon {
-            margin-left: var(--lux-primitive-spacing-1);
-          }
+        // Mit Schließen-Button (z. B. lux-file-input), wie in lux-file-list.
+        .lux-form-control-error-container:has(> .lux-error-icon) .lux-error-icon {
+          margin-left: var(--lux-primitive-spacing-1);
         }
       }
     }

@@ -50,15 +50,34 @@ lux-datepicker {
 .lux-datepicker-custom-header-component {
   display: grid;
   grid-template-columns: 70px auto 70px;
-  justify-items: anchor-center;
-  padding: var(--lux-primitive-spacing-1) 0 var(--lux-primitive-spacing-1) 0;
+  justify-items: center;
+  // Seitlich wie die Tabelle der Tage (8 px), damit die Pfeile über der ersten bzw. letzten Spalte stehen.
+  padding: var(--lux-primitive-spacing-1) var(--lux-primitive-spacing-2);
   color: var(--lux-component-datepicker-panel-text-color);
+
+  // Zurück schließt links, Vor rechts an: beide Pfeile haben denselben Abstand zum Rand des Panels.
+  lux-button.lux-datepicker-prev-month {
+    justify-self: start;
+  }
+
+  lux-button.lux-datepicker-next-month {
+    justify-self: end;
+  }
 
   lux-button.lux-datepicker-button {
     @include mat.button-overrides(
       (
         text-label-text-color: var(--lux-component-datepicker-panel-text-color),
         text-label-text-size: var(--lux-component-datepicker-panel-font-size)
+      )
+    );
+  }
+
+  // Vor/Zurück als Icon-Buttons (Pfeil-Icons statt der Zeichen "<" und ">") in der Textfarbe des Panels.
+  lux-button.lux-datepicker-nav-button {
+    @include mat.icon-button-overrides(
+      (
+        icon-color: var(--lux-component-datepicker-panel-text-color)
       )
     );
   }

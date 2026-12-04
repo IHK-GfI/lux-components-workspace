@@ -17,6 +17,13 @@ lux-checkbox {
       selected-focus-icon-color: var(--lux-component-form-selection-selected-color),
       selected-pressed-icon-color: var(--lux-component-form-selection-selected-color),
       selected-checkmark-color: var(--lux-component-form-selection-selected-content-color),
+      // State-Layer in der Primärfarbe wie bei lux-toggle (Material-Standard teilweise on-surface).
+      selected-hover-state-layer-color: var(--lux-base-primary-color),
+      selected-focus-state-layer-color: var(--lux-base-primary-color),
+      selected-pressed-state-layer-color: var(--lux-base-primary-color),
+      unselected-hover-state-layer-color: var(--lux-base-primary-color),
+      unselected-focus-state-layer-color: var(--lux-base-primary-color),
+      unselected-pressed-state-layer-color: var(--lux-base-primary-color),
       disabled-selected-icon-color: color-mix(in srgb, var(--lux-component-form-selection-disabled-color) 38%, transparent),
       disabled-unselected-icon-color: color-mix(in srgb, var(--lux-component-form-selection-disabled-color) 38%, transparent),
       disabled-selected-checkmark-color: var(--lux-component-form-selection-selected-content-color)

@@ -16,6 +16,9 @@ lux-radio {
       selected-hover-icon-color: var(--lux-component-form-selection-selected-color),
       selected-focus-icon-color: var(--lux-component-form-selection-selected-color),
       selected-pressed-icon-color: var(--lux-component-form-selection-selected-color),
+      // State-Layer (Ripple) in der Primärfarbe wie bei lux-toggle (Material-Standard ungewählt on-surface).
+      ripple-color: var(--lux-base-primary-color),
+      checked-ripple-color: var(--lux-base-primary-color),
       disabled-selected-icon-color: var(--lux-component-form-selection-disabled-color),
       disabled-unselected-icon-color: var(--lux-component-form-selection-disabled-color)
     )

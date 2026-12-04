@@ -24,12 +24,15 @@ $componentColorNames: ("white", "red", "blue", "green", "orange", "yellow");
   border-radius: var(--lux-component-snackbar-border-radius);
   background-color: var(--lux-component-snackbar-background-color);
   color: var(--mat-sys-inverse-on-surface);
-  // Text-Buttons (Action, "und X weitere") brauchen auf der dunklen Fläche die helle Primärfarbe,
+  // Text-Buttons (Action, Ok) brauchen auf der dunklen Fläche die helle Primärfarbe,
   // die Standardfarbe (primary) erreicht dort nicht den nötigen Kontrast. Über das Token statt über color,
   // damit die Klassen lux-snackbar-color-action-* weiterhin Vorrang haben.
   --mat-button-text-label-text-color: var(--mat-sys-inverse-primary);
   --mat-button-text-state-layer-color: var(--mat-sys-inverse-primary);
   --mat-button-text-ripple-color: var(--mat-sys-inverse-primary);
+  // Radius und Höhe wie die übrigen LUX-Buttons (Material-Standard wäre eine Pille mit 40 px Höhe).
+  --mat-button-text-container-shape: var(--lux-component-button-border-radius);
+  --mat-button-text-container-height: var(--lux-component-button-height);
   box-shadow: var(--lux-base-elevation-level-3);
 }
 
@@ -72,12 +75,25 @@ $componentColorNames: ("white", "red", "blue", "green", "orange", "yellow");
   @include lux-snackbar-color-mixin();
 }
 
-// Hinweis "und X weitere Nachrichten" bzw. "Weniger anzeigen".
+// Hinweis "und X weitere Nachrichten" bzw. "Weniger anzeigen": ein Button auf der Fläche der Snackbar,
+// ohne zusätzlichen Rand um den Button, in weißer Schrift wie der Text der Nachrichten.
 .lux-snackbar-more {
   @include lux-snackbar-surface;
   display: flex;
   justify-content: flex-end;
-  padding: var(--lux-primitive-spacing-0-5) var(--lux-primitive-spacing-2);
+  padding: 0;
+  overflow: hidden;
+  --mat-button-text-label-text-color: var(--lux-component-snackbar-white-content-color);
+  --mat-button-text-state-layer-color: var(--lux-component-snackbar-white-content-color);
+  --mat-button-text-ripple-color: var(--lux-component-snackbar-white-content-color);
+  --mat-button-text-container-shape: var(--lux-component-snackbar-border-radius);
+  --mat-button-text-horizontal-padding: var(--lux-primitive-spacing-4);
+
+  .lux-snackbar-more-button {
+    font-family: var(--mat-sys-body-medium-font);
+    font-size: var(--lux-primitive-font-size-4);
+    font-weight: 600;
+  }
 }
 
 @media (forced-colors: active) {

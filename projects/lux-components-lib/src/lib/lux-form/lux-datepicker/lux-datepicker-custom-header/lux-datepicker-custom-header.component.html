@@ -1,17 +1,21 @@
 <div class="lux-datepicker-custom-header-component">
   <lux-button
-    luxLabel="&lt;"
+    [luxIconButton]="true"
+    luxIconName="lux-interface-arrows-button-left"
     [luxThrottleTime]="1"
-    class="lux-datepicker-button lux-datepicker-prev-month"
+    class="lux-datepicker-button lux-datepicker-nav-button lux-datepicker-prev-month"
     (luxClicked)="previousClicked()"
+    luxLabel="{{ 'luxc.datepicker.prev.' + navigationPeriod + '.arialabel' | transloco }}"
     luxAriaLabel="{{ 'luxc.datepicker.prev.' + navigationPeriod + '.arialabel' | transloco }}"
   />
   <lux-button luxLabel="{{ periodLabel }}" class="lux-datepicker-button lux-datepicker-year" (luxClicked)="currentPeriodClicked()" />
   <lux-button
-    luxLabel="&gt;"
+    [luxIconButton]="true"
+    luxIconName="lux-interface-arrows-button-right"
     [luxThrottleTime]="1"
-    class="lux-datepicker-button lux-datepicker-next-month"
+    class="lux-datepicker-button lux-datepicker-nav-button lux-datepicker-next-month"
     (luxClicked)="nextClicked()"
+    luxLabel="{{ 'luxc.datepicker.next.' + navigationPeriod + '.arialabel' | transloco }}"
     luxAriaLabel="{{ 'luxc.datepicker.next.' + navigationPeriod + '.arialabel' | transloco }}"
   />
 </div>

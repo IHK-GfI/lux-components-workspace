@@ -131,8 +131,8 @@ Html
 
 ```html
 <lux-input luxLabel="Vorname" luxAutofocus>
-  <lux-input-prefix><lux-icon luxIconName="lux-cogs" />&nbsp;</lux-input-prefix>
-  <lux-input-suffix>&nbsp;<lux-icon luxIconName="lux-interface-user-single" /></lux-input-suffix>
+  <lux-input-prefix><lux-icon luxIconName="lux-cogs" /></lux-input-prefix>
+  <lux-input-suffix><lux-icon luxIconName="lux-interface-user-single" /></lux-input-suffix>
 </lux-input>
 ```
 

@@ -11,6 +11,8 @@ lux-button-toggle {
       text-color: var(--lux-component-button-toggle-content-color),
       selected-state-text-color: var(--lux-component-button-toggle-content-color),
       selected-state-background-color: var(--lux-component-button-toggle-selected-background-color),
+      // Hover und Fokus in der Primärfarbe statt Material-Standard on-surface, die Deckkraft regelt Material.
+      state-layer-color: var(--lux-base-primary-color),
       hover-state-layer-opacity: var(--lux-component-button-toggle-hover-state-layer-opacity),
       disabled-selected-state-text-color: var(--lux-component-button-toggle-disabled-content-color),
       disabled-selected-state-background-color: var(--lux-component-button-toggle-selected-disabled-background-color),

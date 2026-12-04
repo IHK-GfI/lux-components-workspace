@@ -23,37 +23,19 @@ lux-form-control-wrapper {
     opacity: 1;
   }
 
-  // mat-select (lux-select, lux-lookup-combobox) hat einen eigenen Platzhalter und einen eigenen Disabled-Text.
+  // mat-select (lux-select, lux-lookup-combobox) hat einen eigenen Platzhalter, eigenen Disabled-Text und eine
+  // eigene Textfarbe für den Wert (Material-Standard on-surface), der Wert folgt dem Eingabetext.
   @include mat.select-overrides(
     (
+      enabled-trigger-text-color: var(--lux-component-form-input-text-color),
       placeholder-text-color: var(--lux-component-form-placeholder-text-color),
       disabled-trigger-text-color: var(--lux-component-form-disabled-text-color)
     )
   );
 }
 
-lux-input-ac,
-lux-input {
-  // Theming des Prefix- und Suffix-Containers
-  lux-input-ac-prefix,
-  lux-input-ac-suffix,
-  lux-input-prefix,
-  lux-input-suffix {
-    display: flex;
-    white-space: nowrap;
-  }
-
-  // Nicht klickbare Icons vor und nach dem Eingabetext (Komponente-Formulare.md, Abschnitt 7)
-  lux-input-ac-prefix lux-icon,
-  lux-input-prefix lux-icon {
-    color: var(--lux-component-form-prefix-icon-color);
-  }
-
-  lux-input-ac-suffix lux-icon,
-  lux-input-suffix lux-icon {
-    color: var(--lux-component-form-suffix-icon-color);
-  }
-}
+// Präfix und Suffix (Layout, Icon-Größe und -Farbe) stehen in _luxFormControlWrapper.scss unter .lux-input-row-authentic,
+// damit lux-input, lux-autocomplete und lux-lookup-autocomplete gleich aussehen (Komponente-Formulare.md, Abschnitt 7).
 
 @mixin input-clear-button($touchSize, $containerSize, $iconSize) {
   lux-button.lux-icon-button.lux-input-clear-btn {
