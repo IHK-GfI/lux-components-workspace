@@ -77,8 +77,9 @@ a:not(.lux-link) {
   background-color: var(--lux-theme-hover-color);
 }
 
+// Wert von --lux-theme-hover-color-for-dark-background (entfällt ohne Nachfolger, #394) direkt aus der Palette.
 .lux-hover-dark-bg {
-  background-color: var(--lux-theme-hover-color)-for-dark-background;
+  background-color: var(--lux-primitive-palette-primary-40);
 }
 
 .lux-gradient-bg {

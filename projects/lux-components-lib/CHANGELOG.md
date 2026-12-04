@@ -84,6 +84,10 @@
   - Neu: `luxColor` von `lux-chip` und `lux-chip-group` sowie `luxFilterColor` am Filter kennen den Wert `'neutral'` (weiß mit Rahmen). Ohne Farbe (`undefined`) oder bei einem unbekannten Wert ist der Chip wie bisher farblos, jetzt in der Variante Neutral. Default bleibt `'primary'`.
   - Neuer Typ `LuxChipColor` (`'primary' | 'accent' | 'warn' | 'neutral'`) und die Liste `LuxChipColors`. `luxColor` an `lux-chip` und `lux-chip-group` liefert jetzt `LuxChipColor` statt `LuxThemePalette` (`'neutral'` statt `undefined`). `LuxFilterItem.color` hat den Typ `LuxChipColor | undefined`.
   - **Breaking Change:** Die CSS-Klasse `lux-chip-color-default` am `mat-chip-row` heißt `lux-chip-color-neutral`. Das Update-Schematic benennt sie in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien um.
+- Issue #404: Component Tokens der Welle 4 (Tabs, Breadcrumb, Menü, Navigationsmenü) nach neuer Namenskonvention (Theme 22.0.0, siehe Theme-Changelog)
+  - **Breaking Change:** Der Default-Trigger von `lux-menu` (ohne `<lux-menu-trigger>`) ist ein runder Icon-Button (`luxIconButton`, wie `lux-button-rounded` vom Typ Iconbutton). `luxMenuLabel` ist nicht mehr sichtbar und dient nur noch als Beschriftung für Screenreader, wenn `luxAriaMenuTriggerLabel` fehlt. `luxMenuTriggerIconShowRight` ist ohne Wirkung und **deprecated**. Ein Trigger mit sichtbarem Text wird als `<lux-menu-trigger>` mit `lux-button` umgesetzt (siehe Update-Guide v22). Das Update-Schematic meldet die betroffenen Stellen im Bericht.
+  - `lux-lang-select` (`lux-app-header`) nutzt dafür einen eigenen Trigger und zeigt das Sprachkürzel wie bisher an.
+  - Menüeinträge sind einzeilig: Labeltext und Untertitel werden mit Auslassungszeichen gekürzt. Im großen Panel (`luxMenuPanelLarge`) stehen Label und Untertitel ohne `<br>` in einem Container `.lux-menu-item-text`.
 
 ## Version 21.11.0
 

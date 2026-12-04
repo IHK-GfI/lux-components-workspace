@@ -2,8 +2,6 @@
   <lux-menu
     class="lux-lang-select-menu"
     luxAriaMenuTriggerLabel="{{ 'luxc.lang-select.aria.langmenu.btn' | transloco }}"
-    [luxMenuLabel]="translocoService.activeLang().toUpperCase()"
-    luxMenuIconName=""
     [luxDisplayExtended]="false"
   >
     @for (item of localeOptions; track item.label) {
@@ -14,5 +12,16 @@
         (luxClicked)="onLocaleChanged(item)"
       />
     }
+    <!-- Trigger mit sichtbarem Sprachkürzel: Der Default-Trigger ist seit #404 ein Icon-Button ohne Text. -->
+    <lux-menu-trigger>
+      <lux-button
+        class="lux-lang-select-trigger"
+        [luxLabel]="translocoService.activeLang().toUpperCase()"
+        luxAriaLabel="{{ 'luxc.lang-select.aria.langmenu.btn' | transloco }}"
+        luxAriaLabelSelector="button"
+        aria-haspopup="true"
+        luxTagId="lux-lang-select-trigger"
+      />
+    </lux-menu-trigger>
   </lux-menu>
 </div>

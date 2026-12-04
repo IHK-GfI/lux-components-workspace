@@ -5,18 +5,19 @@
 lux-tabs {
   @include mat.tabs-overrides(
     (
-      label-text-font: var(--lux-theme-tabs-text-font),
-      label-text-size: var(--lux-theme-tabs-label-text-size),
-      label-text-weight: var(--lux-theme-tabs-label-text-weight),
-      active-label-text-color: var(--lux-theme-primary-20),
-      active-focus-label-text-color: var(--lux-theme-primary-20),
-      active-hover-label-text-color: var(--lux-theme-primary-20),
-      active-indicator-height: 4px,
-      active-indicator-shape: var(--lux-theme-app-border-radius),
-      inactive-label-text-color: var(--lux-theme-primary-20),
-      inactive-hover-label-text-color: var(--lux-theme-primary-20),
-      divider-height: 1px,
-      divider-color: var(--lux-theme-app-border-color)
+      label-text-font: var(--lux-component-tabs-font-family),
+      label-text-size: var(--lux-component-tabs-label-font-size),
+      label-text-weight: var(--lux-component-tabs-label-font-weight),
+      active-label-text-color: var(--lux-base-primary-container-content-color),
+      active-focus-label-text-color: var(--lux-base-primary-container-content-color),
+      active-hover-label-text-color: var(--lux-base-primary-container-content-color),
+      active-indicator-height: var(--lux-primitive-sizing-1),
+      active-indicator-shape: var(--lux-base-border-radius),
+      inactive-label-text-color: var(--lux-base-primary-container-content-color),
+      inactive-hover-label-text-color: var(--lux-base-primary-container-content-color),
+      divider-height: var(--lux-primitive-border-width-0-25),
+      // Trennlinie wie in Figma (lux-tab-header): base/border/color, in Green #003366 mit 10 % statt #e5e2e1 (#404)
+      divider-color: var(--lux-base-border-color)
     )
   );
 
@@ -58,18 +59,18 @@ lux-tabs {
   }
 
   .lux-label-lower {
-    padding-top: 4px;
+    padding-top: var(--lux-primitive-spacing-1);
   }
 
   // HINWEIS: Für jeden Wert in LuxBadgeNotificationColor muss hier eine Klasse existieren.
   .lux-notification-color-primary {
-    background-color: var(--lux-theme-primary-color);
+    background-color: var(--lux-base-primary-color);
   }
 
   // Deprecated: .lux-notification-new wird in einer zukünftigen Version entfernt. Bitte stattdessen .lux-notification-color-accent verwenden.
   .lux-notification-color-accent,
   .lux-notification-new {
-    background-color: var(--lux-theme-accent-70);
+    background-color: var(--lux-primitive-palette-tertiary-70);
   }
 
   .lux-notification-color-warn {
@@ -77,34 +78,36 @@ lux-tabs {
   }
 
   .lux-notification-color-default {
-    background-color: #605e5e;
+    background-color: var(--lux-primitive-palette-neutral-40);
   }
 
   .lux-tabs-notification-icon {
-    border: 2px solid var(--lux-theme-app-content-bg);
+    border: var(--lux-primitive-border-width-0-5) solid var(--lux-base-surface-color);
   }
 
   .lux-tabs-show-border {
-    border: 1px solid var(--lux-theme-app-border-color);
-    border-radius: var(--lux-theme-tabs-border-radius);
-    background-color: var(--lux-theme-app-content-bg);
+    // Rahmen wie die Trennlinie (base/border/color, in Green #003366 mit 10 % statt #e5e2e1, #404)
+    border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
+    border-radius: var(--lux-component-tabs-border-radius);
+    background-color: var(--lux-base-surface-color);
   }
 
-  // Anpassungen für kleine Screensizes
+  // Textabstand links und rechts vom Rand des Tabs (Figma lux-tab-item, Achse Breakpoint)
   .mdc-tab__text-label {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding-left: var(--lux-primitive-spacing-12);
+    padding-right: var(--lux-primitive-spacing-12);
     height: auto;
     position: relative;
 
     @include luxbreakpoints.sm {
-      padding-left: 40px;
-      padding-right: 40px;
+      padding-left: var(--lux-primitive-spacing-10);
+      padding-right: var(--lux-primitive-spacing-10);
     }
 
+    // 32 px statt bisher 30 px, damit der Wert auf der Skala liegt (#404)
     @include luxbreakpoints.xs {
-      padding-left: 30px;
-      padding-right: 30px;
+      padding-left: var(--lux-primitive-spacing-8);
+      padding-right: var(--lux-primitive-spacing-8);
     }
   }
 
@@ -125,7 +128,7 @@ lux-tabs {
     &.mat-badge.lux-badge-no-border .mat-badge-content {
       left: unset;
       bottom: unset;
-      top: 6px;
+      top: var(--lux-primitive-spacing-1-5);
       right: -30px;
     }
   }
@@ -151,9 +154,9 @@ lux-tabs {
   }
   .lux-tabs-notification-icon {
     position: absolute;
-    height: 16px;
-    width: 16px;
-    border-radius: 9px;
+    height: var(--lux-primitive-sizing-4);
+    width: var(--lux-primitive-sizing-4);
+    border-radius: var(--lux-primitive-radius-full);
     box-sizing: border-box;
     flex: 0 0 auto;
     &.lux-counter-visible {
@@ -173,30 +176,30 @@ lux-tabs {
   }
   // Notificationicon neben dem Icon auf kleineren Auflösungen
   .lux-tabs-notification-icon-position-after-icon {
-    top: 10px;
+    top: var(--lux-primitive-spacing-2-5);
     right: 30px;
 
     @include luxbreakpoints.sm {
-      top: 10px;
+      top: var(--lux-primitive-spacing-2-5);
       right: 30px;
     }
 
     @include luxbreakpoints.xs {
-      top: 10px;
+      top: var(--lux-primitive-spacing-2-5);
       right: 15px;
     }
 
     &.lux-counter-visible {
-      top: 10px;
+      top: var(--lux-primitive-spacing-2-5);
       right: 0;
 
       @include luxbreakpoints.sm {
-        top: 10px;
+        top: var(--lux-primitive-spacing-2-5);
         right: 17px;
       }
 
       @include luxbreakpoints.xs {
-        top: 10px;
+        top: var(--lux-primitive-spacing-2-5);
         right: 0;
       }
     }

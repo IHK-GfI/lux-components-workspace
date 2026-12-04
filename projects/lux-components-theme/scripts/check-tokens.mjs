@@ -204,13 +204,26 @@ for (const theme of themes) {
   }
 }
 
+const fontFamilies = (v) =>
+  v.split(',').map((f) =>
+    f
+      .trim()
+      .replace(/^["']|["']$/g, '')
+      .toLowerCase()
+  );
+
 // 6. Component Tokens mit dem Wert aus Figma bzw. der Übergabe
+// Figma kennt keinen Schrift-Stack: Nennt die Übergabe bei *-font-family nur eine Schrift (z. B. tabs-font-family, #404),
+// muss sie im Stack des Codes stehen. Übergaben mit ganzem Stack (Button) werden wie üblich verglichen.
 const componentNames = new Set(components.map((c) => c.name));
 for (const c of components) {
   for (const theme of themes) {
     const actual = resolved[theme][c.name];
+    const same =
+      sameValue(actual, c.value[theme]) ||
+      (/-font-family$/.test(c.name) && !c.value[theme].includes(',') && fontFamilies(actual ?? '').includes(c.value[theme].toLowerCase()));
     if (actual === undefined) errors.push(`[${theme}] Component Token ${c.name} fehlt`);
-    else if (!sameValue(actual, c.value[theme])) {
+    else if (!same) {
       errors.push(`[${theme}] ${c.name}: ${canonical(actual)}, erwartet laut Übergabe ${canonical(c.value[theme])}`);
     }
   }
@@ -222,13 +235,6 @@ for (const theme of themes) {
 }
 
 // 7. Primitives und Base Tokens mit dem Wert aus dem Figma-Export
-const fontFamilies = (v) =>
-  v.split(',').map((f) =>
-    f
-      .trim()
-      .replace(/^["']|["']$/g, '')
-      .toLowerCase()
-  );
 /** Wert aus Figma im Format des Codes: Deckkraft in Prozent als Faktor, Dauer in ms, Schrift als einzelner Name. */
 function sameAsFigma(token, code, figmaValue) {
   if (typeof figmaValue === 'number' && /\/opacity\/|-opacity$/.test(token.figma)) return sameValue(code, String(figmaValue / 100));

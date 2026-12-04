@@ -1,13 +1,6 @@
 @use "@angular/material" as mat;
 @use "../common/luxSvgIcons" as luxicons;
 
-.mat-mdc-menu-panel {
-  .mat-mdc-menu-item-text {
-    min-height: var(--lux-theme-menu-panel-option-min-height);
-    padding: var(--lux-theme-menu-panel-option-padding);
-  }
-}
-
 lux-menu {
   display: block;
   width: 100%;
@@ -15,9 +8,10 @@ lux-menu {
   .lux-menu-extended,
   .lux-menu-trigger {
     > lux-button {
-      button {
-        padding-left: 8px;
-        padding-right: 8px;
+      // Nicht für Icon-Buttons (Default-Trigger): Deren Padding ergibt sich aus Höhe und Icon-Größe.
+      button:not(.mat-mdc-icon-button) {
+        padding-left: var(--lux-primitive-spacing-2);
+        padding-right: var(--lux-primitive-spacing-2);
         min-width: 30px;
       }
     }
@@ -28,7 +22,7 @@ lux-menu {
 .lux-menu-extended {
   overflow: hidden;
   min-width: 0;
-  padding: 4px 0;
+  padding: var(--lux-primitive-spacing-1) 0;
   position: relative;
 
   // Weiterhin abschneiden, aber erst eine Outline-Breite außerhalb des Containers,
@@ -36,7 +30,7 @@ lux-menu {
   // Browser ohne overflow-clip-margin bleiben bei overflow: hidden (Fokusring am Rand dort weiterhin angeschnitten).
   @supports (overflow-clip-margin: 1px) {
     overflow: clip;
-    overflow-clip-margin: var(--lux-theme-outline-width, 4px);
+    overflow-clip-margin: var(--lux-base-focus-outline-width);
   }
 
   // Ohne Extended-Modus enthält der Container nur den Trigger, hier muss nichts abgeschnitten werden.
@@ -45,7 +39,7 @@ lux-menu {
   }
 
   > .lux-menu-extended-divider {
-    height: var(--lux-theme-spacing-lg);
+    height: var(--lux-primitive-spacing-6);
     flex: 0 0 auto;
 
     &.lux-vertical-divider {
@@ -54,25 +48,26 @@ lux-menu {
     }
   }
 
+  // Menü-Buttons wie lux-button-rounded: Höhe und Radius aus den Button-Tokens (Green 45 px und 18 px, #404)
   > lux-button {
     @include mat.button-overrides(
       (
-        text-container-shape: var(--lux-theme-menu-button-text-container-shape),
-        text-label-text-size: var(--lux-theme-menu-button-item-font-size),
-        text-container-height: var(--lux-theme-menu-container-height)
+        text-container-shape: var(--lux-component-menu-button-text-border-radius),
+        text-label-text-size: var(--lux-component-menu-button-item-font-size),
+        text-container-height: var(--lux-component-menu-height)
       )
     );
 
-    margin-right: 8px;
+    margin-right: var(--lux-primitive-spacing-2);
     &.lux-menu-item .lux-button-label {
       white-space: nowrap;
-      font-weight: 400;
-      letter-spacing: 1px;
+      font-weight: var(--lux-primitive-font-weight-400);
+      letter-spacing: var(--lux-primitive-font-letter-spacing-1);
     }
 
     // Buttons mit Spinner behalten die Breite von Buttons mit Icon.
     &.lux-menu-item button.mat-mdc-button.lux-icon-button:has(lux-progress.lux-button-spinner) {
-      padding-inline: var(--mat-button-text-horizontal-padding, 16px);
+      padding-inline: var(--mat-button-text-horizontal-padding, var(--lux-primitive-spacing-4));
     }
     &.lux-menu-item button.lux-icon-button .lux-button-content-container > lux-progress.lux-button-spinner {
       display: inline-flex;
@@ -92,19 +87,9 @@ lux-menu {
 .lux-menu-trigger {
   display: flex;
   flex: 0 0 auto;
-  margin: 0 4px;
+  margin: 0 var(--lux-primitive-spacing-1);
   align-self: center;
   box-sizing: border-box;
-}
-
-.lux-menu-trigger-default {
-  button.mat-mdc-button {
-    white-space: nowrap;
-
-    &:not(:disabled) {
-      color: var(--lux-theme-primary-20);
-    }
-  }
 }
 
 /* Menu-Overlay-Panel anpassen */
@@ -123,14 +108,17 @@ lux-menu {
 .lux-menu-panel {
   @include mat.menu-overrides(
     (
-      container-shape: var(--lux-theme-app-border-radius),
-      container-elevation-shadow: 0 0 0 1px var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant)),
+      container-shape: var(--lux-base-border-radius),
+      container-elevation-shadow: 0 0 0 var(--lux-primitive-border-width-0-25)
+        var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant)),
       container-color: var(--lux-component-dropdown-background-color),
-      item-hover-state-layer-color: color-mix(in srgb, var(--mat-sys-secondary-container) 8%, transparent),
-      item-focus-state-layer-color: color-mix(in srgb, var(--mat-sys-secondary-container) 12%, transparent),
-      item-label-text-size: var(--lux-theme-menu-item-font-size),
-      item-label-text-color: var(--lux-theme-menu-item-font-color),
-      item-icon-color: var(--lux-theme-menu-item-font-color),
+      item-hover-state-layer-color: color-mix(in srgb, var(--lux-base-secondary-container-color) 8%, transparent),
+      item-focus-state-layer-color: color-mix(in srgb, var(--lux-base-secondary-container-color) 12%, transparent),
+      item-label-text-size: var(--lux-component-menu-item-font-size),
+      // Zeilenhöhe wie die Optionszeile (Figma Menu-Panel-Item, Labeltext)
+      item-label-text-line-height: var(--lux-component-option-label-line-height),
+      item-label-text-color: var(--lux-component-menu-item-text-color),
+      item-icon-color: var(--lux-component-menu-item-text-color),
       divider-color: var(--lux-component-divider-color),
       // Abstände wie die Optionszeile in Figma (Komponente-Formulare.md, Abschnitt 2): 16 px statt 12 px
       item-spacing: var(--lux-primitive-spacing-4),
@@ -141,25 +129,26 @@ lux-menu {
     )
   );
 
-  // Zeile so hoch wie eine Option (Authentic 48 px wie der Material-Standard, Green 51 px).
+  // Zeile so hoch wie eine Option (Authentic 48 px wie der Material-Standard, Green 51 px), ohne vertikales Padding,
+  // der Inhalt ist zentriert (#404: menu-panel-option-min-height und -padding entfallen).
   .mat-mdc-menu-item {
     min-height: var(--lux-component-option-min-height);
   }
 
   .lux-selected-item-ac {
-    font-weight: 600;
-    color: var(--lux-theme-primary-color);
+    font-weight: var(--lux-primitive-font-weight-600);
+    color: var(--lux-base-primary-color);
     .lux-button-label {
-      padding-right: 24px;
+      padding-right: var(--lux-primitive-spacing-6);
       &::after {
         content: "";
         position: absolute;
-        width: 20px;
-        height: 20px;
+        width: var(--lux-primitive-sizing-5);
+        height: var(--lux-primitive-sizing-5);
         right: 0;
-        top: 14px;
-        margin: 0 10px 0 4px;
-        background-color: var(--lux-theme-primary-color);
+        top: var(--lux-primitive-spacing-3-5);
+        margin: 0 var(--lux-primitive-spacing-2-5) 0 var(--lux-primitive-spacing-1);
+        background-color: var(--lux-base-primary-color);
         -webkit-mask: url(luxicons.$checkmark);
         -webkit-mask-repeat: no-repeat;
         -webkit-mask-position: center;
@@ -172,8 +161,17 @@ lux-menu {
     }
   }
 
+  // Labeltext und Untertitel sind einzeilig und werden am Ende abgeschnitten (#404).
   .mat-mdc-menu-item-text {
     display: flex;
+    min-width: 0;
+  }
+
+  .lux-button-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .lux-button-badge-container {
@@ -183,12 +181,12 @@ lux-menu {
   }
 
   .lux-button-badge {
-    color: #fff;
-    border-radius: 4px;
-    padding: 1px 4px;
+    color: var(--lux-primitive-palette-neutral-100);
+    border-radius: var(--lux-primitive-radius-1);
+    padding: 1px var(--lux-primitive-spacing-1);
     font-size: 0.6875rem;
     line-height: normal;
-    max-height: 16px;
+    max-height: var(--lux-primitive-sizing-4);
     min-width: 15px;
     max-width: 38px;
     display: inline-block;
@@ -196,7 +194,7 @@ lux-menu {
     text-overflow: ellipsis;
     white-space: nowrap;
     box-sizing: border-box;
-    letter-spacing: 1.25px;
+    letter-spacing: var(--lux-primitive-font-letter-spacing-1-25);
   }
 
   .lux-menu-item-icon {
@@ -206,8 +204,8 @@ lux-menu {
     align-self: center;
     vertical-align: middle;
     flex-shrink: 0;
-    width: var(--lux-theme-menu-item-icon-size);
-    height: var(--lux-theme-menu-item-icon-size);
+    width: var(--lux-component-menu-item-icon-size);
+    height: var(--lux-component-menu-item-icon-size);
 
     .lux-icon,
     mat-icon {
@@ -216,9 +214,9 @@ lux-menu {
       justify-content: center;
       width: 100%;
       height: 100%;
-      max-width: var(--lux-theme-menu-item-icon-size);
-      max-height: var(--lux-theme-menu-item-icon-size);
-      font-size: var(--lux-theme-menu-item-icon-size);
+      max-width: var(--lux-component-menu-item-icon-size);
+      max-height: var(--lux-component-menu-item-icon-size);
+      font-size: var(--lux-component-menu-item-icon-size);
     }
 
     mat-icon {
@@ -227,8 +225,8 @@ lux-menu {
       svg {
         width: 100%;
         height: 100%;
-        max-width: var(--lux-theme-menu-item-icon-size);
-        max-height: var(--lux-theme-menu-item-icon-size);
+        max-width: var(--lux-component-menu-item-icon-size);
+        max-height: var(--lux-component-menu-item-icon-size);
       }
     }
   }
@@ -258,48 +256,62 @@ lux-menu {
     display: flex;
     align-items: center;
     width: 100%;
+    min-width: 0;
   }
 
   .lux-menu-item-icon {
     flex-shrink: 0;
 
     &:not(lux-progress) {
-      margin-right: 8px;
+      margin-right: var(--lux-primitive-spacing-2);
     }
   }
 
   .lux-button-label {
-    color: var(--lux-theme-menu-item-font-color);
+    color: var(--lux-component-menu-item-text-color);
     text-align: left;
     flex: 1 1 auto;
-    white-space: normal;
   }
 
   .lux-menu-item-badge-right {
-    min-width: 0px;
+    min-width: 0;
     margin-left: auto;
     align-self: center;
     display: flex;
   }
 
-  .lux-button-label-subtitle {
-    color: var(--lux-theme-menu-item-subtitle-font-color);
-    font-size: var(--lux-theme-menu-item-subtitle-font-size);
-    font-style: normal;
-    font-weight: 400;
-    letter-spacing: 0.07px;
+  // Label und Untertitel untereinander (Large Panel), beide einzeilig mit Auslassungszeichen
+  .lux-menu-item-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--lux-primitive-spacing-1);
+    min-width: 0;
   }
 
+  .lux-button-label-subtitle {
+    color: var(--lux-component-menu-item-subtitle-text-color);
+    font-size: var(--lux-component-menu-item-subtitle-font-size);
+    font-style: normal;
+    font-weight: var(--lux-primitive-font-weight-400);
+    letter-spacing: 0.07px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Benutzername oben im Panel (luxShowSections). Kein Gegenstück in Figma, Werte unverändert (#404).
   .lux-menu-panelheader-username {
     display: flex;
-    padding: 12px 16px;
+    padding: var(--lux-primitive-spacing-3) var(--lux-primitive-spacing-4);
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--lux-primitive-spacing-1);
     align-self: stretch;
-    color: var(--lux-theme-menu-panel-header-font-color);
-    font-weight: var(--lux-theme-menu-panel-header-font-weight);
-    font-size: var(--lux-theme-menu-panel-header-font-size);
+    color: var(--lux-base-text-secondary-color);
+    font-weight: var(--lux-primitive-font-weight-600);
+    font-size: var(--lux-primitive-font-size-4);
     font-style: normal;
     line-height: 120%;
   }
@@ -307,30 +319,31 @@ lux-menu {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--lux-primitive-spacing-1);
     align-self: stretch;
-    font-weight: 400;
+    font-weight: var(--lux-primitive-font-weight-400);
 
-    font-size: 0.75rem;
+    font-size: var(--lux-primitive-font-size-3);
     font-style: normal;
     line-height: normal;
   }
+  // Sektionsüberschrift = Figma Menu-Panel-Header (#404, Green 18 px und #335c85 statt 16 px und #605e5e)
   .lux-menu-section-title {
     display: flex;
-    padding: 8px 16px;
+    padding: var(--lux-primitive-spacing-2) var(--lux-primitive-spacing-4);
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
     align-self: stretch;
 
-    color: var(--lux-theme-neutral-40);
-    font-weight: 600;
-    font-size: 1rem;
+    color: var(--lux-component-menu-panel-header-text-color);
+    font-weight: var(--lux-component-menu-panel-header-font-weight);
+    font-size: var(--lux-component-menu-panel-header-font-size);
     letter-spacing: 0.08px;
-    line-height: 120%; /* 19.2px */
+    line-height: 120%;
   }
   .lux-menu-item-divider {
-    padding: 4px;
+    padding: var(--lux-primitive-spacing-1);
   }
 
   .lux-menu-item-color-warn:not([disabled]) {
@@ -354,7 +367,7 @@ lux-menu {
   }
 
   .lux-menu-item-selected {
-    background-color: var(--lux-theme-primary-90);
+    background-color: var(--lux-primitive-palette-primary-90);
     text-decoration-line: underline;
     text-decoration-style: solid;
     text-decoration-thickness: 10%;
@@ -363,7 +376,7 @@ lux-menu {
   }
 
   .lux-menu-item-selected {
-    background-color: var(--lux-theme-primary-90);
+    background-color: var(--lux-primitive-palette-primary-90);
     &.lux-button-label {
       text-decoration-line: underline;
       text-decoration-style: solid;
@@ -372,7 +385,7 @@ lux-menu {
       text-underline-position: from-font;
     }
     &.lux-button-label-subtitle {
-      text-decoration-color: var(--lux-theme-primary-40);
+      text-decoration-color: var(--lux-primitive-palette-primary-40);
       text-decoration-line: underline;
       text-decoration-style: solid;
       text-decoration-thickness: 12%;
@@ -383,7 +396,7 @@ lux-menu {
 
   // Muss Materials Hover- und Fokus-Hintergrund (.mat-mdc-menu-item:not([disabled]):hover) übertreffen.
   .mat-mdc-menu-item.lux-menu-item-selected:not([disabled]) {
-    background-color: var(--lux-theme-primary-90);
+    background-color: var(--lux-primitive-palette-primary-90);
   }
 
   .lux-menu-item-badge-right {
@@ -391,21 +404,31 @@ lux-menu {
   }
 
   &.lux-menu-panel-large {
+    // Figma Menu-Panel-Item Size=Large: vertikales Padding 12 px bleibt, Text in 120 % Zeilenhöhe
+    .mat-mdc-menu-item-text {
+      padding: var(--lux-primitive-spacing-3) 0;
+    }
+
+    .lux-menu-item-text .lux-button-label,
+    .lux-menu-item-text .lux-button-label-subtitle {
+      line-height: 120%;
+    }
+
     .lux-menu-item-icon {
-      width: var(--lux-theme-menu-item-icon-size-large);
-      height: var(--lux-theme-menu-item-icon-size-large);
+      width: var(--lux-component-menu-item-icon-large-size);
+      height: var(--lux-component-menu-item-icon-large-size);
 
       .lux-icon,
       mat-icon {
-        max-width: var(--lux-theme-menu-item-icon-size-large);
-        max-height: var(--lux-theme-menu-item-icon-size-large);
-        font-size: var(--lux-theme-menu-item-icon-size-large);
+        max-width: var(--lux-component-menu-item-icon-large-size);
+        max-height: var(--lux-component-menu-item-icon-large-size);
+        font-size: var(--lux-component-menu-item-icon-large-size);
       }
 
       mat-icon {
         svg {
-          max-width: var(--lux-theme-menu-item-icon-size-large);
-          max-height: var(--lux-theme-menu-item-icon-size-large);
+          max-width: var(--lux-component-menu-item-icon-large-size);
+          max-height: var(--lux-component-menu-item-icon-large-size);
         }
       }
     }

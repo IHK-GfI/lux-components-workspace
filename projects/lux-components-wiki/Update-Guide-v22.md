@@ -387,6 +387,31 @@ Folgende Optionen hatten keine Wirkung und entfallen:
 
 Außerdem entfallen bei der `LuxTooltipDirective` (`luxTooltip`) die öffentlichen Felder `luxButton`, `luxLink`, `luxLinkPlain`, `luxMenu`, `luxActionNav` und `luxActionNavAc`. Sie waren nur für die interne Anmeldung des Tooltips an der jeweiligen Komponente gedacht. Der Tooltip meldet sich jetzt nur noch bei der Komponente an, auf der er selbst sitzt (z.B. `<lux-button luxTooltip="...">`), und nicht mehr bei umgebenden Komponenten. Ein Tooltip an einem Menüeintrag ändert dadurch nicht mehr den Tooltip am Auslöser des Menüs.
 
+##### Default-Trigger von lux-menu
+
+Ohne eigenen Trigger (`<lux-menu-trigger>`) zeigt `lux-menu` einen runden Icon-Button (wie `lux-button` mit `luxIconButton`). Bisher war es ein Text-Button mit Label und Icon.
+
+- `luxMenuLabel` ist nicht mehr sichtbar. Es dient nur noch als Beschriftung für Screenreader, wenn `luxAriaMenuTriggerLabel` nicht gesetzt ist.
+- `luxMenuTriggerIconShowRight` hat keine Wirkung mehr und ist **deprecated**.
+- Ohne `luxMenuIconName` (oder mit `luxMenuIconName=""`) zeigt der Trigger das Standard-Icon `lux-interface-setting-menu-1`.
+
+Soll der Text sichtbar bleiben (z.B. ein Auswahl-Button „IHK“ mit Pfeil), den Trigger selbst setzen. Der Updater meldet die Stellen mit `luxMenuLabel` und `luxMenuTriggerIconShowRight` im Bericht, ändert sie aber nicht.
+
+```html
+<!-- Bisher -->
+<lux-menu luxMenuLabel="IHK" luxMenuIconName="lux-interface-arrows-button-down" [luxMenuTriggerIconShowRight]="true">
+  <lux-menu-item luxLabel="IHK 101" />
+</lux-menu>
+
+<!-- Neu -->
+<lux-menu>
+  <lux-menu-item luxLabel="IHK 101" />
+  <lux-menu-trigger>
+    <lux-button luxLabel="IHK" luxIconName="lux-interface-arrows-button-down" [luxIconShowRight]="true" aria-haspopup="true" />
+  </lux-menu-trigger>
+</lux-menu>
+```
+
 ##### Styling
 
 Das Theme verwendet `!important` nur noch, wo es Inline-Styles übersteuern muss, und bei den Klassen `lux-display-none-important` und `lux-hidden-important`. Eigene Styles der Anwendung setzen sich dadurch meist ohne `!important` durch. Umgekehrt setzen sich die Hilfsklassen `lux-bold`, `lux-uppercase`, `lux-lowercase` und `lux-vertical-align-baseline` nicht mehr gegen spezifischere Regeln durch. Das Gleiche gilt für die Fokus-, Hover- und Auswahl-Styles und die CSS-Variablen `--lux-theme-outline-dark` und `--lux-theme-outline-bright`.
@@ -403,7 +428,7 @@ Die irrtümlich erzeugte Klasse `lux-flex-col-revers` entfällt, auch mit Breakp
 
 Die CSS-Variablen des Themes haben neue Namen nach dem Schema `--lux-{primitive|base|component}-…`. Die Zuordnung alter zu neuer Namen steht in der Tabelle [`Token-Umbenennung.csv`](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“), eine Übersicht in der README des Themes. Die bisherigen Namen `--lux-theme-*` und `--lux-z-*` bleiben bis Version 23 als Aliase erhalten und sind **deprecated**.
 
-- **Überschreibungen in der Anwendung auf die neuen Namen umstellen.** Die Komponenten Button, Button-Toggle, Link, Divider, die Formulare (Input bis Slider, Optionen, Datepicker, Lookup), Messagebox, Textbox, Badge, Progress, Spinner, Snackbar und Chips lesen nur noch die neuen Namen `--lux-component-*`. Eine Überschreibung eines alten Namens (z.B. `--lux-theme-button-flat-primary-container-color` oder `--lux-theme-form-min-height`) wirkt bei diesen Komponenten nicht mehr. Der Updater meldet alte Namen in `.scss`-, `.css`-, `.ts`- und `.html`-Dateien im Bericht.
+- **Überschreibungen in der Anwendung auf die neuen Namen umstellen.** Die Komponenten Button, Button-Toggle, Link, Divider, die Formulare (Input bis Slider, Optionen, Datepicker, Lookup), Messagebox, Textbox, Badge, Progress, Spinner, Snackbar, Chips, Tabs, Breadcrumb, Menü und das Navigationsmenü von `lux-app-header-ac` lesen nur noch die neuen Namen `--lux-component-*`. Eine Überschreibung eines alten Namens (z.B. `--lux-theme-button-flat-primary-container-color` oder `--lux-theme-form-min-height`) wirkt bei diesen Komponenten nicht mehr. Der Updater meldet alte Namen in `.scss`-, `.css`-, `.ts`- und `.html`-Dateien im Bericht.
 - **Werte, die sich ändern (Figma führt):**
   - Rot in Authentic `#c00013` statt `#ba1a1a` (Buttons der Farbe `warn`, Fehlerrahmen der Formulare, Messagebox, Textbox, Badge)
   - Formularfelder: Höhe 48 px (Green 51 px) statt 50 px (Green 44 px), dense 40 px (Green 43 px) statt 38 px (Green 34 px). Die Zeilen der Auswahllisten sind so hoch wie ein Feld (Green 51 px statt 48 px).
@@ -422,7 +447,12 @@ Die CSS-Variablen des Themes haben neue Namen nach dem Schema `--lux-{primitive|
   - `lux-menu`: Einträge mit 16 px Abstand statt 12 px, in Green 51 px hoch
   - Lösch-Button im Eingabefeld in Authentic `#1c1b1b` (Farbe des Iconbuttons) statt Primary, Warn-Einträge in `lux-menu` im neuen Rot
   - Chips (`lux-chips`): Pillenform statt 20 px Radius, Warn in Authentic `#c00013` statt `#ad000f`, Text auf Accent in Green `#003366`. Chips ohne Farbe (neu auch `luxColor="neutral"`) sind weiß mit Rahmen und dunklem Text `#1c1b1b` statt transparent mit `#605e5e`. Zwischen Text und Lösch-Icon liegen 12 px statt 14 px. Deaktivierte Chips zeigen Text und Lösch-Icon in der Disabled-Farbe ohne zusätzliche Deckkraft und haben keine Fläche (Neutral bleibt weiß). Die Chip-Farben lesen nur noch Base Tokens, Überschreibungen von `--lux-theme-custom-red` und `--lux-theme-custom-on-green` wirken an Chips nicht mehr. Die CSS-Klasse `lux-chip-color-default` heißt `lux-chip-color-neutral`, der Updater benennt sie in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien um.
-- **Entfallene Variablen:** `--lux-theme-badge-white`, `--lux-theme-badge-on-white`, `--lux-theme-form-control-buffer`, `--lux-theme-panel-option-min-height` und `--lux-theme-panel-option-padding` wurden nirgends gelesen. `--lux-theme-form-control-textarea-padding` und `--lux-theme-form-control-textarea-dense-padding` entfallen, weil sich der Innenabstand von `lux-textarea` und `lux-quill` aus Feldhöhe und Zeilenhöhe ergibt. Die mit 22.0.0 neuen Variablen der Snackbar heißen `--lux-component-snackbar-width` und `--lux-component-snackbar-border-radius` (statt `--lux-theme-snackbar-…`).
+  - `lux-menu` in Green: Einträge 18 px, Untertitel 16 px in `#003366`, Sektionsüberschriften 18 px in `#335c85`, Buttons im erweiterten Menü 16 px
+  - `lux-menu`: Die Buttons im erweiterten Menü sind wie `lux-button-rounded` in Authentic rund und in Green 45 px hoch mit Radius 18 px (die Nav-Items von `lux-app-header-ac` bleiben 36 px). Einträge im Panel haben kein vertikales Padding mehr (im großen Panel 12 px), Label und Untertitel sind einzeilig und werden mit Auslassungszeichen gekürzt.
+  - `lux-app-header-ac`: Runde Buttons im Header sind in Green 45 px breit (bisher 36 px), Labels der Nav-Items in Green 18 px
+  - Breadcrumb: in Green auf dem Desktop 18 px statt 16 px, mobil in Authentic 14 px statt 16 px, Abstand der Einträge 8 px statt 9 px, Abstand unten auf dem Desktop Authentic 0 und Green 40 px statt 36 px
+  - Tabs: Textabstand auf sehr kleinen Bildschirmen 32 px statt 30 px, Trennlinie und Rahmen in Green `#003366` mit 10 % statt `#e5e2e1`
+- **Entfallene Variablen:** `--lux-theme-badge-white`, `--lux-theme-badge-on-white`, `--lux-theme-form-control-buffer`, `--lux-theme-panel-option-min-height` und `--lux-theme-panel-option-padding` wurden nirgends gelesen. `--lux-theme-menu-panel-option-min-height` und `--lux-theme-menu-panel-option-padding` entfallen, weil die Menüzeile der Optionszeile folgt. `--lux-theme-form-control-textarea-padding` und `--lux-theme-form-control-textarea-dense-padding` entfallen, weil sich der Innenabstand von `lux-textarea` und `lux-quill` aus Feldhöhe und Zeilenhöhe ergibt. Die mit 22.0.0 neuen Variablen der Snackbar heißen `--lux-component-snackbar-width` und `--lux-component-snackbar-border-radius` (statt `--lux-theme-snackbar-…`).
 
 ##### Test-Utilities
 

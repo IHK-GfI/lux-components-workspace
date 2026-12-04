@@ -20,7 +20,7 @@ export function readTable(file = path.join(tokensDir, 'Token-Umbenennung.csv')) 
 }
 
 /**
- * Liest die Übergabe der Component-Tokens (Wellen 1–3, Issue #395). Zeilen ohne CSS-Namen (nur Figma) haben name = ''.
+ * Liest die Übergabe der Component-Tokens (Wellen 1–4, Issues #395 und #404). Zeilen ohne CSS-Namen (Art „Nur Figma“) haben name = ''.
  * Die Übergabe-CSV maskiert Anführungszeichen doppelt ("Source Sans Pro" steht als """"Source Sans Pro"""" im Feld),
  * deshalb werden genau zwei Ebenen entfernt: """" -> "" -> ".
  */

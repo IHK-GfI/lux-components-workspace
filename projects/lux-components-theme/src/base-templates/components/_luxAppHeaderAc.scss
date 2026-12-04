@@ -10,10 +10,10 @@ lux-app-header-ac {
 
   .lux-image {
     cursor: pointer;
-    padding: 0px;
+    padding: 0;
     &:focus-visible {
       @include luxfocus.lux-button-focus;
-      border-radius: 4px;
+      border-radius: var(--lux-primitive-radius-1);
     }
   }
 
@@ -23,17 +23,19 @@ lux-app-header-ac {
         (
           foreground-color: var(--mat-sys-primary),
           container-color: var(--mat-sys-on-primary),
-          hover-state-layer-opacity: var(--lux-theme-hover-state-layer-opacity)
+          hover-state-layer-opacity: var(--lux-base-hover-state-layer-opacity)
         )
       );
     }
   }
 
+  // Runde Buttons im Header (u. a. Navigationsmenü-Trigger) wie lux-button-rounded: quadratisch mit
+  // --lux-component-button-rounded-height (Authentic 36 px, Green 45 px statt fest 2.25rem, #404)
   lux-button button.lux-button.mat-mdc-fab.mat-primary:not(.lux-stroked):not([disabled]) {
-    min-width: 2.25rem; //Weil der Menu-Trigger hier ein andere Min-width setzt- könnte vielleich geändert werden?
-    width: 2.25rem;
-    padding-left: 0px;
-    padding-right: 0px;
+    min-width: var(--lux-component-button-rounded-height);
+    width: var(--lux-component-button-rounded-height);
+    padding-left: 0;
+    padding-right: 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -42,7 +44,7 @@ lux-app-header-ac {
     @include luxelevations.lux-elevation-z0;
 
     lux-icon {
-      color: var(--lux-theme-primary-color);
+      color: var(--lux-base-primary-color);
       box-sizing: border-box;
     }
 
@@ -57,9 +59,10 @@ lux-app-header-ac {
     background-color: transparent;
   }
 
-  lux-button {
-    button.lux-button.lux-button-rounded {
-    }
+  // Icon des Navigationsmenü-Triggers wie lux-button-rounded (18 px, Figma app-header-ac-nav-menu/trigger-icon-size)
+  lux-button.nav-menu-trigger-ac lux-icon {
+    width: var(--lux-component-button-rounded-icon-size);
+    height: var(--lux-component-button-rounded-icon-size);
   }
 
   lux-menu {
@@ -70,43 +73,45 @@ lux-app-header-ac {
   }
 
   .lux-app-header-top-bar-bg {
-    background-color: #fff;
+    background-color: var(--lux-primitive-palette-neutral-100);
   }
   .lux-centered {
     margin: 0 auto;
   }
   .lux-app-header-top-bar {
-    padding: 8px 24px;
+    padding: var(--lux-primitive-spacing-2) var(--lux-primitive-spacing-6);
     min-height: 60px;
-    font-size: 1rem;
-    color: var(--mdc-theme-on-surface);
-    background-color: #fff;
+    font-size: var(--lux-primitive-font-size-4);
+    // color: var(--mdc-theme-on-surface) entfernt (#404): Material 3 setzt das MDC-Token nicht mehr, die Farbe war schon geerbt.
+    background-color: var(--lux-primitive-palette-neutral-100);
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: 1fr 40px 1fr;
+    grid-template-columns: 1fr var(--lux-primitive-sizing-10) 1fr;
     align-items: center;
 
     .header-menu-container {
-      gap: 8px;
+      gap: var(--lux-primitive-spacing-2);
     }
 
     &.lux-mobile {
-      padding: 4px;
+      padding: var(--lux-primitive-spacing-1);
       grid-template-columns: auto 1fr;
       height: 50px;
       .header-menu-container {
-        gap: 4px;
+        gap: var(--lux-primitive-spacing-1);
       }
     }
   }
   .lux-app-header-nav-bar-bg {
+    // stylelint-disable-next-line custom-property-pattern -- App-Header folgt mit Welle 5/6 (--lux-component-app-header-background-color)
     background-color: var(--lux-theme-app-header-bg);
   }
 
   .lux-app-header-nav-bar {
+    // stylelint-disable-next-line custom-property-pattern -- App-Header folgt mit Welle 5/6 (--lux-component-app-header-background-color)
     background-color: var(--lux-theme-app-header-bg);
-    padding: 4px 24px;
-    min-height: 44px;
+    padding: var(--lux-primitive-spacing-1) var(--lux-primitive-spacing-6);
+    min-height: var(--lux-primitive-sizing-11);
     box-sizing: border-box;
     z-index: 10000;
     display: grid;
@@ -114,32 +119,50 @@ lux-app-header-ac {
     gap: 1em;
     align-items: center;
     &.lux-mobile {
-      padding: 4px;
+      padding: var(--lux-primitive-spacing-1);
     }
 
     .lux-app-title {
-      color: var(--lux-theme-dark-primary-text);
-      font-size: 1.5rem;
-      font-weight: 400;
-      font-family: var(--lux-theme-app-headline-font), var(--lux-theme-app-font-family);
+      color: var(--lux-base-text-primary-color);
+      font-size: var(--lux-primitive-font-size-6);
+      font-weight: var(--lux-primitive-font-weight-400);
+      font-family: var(--lux-base-text-headline-font-family), var(--lux-base-text-body-font-family);
 
       &.lux-mobile {
-        font-size: 1.25rem;
-        font-weight: 400;
+        font-size: var(--lux-primitive-font-size-5);
+        font-weight: var(--lux-primitive-font-weight-400);
       }
     }
     .lux-header-ac-nav-menu {
+      // Die Leiste wird nicht höher (#404): Der Menübereich bleibt 44 px hoch. In Authentic ergibt das wie bisher 4 px
+      // oben und unten um den 36 px hohen Trigger, in Green gleicht ein negativer Rand den 45 px hohen Trigger aus.
+      .lux-menu-extended {
+        $offset: calc((var(--lux-primitive-sizing-11) - var(--lux-component-button-rounded-height)) / 2);
+        padding-block: max(0px, #{$offset});
+        margin-block: min(0px, #{$offset});
+      }
+
+      // Nav-Items bleiben in beiden Themes 36 px hoch (Ausnahme von --lux-component-menu-height, Figma .nav-menu-item, #404)
+      .lux-menu-extended > lux-button.lux-menu-item {
+        @include mat.button-overrides(
+          (
+            text-container-height: var(--lux-primitive-sizing-9)
+          )
+        );
+      }
+
       lux-button.lux-menu-item {
+        // Labelgröße über body-font-size (Authentic 16 px, Green 18 px statt 1rem, #404)
         button.lux-button .lux-button-label {
-          font-size: 1rem;
-          letter-spacing: 0px;
+          font-size: var(--lux-base-text-body-font-size);
+          letter-spacing: var(--lux-primitive-font-letter-spacing-0);
         }
 
         &.nav-item-selected button.lux-button .lux-button-label {
           text-decoration: underline;
-          text-underline-offset: 4px;
-          text-decoration-thickness: 2px;
-          font-weight: 600;
+          text-underline-offset: var(--lux-primitive-spacing-1);
+          text-decoration-thickness: var(--lux-primitive-border-width-0-5);
+          font-weight: var(--lux-primitive-font-weight-600);
         }
       }
     }
