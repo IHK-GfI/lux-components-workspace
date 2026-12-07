@@ -583,7 +583,7 @@ Die Zuordnung alter zu neuer Namen steht in der Datei [`tokens/Token-Umbenennung
 | `--lux-base-text-inverse-disabled-color`        | `--lux-theme-light-disabled-text`         | Allgemeiner projekt-spezifischer Theme-Token. |
 | `--lux-component-divider-inverse-color`         | `--lux-theme-light-dividers`              | Allgemeiner projekt-spezifischer Theme-Token. |
 | `--lux-base-overlay-inverse-color`              | `--lux-theme-light-focused`               | Allgemeiner projekt-spezifischer Theme-Token. |
-| `--lux-component-button-icon-state-layer-color` | `--lux-theme-state-layer-color`           | Allgemeiner projekt-spezifischer Theme-Token. |
+| `--lux-component-button-icon-state-layer-color` | `--lux-theme-state-layer-color` ¹         | Allgemeiner projekt-spezifischer Theme-Token. |
 | `--lux-base-focus-state-layer-opacity`          | `--lux-theme-focus-state-layer-opacity` ¹ | Allgemeiner projekt-spezifischer Theme-Token. |
 | `--lux-base-pressed-state-layer-opacity`        | `--lux-theme-pressed-state-layer-opacity` | Allgemeiner projekt-spezifischer Theme-Token. |
 | `--lux-base-focus-state-layer-color`            | `--lux-focus-state-layer-color` ¹         | Allgemeiner projekt-spezifischer Theme-Token. |

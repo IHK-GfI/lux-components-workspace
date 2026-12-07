@@ -90,6 +90,14 @@ lux-tabs {
     border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
     border-radius: var(--lux-component-tabs-border-radius);
     background-color: var(--lux-base-surface-color);
+
+    // Hover- und Fokus-Fläche des ersten und letzten Tabs an die runden Ecken des Rahmens anpassen
+    // (der Header schneidet seinen Inhalt ohnehin ab, Radius innen = Radius außen minus Rahmenbreite).
+    .mat-mdc-tab-header {
+      $inner-radius: max(0px, calc(var(--lux-component-tabs-border-radius) - var(--lux-primitive-border-width-0-25)));
+      border-start-start-radius: $inner-radius;
+      border-start-end-radius: $inner-radius;
+    }
   }
 
   // Textabstand links und rechts vom Rand des Tabs (Figma lux-tab-item, Achse Breakpoint)

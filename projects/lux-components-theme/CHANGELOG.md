@@ -82,7 +82,7 @@
 - Issue #404: Component Tokens der Welle 4 (Tabs, Breadcrumb, Menü, Navigationsmenü) nach neuer Namenskonvention anlegen
   - **Umbenannt (Alias vorhanden):** `--lux-component-tabs-border-radius`, `-tabs-label-font-size`, `--lux-component-menu-item-text-color`, `-menu-item-icon-size`, `-menu-item-icon-large-size`, `--lux-component-menu-panel-header-text-color` und `-menu-panel-header-font-weight`. `--lux-theme-breadcrumb-hover-color` ist ein Alias auf `--lux-component-link-plain-hover-text-color`. Die bisherigen Namen sind **deprecated** (entfallen mit Version 23).
   - Neu: `--lux-component-breadcrumb-padding-bottom` (Abstand unter dem Breadcrumb auf dem Desktop).
-  - Ohne Alias, weil der neue Name einen anderen Wert hat (alte Namen behalten ihren Wert, **deprecated**): `--lux-theme-tabs-text-font`, `-tabs-label-text-weight`, `--lux-theme-menu-item-font-size`, `-menu-item-subtitle-font-size`, `-menu-item-subtitle-font-color`, `-menu-panel-header-font-size`, `-menu-button-item-font-size`, `-menu-button-text-container-shape` und `-menu-container-height`.
+  - Ohne Alias, weil der neue Name einen anderen Wert hat (alte Namen behalten ihren Wert, **deprecated**): `--lux-theme-tabs-text-font`, `-tabs-label-text-weight`, `--lux-theme-menu-item-font-size`, `-menu-item-subtitle-font-size`, `-menu-item-subtitle-font-color`, `-menu-panel-header-font-size`, `-menu-button-item-font-size`, `-menu-button-text-container-shape`, `-menu-container-height` und `--lux-theme-state-layer-color` (siehe Fehlerbehebung Icon-Buttons).
   - **Breaking Change:** Tabs, Breadcrumb, Menü und das Navigationsmenü von `lux-app-header-ac` lesen nur noch die neuen Namen. Überschreibungen der alten Namen wirken dort nicht mehr.
   - **Wert geändert (Breaking, Figma führt):**
     - Tabs in Green: Labels mit Schriftgewicht 500 (bisher 600).
@@ -94,6 +94,9 @@
     - Tabs: Textabstand in `xs` 32 px statt 30 px, Benachrichtigungspunkt mit `--lux-primitive-radius-full`, Trennlinie und Rahmen (`luxShowBorder`) mit `--lux-base-border-color` (Green `#003366` mit 10 % statt `#e5e2e1`).
   - Entfallen: `--lux-theme-menu-panel-option-min-height` und `--lux-theme-menu-panel-option-padding` (die Menüzeile folgt der Optionszeile).
   - Fehlerbehebung: Die Utility-Klasse `.lux-hover-dark-bg` war wirkungslos (fehlerhafte Deklaration `var(--lux-theme-hover-color)-for-dark-background`). Sie setzt jetzt `--lux-primitive-palette-primary-40`, den Wert von `--lux-theme-hover-color-for-dark-background`.
+  - Fehlerbehebung: Icon-Buttons (`lux-button` mit `luxIconButton`, auch der Default-Trigger von `lux-menu`) zeigen in Green Hover und Fokus in `#003366` wie die übrigen Buttons. Bisher war die Fläche mit `#e3ebf5` auf Weiß kaum sichtbar. Neuer Wert von `--lux-component-button-icon-state-layer-color` in Green: `--lux-base-primary-color`.
+  - Fehlerbehebung: Bei `lux-tabs` mit `luxShowBorder` ragte die Hover- und Fokusfläche des ersten und letzten Tabs über die runden Ecken des Rahmens hinaus (in Green deutlich sichtbar).
+  - Fehlerbehebung: Bei deaktivierten Formularfeldern mit Fehlermeldung blieb das Warn-Icon rot, es hat jetzt wie die Meldung die Disabled-Farbe.
 
 ## Version 21.11.0
 

@@ -79,6 +79,13 @@ export default {
       css: { authentic: 'var(--lux-primitive-radius-1)', green: 'var(--lux-primitive-radius-4)' },
       reason:
         'Seit v1.8 verweist die Übergabe auf --lux-component-card-border-radius (Welle 5, im Code noch nicht vorhanden); bis dahin die Primitives wie in v1.7'
+    },
+    '--lux-component-button-icon-state-layer-color': {
+      art: 'Wertänderung',
+      value: { authentic: '#3a5f94', green: '#003366' },
+      css: { green: 'var(--lux-base-primary-color)' },
+      reason:
+        'Manueller Test #404: Hover und Fokus der Icon-Buttons waren in Green mit #e3ebf5 (Code bisher, für dunkle Flächen) auf Weiß kaum sichtbar; jetzt #003366 wie die übrigen Buttons. Der alte Name behält seinen Wert'
     }
   },
 

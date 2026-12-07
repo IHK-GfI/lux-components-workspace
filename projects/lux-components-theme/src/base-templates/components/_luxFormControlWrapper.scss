@@ -396,6 +396,10 @@ lux-form-control-wrapper,
       .lux-form-control-misc-authentic > * {
         color: var(--lux-component-form-disabled-text-color);
       }
+      // Das Warn-Icon der Fehlermeldung trägt lux-color-red und erbt die Farbe deshalb nicht.
+      .lux-form-control-misc-authentic .lux-alert-icon {
+        color: var(--lux-component-form-disabled-text-color);
+      }
       input::placeholder,
       textarea::placeholder {
         color: var(--lux-component-form-disabled-text-color);
