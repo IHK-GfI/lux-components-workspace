@@ -29,6 +29,7 @@ In diesem Update-Guide wird beschrieben, wie man die LUX-Components aktualisiere
         - [Animationen](#animationen)
         - [Dateigröße in MiB](#dateigröße-in-mib)
         - [Entfernte Optionen](#entfernte-optionen)
+        - [Default-Trigger von lux-menu](#default-trigger-von-lux-menu)
         - [Styling](#styling)
         - [Design-Tokens](#design-tokens)
         - [Test-Utilities](#test-utilities)
@@ -451,7 +452,7 @@ Die CSS-Variablen des Themes haben neue Namen nach dem Schema `--lux-{primitive|
   - `lux-menu`: Die Buttons im erweiterten Menü sind wie `lux-button-rounded` in Authentic rund und in Green 45 px hoch mit Radius 18 px (die Nav-Items von `lux-app-header-ac` bleiben 36 px). Einträge im Panel haben kein vertikales Padding mehr (im großen Panel 12 px), Label und Untertitel sind einzeilig und werden mit Auslassungszeichen gekürzt.
   - `lux-app-header-ac`: Runde Buttons im Header sind in Green 45 px breit (bisher 36 px), Labels der Nav-Items in Green 18 px
   - Breadcrumb: in Green auf dem Desktop 18 px statt 16 px, mobil in Authentic 14 px statt 16 px, Abstand der Einträge 8 px statt 9 px, Abstand unten auf dem Desktop Authentic 0 und Green 40 px statt 36 px
-  - Tabs: Textabstand auf sehr kleinen Bildschirmen 32 px statt 30 px, Trennlinie und Rahmen in Green `#003366` mit 10 % statt `#e5e2e1`
+  - Tabs: Textabstand auf sehr kleinen Bildschirmen 32 px statt 30 px, Labels in Green mit Schriftgewicht 500 statt 600, Trennlinie und Rahmen in Green `#003366` mit 10 % statt `#e5e2e1`
 - **Entfallene Variablen:** `--lux-theme-badge-white`, `--lux-theme-badge-on-white`, `--lux-theme-form-control-buffer`, `--lux-theme-panel-option-min-height` und `--lux-theme-panel-option-padding` wurden nirgends gelesen. `--lux-theme-menu-panel-option-min-height` und `--lux-theme-menu-panel-option-padding` entfallen, weil die Menüzeile der Optionszeile folgt. `--lux-theme-form-control-textarea-padding` und `--lux-theme-form-control-textarea-dense-padding` entfallen, weil sich der Innenabstand von `lux-textarea` und `lux-quill` aus Feldhöhe und Zeilenhöhe ergibt. Die mit 22.0.0 neuen Variablen der Snackbar heißen `--lux-component-snackbar-width` und `--lux-component-snackbar-border-radius` (statt `--lux-theme-snackbar-…`).
 
 ##### Test-Utilities

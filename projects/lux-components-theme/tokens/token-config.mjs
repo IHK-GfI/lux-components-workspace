@@ -58,6 +58,10 @@ export default {
   // Seit design-system a6440de führt die Tabelle primitive/font/style-* ohne CSS-Namen, die Ausnahme ist entfallen.
   notInCode: {},
 
+  // Letzte umgesetzte Welle der Übergabe. Seit v1.8 führt die Übergabe auch die Wellen 5 und 6; deren Zeilen bleiben bis zu
+  // ihren eigenen Issues unberücksichtigt (kein Token, kein Alias, keine Prüfung).
+  maxWelle: 4,
+
   // Component Tokens (Issue #395): Korrekturen zur Übergabe-Tabelle (Uebergabe-Component-Tokens.csv).
   // ref: Verweis in beiden Themes, css: CSS-Wert je Theme, value: erwarteter Wert je Theme, art: ersetzt die Art aus der Tabelle.
   // Seit token-umbenennung-v1.2 führt die Übergabe Badge, Messagebox und Leuchtrand mit Quelle „Entscheidung“ und Verweis,
@@ -70,6 +74,11 @@ export default {
       },
       reason:
         'Die Übergabe nennt den Verweis form/error-border-color und den aufgelösten Schatten; der Generator setzt den Verweis nur für ganze Werte ein'
+    },
+    '--lux-component-tabs-border-radius': {
+      css: { authentic: 'var(--lux-primitive-radius-1)', green: 'var(--lux-primitive-radius-4)' },
+      reason:
+        'Seit v1.8 verweist die Übergabe auf --lux-component-card-border-radius (Welle 5, im Code noch nicht vorhanden); bis dahin die Primitives wie in v1.7'
     }
   },
 

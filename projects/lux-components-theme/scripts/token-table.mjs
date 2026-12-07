@@ -102,14 +102,14 @@ export const COMPONENT_ALIAS_ARTS = new Set(['Rename', 'Zusammenführung']);
  * Component Tokens der Übergabe mit den Korrekturen aus token-config.mjs (handoverOverrides, extendedRefs).
  * Ergebnis je Token: { name, art, old, komponente, welle, value: {theme: Figma-Wert}, ref: {theme: Verweis oder ''},
  * css: {theme: CSS-Wert} (nur bei handoverOverrides mit css) }. Zeilen ohne CSS-Namen (nur Figma) und zurückgestellte
- * Tokens (Art „Zurückgestellt“, z. B. button-fab-* bis Issue #334) fehlen.
+ * Tokens (Art „Zurückgestellt“, z. B. button-fab-* bis Issue #334) fehlen, ebenso Zeilen späterer Wellen (config.maxWelle).
  * handoverOverrides: ref (Verweis in beiden Themes), css (CSS-Wert je Theme), value (erwarteter Wert je Theme),
  * art (ersetzt die Art), noExtendedRef (Wert der Übergabe behalten, kein extended-Verweis).
  */
 export function componentTokens(handover, config) {
   const extended = config.extendedRefs && new RegExp(config.extendedRefs.pattern);
   return handover
-    .filter((r) => r.name && r.art !== 'Zurückgestellt')
+    .filter((r) => r.name && r.art !== 'Zurückgestellt' && (!config.maxWelle || r.welle <= config.maxWelle))
     .map((r) => {
       const o = config.handoverOverrides?.[r.name];
       const ref = { ...r.ref };

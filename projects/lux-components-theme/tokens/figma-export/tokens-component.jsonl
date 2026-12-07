@@ -1,22 +1,28 @@
+{"n":"component/accordion-aria/panel-border-bottom-color","t":"C","a":["base/border/outline-variant-color","#e5e2e1"],"g":["base/border/outline-variant-color","#eff3f6"]}
+{"n":"component/accordion-aria/panel-border-radius","t":"F","a":["base/border/radius",4],"g":["primitive/radius/0",0]}
+{"n":"component/accordion-aria/panel-outline-width","t":"F","a":["primitive/border-width/0-25",1],"g":["primitive/border-width/0",0]}
+{"n":"component/accordion-aria/toggle-arrow-visible","t":"B","a":[null,true],"g":[null,false]}
+{"n":"component/accordion-aria/toggle-plus-minus-visible","t":"B","a":[null,false],"g":[null,true]}
 {"n":"component/accordion/header-accent-background-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":["primitive/brand/secondary/200","#e4f1e4"]}
-{"n":"component/accordion/header-accent-focus-state-layer-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":["primitive/brand/secondary/200","#e4f1e4"]}
-{"n":"component/accordion/header-accent-hover-state-layer-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":["primitive/brand/secondary/200","#e4f1e4"]}
-{"n":"component/accordion/header-accent-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":[null,"#ffffff"]}
+{"n":"component/accordion/header-accent-focus-state-layer-color","t":"C","a":["primitive/alpha/tertiary-70/10","#56bd66@0.1"],"g":0}
+{"n":"component/accordion/header-accent-hover-state-layer-color","t":"C","a":["primitive/alpha/tertiary-70/8","#56bd66@0.08"],"g":0}
+{"n":"component/accordion/header-accent-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
 {"n":"component/accordion/header-neutral-background-color","t":"C","a":["base/surface/color","#ffffff"],"g":0}
-{"n":"component/accordion/header-neutral-focus-state-layer-color","t":"C","a":["base/surface/color","#ffffff"],"g":0}
-{"n":"component/accordion/header-neutral-hover-state-layer-color","t":"C","a":["base/surface/color","#ffffff"],"g":0}
+{"n":"component/accordion/header-neutral-focus-state-layer-color","t":"C","a":["base/focus/state-layer-color","#3a5f94@0.1"],"g":["base/focus/state-layer-color","#335c85@0.1"]}
+{"n":"component/accordion/header-neutral-hover-state-layer-color","t":"C","a":["base/hover/state-layer-color","#3a5f94@0.08"],"g":["base/hover/state-layer-color","#335c85@0.08"]}
 {"n":"component/accordion/header-neutral-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
 {"n":"component/accordion/header-primary-background-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":0}
-{"n":"component/accordion/header-primary-focus-state-layer-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":0}
-{"n":"component/accordion/header-primary-hover-state-layer-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":0}
+{"n":"component/accordion/header-primary-focus-state-layer-color","t":"C","a":["base/focus/state-layer-color","#3a5f94@0.1"],"g":["base/focus/state-layer-color","#335c85@0.1"]}
+{"n":"component/accordion/header-primary-hover-state-layer-color","t":"C","a":["base/hover/state-layer-color","#3a5f94@0.08"],"g":["base/hover/state-layer-color","#335c85@0.08"]}
 {"n":"component/accordion/header-primary-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
 {"n":"component/accordion/header-warn-background-color","t":"C","a":["base/error/container-color","#ffdad6"],"g":["component/form/error-message-background-color","#ffdad6"]}
-{"n":"component/accordion/header-warn-focus-state-layer-color","t":"C","a":["base/error/container-color","#ffdad6"],"g":["component/form/error-message-background-color","#ffdad6"]}
-{"n":"component/accordion/header-warn-hover-state-layer-color","t":"C","a":["base/error/container-color","#ffdad6"],"g":["component/form/error-message-background-color","#ffdad6"]}
+{"n":"component/accordion/header-warn-focus-state-layer-color","t":"C","a":["primitive/alpha/error-40/10","#c00013@0.1"],"g":0}
+{"n":"component/accordion/header-warn-hover-state-layer-color","t":"C","a":["primitive/alpha/error-40/8","#c00013@0.08"],"g":0}
 {"n":"component/accordion/header-warn-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
 {"n":"component/app-footer/background-color","t":"C","a":["base/surface/container-highest-color","#d5e3ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
 {"n":"component/app-footer/border-color","t":"C","a":["base/primary/color","#003366"],"g":0}
 {"n":"component/app-header-ac-nav-menu/trigger-icon-size","t":"F","a":[null,18],"g":0}
+{"n":"component/app-header-ac/background-color","t":"C","a":["base/surface/container-highest-color","#d5e3ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
 {"n":"component/app-header/background-color","t":"C","a":["base/surface/container-highest-color","#d5e3ff"],"g":["base/surface/container-lowest-color","#ffffff"]}
 {"n":"component/app-header/item-border-radius","t":"F","a":["primitive/radius/1",4],"g":[null,18]}
 {"n":"component/badge/black-muted-border-color","t":"C","a":["base/extended/black-color","#1c1b1b"],"g":0,"d":"Rand des muted-Badges, Hauptfarbe"}
@@ -134,8 +140,20 @@
 {"n":"component/divider/color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
 {"n":"component/dropdown/background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":["primitive/palette/neutral/100","#ffffff"]}
 {"n":"component/file-upload/background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
-{"n":"component/file-upload/item-border-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/file-upload/item-border-bottom-left-radius","t":"F","a":["primitive/radius/0",0],"g":["base/border/radius",14]}
+{"n":"component/file-upload/item-border-bottom-right-radius","t":"F","a":["primitive/radius/0",0],"g":["base/border/radius",14]}
+{"n":"component/file-upload/item-border-bottom-width","t":"F","a":["primitive/border-width/0-25",1],"g":0}
+{"n":"component/file-upload/item-border-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/extended/green-color","#56bd66"]}
+{"n":"component/file-upload/item-border-width","t":"F","a":["primitive/border-width/0",0],"g":["primitive/border-width/0-25",1]}
 {"n":"component/file-upload/item-container-border-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/file-upload/item-container-border-width","t":"F","a":["primitive/border-width/0-25",1],"g":["primitive/border-width/0",0]}
+{"n":"component/file-upload/item-margin-bottom","t":"F","a":["primitive/spacing/0",0],"g":["primitive/spacing/3",12]}
+{"n":"component/file-upload/item-padding-bottom","t":"F","a":["primitive/spacing/3",12],"g":[null,18]}
+{"n":"component/file-upload/item-padding-left","t":"F","a":["primitive/spacing/5",20],"g":[null,26]}
+{"n":"component/file-upload/item-padding-right","t":"F","a":["primitive/spacing/5",20],"g":[null,15]}
+{"n":"component/file-upload/item-padding-top","t":"F","a":["primitive/spacing/3",12],"g":[null,18]}
+{"n":"component/file-upload/padding-bottom","t":"F","a":["primitive/spacing/3",12],"g":["primitive/spacing/6",24]}
+{"n":"component/file-upload/padding-top","t":"F","a":["primitive/spacing/4",16],"g":["primitive/spacing/6",24]}
 {"n":"component/form/autofill-background-color","t":"C","a":["primitive/palette/primary/95","#ecf1ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
 {"n":"component/form/background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":0,"d":"Hintergrund des Eingabefelds"}
 {"n":"component/form/border-color","t":"C","a":["base/border/outline-color","#929090"],"g":["base/border/outline-color","#003366"]}
@@ -189,12 +207,19 @@
 {"n":"component/option/label-line-height","t":"F","a":["component/form/input-line-height",24],"g":["component/form/input-line-height",27],"d":"Zeilenhöhe des Optionstexts, wie das Eingabefeld (mat-menu: item-label-text-line-height)."}
 {"n":"component/option/label-text-color","t":"C","a":["base/primary/container-content-color","#003366"],"g":0}
 {"n":"component/option/min-height","t":"F","a":["component/form/height",48],"g":["component/form/height",51],"d":"Kontrollmaß der Optionszeile, wie das Eingabefeld (mat-menu-item hat dafür min-height, Standard 48 px). Entwickler prüfen im Code."}
+{"n":"component/paginator/container-height","t":"F","a":["primitive/sizing/14",56],"g":0}
+{"n":"component/paginator/icon-color","t":"C","a":["base/surface/variant-content-color","#605e5e"],"g":["base/primary/color","#003366"]}
+{"n":"component/paginator/icon-disabled-color","t":"C","a":["base/text/disabled-color","#929090"],"g":["base/text/disabled-color","#636d76"]}
+{"n":"component/paginator/page-size-select-height","t":"F","a":["primitive/sizing/10",40],"g":0}
+{"n":"component/paginator/page-size-select-width","t":"F","a":[null,84],"g":0}
+{"n":"component/paginator/text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/primary/color","#003366"]}
+{"n":"component/paginator/text-font-size","t":"F","a":["primitive/font/size-3",12],"g":0}
 {"n":"component/popup/background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
 {"n":"component/popup/font-size","t":"F","a":["primitive/font/size-3-5",14],"g":["primitive/font/size-4",16]}
 {"n":"component/popup/font-weight","t":"F","a":["primitive/font/weight-400",400],"g":0}
 {"n":"component/popup/panel-padding","t":"F","a":["primitive/spacing/4",16],"g":0}
 {"n":"component/popup/title-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-4-5",18]}
-{"n":"component/popup/title-font-weight","t":"F","a":["primitive/font/weight-600",600],"g":0}
+{"n":"component/popup/title-font-weight","t":"F","a":["primitive/font/weight-500",500],"g":0}
 {"n":"component/progress/blue-indicator-color","t":"C","a":["base/extended/blue-color","#003366"],"g":0}
 {"n":"component/progress/blue-muted-indicator-color","t":"C","a":["primitive/palette/primary/80","#a7c8ff"],"g":0}
 {"n":"component/progress/blue-muted-track-color","t":"C","a":["primitive/palette/primary/95","#ecf1ff"],"g":0}
@@ -243,29 +268,37 @@
 {"n":"component/snackbar/yellow-content-color","t":"C","a":["base/extended/yellow-color","#fbd12c"],"g":["primitive/palette/yellow/80","#fbd12c"]}
 {"n":"component/snackbar/yellow-high-contrast-content-color","t":"C","a":[null,"#fbd12c"],"g":0}
 {"n":"component/stepper-large/backdrop-background-color","t":"C","a":[null,"#636d76"],"g":0}
-{"n":"component/stepper-large/completed-text-color","t":"C","a":["primitive/brand/secondary/700","#247929"],"g":0}
+{"n":"component/stepper-large/completed-text-color","t":"C","a":[null,"#2e8533"],"g":0}
+{"n":"component/stepper-large/mobile-header-font-size","t":"F","a":["primitive/font/size-3",12],"g":0}
+{"n":"component/stepper-large/mobile-nav-header-font-size","t":"F","a":["primitive/font/size-7",28],"g":0}
 {"n":"component/stepper-large/nav-item-active-background-color","t":"C","a":["base/primary/color","#003366"],"g":0}
 {"n":"component/stepper-large/nav-item-active-text-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":0}
+{"n":"component/stepper-large/nav-item-border-radius","t":"F","a":["primitive/radius/full",999],"g":["primitive/radius/4-5",18]}
 {"n":"component/stepper-large/nav-item-completed-background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/secondary/700","#247929"]}
-{"n":"component/stepper-large/nav-item-completed-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-6",24]}
+{"n":"component/stepper-large/nav-item-completed-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-5-5",22]}
 {"n":"component/stepper-large/nav-item-completed-font-weight","t":"F","a":["primitive/font/weight-400",400],"g":0}
-{"n":"component/stepper-large/nav-item-completed-line-height","t":"F","a":[null,1.5],"g":[null,2]}
-{"n":"component/stepper-large/nav-item-completed-text-color","t":"C","a":["primitive/brand/secondary/700","#247929"],"g":["base/primary/content-color","#ffffff"]}
+{"n":"component/stepper-large/nav-item-completed-line-height","t":"F","a":[null,1.5],"g":0}
+{"n":"component/stepper-large/nav-item-completed-text-color","t":"C","a":[null,"#2e8533"],"g":["base/primary/content-color","#ffffff"]}
 {"n":"component/stepper-large/nav-item-disabled-background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/gray-light","#eff3f6"]}
 {"n":"component/stepper-large/nav-item-disabled-text-color","t":"C","a":["base/text/disabled-color","#929090"],"g":["base/primary/color","#003366"]}
-{"n":"component/stepper-large/nav-item-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-6",24]}
+{"n":"component/stepper-large/nav-item-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-5-5",22]}
 {"n":"component/stepper-large/nav-item-font-weight","t":"F","a":["primitive/font/weight-600",600],"g":["primitive/font/weight-400",400]}
-{"n":"component/stepper-large/nav-item-line-height","t":"F","a":[null,1.5],"g":[null,2]}
+{"n":"component/stepper-large/nav-item-icon-height","t":"F","a":["primitive/sizing/4",16],"g":["primitive/sizing/6",24]}
+{"n":"component/stepper-large/nav-item-icon-width","t":"F","a":["primitive/sizing/4",16],"g":["primitive/sizing/6",24]}
+{"n":"component/stepper-large/nav-item-line-height","t":"F","a":[null,1.5],"g":0}
+{"n":"component/stepper-large/nav-item-mobile-font-size","t":"F","a":["primitive/font/size-4-5",18],"g":0}
+{"n":"component/stepper-large/nav-item-mobile-icon-height","t":"F","a":[null,18],"g":0}
+{"n":"component/stepper-large/nav-item-mobile-icon-width","t":"F","a":[null,18],"g":0}
 {"n":"component/stepper-large/nav-item-not-touched-background-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":["primitive/brand/gray-light","#eff3f6"]}
 {"n":"component/stepper-large/nav-item-not-touched-text-color","t":"C","a":["base/primary/color","#003366"],"g":0}
-{"n":"component/stepper-large/nav-item-number-border-radius","t":"F","a":["primitive/radius/full",999],"g":["primitive/radius/4-5",18]}
-{"n":"component/stepper-large/nav-item-number-height","t":"F","a":["primitive/font/size-4",16],"g":[null,45]}
-{"n":"component/stepper-large/nav-item-number-width","t":"F","a":["primitive/font/size-4",16],"g":[null,45]}
+{"n":"component/stepper-large/nav-item-number-height","t":"F","a":["primitive/sizing/9",36],"g":[null,45]}
+{"n":"component/stepper-large/nav-item-number-width","t":"F","a":["primitive/sizing/9",36],"g":[null,45]}
+{"n":"component/stepper-large/nav-item-touched-text-color","t":"C","a":["base/primary/color","#003366"],"g":["base/primary/content-color","#ffffff"]}
 {"n":"component/table/alternate-row-background-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
 {"n":"component/tabs/border-radius","t":"F","a":["component/card/border-radius",4],"g":["component/card/border-radius",16]}
 {"n":"component/tabs/font-family","t":"S","a":["base/text/body-font-family","Source Sans Pro"],"g":["base/text/headline-font-family","Blogger Sans"]}
 {"n":"component/tabs/label-font-size","t":"F","a":["primitive/font/size-4",16],"g":["base/text/body-small-font-size",16]}
-{"n":"component/tabs/label-font-weight","t":"F","a":[null,600],"g":0}
+{"n":"component/tabs/label-font-weight","t":"F","a":["primitive/font/weight-600",600],"g":["primitive/font/weight-500",500]}
 {"n":"component/textbox/blue-background-color","t":"C","a":["primitive/palette/primary/95","#ecf1ff"],"g":0}
 {"n":"component/textbox/blue-border-color","t":"C","a":["primitive/palette/primary/50","#5478af"],"g":0}
 {"n":"component/textbox/blue-icon-color","t":"C","a":["base/extended/blue-color","#003366"],"g":0}
@@ -286,6 +319,7 @@
 {"n":"component/textbox/yellow-border-color","t":"C","a":["base/extended/yellow-color","#fbd12c"],"g":["base/extended/yellow-color","#fdc600"]}
 {"n":"component/textbox/yellow-icon-color","t":"C","a":["base/extended/yellow-color","#fbd12c"],"g":["base/extended/yellow-color","#fdc600"]}
 {"n":"component/textbox/yellow-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/tile-ac/background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":0}
 {"n":"component/tile-ac/icon-color","t":"C","a":["base/primary/color","#003366"],"g":0}
 {"n":"component/tile/background-color","t":"C","a":["base/surface/container-low-color","#fdfbff"],"g":[null,"#ffffff"]}
 {"n":"component/tile/border-radius","t":"F","a":["base/border/radius",4],"g":[null,24]}
@@ -303,3 +337,4 @@
 {"n":"component/toggle/unselected-handle-hover-color","t":"C","a":["base/surface/variant-content-color","#605e5e"],"g":0,"d":"Schalter, ausgeschaltet, Hover und Fokus"}
 {"n":"component/toggle/unselected-track-border-color","t":"C","a":["base/border/outline-color","#929090"],"g":["base/border/outline-color","#003366"],"d":"Rand der Schiene, ausgeschaltet"}
 {"n":"component/toggle/unselected-track-color","t":"C","a":["base/surface/variant-color","#f9f9ff"],"g":["base/surface/variant-color","#ffffff"],"d":"Schiene, ausgeschaltet"}
+{"n":"component/tooltip/border-radius","t":"F","a":["primitive/radius/1",4],"g":["primitive/radius/2",8]}

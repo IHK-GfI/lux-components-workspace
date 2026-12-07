@@ -336,7 +336,7 @@
   --lux-component-tabs-border-radius: var(--lux-primitive-radius-4);
   --lux-component-tabs-font-family: var(--lux-base-text-headline-font-family);
   --lux-component-tabs-label-font-size: var(--lux-base-text-body-small-font-size);
-  --lux-component-tabs-label-font-weight: 600;
+  --lux-component-tabs-label-font-weight: var(--lux-primitive-font-weight-500);
 
   // breadcrumb (Welle 4)
   --lux-component-breadcrumb-padding-bottom: var(--lux-primitive-spacing-10);

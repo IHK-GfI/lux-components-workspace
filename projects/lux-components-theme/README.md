@@ -350,7 +350,7 @@ Die Zuordnung alter zu neuer Namen steht in der Datei [`tokens/Token-Umbenennung
 | `--lux-theme-side-nav-button-color`                                    | –                                                | Side-Navigation-Komponente; steuert „button-color“.                             |
 | `--lux-component-tabs-font-family`                                     | `--lux-theme-tabs-text-font` ¹                   | Tabs-Komponente; steuert „font-family“.                                         |
 | `--lux-component-tabs-label-font-size`                                 | `--lux-theme-tabs-label-text-size`               | Tabs-Komponente; steuert „label-font-size“.                                     |
-| `--lux-component-tabs-label-font-weight`                               | `--lux-theme-tabs-label-text-weight`             | Tabs-Komponente; steuert „label-font-weight“.                                   |
+| `--lux-component-tabs-label-font-weight`                               | `--lux-theme-tabs-label-text-weight` ¹           | Tabs-Komponente; steuert „label-font-weight“.                                   |
 | `--lux-component-tabs-border-radius`                                   | `--lux-theme-tabs-border-radius`                 | Tabs-Komponente; steuert „border-radius“.                                       |
 
 ### Buttons

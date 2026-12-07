@@ -543,6 +543,8 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   // LUX-Tabs
   // @deprecated (#404): Wertänderung, neuer Name --lux-component-tabs-font-family
   --lux-theme-tabs-text-font: var(--lux-theme-app-font-family);
+  // @deprecated (#404): Wertänderung (Green 500, v1.8), neuer Name --lux-component-tabs-label-font-weight
+  --lux-theme-tabs-label-text-weight: 600;
 
   // LUX-Textbox
   // @deprecated (#395): Wertänderung, neuer Name --lux-component-textbox-default-icon-color
