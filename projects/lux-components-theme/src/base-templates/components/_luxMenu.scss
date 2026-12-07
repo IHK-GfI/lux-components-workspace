@@ -48,7 +48,8 @@ lux-menu {
     }
   }
 
-  // Menü-Buttons wie lux-button-rounded: Höhe und Radius aus den Button-Tokens (Green 45 px und 18 px, #404)
+  // Menü-Buttons wie der Standard-Button lux-button: Höhe und Radius aus den Button-Tokens (Green 45 px und 18 px,
+  // Authentic 36 px und 4 px). Nur der Trigger ist rund (#404)
   > lux-button {
     @include mat.button-overrides(
       (

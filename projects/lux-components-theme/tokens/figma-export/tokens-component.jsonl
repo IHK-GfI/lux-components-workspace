@@ -139,13 +139,17 @@
 {"n":"component/dialog/close-button-hover-text-color","t":"C","a":["base/hover/content-color","#003366"],"g":0}
 {"n":"component/divider/color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
 {"n":"component/dropdown/background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":["primitive/palette/neutral/100","#ffffff"]}
-{"n":"component/file-upload/background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
-{"n":"component/file-upload/item-border-bottom-left-radius","t":"F","a":["primitive/radius/0",0],"g":["base/border/radius",14]}
-{"n":"component/file-upload/item-border-bottom-right-radius","t":"F","a":["primitive/radius/0",0],"g":["base/border/radius",14]}
+{"n":"component/file-upload/drop-zone-background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":["base/surface/container-lowest-color","#ffffff"],"d":"Füllung der Drop-Zone. Authentic lux-tile-ac-Ton (container-medium), Green immer weiß. Darüber liegt eine Zustandsfläche: Dragactive base/selected/background-color (beide Themes), Focus-Visible drop-zone-focus-state-layer-color (nur Authentic). Disabled ist in beiden Themes weiß. Hover betrifft nur den Link „Dateien durchsuchen“."}
+{"n":"component/file-upload/drop-zone-focus-state-layer-color","t":"C","a":["base/focus/state-layer-color","#3a5f94@0.1"],"g":[null,"#ffffff@0"],"d":"Zustandsfläche der Drop-Zone im Fokus (Focus-Visible), über drop-zone-background-color. Authentic base/focus/state-layer-color (10 %), Green transparent: Die Drop-Zone bleibt weiß, nur der Fokusrahmen zeigt den Fokus."}
+{"n":"component/file-upload/item-background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
+{"n":"component/file-upload/item-border-bottom-left-radius","t":"F","a":["primitive/radius/0",0],"g":["base/border/radius",14],"d":"Entfällt (07.12.2026): ersetzt durch component/file-upload/item-border-radius (Authentic 0, Green 4 px). In Figma nicht gebunden."}
+{"n":"component/file-upload/item-border-bottom-right-radius","t":"F","a":["primitive/radius/0",0],"g":["base/border/radius",14],"d":"Entfällt (07.12.2026): ersetzt durch component/file-upload/item-border-radius (Authentic 0, Green 4 px). In Figma nicht gebunden."}
 {"n":"component/file-upload/item-border-bottom-width","t":"F","a":["primitive/border-width/0-25",1],"g":0}
 {"n":"component/file-upload/item-border-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/extended/green-color","#56bd66"]}
+{"n":"component/file-upload/item-border-radius","t":"F","a":["primitive/radius/0",0],"g":["primitive/radius/1",4],"d":"Radius des Dateieintrags (file-upload-list-item), alle vier Ecken. Authentic 0 (die Liste rundet), Green 4 px (jeder Eintrag ist eine eigene Karte)."}
 {"n":"component/file-upload/item-border-width","t":"F","a":["primitive/border-width/0",0],"g":["primitive/border-width/0-25",1]}
 {"n":"component/file-upload/item-container-border-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/file-upload/item-container-border-radius","t":"F","a":["primitive/radius/1",4],"g":["primitive/radius/0",0],"d":"Radius der Dateiliste (file-upload-list). Authentic 4 px, Green 0 (die Einträge sind einzeln gerundet)."}
 {"n":"component/file-upload/item-container-border-width","t":"F","a":["primitive/border-width/0-25",1],"g":["primitive/border-width/0",0]}
 {"n":"component/file-upload/item-margin-bottom","t":"F","a":["primitive/spacing/0",0],"g":["primitive/spacing/3",12]}
 {"n":"component/file-upload/item-padding-bottom","t":"F","a":["primitive/spacing/3",12],"g":[null,18]}
@@ -202,7 +206,7 @@
 {"n":"component/menu-panel-header/font-weight","t":"F","a":["primitive/font/weight-600",600],"g":0}
 {"n":"component/menu-panel-header/text-color","t":"C","a":["base/text/secondary-color","#605e5e"],"g":["base/text/secondary-color","#335c85"]}
 {"n":"component/menu/button-item-font-size","t":"F","a":["primitive/font/size-3-5",14],"g":["primitive/font/size-4",16]}
-{"n":"component/menu/button-text-border-radius","t":"F","a":["component/button/rounded-border-radius",999],"g":["component/button/rounded-border-radius",18]}
+{"n":"component/menu/button-text-border-radius","t":"F","a":["component/button/border-radius",4],"g":["component/button/border-radius",18]}
 {"n":"component/option/label-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-4-5",18]}
 {"n":"component/option/label-line-height","t":"F","a":["component/form/input-line-height",24],"g":["component/form/input-line-height",27],"d":"Zeilenhöhe des Optionstexts, wie das Eingabefeld (mat-menu: item-label-text-line-height)."}
 {"n":"component/option/label-text-color","t":"C","a":["base/primary/container-content-color","#003366"],"g":0}
@@ -321,10 +325,10 @@
 {"n":"component/textbox/yellow-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
 {"n":"component/tile-ac/background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":0}
 {"n":"component/tile-ac/icon-color","t":"C","a":["base/primary/color","#003366"],"g":0}
-{"n":"component/tile/background-color","t":"C","a":["base/surface/container-low-color","#fdfbff"],"g":[null,"#ffffff"]}
-{"n":"component/tile/border-radius","t":"F","a":["base/border/radius",4],"g":[null,24]}
+{"n":"component/tile/background-color","t":"C","a":["base/surface/container-low-color","#fdfbff"],"g":0}
+{"n":"component/tile/border-radius","t":"F","a":["base/border/radius",4],"g":["base/border/radius",14]}
 {"n":"component/tile/bottom-line-color","t":"C","a":["base/tertiary/color","#56bd66"],"g":["primitive/brand/secondary/500","#56bd66"]}
-{"n":"component/tile/hover-text-color","t":"C","a":["base/tertiary/container-content-color","#00531d"],"g":["primitive/brand/secondary/700","#247929"]}
+{"n":"component/tile/hover-text-color","t":"C","a":["base/tertiary/container-content-color","#00531d"],"g":0}
 {"n":"component/tile/icon-color","t":"C","a":["base/tertiary/color","#56bd66"],"g":["primitive/brand/secondary/500","#56bd66"]}
 {"n":"component/toggle/disabled-selected-handle-color","t":"C","a":["base/surface/color","#ffffff"],"g":0,"d":"Schalter, eingeschaltet, deaktiviert"}
 {"n":"component/toggle/disabled-track-color","t":"C","a":["primitive/alpha/neutral-10/10","#1c1b1b@0.1"],"g":0,"d":"Schiene eingeschaltet und Rand ausgeschaltet, deaktiviert"}
