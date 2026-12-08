@@ -15,6 +15,8 @@
 
 Die `lux-app-header-ac-session-timer`-Komponente zeigt die verbleibende Zeit der aktuellen Session an, öffnet automatisch einen Dialog, wenn die Session abzulaufen droht, und ermöglicht die Verlängerung der Session. Der Timer wird nur angezeigt, wenn die verbleibende Zeit weniger als eine Stunde ist. Wenn die verbleibende Zeit weniger als eine Minute ist, werden die restlichen Sekunden angezeigt. Der Session-Timer erhält die Zeit über einen Interceptor. Dieser reagiert auf den Header `X-Session-Time` in HTTP-Antworten und setzt den Timer auf den angegebenen Wert (in Sekunden).
 
+Der Warndialog erscheint bei weniger als zwei Minuten Restzeit. Nach dem Schließen bleibt er während derselben Warnphase geschlossen, auch wenn weitere HTTP-Antworten den Timer aktualisieren. Nach einer erfolgreichen Verlängerung oder einer erneuten Warnphase kann er wieder erscheinen.
+
 ### Allgemein
 
 | Name     | Beschreibung                      |
