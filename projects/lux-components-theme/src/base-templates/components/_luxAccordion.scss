@@ -1,81 +1,49 @@
 @use "../common/luxfocus";
 @use "@angular/material" as mat;
 
+// Zustandsfläche über der Kopffarbe (Issue #406). Material setzt im Hover und Fokus "background" auf das Token
+// header-hover-state-layer-color bzw. header-focus-state-layer-color und würde die Kopffarbe damit ersetzen.
+// Deshalb enthält das Token die Zustandsfläche als Bild über der Kopffarbe.
+@function _layer-over($layer, $background) {
+  @return #{"linear-gradient(#{$layer}, #{$layer}) #{$background}"};
+}
+
+// Farben des Kopfs je Farbe (primary, accent, warn, neutral) aus den Component Tokens
+@mixin _header-colors($color) {
+  $background: var(--lux-component-accordion-header-#{$color}-background-color);
+
+  background-color: $background;
+
+  @include mat.expansion-overrides(
+    (
+      header-text-color: var(--lux-component-accordion-header-#{$color}-text-color),
+      header-description-color: var(--lux-component-accordion-header-#{$color}-text-color),
+      header-indicator-color: var(--lux-base-primary-color),
+      header-hover-state-layer-color: _layer-over(var(--lux-component-accordion-header-#{$color}-hover-state-layer-color), $background),
+      header-focus-state-layer-color: _layer-over(var(--lux-component-accordion-header-#{$color}-focus-state-layer-color), $background)
+    )
+  );
+}
+
 // Accordion
 lux-accordion {
   .mat-accordion {
     display: block;
-    padding: var(--lux-theme-accordion-panel-container-elevation-shadow-width);
+    padding: var(--lux-component-accordion-panel-container-elevation-shadow-width);
   }
 
   @include mat.expansion-overrides(
     (
-      container-text-color: var(--lux-theme-dark-primary-text)
+      container-text-color: var(--lux-base-text-primary-color)
     )
   );
 
-  .lux-primary {
-    .lux-expansion-panel-header,
-    .lux-expansion-panel-header.mat-expanded {
-      background-color: var(--lux-theme-accordion-header-color-primary);
-
-      @include mat.expansion-overrides(
-        (
-          header-text-color: var(--lux-theme-accordion-header-color-on-primary),
-          header-description-color: var(--lux-theme-accordion-header-color-on-primary),
-          header-indicator-color: var(--lux-theme-accordion-header-color-on-primary),
-          header-hover-state-layer-color: var(--lux-theme-accordion-header-hover-color-on-primary),
-          header-focus-state-layer-color: var(--lux-theme-accordion-header-focus-color-on-primary)
-        )
-      );
-    }
-  }
-
-  .lux-accent {
-    .lux-expansion-panel-header,
-    .lux-expansion-panel-header.mat-expanded {
-      background-color: var(--lux-theme-accordion-header-color-accent);
-      @include mat.expansion-overrides(
-        (
-          header-text-color: var(--lux-theme-accordion-header-color-on-accent),
-          header-description-color: var(--lux-theme-accordion-header-color-on-accent),
-          header-indicator-color: var(--lux-theme-accordion-header-color-on-accent),
-          header-hover-state-layer-color: var(--lux-theme-accordion-header-hover-color-on-accent),
-          header-focus-state-layer-color: var(--lux-theme-accordion-header-focus-color-on-accent)
-        )
-      );
-    }
-  }
-
-  .lux-warn {
-    .lux-expansion-panel-header,
-    .lux-expansion-panel-header.mat-expanded {
-      background-color: var(--lux-theme-accordion-header-color-warn);
-      @include mat.expansion-overrides(
-        (
-          header-text-color: var(--lux-theme-accordion-header-color-on-warn),
-          header-description-color: var(--lux-theme-accordion-header-color-on-warn),
-          header-indicator-color: var(--lux-theme-accordion-header-color-on-warn),
-          header-hover-state-layer-color: var(--lux-theme-accordion-header-hover-color-on-warn),
-          header-focus-state-layer-color: var(--lux-theme-accordion-header-focus-color-on-warn)
-        )
-      );
-    }
-  }
-
-  .lux-neutral {
-    .lux-expansion-panel-header,
-    .lux-expansion-panel-header.mat-expanded {
-      background-color: var(--lux-theme-accordion-header-color-neutral);
-      @include mat.expansion-overrides(
-        (
-          header-text-color: var(--lux-theme-accordion-header-color-on-neutral),
-          header-description-color: var(--lux-theme-accordion-header-color-on-neutral),
-          header-indicator-color: var(--lux-theme-accordion-header-color-on-neutral),
-          header-hover-state-layer-color: var(--lux-theme-accordion-header-hover-color-on-neutral),
-          header-focus-state-layer-color: var(--lux-theme-accordion-header-focus-color-on-neutral)
-        )
-      );
+  @each $color in (primary, accent, warn, neutral) {
+    .lux-#{$color} {
+      .lux-expansion-panel-header,
+      .lux-expansion-panel-header.mat-expanded {
+        @include _header-colors($color);
+      }
     }
   }
 }
@@ -86,16 +54,24 @@ lux-panel {
     (
       header-text-tracking: normal,
       header-text-line-height: normal,
-      header-text-weight: 500,
-      header-text-font: var(--lux-theme-app-headline-font),
-      header-text-color: var(--lux-theme-accordion-header-color-on-neutral),
-      header-description-color: var(--lux-theme-accordion-header-color-on-neutral),
-      header-indicator-color: var(--lux-theme-accordion-header-color-on-neutral),
-      header-disabled-state-text-color: var(--lux-theme-dark-disabled-text),
-      header-hover-state-layer-color: var(--lux-theme-accordion-header-hover-color-on-neutral),
-      container-shape: var(--lux-theme-app-border-radius),
-      container-elevation-shadow: 0 0 0 var(--lux-theme-accordion-panel-container-elevation-shadow-width)
-        var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant))
+      header-text-size: var(--lux-base-text-headline-4-font-size),
+      header-text-weight: var(--lux-base-text-headline-4-font-weight),
+      header-text-font: var(--lux-base-text-headline-font-family),
+      header-text-color: var(--lux-component-accordion-header-neutral-text-color),
+      header-description-color: var(--lux-component-accordion-header-neutral-text-color),
+      header-indicator-color: var(--lux-base-primary-color),
+      header-disabled-state-text-color: var(--lux-base-text-disabled-color),
+      header-hover-state-layer-color: _layer-over(
+          var(--lux-component-accordion-header-neutral-hover-state-layer-color),
+          var(--lux-component-accordion-header-neutral-background-color)
+        ),
+      header-focus-state-layer-color: _layer-over(
+          var(--lux-component-accordion-header-neutral-focus-state-layer-color),
+          var(--lux-component-accordion-header-neutral-background-color)
+        ),
+      container-shape: var(--lux-base-border-radius),
+      container-elevation-shadow: 0 0 0 var(--lux-component-accordion-panel-container-elevation-shadow-width)
+        var(--lux-base-border-outline-variant-color)
     )
   );
 
@@ -103,8 +79,8 @@ lux-panel {
   .lux-expansion-panel-header.mat-expanded,
   .lux-expansion-panel-header.mat-expanded:focus {
     &[aria-disabled="true"] {
-      color: var(--lux-theme-dark-disabled-text);
-      background-color: var(--lux-theme-app-content-bg);
+      color: var(--lux-base-text-disabled-color);
+      background-color: var(--lux-base-surface-color);
     }
   }
 
@@ -114,9 +90,14 @@ lux-panel {
     border-bottom-right-radius: 0;
 
     &[aria-disabled="true"] {
-      color: var(--lux-theme-dark-disabled-text);
-      background-color: var(--lux-theme-app-content-bg);
+      color: var(--lux-base-text-disabled-color);
+      background-color: var(--lux-base-surface-color);
     }
+  }
+
+  // Material zeigt den Hover nur an geschlossenen Panels, in Figma hat auch der geöffnete Kopf die Zustandsfläche.
+  .mat-expansion-panel .lux-expansion-panel-header.mat-expanded:not([aria-disabled="true"]):hover {
+    background: var(--mat-expansion-header-hover-state-layer-color);
   }
 
   .lux-dynamic-height {
@@ -130,8 +111,8 @@ lux-panel {
     flex-direction: column; //damit sind Title und Description untereinander
 
     .mat-expansion-panel-header-description {
-      margin-top: 4px;
-      font-weight: 400;
+      margin-top: var(--lux-primitive-spacing-1);
+      font-weight: var(--lux-primitive-font-weight-400);
     }
   }
 
@@ -143,14 +124,14 @@ lux-panel {
 
   // Ränder für Panels außerhalb von Accordions
   &:not(lux-accordion lux-panel) {
-    padding-left: var(--lux-theme-accordion-panel-container-elevation-shadow-width);
-    padding-right: var(--lux-theme-accordion-panel-container-elevation-shadow-width);
+    padding-left: var(--lux-component-accordion-panel-container-elevation-shadow-width);
+    padding-right: var(--lux-component-accordion-panel-container-elevation-shadow-width);
 
     &:first-of-type {
-      padding-top: var(--lux-theme-accordion-panel-container-elevation-shadow-width);
+      padding-top: var(--lux-component-accordion-panel-container-elevation-shadow-width);
     }
     &:last-of-type {
-      padding-bottom: var(--lux-theme-accordion-panel-container-elevation-shadow-width);
+      padding-bottom: var(--lux-component-accordion-panel-container-elevation-shadow-width);
     }
   }
 }

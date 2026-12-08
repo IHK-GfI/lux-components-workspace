@@ -36,8 +36,8 @@
       #triggerButton
     >
       @if (effectiveTogglePosition() === 'before' && !effectiveHideToggle() && !effectiveDisabled()) {
-        <span class="lux-expansion-indicator lux-expansion-indicator-before">
-          <lux-icon [luxIconName]="toggleIconName()" class="lux-color-blue" luxIconSize="1x"></lux-icon>
+        <span class="lux-expansion-indicator lux-expansion-indicator-before" [class.lux-expansion-indicator-rotate]="toggleIconRotates()">
+          <lux-icon [luxIconName]="toggleIconName()" class="lux-color-blue" luxIconSize="16px"></lux-icon>
         </span>
       }
       <span class="lux-expansion-panel-header-content lux-flex lux-flex-col">
@@ -45,8 +45,8 @@
         <ng-content select="lux-panel-aria-header-description"></ng-content>
       </span>
       @if (effectiveTogglePosition() === 'after' && !effectiveHideToggle() && !effectiveDisabled()) {
-        <span class="lux-expansion-indicator lux-expansion-indicator-after">
-          <lux-icon [luxIconName]="toggleIconName()" class="lux-color-blue" luxIconSize="1x"></lux-icon>
+        <span class="lux-expansion-indicator lux-expansion-indicator-after" [class.lux-expansion-indicator-rotate]="toggleIconRotates()">
+          <lux-icon [luxIconName]="toggleIconName()" class="lux-color-blue" luxIconSize="16px"></lux-icon>
         </span>
       }
     </button>

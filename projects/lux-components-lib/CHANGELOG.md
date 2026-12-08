@@ -88,6 +88,9 @@
   - **Breaking Change:** Der Default-Trigger von `lux-menu` (ohne `<lux-menu-trigger>`) ist ein runder Icon-Button (`luxIconButton`, wie `lux-button-rounded` vom Typ Iconbutton). `luxMenuLabel` ist nicht mehr sichtbar und dient nur noch als Beschriftung für Screenreader, wenn `luxAriaMenuTriggerLabel` fehlt. `luxMenuTriggerIconShowRight` ist ohne Wirkung und **deprecated**. Ein Trigger mit sichtbarem Text wird als `<lux-menu-trigger>` mit `lux-button` umgesetzt (siehe Update-Guide v22). Das Update-Schematic meldet die betroffenen Stellen im Bericht.
   - `lux-lang-select` (`lux-app-header`) nutzt dafür einen eigenen Trigger und zeigt das Sprachkürzel wie bisher an.
   - Menüeinträge sind einzeilig: Labeltext und Untertitel werden mit Auslassungszeichen gekürzt. Im großen Panel (`luxMenuPanelLarge`) stehen Label und Untertitel ohne `<br>` in einem Container `.lux-menu-item-text`.
+- Issue #406: Component Tokens der Welle 5 (Card, Kacheln, Accordion, Dialog, Popup, Tooltip, Tabelle) nach neuer Namenskonvention (Theme 22.0.0, siehe Theme-Changelog)
+  - Dialog: Auf kleinen Bildschirmen (kleiner als `md`) stehen die Aktionen immer untereinander über die volle Breite. Die CSS-Klasse `lux-dialog-actions-stacked` entfällt (sie kam mit v22 und wurde nicht ausgeliefert).
+  - `lux-panel-aria`: Das Symbol zum Auf- und Zuklappen ist 16 px groß, nur der Pfeil (Authentic) dreht sich beim Aufklappen, Plus und Minus (Green) nicht.
 
 ## Version 21.11.0
 

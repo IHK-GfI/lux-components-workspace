@@ -353,7 +353,7 @@ Neu sind die Signal-Forms-Validatoren `luxDateValue()`, `luxTimeValue()` und `lu
 ##### Dialog-Aktionen
 
 `lux-dialog-actions` ist jetzt ein Flex-Container, der die Schaltflächen zentriert, umbricht und per `gap` einen Abstand von 16px zwischen ihnen setzt. Eigene Margins zwischen den Schaltflächen (z.B. `class="lux-mr-4"`) bitte entfernen, sonst verdoppelt sich der Abstand. Eigene Klassen am Element (z.B. `lux-gap-2`) haben weiterhin Vorrang.
-Mit der neuen Klasse `lux-dialog-actions-stacked` stehen die Schaltflächen auf kleinen Bildschirmen untereinander und nutzen die volle Breite (siehe [lux-dialog](lux‐dialog-v22)).
+Auf kleinen Bildschirmen (kleiner als `md`) stehen die Schaltflächen immer untereinander und nutzen die volle Breite, der Abstand zum Inhalt beträgt dort 16px (sonst 24px). Anwendungen mit eigenem Layout der Aktionszeile sollten die mobile Ansicht prüfen (siehe [lux-dialog](lux‐dialog-v22)).
 
 ##### Animationen
 

@@ -3,8 +3,8 @@
 :root {
   @include mat.tooltip-overrides(
     (
-      container-shape: var(--lux-theme-app-border-radius),
-      supporting-text-size: 0.875rem
+      container-shape: var(--lux-component-tooltip-border-radius),
+      supporting-text-size: var(--lux-base-text-body-small-font-size)
     )
   );
 }

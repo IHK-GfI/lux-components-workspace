@@ -1,40 +1,42 @@
 .lux-popup-panel {
-  background-color: var(--lux-theme-popup-background-color);
-  border: 1px solid var(--lux-theme-app-border-color);
-  border-radius: var(--lux-theme-app-border-radius);
+  background-color: var(--lux-component-popup-background-color);
+  border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-outline-variant-color);
+  border-radius: var(--lux-base-border-radius);
+  box-shadow: var(--lux-base-elevation-level-2);
 }
 
 .lux-popup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--lux-primitive-spacing-2);
   box-sizing: border-box;
-  padding: var(--lux-theme-popup-panel-padding);
-  border-radius: var(--lux-theme-app-border-radius);
+  padding: var(--lux-component-popup-panel-padding);
+  border-radius: var(--lux-base-border-radius);
   // Lange Wörter ohne Leerzeichen (z. B. URLs, IDs) notfalls im Wort umbrechen, damit nichts aus dem Rahmen läuft
   overflow-wrap: anywhere;
-  animation: lux-popup-fade-in var(--lux-theme-popup-fade-in-duration) ease-out;
+  animation: lux-popup-fade-in var(--lux-component-popup-fade-in-duration) ease-out;
 }
 
 .lux-popup__title {
-  font-family: var(--lux-theme-app-headline-font, var(--lux-theme-app-font-family));
-  font-size: var(--lux-theme-popup-title-font-size);
-  font-weight: var(--lux-theme-popup-title-font-weight);
-  line-height: var(--lux-theme-popup-title-line-height);
+  font-family: var(--lux-base-text-headline-font-family);
+  font-size: var(--lux-component-popup-title-font-size);
+  font-weight: var(--lux-component-popup-title-font-weight);
+  line-height: var(--lux-component-popup-title-line-height);
   margin: 0;
 }
 
 .lux-popup__body {
-  font-size: var(--lux-theme-popup-font-size);
-  font-weight: var(--lux-theme-popup-font-weight);
-  line-height: var(--lux-theme-popup-line-height);
+  font-family: var(--lux-base-text-body-font-family);
+  font-size: var(--lux-component-popup-font-size);
+  font-weight: var(--lux-component-popup-font-weight);
+  line-height: var(--lux-component-popup-line-height);
 }
 
 .lux-popup__actions {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 8px;
+  gap: var(--lux-primitive-spacing-2);
 }
 
 @keyframes lux-popup-fade-in {
@@ -51,6 +53,6 @@
 
 .lux-popup {
   &:focus-visible {
-    outline: var(--lux-theme-outline-width) var(--lux-theme-outline-style) var(--lux-theme-outline-color-dark);
+    outline: var(--lux-base-focus-outline-width) var(--lux-base-focus-outline-style) var(--lux-base-focus-outline-color);
   }
 }

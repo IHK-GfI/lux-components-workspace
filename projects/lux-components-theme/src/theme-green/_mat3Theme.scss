@@ -71,6 +71,7 @@ $lux-theme: mat.define-theme(
     "outline": map.get(map.get(palettes.$luxPalettes, "neutral"), 60),                   //form-border-color und secondary-text-color
     "outline-variant": map.get(map.get(palettes.$luxPalettes, "neutral"), 90),           //app-border-color
     "surface-container-lowest": map.get(map.get(palettes.$luxPalettes, "primary"), 100), //alternative farben für elemente, bisher noch nicht definiert
+    "surface-container-low": map.get(map.get(palettes.$luxPalettes, "primary"), 99),     //bg-farbe für lux-tile (Issue #406), bisher leer
     "surface-container": map.get(map.get(palettes.$luxPalettes, "primary"), 99),
     "surface-container-high": map.get(map.get(palettes.$luxPalettes, "primary"), 98),    //bg-farbe für accordion
     "surface-container-highest": map.get(map.get(palettes.$luxPalettes, "primary"), 95)
