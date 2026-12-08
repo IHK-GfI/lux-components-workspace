@@ -290,6 +290,21 @@ describe('LuxMenuComponent', () => {
     expect(mockTriggerNode).not.toBeNull();
   });
 
+  it('Sollte als Default-Trigger einen Icon-Button ohne sichtbares Label darstellen (luxMenuLabel nur für Screenreader)', async () => {
+    component.generateItems(3);
+    component.displayExtended.set(false);
+    component.menuLabel.set('Aktionen');
+    fixture.detectChanges();
+
+    const triggerButton = fixture.debugElement.query(By.css('lux-button.lux-menu-trigger-default button')).nativeElement as HTMLElement;
+
+    expect(triggerButton.classList).toContain('mat-mdc-icon-button');
+    expect(triggerButton.querySelector('lux-icon')).not.toBeNull();
+    expect(triggerButton.querySelector('.lux-button-label')).toBeNull();
+    expect(triggerButton.textContent?.trim()).toBe('');
+    expect(triggerButton.getAttribute('aria-label')).toBe('Aktionen');
+  });
+
   it('Sollte die Klasse lux-menu-collapsed nur im Nicht-Extended-Modus setzen', async () => {
     let menuExtendedNode = fixture.debugElement.query(By.css('div.lux-menu-extended'));
     expect(menuExtendedNode.nativeElement.classList).not.toContain('lux-menu-collapsed');
@@ -819,6 +834,7 @@ interface MockMenuItem {
 @Component({
   template: `<lux-menu
     luxTagId="mock-menu"
+    [luxMenuLabel]="menuLabel()"
     [luxDisplayMenuLeft]="displayMenuLeft()"
     [luxDisplayExtended]="displayExtended()"
     [luxMaximumExtended]="maximumExtended()"
@@ -865,6 +881,7 @@ interface MockMenuItem {
   imports: [LuxMenuComponent, LuxMenuItemComponent, LuxMenuTriggerComponent, LuxDividerComponent]
 })
 class MockComponent {
+  menuLabel = signal('');
   displayMenuLeft = signal(true);
   displayExtended = signal(true);
   maximumExtended = signal(5);

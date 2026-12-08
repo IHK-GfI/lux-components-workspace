@@ -277,14 +277,7 @@ Html
   <lux-app-header-ac-action-nav>
     <lux-app-header-ac-action-nav-item>
       <lux-app-header-ac-action-nav-item-custom>
-        <lux-menu
-          luxMenuLabel="IHK"
-          luxMenuIconName="lux-interface-arrows-button-down"
-          [luxMenuTriggerIconShowRight]="true"
-          [luxDisplayExtended]="false"
-          luxTooltip="IHK wechseln"
-          [luxTooltipShowDelay]="1000"
-        >
+        <lux-menu [luxDisplayExtended]="false">
           <lux-menu-item
             luxLabel="IHK 101"
             luxIconName="lux-factory"
@@ -300,6 +293,18 @@ Html
             luxIconName="lux-factory"
             (luxClicked)="actionClicked('IHK 189-Action clicked!', 'lux-factory')"
           />
+          <lux-menu-trigger>
+            <lux-button
+              luxLabel="IHK"
+              luxIconName="lux-interface-arrows-button-down"
+              [luxIconShowRight]="true"
+              luxAriaLabel="IHK wechseln"
+              luxAriaLabelSelector="button"
+              aria-haspopup="true"
+              luxTooltip="IHK wechseln"
+              [luxTooltipShowDelay]="1000"
+            />
+          </lux-menu-trigger>
         </lux-menu>
       </lux-app-header-ac-action-nav-item-custom>
     </lux-app-header-ac-action-nav-item>

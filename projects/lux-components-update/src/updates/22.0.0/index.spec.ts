@@ -374,6 +374,28 @@ describe('update220000', () => {
       ]);
     });
 
+    it('Sollte luxMenuLabel und luxMenuTriggerIconShowRight am Default-Trigger von lux-menu nur melden', async () => {
+      const html = [
+        '<lux-menu',
+        '  luxMenuLabel="IHK"',
+        '  luxMenuIconName="lux-interface-arrows-button-down"',
+        '  [luxMenuTriggerIconShowRight]="true"',
+        '>',
+        '  <lux-menu-item luxLabel="IHK 101" />',
+        '</lux-menu>'
+      ].join('\n');
+      appTree.create(file('ihk.component.html'), html);
+
+      const findings = findV22Findings(appTree, testOptions.path).filter((finding) => finding.category === 'menu');
+      expect(findings.map((finding) => finding.line)).toEqual([2, 4]);
+
+      const tree = await run(checkBreakingChanges);
+      expect(tree.readText(file('ihk.component.html'))).toBe(html);
+      const report = tree.readText(`${testOptions.path}/${REPORT_FILE}`);
+      expect(report).toContain('## Default-Trigger von lux-menu (2)');
+      expect(report).toContain('Update-Guide-v22#default-trigger-von-lux-menu');
+    });
+
     it('Sollte einen Bericht ohne Stellen erzeugen', () => {
       expect(createReport([], '/')).toContain('Es wurden keine Stellen gefunden.');
     });

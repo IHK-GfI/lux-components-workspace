@@ -20,7 +20,7 @@ export function readTable(file = path.join(tokensDir, 'Token-Umbenennung.csv')) 
 }
 
 /**
- * Liest die Übergabe der Component-Tokens (Wellen 1–3, Issue #395). Zeilen ohne CSS-Namen (nur Figma) haben name = ''.
+ * Liest die Übergabe der Component-Tokens (Wellen 1–4, Issues #395 und #404). Zeilen ohne CSS-Namen (Art „Nur Figma“) haben name = ''.
  * Die Übergabe-CSV maskiert Anführungszeichen doppelt ("Source Sans Pro" steht als """"Source Sans Pro"""" im Feld),
  * deshalb werden genau zwei Ebenen entfernt: """" -> "" -> ".
  */
@@ -102,14 +102,14 @@ export const COMPONENT_ALIAS_ARTS = new Set(['Rename', 'Zusammenführung']);
  * Component Tokens der Übergabe mit den Korrekturen aus token-config.mjs (handoverOverrides, extendedRefs).
  * Ergebnis je Token: { name, art, old, komponente, welle, value: {theme: Figma-Wert}, ref: {theme: Verweis oder ''},
  * css: {theme: CSS-Wert} (nur bei handoverOverrides mit css) }. Zeilen ohne CSS-Namen (nur Figma) und zurückgestellte
- * Tokens (Art „Zurückgestellt“, z. B. button-fab-* bis Issue #334) fehlen.
+ * Tokens (Art „Zurückgestellt“, z. B. button-fab-* bis Issue #334) fehlen, ebenso Zeilen späterer Wellen (config.maxWelle).
  * handoverOverrides: ref (Verweis in beiden Themes), css (CSS-Wert je Theme), value (erwarteter Wert je Theme),
  * art (ersetzt die Art), noExtendedRef (Wert der Übergabe behalten, kein extended-Verweis).
  */
 export function componentTokens(handover, config) {
   const extended = config.extendedRefs && new RegExp(config.extendedRefs.pattern);
   return handover
-    .filter((r) => r.name && r.art !== 'Zurückgestellt')
+    .filter((r) => r.name && r.art !== 'Zurückgestellt' && (!config.maxWelle || r.welle <= config.maxWelle))
     .map((r) => {
       const o = config.handoverOverrides?.[r.name];
       const ref = { ...r.ref };

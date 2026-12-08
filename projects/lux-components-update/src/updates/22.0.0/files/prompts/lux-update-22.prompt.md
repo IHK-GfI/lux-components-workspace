@@ -127,6 +127,13 @@ Mit Reactive Forms statt `[formField]` entsprechend `luxControlBinding`. Welche 
 - `luxColor` an `lux-slider` (und `lux-slider-ac`) entfällt, der Slider hat nur noch die Primary-Darstellung. Der Updater hat es in `.html`-Dateien entfernt. In Inline-Templates entfernen, ebenso den Typ `LuxSliderColor` (`LuxSliderAcColor`) und Variablen, die nur dafür da waren.
 - Die Felder `luxButton`, `luxLink`, `luxLinkPlain`, `luxMenu`, `luxActionNav` und `luxActionNavAc` der `LuxTooltipDirective` entfallen. Zugriffe darauf (z.B. `tooltip.luxButton`) entfernen und stattdessen direkt die Komponente verwenden, auf der der Tooltip sitzt (z.B. per `viewChild()`). Unklare Fälle dem Nutzer melden.
 
+### Default-Trigger von lux-menu
+
+Ohne `<lux-menu-trigger>` ist der Trigger von `lux-menu` jetzt ein runder Icon-Button. `luxMenuLabel` ist nicht mehr sichtbar (nur noch Beschriftung für Screenreader), `luxMenuTriggerIconShowRight` ist ohne Wirkung.
+
+- Für jede Fundstelle aus dem Bericht den Nutzer fragen, ob der Text sichtbar bleiben soll. Nur dann einen eigenen Trigger einbauen: `<lux-menu-trigger><lux-button [luxLabel]="…" [luxIconName]="…" [luxIconShowRight]="…" aria-haspopup="true" /></lux-menu-trigger>` als letztes Kind von `lux-menu`, mit den bisherigen Werten von `luxMenuLabel`, `luxMenuIconName` und `luxMenuTriggerIconShowRight`. Diese drei Attribute danach am `lux-menu` entfernen.
+- Soll nur das Icon bleiben, `luxMenuTriggerIconShowRight` entfernen. `luxMenuLabel` darf als Beschriftung für Screenreader stehen bleiben.
+
 ### Styling
 
 Das Theme verwendet kaum noch `!important`.
@@ -140,7 +147,7 @@ Das Theme verwendet kaum noch `!important`.
 Die CSS-Variablen des Themes heißen jetzt `--lux-primitive-*`, `--lux-base-*` und `--lux-component-*`. Die alten Namen `--lux-theme-*` und `--lux-z-*` sind deprecated (Aliase bis Version 23).
 
 - Fundstellen von `--lux-theme-*` in eigenen `.scss`- und `.css`-Dateien (siehe Bericht) auf die neuen Namen umstellen. Die Zuordnung steht in der Tabelle [Token-Umbenennung.csv](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“, sie ist nicht Teil des npm-Pakets).
-- Wichtig bei Überschreibungen (eigene Werte für eine Variable): Button, Button-Toggle, Link, Divider, die Formulare, Messagebox, Textbox, Badge, Progress, Snackbar und Chips lesen nur noch die neuen Namen. Ein überschriebener alter Name wirkt dort nicht mehr. Überschreibungen deshalb auf den neuen Namen umstellen, nicht nur Lesezugriffe.
+- Wichtig bei Überschreibungen (eigene Werte für eine Variable): Button, Button-Toggle, Link, Divider, die Formulare, Messagebox, Textbox, Badge, Progress, Snackbar, Chips, Tabs, Breadcrumb, Menü und das Navigationsmenü von `lux-app-header-ac` lesen nur noch die neuen Namen. Ein überschriebener alter Name wirkt dort nicht mehr. Überschreibungen deshalb auf den neuen Namen umstellen, nicht nur Lesezugriffe.
 - Hat ein alter Name keinen neuen Namen (Art „Entfällt“) oder ist die Zuordnung unklar, die Stelle stehen lassen und dem Nutzer melden.
 
 ### Test-Utilities
