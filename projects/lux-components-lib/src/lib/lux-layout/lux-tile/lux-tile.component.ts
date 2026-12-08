@@ -14,9 +14,6 @@ import { LuxMediaQueryObserverService } from '../../lux-util/lux-media-query-obs
   imports: [MatCard, LuxTagIdDirective, NgClass, LuxBadgeNotificationDirective, MatCardContent, LuxTooltipDirective]
 })
 export class LuxTileComponent implements OnInit, OnDestroy {
-  private static readonly notificationNewClass = 'lux-notification-new';
-  private static readonly notificationReadClass = 'lux-notification-read';
-
   readonly luxLabel = input<string | undefined>();
   readonly luxLabelTruncateAfterOneLine = input(false);
   readonly luxLabelTruncateAfterTwoLines = input(false);
@@ -33,9 +30,15 @@ export class LuxTileComponent implements OnInit, OnDestroy {
   private queryService = inject(LuxMediaQueryObserverService);
   private subscription?: Subscription;
 
-  readonly notificationIconColorClass = computed(() =>
-    this.luxShowNotification() ? LuxTileComponent.notificationNewClass : LuxTileComponent.notificationReadClass
-  );
+  // Wie bei lux-tile-ac: Der Zähler hat Vorrang, ohne Zähler zeigt luxShowNotification ein leeres Badge
+  // an derselben Stelle (mittig über der Ecke, Issue #406).
+  readonly luxBadgeContent = computed(() => {
+    const counter = this.luxCounter();
+    if (!counter) {
+      return this.luxShowNotification() ? ' ' : '';
+    }
+    return '' + counter;
+  });
 
   ngOnInit() {
     this.subscription = this.queryService.getMediaQueryChangedAsObservable().subscribe((query) => {

@@ -3,7 +3,8 @@
 @use "../common/luxfocus";
 
 // Diese Komponenten wird nur noch für das Green-Theme gepflegt.
-// Issue #406: Styling unverändert, nur Tokens gebunden (Themen-Kachel, Entscheidung Design 03.12.2026).
+// Issue #406: Tokens gebunden, Styling unverändert (Themen-Kachel, Entscheidung Design 03.12.2026).
+// Nach der Sichtprüfung liegen Zähler und Notification wie bei lux-tile-ac als Badge über der Ecke.
 lux-tile {
   @include mat.card-overrides(
     (
@@ -14,41 +15,32 @@ lux-tile {
   position: relative;
   display: flex;
 
-  .lux-notification-new {
-    background-color: var(--lux-primitive-palette-tertiary-70);
-  }
-
   mat-card[class~="lux-cursor-pointer"] {
+    // Die Linie unten ist ein Hintergrund: Er folgt dem Radius der Kachel ohne overflow: hidden.
+    // So darf das Badge wie bei lux-tile-ac mittig über der Ecke liegen (Issue #406).
     &.mat-mdc-card {
       border-radius: var(--lux-component-tile-border-radius);
-      overflow: hidden;
       padding: var(--lux-primitive-spacing-6);
+      background-image: linear-gradient(var(--lux-component-tile-bottom-line-color), var(--lux-component-tile-bottom-line-color));
+      background-position: bottom;
+      background-repeat: no-repeat;
+      background-size: 100% 8px;
+      transition: background-size 0.2s ease;
     }
 
+    // Padding unten fest: Material setzt es nur am letzten Kind (:last-child). Das Badge wird ans Ende
+    // der Karte angehängt, ohne festen Wert wäre die Kachel mit Zähler oder Notification 16 px niedriger.
     .mat-mdc-card-content {
       padding-top: 0px;
+      padding-bottom: var(--lux-primitive-spacing-4);
     }
 
     &.mat-mdc-card.lux-tile-mobile {
       padding: var(--lux-primitive-spacing-3-5);
     }
 
-    &.mat-mdc-card::before {
-      content: "";
-      position: absolute;
-      display: block;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-      background-color: var(--lux-component-tile-bottom-line-color);
-      transition: 0.2s ease;
-    }
-
     &.lux-badge-notification.mat-badge-after.mat-badge-above.mat-badge-medium.mat-badge-overlap {
       .mat-badge-content {
-        right: 2px;
-        top: 5px;
         padding-top: 0px;
         line-height: 20px;
       }
@@ -130,37 +122,6 @@ lux-tile {
     }
   }
 
-  .lux-tile-notification-icon {
-    margin-top: -4px;
-    border: 1px solid black;
-    height: 12px;
-    width: 12px;
-    border-radius: 9px;
-  }
-
-  .lux-tile-notification-icon {
-    position: absolute;
-
-    right: 2px;
-    top: 6px;
-
-    &.lux-counter-visible {
-      top: 0;
-      right: -8px;
-      z-index: 1;
-
-      &.lux-tile-notification-mobile {
-        top: 1px;
-        right: -4px;
-      }
-    }
-
-    &.lux-tile-notification-mobile {
-      top: 4px;
-      right: 0;
-    }
-  }
-
   .lux-tile-label {
     margin: 0;
     display: flex;
@@ -169,10 +130,6 @@ lux-tile {
     min-height: 40px;
     text-align: center;
     text-decoration-line: underline;
-  }
-
-  .lux-notification-read {
-    visibility: hidden;
   }
 
   .lux-tile-small-font ::ng-deep .mat-badge-content {
@@ -191,7 +148,6 @@ lux-tile {
     }
 
     &:hover {
-      background-image: none;
       background-color: var(--lux-base-surface-container-lowest-color);
 
       h2 {
@@ -199,8 +155,9 @@ lux-tile {
       }
     }
 
-    &.mat-mdc-card:hover::before {
-      height: 14px;
+    // Im Hover wird die Linie unten breiter
+    &.mat-mdc-card:hover {
+      background-size: 100% 14px;
     }
   }
 }

@@ -57,7 +57,9 @@ lux-dialog-actions {
 lux-dialog-structure {
   @include mat.dialog-overrides(
     (
-      supporting-text-size: var(--lux-primitive-font-size-4)
+      supporting-text-size: var(--lux-primitive-font-size-4),
+      // Die Aktionszeile hat kein eigenes Padding, nach unten wirkt nur das Padding des Dialogs (Figma, Issue #406)
+      actions-padding: 0
     )
   );
 
@@ -87,9 +89,11 @@ lux-dialog-structure {
       color: var(--lux-base-text-primary-color);
     }
 
-    // Abstand zum Content
+    // Abstand zum Content. Ohne die Mindesthöhe von Material (52 px), sonst entstünde unter
+    // den Buttons zusätzlicher Abstand zum Padding des Dialogs (Issue #406).
     .lux-dialog-actions {
       margin: var(--lux-primitive-spacing-6) 0 0 0;
+      min-height: 0;
       justify-content: center;
     }
 

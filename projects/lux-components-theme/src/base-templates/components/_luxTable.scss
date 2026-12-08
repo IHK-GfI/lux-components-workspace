@@ -11,7 +11,8 @@ lux-table {
       row-item-label-text-color: var(--lux-base-text-primary-color),
       row-item-label-text-size: var(--lux-base-text-body-font-size),
       footer-supporting-text-size: var(--lux-base-text-body-small-font-size),
-      header-container-height: auto
+      // Fuß so hoch wie der Kopf (Material-Standard 56 px), Inhalt vertikal zentriert (Issue #406)
+      footer-container-height: var(--mat-table-header-container-height, 56px)
     )
   );
 
@@ -54,8 +55,9 @@ lux-table {
       height: 30px;
     }
 
+    // Kopf 56 px hoch wie der Material-Standard, Padding 16 px rundum, Text vertikal zentriert (Figma, Issue #406)
     th {
-      padding: var(--lux-primitive-spacing-4) var(--lux-primitive-spacing-4) var(--lux-primitive-spacing-2) var(--lux-primitive-spacing-4);
+      padding: var(--lux-primitive-spacing-4);
     }
 
     // Schrift der Zellen über body-font-size (Green 18 px), Issue #406
@@ -69,7 +71,6 @@ lux-table {
       border: none;
       border-top: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
       color: var(--lux-base-text-primary-color);
-      padding-bottom: var(--lux-primitive-spacing-4);
     }
 
     .lux-table-filter-input {
@@ -103,6 +104,12 @@ lux-table {
 
         .mat-mdc-footer-row > td {
           border-top: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
+        }
+
+        // Linie unter dem Kopf wie über dem Fuß, immer, auch ohne Streifenmuster (Figma, Issue #406).
+        // Nicht im Kopf ohne Daten, mit lux-hide-borders entfällt sie (siehe unten).
+        .mat-mdc-header-row:not(.lux-table-header-no-data) > th {
+          border-bottom: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
         }
 
         .lux-header-title,
@@ -156,7 +163,8 @@ lux-table {
         th,
         .lux-multiselect-td,
         .lux-multiselect-tf,
-        table .mat-mdc-footer-row > td {
+        table .mat-mdc-footer-row > td,
+        table .mat-mdc-header-row > th {
           border: unset;
         }
       }

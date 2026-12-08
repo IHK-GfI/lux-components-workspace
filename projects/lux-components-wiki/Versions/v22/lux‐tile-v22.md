@@ -35,7 +35,7 @@ Kachel `lux-tile` (u.a. für das Theme Green). Die Variante für das Theme Authe
 | luxTagId                      | string  | [LUX-Tag-Id](luxTagId-v22#direkte-konfiguration) für die automatischen Tests.                                                                                               |
 | luxCounter                    | number  | Zeigt eine Zahl auf der rechten, oberen Seite des Tiles an.                                                                                                                 |
 | luxCounterCap                 | number  | Die Obergrenze für den luxCounter. Wenn der luxCounter größer als der luxCounterCap ist, wird der luxCounterCap mit einem zusätzlichen '+'-Symbol dargestellt. Default: 10. |
-| luxShowNotification           | boolean | Bestimmt, ob das Symbol für Notifikationen an der rechten, oberen Seite des Tiles dargestellt wird.                                                                         |
+| luxShowNotification           | boolean | Bestimmt, ob das Symbol für Notifikationen an der rechten, oberen Ecke des Tiles dargestellt wird. Wird nur angezeigt, wenn kein luxCounter gesetzt ist.                    |
 | luxShowShadow                 | boolean | Bestimmt, ob ein Schatten um die Kachel angezeigt werden soll. Default: true.                                                                                               |
 
 ### @Output
