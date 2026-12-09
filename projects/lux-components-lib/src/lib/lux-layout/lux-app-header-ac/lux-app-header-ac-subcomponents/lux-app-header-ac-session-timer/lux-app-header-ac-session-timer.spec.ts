@@ -9,6 +9,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { By } from '@angular/platform-browser';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideLuxTranslocoTesting } from '../../../../../testing/transloco-test.provider';
+import { LuxDialogService } from '../../../../lux-popups/lux-dialog/lux-dialog.service';
 
 describe('LuxAppHeaderAcSessionTimerComponent', () => {
   const sessionTimerStorageKey = 'lux-components-session-endtime';
@@ -70,75 +71,135 @@ describe('LuxAppHeaderAcSessionTimerComponent', () => {
   it('sollte nach "Angemeldet bleiben" den Dialog beim nächsten Unterschreiten von 2 min erneut öffnen', fakeAsync(() => {
     timerService.url = '/api/test/extend';
     const openDialogSpy = spyOn(timerService, 'openDialog').and.callThrough();
+    const dialogSpy = spyOn(TestBed.inject(LuxDialogService), 'openComponent').and.callThrough();
 
     timerService.resetTimer(121);
-    tick(2000);
+    tick(1000);
+    expect(openDialogSpy).not.toHaveBeenCalled();
+    tick(1000);
     expect(openDialogSpy).toHaveBeenCalledTimes(1);
 
-    const dialogRef = (timerService as any).currentDialogRef;
+    const dialogRef = dialogSpy.calls.mostRecent().returnValue;
+    expect(dialogRef).toBeTruthy();
     dialogRef.componentInstance.extendSession();
     httpController.expectOne('/api/test/extend').flush({});
-    tick(0);
-
+    tick(1000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
     tick(2000);
     expect(openDialogSpy).toHaveBeenCalledTimes(2);
   }));
 
-  it('sollte den Dialog nicht erneut öffnen, wenn dieser geschlossen wurde, aber wieder öffnen wenn startingSeconds erneut gesetzt werden', fakeAsync(() => {
-    let dialogOpenCount = 0;
-    const openDialogSpy = spyOn(timerService, 'openDialog').and.callFake(() => {
-      dialogOpenCount++;
-    });
+  it('sollte nach dem Schließen innerhalb derselben Warnphase trotz weiterer Timer-Ticks und Requests geschlossen bleiben', fakeAsync(() => {
+    const openDialogSpy = spyOn(timerService, 'openDialog').and.callThrough();
+    const dialogSpy = spyOn(TestBed.inject(LuxDialogService), 'openComponent').and.callThrough();
 
-    // Dialog öffnet sich wenn Zeit gesetzt wird
     timerService.resetTimer(110);
     tick(100);
-    fixture.detectChanges();
-    expect(dialogOpenCount).toBe(1);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
 
-    // Dialog wird geschlossen
-    openDialogSpy.calls.reset();
-    dialogOpenCount = 0;
+    const dialogRef = dialogSpy.calls.mostRecent().returnValue;
+    expect(dialogRef).toBeTruthy();
+    dialogRef.closeDialog();
+    tick(5000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
 
-    // Timer läuft weiter, aber Dialog sollte nicht erneut geöffnet werden
-    tick(100);
-    fixture.detectChanges();
-    expect(dialogOpenCount).toBe(0);
-
-    // Dialog sollte jetzt wieder geöffnet werden wenn eine andere anzahl an Sekunden erneut gesetzt wird
     timerService.resetTimer(113);
-    tick(100);
-    fixture.detectChanges();
-    expect(dialogOpenCount).toBe(1);
+    tick(5000);
+    timerService.resetTimer(110);
+    tick(5000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
   }));
 
-  it('sollte dialogWasClosed auf true lassen wenn canExtendSession false ist, ein Dialog geöffnet und geschlossen wurde und ein neuer Request reinkommt', fakeAsync(() => {
-    timerService.canExtendSession = false;
+  it('sollte nach einer Verlängerung außerhalb der Warnphase erneut warnen', fakeAsync(() => {
+    const openDialogSpy = spyOn(timerService, 'openDialog').and.callThrough();
+    const dialogSpy = spyOn(TestBed.inject(LuxDialogService), 'openComponent').and.callThrough();
 
-    let dialogOpenCount = 0;
-    spyOn(timerService, 'openDialog').and.callFake(() => {
-      dialogOpenCount++;
-      // Simuliert openNotExtendableDialog: Dialog schließt und setzt dialogWasClosed = true
-      (timerService as any).dialogWasClosed = true;
-    });
-
-    // Timer unter 120s setzen – Dialog öffnet sich
     timerService.resetTimer(110);
     tick(100);
-    fixture.detectChanges();
-
-    expect(dialogOpenCount).toBe(1);
-    expect((timerService as any).dialogWasClosed).toBeTrue();
-
-    // Neuer Request: der Timer wird erneut gesetzt
-    timerService.resetTimer(110);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+    dialogSpy.calls.mostRecent().returnValue.closeDialog();
     tick(1000);
-    fixture.detectChanges();
 
-    // dialogWasClosed sollte weiterhin true sein
-    expect((timerService as any).dialogWasClosed).toBeTrue();
-    // Dialog sollte nicht erneut geöffnet werden
-    expect(dialogOpenCount).toBe(1);
+    timerService.resetTimer(121);
+    tick(1000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+    tick(2000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(2);
+  }));
+
+  it('sollte nach einer erfolgreichen Verlängerung auch innerhalb der Warnphase erneut warnen', fakeAsync(() => {
+    timerService.url = '/api/test/extend';
+    const openDialogSpy = spyOn(timerService, 'openDialog').and.callThrough();
+    const dialogSpy = spyOn(TestBed.inject(LuxDialogService), 'openComponent').and.callThrough();
+
+    timerService.resetTimer(110);
+    tick(100);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+    dialogSpy.calls.mostRecent().returnValue.closeDialog();
+    tick(1000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+
+    timerService.extendSessionTimer()?.subscribe();
+    httpController.expectOne('/api/test/extend').flush({});
+    tick(2000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(2);
+  }));
+
+  it('sollte nach einer fehlgeschlagenen Verlängerung geschlossen bleiben', fakeAsync(() => {
+    timerService.url = '/api/test/extend';
+    const openDialogSpy = spyOn(timerService, 'openDialog').and.callThrough();
+    const dialogSpy = spyOn(TestBed.inject(LuxDialogService), 'openComponent').and.callThrough();
+
+    timerService.resetTimer(110);
+    tick(100);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+    dialogSpy.calls.mostRecent().returnValue.closeDialog();
+    tick(1000);
+
+    const errorHandler = jasmine.createSpy('errorHandler');
+    timerService.extendSessionTimer()?.subscribe({ error: errorHandler });
+    httpController.expectOne('/api/test/extend').flush('Error', { status: 500, statusText: 'Error' });
+    tick(5000);
+    expect(errorHandler).toHaveBeenCalled();
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+  }));
+
+  it('sollte bei einem neuen Timer nach dem Löschen wieder warnen', fakeAsync(() => {
+    const openDialogSpy = spyOn(timerService, 'openDialog').and.callThrough();
+    const dialogSpy = spyOn(TestBed.inject(LuxDialogService), 'openComponent').and.callThrough();
+
+    timerService.resetTimer(110);
+    tick(100);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+    dialogSpy.calls.mostRecent().returnValue.closeDialog();
+    tick(1000);
+
+    timerService.clearTimer();
+    tick(100);
+    timerService.resetTimer(110);
+    tick(100);
+    expect(openDialogSpy).toHaveBeenCalledTimes(2);
+  }));
+
+  it('sollte den nicht verlängerbaren Dialog nach dem Schließen bei weiteren Requests nicht erneut öffnen', fakeAsync(() => {
+    timerService.canExtendSession = false;
+    const openDialogSpy = spyOn(timerService, 'openDialog').and.callThrough();
+    const dialogSpy = spyOn(TestBed.inject(LuxDialogService), 'openComponent').and.callThrough();
+    timerService.resetTimer(110);
+    tick(100);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+    dialogSpy.calls.mostRecent().returnValue.closeDialog('confirmed');
+    tick(1000);
+
+    timerService.resetTimer(110);
+    tick(5000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+
+    timerService.resetTimer(121);
+    tick(1000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(1);
+    tick(2000);
+    expect(openDialogSpy).toHaveBeenCalledTimes(2);
   }));
 
   it('sollte den Session Timer verstecken wenn der Timer zurückgesetzt wird', fakeAsync(() => {
@@ -166,6 +227,38 @@ describe('LuxAppHeaderAcSessionTimerComponent', () => {
 
     expect(timeoutFired).toBeTrue();
     expect(timerService.showSessionTimer()).toBeFalse();
+  }));
+
+  it('sollte luxTimeoutEvent emittieren, wenn die Restzeit zwischen zwei Ticks direkt auf 0 springt', fakeAsync(() => {
+    let timeoutCount = 0;
+    timerService.luxTimeoutEvent.subscribe(() => timeoutCount++);
+
+    timerService.resetTimer(300);
+    tick(0);
+    expect(timerService.showSessionTimer()).toBeTrue();
+
+    // Simuliert Standby/Hintergrund-Tab: Die Uhr springt über das Ende hinaus
+    const now = Date.now();
+    spyOn(Date, 'now').and.returnValue(now + 400 * 1000);
+    tick(1000);
+    tick(1);
+
+    expect(timeoutCount).toBe(1);
+    expect(timerService.showSessionTimer()).toBeFalse();
+    tick(5000);
+    expect(timeoutCount).toBe(1);
+  }));
+
+  it('sollte luxTimeoutEvent nicht emittieren, wenn der Timer explizit zurückgesetzt wird', fakeAsync(() => {
+    let timeoutFired = false;
+    timerService.luxTimeoutEvent.subscribe(() => (timeoutFired = true));
+
+    timerService.resetTimer(300);
+    tick(100);
+    timerService.resetTimer(0);
+    tick(2000);
+
+    expect(timeoutFired).toBeFalse();
   }));
 
   describe('BroadcastChannel Synchronisation', () => {
@@ -255,6 +348,25 @@ describe('LuxAppHeaderAcSessionTimerComponent', () => {
       expect((timerService as any).dialogIsOpen).toBeFalse();
     }));
 
+    it('sollte nach einer bestätigten Verlängerung in einem anderen Tab wieder warnen', fakeAsync(() => {
+      const openDialogSpy = spyOn(timerService, 'openDialog').and.callThrough();
+      const dialogSpy = spyOn(TestBed.inject(LuxDialogService), 'openComponent').and.callThrough();
+
+      timerService.resetTimer(110);
+      tick(100);
+      expect(openDialogSpy).toHaveBeenCalledTimes(1);
+      dialogSpy.calls.mostRecent().returnValue.closeDialog();
+      tick(1000);
+      expect(openDialogSpy).toHaveBeenCalledTimes(1);
+
+      broadcastChannel.onmessage?.call(
+        broadcastChannel,
+        new MessageEvent('message', { data: { type: LuxSessionTimerBroadcastType.CONFIRMED } })
+      );
+      tick(2000);
+      expect(openDialogSpy).toHaveBeenCalledTimes(2);
+    }));
+
     it('sollte den offenen Dialog mit "dismissed" schließen wenn "dialog-closed" empfangen wird', fakeAsync(() => {
       const mockDialogRef = jasmine.createSpyObj('dialogRef', ['closeDialog']);
       (timerService as any).currentDialogRef = mockDialogRef;
@@ -289,12 +401,11 @@ describe('LuxAppHeaderAcSessionTimerComponent', () => {
       (broadcastChannel as any).postMessage.calls.reset();
 
       const dialogRef = (timerService as any).currentDialogRef;
-      if (dialogRef) {
-        dialogRef._dialogClosed.next('dismissed');
-        tick();
+      expect(dialogRef).toBeTruthy();
+      dialogRef.closeDialog('dismissed');
+      tick(1000);
 
-        expect((broadcastChannel as any).postMessage).toHaveBeenCalledWith({ type: LuxSessionTimerBroadcastType.DECLINED });
-      }
+      expect((broadcastChannel as any).postMessage).toHaveBeenCalledWith({ type: LuxSessionTimerBroadcastType.DECLINED });
     }));
 
     it('sollte openNotExtendableDialog mit setNotExtendableDialog aufrufen', fakeAsync(() => {

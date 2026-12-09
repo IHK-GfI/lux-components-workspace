@@ -112,23 +112,22 @@ export class LuxAppHeaderAcSessionTimerService {
   };
 
   constructor() {
-    // Dialog-Status zurücksetzen wenn sich startingSeconds ändert
-    toObservable(this.startingSeconds)
-      .pipe(takeUntilDestroyed())
-      .subscribe(() => {
-        if (this.canExtendSession) {
-          this.dialogWasClosed = false;
-        }
-      });
-
     this.timeRemaining$.pipe(takeUntilDestroyed()).subscribe((remainingMs: number) => {
-      // Dialog öffnen wenn: Zeit < 120s, Dialog ist nicht offen, Timer wird angezeigt UND Dialog wurde noch nicht geschlossen
-      if (remainingMs / 1000 < 120 && !this.dialogIsOpen && this.showSessionTimer() && !this.dialogWasClosed) {
+      // Erst außerhalb der Warnphase erneut warnen: Timer-Updates unter zwei Minuten
+      // dürfen einen bereits geschlossenen Dialog nicht wieder öffnen.
+      if (remainingMs >= 120000) {
+        this.dialogWasClosed = false;
+      }
+
+      if (remainingMs > 0 && remainingMs < 120000 && !this.dialogIsOpen && !this.dialogWasClosed) {
         this.openDialog();
       }
 
       // Timer ist natürlich abgelaufen (nicht durch explizites Zurücksetzen auf 0)
-      if (remainingMs <= 1000 && remainingMs !== 0) {
+      // Ein Tick kann die letzte Sekunde überspringen (z.B. Tab im Hintergrund, Standby) und direkt 0 liefern.
+      // Dann ist die Zeit abgelaufen, solange noch ein (abgelaufenes) Ende gespeichert ist. Bei explizitem Reset ist es gelöscht.
+      const expiredWithoutLastSecondTick = remainingMs === 0 && this.getStoredEndTime() > 0;
+      if ((remainingMs <= 1000 && remainingMs !== 0) || expiredWithoutLastSecondTick) {
         if (this.currentDialogRef) {
           this.currentDialogRef.closeDialog();
           this.currentDialogRef = null;
@@ -241,6 +240,9 @@ export class LuxAppHeaderAcSessionTimerService {
   }
 
   resetTimer(seconds: number) {
+    if (seconds > 0 && this.endTime === 0) {
+      this.dialogWasClosed = false;
+    }
     this.startingSeconds.set(0);
     if (seconds > 0) {
       const newEndTime = Date.now() + seconds * 1000;
