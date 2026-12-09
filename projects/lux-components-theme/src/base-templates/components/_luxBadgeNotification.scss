@@ -14,7 +14,12 @@
       large-size-text-size: 0.9375rem,
       small-size-container-padding: 5px 0 0 0,
       container-padding: 3px 0 0 0,
-      large-size-container-padding: 6px 0 0 0
+      large-size-container-padding: 6px 0 0 0,
+      // Mit luxBadgeOverlap sitzt der Mittelpunkt des Badges auf der Ecke (halbe Größe, Issue #406).
+      // Die Standardwerte von Material (-6 px und -12 px) passen nur zu den Material-Größen 6 und 16 px.
+      small-size-container-overlap-offset: -9px,
+      container-overlap-offset: -12px,
+      large-size-container-overlap-offset: -15px
     )
   );
 

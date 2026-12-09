@@ -58,9 +58,9 @@ export default {
   // Seit design-system a6440de führt die Tabelle primitive/font/style-* ohne CSS-Namen, die Ausnahme ist entfallen.
   notInCode: {},
 
-  // Letzte umgesetzte Welle der Übergabe. Seit v1.8 führt die Übergabe auch die Wellen 5 und 6; deren Zeilen bleiben bis zu
-  // ihren eigenen Issues unberücksichtigt (kein Token, kein Alias, keine Prüfung).
-  maxWelle: 4,
+  // Letzte umgesetzte Welle der Übergabe. Seit v1.9 führt die Übergabe auch Welle 6; deren Zeilen bleiben bis zu
+  // ihrem eigenen Issue (#407) unberücksichtigt (kein Token, kein Alias, keine Prüfung).
+  maxWelle: 5,
 
   // Component Tokens (Issue #395): Korrekturen zur Übergabe-Tabelle (Uebergabe-Component-Tokens.csv).
   // ref: Verweis in beiden Themes, css: CSS-Wert je Theme, value: erwarteter Wert je Theme, art: ersetzt die Art aus der Tabelle.
@@ -75,10 +75,42 @@ export default {
       reason:
         'Die Übergabe nennt den Verweis form/error-border-color und den aufgelösten Schatten; der Generator setzt den Verweis nur für ganze Werte ein'
     },
-    '--lux-component-tabs-border-radius': {
-      css: { authentic: 'var(--lux-primitive-radius-1)', green: 'var(--lux-primitive-radius-4)' },
+    // Issue #406 (Welle 5), Antworten des Designs vom 04.12.2026 (design-system 6637898, Komponente-Container-Dialoge.md, 6e)
+    '--lux-component-accordion-aria-panel-box-shadow': {
+      css: {
+        authentic: '0 0 0 var(--lux-component-accordion-aria-panel-outline-width) var(--lux-base-border-outline-variant-color)',
+        green: '0 0 0 var(--lux-component-accordion-aria-panel-outline-width) var(--lux-base-border-outline-variant-color)'
+      },
       reason:
-        'Seit v1.8 verweist die Übergabe auf --lux-component-card-border-radius (Welle 5, im Code noch nicht vorhanden); bis dahin die Primitives wie in v1.7'
+        'Die Übergabe nennt nur den aufgelösten Wert; gemeint ist die Zusammensetzung aus panel-outline-width und der Rahmenfarbe outline-variant'
+    },
+    // Die Übergabe führt die Textfarben des Aria-Accordions als "Code bisher" ohne Verweis. Im Code lasen sie
+    // --lux-theme-dark-primary-text (heute --lux-base-text-primary-color), wie die Textfarben des Accordions.
+    ...Object.fromEntries(
+      ['accent', 'neutral', 'primary', 'warn'].flatMap((v) =>
+        ['text-color', 'description-text-color'].map((p) => [
+          `--lux-component-accordion-aria-header-${v}-${p}`,
+          {
+            ref: '--lux-base-text-primary-color',
+            reason: 'Übergabe ohne Verweis (Code bisher); bisher --lux-theme-dark-primary-text, gleicher Wert'
+          }
+        ])
+      )
+    ),
+    '--lux-component-tile-hover-text-color': {
+      ref: '--lux-base-tertiary-container-content-color',
+      reason:
+        'Übergabe Green ohne Verweis (Entscheidung 04.12.2026: Wert wie der Code); der Code las in beiden Themes on-tertiary-container'
+    },
+    '--lux-component-tile-ac-background-color': {
+      value: { authentic: '#f9f9ff', green: '#fdfbff' },
+      reason:
+        'Green: container-medium liefert bis zum Ticket "Brücke" den Material-Wert #fdfbff (Figma #f9f9ff), bekannte Abweichung wie --lux-base-surface-container-medium-color'
+    },
+    '--lux-component-accordion-aria-panel-border-bottom-color': {
+      value: { authentic: '#e5e2e1', green: '#e5e2e1' },
+      reason:
+        'Green: outline-variant liefert bis zum Ticket "Brücke" den Material-Wert #e5e2e1 (Figma #eff3f6), bekannte Abweichung, bestätigt vom Design am 04.12.2026'
     }
   },
 
@@ -100,7 +132,9 @@ export default {
     '--lux-base-surface-variant-color':
       'Tabelle: --mat-sys-surface-variant "Code-Alias bei Bedarf später"; #395 braucht es für --lux-component-toggle-unselected-track-color',
     '--lux-base-surface-inverse-color':
-      'Tabelle: --mat-sys-inverse-surface "Code-Alias bei Bedarf später"; seit v1.2 zeigt --lux-component-snackbar-background-color darauf'
+      'Tabelle: --mat-sys-inverse-surface "Code-Alias bei Bedarf später"; seit v1.2 zeigt --lux-component-snackbar-background-color darauf',
+    '--lux-base-surface-container-low-color':
+      'Tabelle: --mat-sys-surface-container-low "Code-Alias bei Bedarf später"; #406 braucht es für --lux-component-tile-background-color (Entscheidung Design 04.12.2026)'
   },
 
   // Primitives und Base Tokens, die bewusst vom Figma-Export abweichen (je Theme). Diese Base Tokens lesen bis zum Ticket
@@ -151,7 +185,12 @@ export default {
     '--lux-theme-menu-panel-option-min-height':
       'v1.6 (Entscheidung 02.12.2026): Die Menüzeile folgt der Optionszeile, Mindesthöhe aus --lux-component-option-min-height',
     '--lux-theme-menu-panel-option-padding':
-      'v1.6 (Entscheidung 02.12.2026): kein vertikales Padding mehr, Inhalt zentriert; luxMenuPanelLarge behält 12 px (--lux-primitive-spacing-3)'
+      'v1.6 (Entscheidung 02.12.2026): kein vertikales Padding mehr, Inhalt zentriert; luxMenuPanelLarge behält 12 px (--lux-primitive-spacing-3)',
+    // Issue #406 (Welle 5)
+    '--lux-theme-tile-ac-hover-bg-color':
+      'v1.8 (Entscheidung 03.12.2026): kein Verlauf im Hover, die Kachel nutzt --lux-component-tile-ac-background-color und die Zustandsfläche',
+    '--lux-theme-tile-ac-hover-border-color':
+      'v1.8 (Entscheidung 03.12.2026): Rahmen im Hover bleibt --lux-base-border-color, der Fokus nutzt --lux-base-focus-outline-color'
   },
 
   // Bestandsnamen, die in der Tabelle fehlen. Sie gehören nicht zu primitive/base und bleiben bis zur Ergänzung der Tabelle unverändert.

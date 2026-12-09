@@ -10,19 +10,19 @@ lux-list {
   display: block;
   overflow-y: auto;
   box-sizing: content-box;
-  border-radius: 4px;
+  border-radius: var(--lux-component-card-border-radius);
 
   .lux-list-empty-icon,
   .lux-list-empty-icon-text {
-    color: var(--lux-theme-custom-gray);
-    padding: 0 8px;
+    color: var(--lux-base-extended-gray-color);
+    padding: 0 var(--lux-primitive-spacing-2);
   }
   .mat-mdc-card:not([class*="mat-elevation-z"]) {
     @include luxelevations.lux-elevation-z0;
   }
 
   lux-list-item:not(:last-of-type) lux-card {
-    margin-bottom: 4px;
+    margin-bottom: var(--lux-primitive-spacing-1);
   }
 
   .mat-mdc-card-content.menu-item-content {
@@ -57,16 +57,19 @@ lux-list {
       // bei einer Leeren Liste soll das Label unter dem "Empty-Icon" focusiert werden
       // dieses Label wird auch vom Screenreader verwendet
       @include luxfocus.focus-dark-mixin;
-      border-radius: 4px;
+      border-radius: var(--lux-primitive-radius-1);
     }
   }
 
+  // Hover, Auswahl und Fokus des Listeneintrags ohne Verlauf (Issue #406): Hover und Fokus legen eine
+  // Zustandsfläche über die Kartenfarbe, die Auswahl zeigt einen Rahmen in der Auswahlfarbe.
   lux-list-item {
     &:focus-visible {
       outline: none;
       lux-card mat-card {
         @include luxfocus.focus-dark-mixin-inline;
-        background-color: #fff;
+        background-color: var(--lux-component-card-background-color);
+        @include luxfocus.lux-state-layer(var(--lux-base-focus-state-layer-color));
       }
     }
 
@@ -82,9 +85,7 @@ lux-list {
           @include luxfocus.lux-selectable-mixin;
 
           &:hover {
-            border: 1px solid var(--lux-theme-primary-color);
-            background: var(--lux-theme-app-gradient-reverse);
-            background-color: #fff;
+            @include luxfocus.lux-state-layer(var(--lux-base-hover-state-layer-color));
           }
         }
       }

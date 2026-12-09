@@ -1,24 +1,28 @@
+@use "../common/luxfocus";
+
 lux-panel-aria {
   .lux-panel {
-    border-bottom: var(--lux-theme-accordion-aria-panel-border-bottom);
-    border-radius: var(--lux-theme-accordion-aria-panel-border-radius);
-    box-shadow: var(--lux-theme-accordion-aria-panel-box-shadow);
+    border-bottom: var(--lux-component-accordion-aria-panel-border-bottom-width) solid
+      var(--lux-component-accordion-aria-panel-border-bottom-color);
+    border-radius: var(--lux-component-accordion-aria-panel-border-radius);
+    box-shadow: var(--lux-component-accordion-aria-panel-box-shadow);
   }
 
   &:first-child .lux-panel {
-    border-top: var(--lux-theme-accordion-aria-panel-first-border-top);
+    border-top: var(--lux-component-accordion-aria-panel-first-border-top-width) solid
+      var(--lux-component-accordion-aria-panel-first-border-top-color);
   }
 
   .lux-expansion-panel-header {
     align-items: center;
     display: flex;
     min-width: 0;
-    padding: 0 var(--lux-theme-spacing-lg);
+    padding: 0 var(--lux-primitive-spacing-6);
   }
 
   .lux-expansion-panel-header:has(.lux-expansion-panel-header-toggle:focus-visible) {
-    outline: var(--lux-theme-outline-dark);
-    outline-offset: calc(var(--lux-theme-outline-width) * -1);
+    outline: var(--lux-base-focus-outline-width) var(--lux-base-focus-outline-style) var(--lux-base-focus-outline-color);
+    outline-offset: calc(var(--lux-base-focus-outline-width) * -1);
   }
 
   .lux-expansion-panel-header-toggle {
@@ -29,7 +33,7 @@ lux-panel-aria {
     flex: 1;
     gap: 0;
     min-width: 0;
-    padding: 0 var(--lux-theme-spacing-md) 0 0;
+    padding: 0 var(--lux-primitive-spacing-4) 0 0;
     text-align: left;
 
     &:not([aria-disabled="true"]) {
@@ -61,7 +65,7 @@ lux-panel-aria {
   }
 
   .lux-expansion-panel-header-description {
-    font-family: var(--lux-theme-app-headline-font);
+    font-family: var(--lux-base-text-headline-font-family);
     overflow-x: hidden;
   }
 
@@ -95,7 +99,7 @@ lux-panel-aria {
 
     .lux-expansion-panel-content-wrapper {
       overflow: hidden;
-      border-radius: 0 0 var(--lux-theme-app-border-radius) var(--lux-theme-app-border-radius);
+      border-radius: 0 0 var(--lux-component-accordion-aria-panel-border-radius) var(--lux-component-accordion-aria-panel-border-radius);
     }
 
     .lux-expansion-panel-header {
@@ -105,6 +109,7 @@ lux-panel-aria {
   }
 
   .lux-panel.lux-panel-sticky-header.lux-panel-expanded.lux-panel-sticky-header-scrolled .lux-expansion-panel-header {
+    // stylelint-disable-next-line custom-property-pattern -- Laufzeitvariable, die lux-panel-aria setzt, kein Token
     top: var(--lux-panel-sticky-header-offset, 0);
   }
 
@@ -120,19 +125,22 @@ lux-panel-aria {
     padding-bottom: 11px;
   }
 
-  .lux-expansion-indicator-before {
-    margin-right: var(--lux-theme-spacing-3);
-  }
-
-  .lux-expansion-indicator-after {
-    margin-left: var(--lux-theme-spacing-3);
-  }
-
+  // Symbol 16 px mit 16 px Abstand zum Text (Figma, Issue #406)
   .lux-expansion-indicator {
+    display: flex;
     transition: transform 200ms ease;
   }
 
-  .lux-panel-expanded .lux-expansion-indicator {
+  .lux-expansion-indicator-before {
+    margin-right: var(--lux-primitive-spacing-4);
+  }
+
+  .lux-expansion-indicator-after {
+    margin-left: var(--lux-primitive-spacing-4);
+  }
+
+  // Nur der Pfeil dreht sich, Plus und Minus (Green) nicht
+  .lux-panel-expanded .lux-expansion-indicator-rotate {
     transform: rotate(180deg);
   }
 
@@ -145,7 +153,7 @@ lux-panel-aria {
   }
 
   .lux-expansion-panel-content {
-    padding: 0 var(--lux-theme-spacing-lg) var(--lux-theme-spacing-md);
+    padding: 0 var(--lux-primitive-spacing-6) var(--lux-primitive-spacing-4);
     letter-spacing: var(--mat-expansion-container-text-tracking, var(--mat-sys-body-large-tracking));
     line-height: 24px;
   }
@@ -155,16 +163,16 @@ lux-panel-aria {
   }
 
   &.lux-panel-mobile .lux-expansion-panel-header {
-    padding: 0 var(--lux-theme-spacing-3);
+    padding: 0 var(--lux-primitive-spacing-3);
   }
 
   &.lux-panel-mobile .lux-expansion-panel-header.lux-dynamic-height {
-    padding: 11px var(--lux-theme-spacing-3);
+    padding: 11px var(--lux-primitive-spacing-3);
   }
 
   .lux-panel.lux-panel-mobile.lux-panel-second-row-for-mobile .lux-expansion-panel-header {
     flex-wrap: wrap;
-    gap: var(--lux-theme-spacing-sm);
+    gap: var(--lux-primitive-spacing-2);
   }
 
   .lux-panel.lux-panel-mobile.lux-panel-second-row-for-mobile .lux-expansion-panel-header-custom {
@@ -172,70 +180,31 @@ lux-panel-aria {
   }
 }
 
+// Kopffarben je Farbe: Hintergrund und Zustandsflächen wie lux-accordion, Texte aus accordion-aria (Issue #406).
+// Hover und Fokus legen die Zustandsfläche der Farbe über die Kopffarbe.
 @mixin lux-accordion-aria-colors {
-  .lux-primary {
-    .lux-expansion-panel-header,
-    .lux-expansion-panel-header.lux-panel-expanded {
-      background-color: var(--lux-theme-accordion-header-color-primary);
+  @each $color in (primary, accent, warn, neutral) {
+    .lux-#{$color} {
+      .lux-expansion-panel-header,
+      .lux-expansion-panel-header.lux-panel-expanded {
+        background-color: var(--lux-component-accordion-header-#{$color}-background-color);
 
-      .lux-expansion-panel-header-content {
-        .lux-expansion-panel-header-title {
-          color: var(--lux-theme-accordion-header-text-color-primary);
+        &:has(.lux-expansion-panel-header-toggle:not(:disabled):hover) {
+          @include luxfocus.lux-state-layer(var(--lux-component-accordion-header-#{$color}-hover-state-layer-color));
         }
 
-        .lux-expansion-panel-header-description {
-          color: var(--lux-theme-accordion-header-description-color-primary);
-        }
-      }
-    }
-  }
-
-  .lux-accent {
-    .lux-expansion-panel-header,
-    .lux-expansion-panel-header.lux-panel-expanded {
-      background-color: var(--lux-theme-accordion-header-color-accent);
-
-      .lux-expansion-panel-header-content {
-        .lux-expansion-panel-header-title {
-          color: var(--lux-theme-accordion-header-text-color-accent);
+        &:has(.lux-expansion-panel-header-toggle:focus-visible) {
+          @include luxfocus.lux-state-layer(var(--lux-component-accordion-header-#{$color}-focus-state-layer-color));
         }
 
-        .lux-expansion-panel-header-description {
-          color: var(--lux-theme-accordion-header-description-color-accent);
-        }
-      }
-    }
-  }
+        .lux-expansion-panel-header-content {
+          .lux-expansion-panel-header-title {
+            color: var(--lux-component-accordion-aria-header-#{$color}-text-color);
+          }
 
-  .lux-warn {
-    .lux-expansion-panel-header,
-    .lux-expansion-panel-header.lux-panel-expanded {
-      background-color: var(--lux-theme-accordion-header-color-warn);
-
-      .lux-expansion-panel-header-content {
-        .lux-expansion-panel-header-title {
-          color: var(--lux-theme-accordion-header-text-color-warn);
-        }
-
-        .lux-expansion-panel-header-description {
-          color: var(--lux-theme-accordion-header-description-color-warn);
-        }
-      }
-    }
-  }
-
-  .lux-neutral {
-    .lux-expansion-panel-header,
-    .lux-expansion-panel-header.lux-panel-expanded {
-      background-color: var(--lux-theme-accordion-header-color-neutral);
-
-      .lux-expansion-panel-header-content {
-        .lux-expansion-panel-header-title {
-          color: var(--lux-theme-accordion-header-text-color-neutral);
-        }
-
-        .lux-expansion-panel-header-description {
-          color: var(--lux-theme-accordion-header-description-color-neutral);
+          .lux-expansion-panel-header-description {
+            color: var(--lux-component-accordion-aria-header-#{$color}-description-text-color);
+          }
         }
       }
     }
@@ -248,11 +217,11 @@ lux-panel-aria {
 
 lux-accordion-aria {
   display: block;
-  padding: var(--lux-theme-accordion-panel-container-elevation-shadow-width);
+  padding: var(--lux-component-accordion-panel-container-elevation-shadow-width);
 
   &.lux-default {
     .lux-panel-expanded {
-      margin: var(--lux-theme-spacing-md) 0;
+      margin: var(--lux-primitive-spacing-4) 0;
     }
 
     .lux-panel:not(.lux-panel-expanded) {
@@ -262,8 +231,9 @@ lux-accordion-aria {
 
   @include lux-accordion-aria-colors;
 
+  // Kopf und Toggle folgen dem Radius des Panels (Green eckig, Issue #406)
   .lux-expansion-panel-header,
   .lux-expansion-panel-header-toggle {
-    border-radius: var(--lux-theme-app-border-radius);
+    border-radius: var(--lux-component-accordion-aria-panel-border-radius);
   }
 }

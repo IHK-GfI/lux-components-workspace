@@ -57,6 +57,9 @@ export class LuxPanelAriaComponent {
     return 'lux-interface-arrows-button-down';
   });
 
+  // Nur der Pfeil dreht sich beim Aufklappen, Plus und Minus (Green) zeigen den Zustand selbst (Issue #406).
+  protected toggleIconRotates = computed(() => this.theme().name !== 'green');
+
   luxDisabled = input<boolean | undefined>(undefined);
   luxColor = input<LuxAccordionColor | undefined>(undefined);
   luxExpanded = input<boolean>(false);
