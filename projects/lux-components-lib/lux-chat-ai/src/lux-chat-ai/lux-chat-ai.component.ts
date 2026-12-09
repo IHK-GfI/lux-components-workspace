@@ -796,7 +796,7 @@ export class LuxChatAiComponent extends LuxChatController {
     //Adding tmp compaction step
     messageData.metadata._activeCompaction = new CompactionStepDto('', messageData.metadata.internal_messages.length, '', -1, '');
 
-    messageData.metadata.internal_messges.push(messageData.metadata._activeCompaction);
+    messageData.metadata.internal_messages.push(messageData.metadata._activeCompaction);
 
     //=== Title generation ===
 
@@ -829,6 +829,7 @@ export class LuxChatAiComponent extends LuxChatController {
     const title = 'Chatverlauf zusammengefasst.';
     activeCompaction._stepTitle = title;
     messageData.metadata._stepTitle = title;
+    messageData.metadata._activeCompaction = undefined;
   }
 
   private parseSse_compaction_failed(sse: LuxSseDto<CompactionFailedEvent>, messageData: LuxChatMessageData): void {
