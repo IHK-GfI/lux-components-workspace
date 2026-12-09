@@ -446,7 +446,7 @@ export class LuxChatAiComponent extends LuxChatController {
   public onMessageEntered(input: string): void {
     console.log('Message entered: ', input);
 
-    if (!this.canSendMessage()) return;
+    if (!this.canSendMessageWithInput(input)) return;
 
     if (!this.luxChatData.metadata.chat_id) {
       this.apiCall_createNewChat(input);
@@ -1061,8 +1061,12 @@ export class LuxChatAiComponent extends LuxChatController {
   }
 
   public canSendMessage(): boolean {
+    return this.canSendMessageWithInput(this.chatInput);
+  }
+
+  private canSendMessageWithInput(input: string | undefined): boolean {
     // If nothing is written or message is more than 10k letters because backend can't handle more.
-    if (this.chatInput === undefined || this.chatInput.trim().length === 0 || this.chatInput.length > 10000) return false;
+    if (input === undefined || input.trim().length === 0 || input.length > 10000) return false;
 
     // If chat data is currently being loaded you can't send messages.
     if (this.isLoadingChatData) return false;
