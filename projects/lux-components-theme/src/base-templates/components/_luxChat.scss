@@ -1,12 +1,47 @@
 @use "../common/luxelevations";
 
-.lux-chat {
-  display: flex;
-  flex-direction: column;
-
-  height: 100%;
+.lux-chat-container {
+  container: lux-chat / inline-size;
+  position: relative;
 
   background-color: var(--lux-theme-chat-background-color);
+
+  display: flex;
+  height: 100%;
+}
+
+.lux-chat-sidebar {
+  &.left {
+    background-color: var(--lux-theme-chat-background-color);
+    flex: 0 0 min(300px, 20%);
+    z-index: 1;
+    box-shadow: 2px 0 20px -10px #999;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@container lux-chat (max-width: 700px) {
+  .lux-chat-sidebar {
+    &.left {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: min(320px, 85%);
+      min-width: 0;
+      overflow-y: auto;
+    }
+  }
+}
+
+.lux-chat {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
 
   .lux-chat-header {
     display: flex;
@@ -15,6 +50,7 @@
     justify-content: space-between;
 
     margin: 16px 16px;
+    min-height: 38px;
 
     .lux-chat-header-title {
       margin: 0;

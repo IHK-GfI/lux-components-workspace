@@ -12,6 +12,72 @@
   white-space: nowrap;
 }
 
+.lux-chat-ai-sidebar-left-header {
+  display: flex;
+  flex-direction: row;
+
+  justify-content: space-between;
+
+  margin: 16px;
+  min-height: 38px;
+
+  .lux-chat-ai-sidebar-left-header-title {
+    margin: auto 0;
+
+    color: var(--lux-theme-chat-header-title-text-color);
+    font-size: 1rem;
+    font-weight: var(--lux-theme-chat-header-title-text-weight);
+  }
+}
+
+.lux-chat-ai-sidebar-left-chats-container {
+  flex: 1 1 0;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  .lux-chat-ai-sidebar-left-chats-container-item {
+    padding: 16px 8px;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: row;
+
+    &.selected {
+      background-color: #f0f0f0;
+    }
+
+    .lux-chat-ai-history-item-header {
+      flex: 1 1 auto;
+
+      .lux-chat-ai-history-item-title {
+        //...
+      }
+      .lux-chat-ai-history-item-subtitle {
+        color: gray;
+      }
+    }
+
+    .lux-chat-ai-history-item-actions {
+      display: none;
+    }
+
+    &:hover {
+      background-color: #fafafa;
+
+      .lux-chat-ai-history-item-actions {
+        display: inherit;
+        flex: 0;
+      }
+    }
+  }
+}
+
+.lux-chat-ai-sidebar-left-header + lux-divider {
+  margin: 0 !important;
+}
+
 .lux-chat-ai-step-viewer {
   width: 100%;
   font-weight: lighter;

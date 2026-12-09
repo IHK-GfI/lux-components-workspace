@@ -7,12 +7,15 @@ import {
   LuxChatMessageData,
   LuxChatController,
   LuxChatActionComponent,
-  LuxChatHeaderComponent
+  LuxChatHeaderComponent,
+  LuxChatSidebarLeftComponent,
+  LuxChatRelativeUntilTimestamp
 } from '@ihk-gfi/lux-components/lux-chat';
 import {
   LuxAriaLabelDirective,
   LuxAutofocusDirective,
   LuxButtonComponent,
+  LuxDividerComponent,
   LuxProgressComponent,
   LuxSnackbarService,
   LuxTextareaAcComponent,
@@ -26,6 +29,7 @@ import { Subscription } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   ChatSourceDto,
+  ChatSummaryDto,
   ChatTimelineDto,
   CompactionStepDto,
   ReasoningStepDto,
@@ -62,13 +66,16 @@ import { LuxSanitizeConfig } from '@ihk-gfi/lux-components/lux-html';
     LuxChatHeaderComponent,
     LuxChatEntryComponent,
     LuxChatActionComponent,
+    LuxChatSidebarLeftComponent,
+    LuxDividerComponent,
     LuxTextareaAcComponent,
     LuxMarkdownComponent,
     LuxChatAiStepViewerComponent,
     LuxAriaLabelDirective,
     LuxAutofocusDirective,
     TranslocoPipe,
-    LuxTooltipDirective
+    LuxTooltipDirective,
+    LuxChatRelativeUntilTimestamp
   ],
   templateUrl: './lux-chat-ai.component.html'
 })
@@ -77,6 +84,8 @@ export class LuxChatAiComponent extends LuxChatController {
     forbiddenTags: ['code', 'pre'],
     addAllowedAttrs: ['target']
   };
+
+  public locale = 'de-DE';
 
   //Injected services
   private destroyRef = inject(DestroyRef);
@@ -100,6 +109,16 @@ export class LuxChatAiComponent extends LuxChatController {
   public luxChatReferenceRegex = input<RegExp>(/\[[A-Z]{2,3}-[A-Za-z0-9]{6,12}(?:[ ]?\([0-9]+\))?\]/g);
   public luxChatShowMetadata = input<boolean>(false);
 
+  //Output event emitters
+  public chatClose = output<void>();
+  public chatFullscreen = output<boolean>();
+
+  //UI State
+  public showHistorySidebar = false;
+  public loadedChats?: ChatSummaryDto[];
+
+  //Chatbot AI State ==============
+
   //More-info flags
   public canOpenSteps = true;
   public canViewStepReasoning = true;
@@ -110,12 +129,6 @@ export class LuxChatAiComponent extends LuxChatController {
   //TODO: showToolTimeTook
   //TODO: showCompactionTimeTook
 
-  //Output event emitters
-  public chatClose = output<void>();
-  public chatFullscreen = output<boolean>();
-
-  //Chatbot AI State ==============
-
   private _loadedChatId?: string;
 
   public luxChatData!: LuxChatData;
@@ -124,8 +137,9 @@ export class LuxChatAiComponent extends LuxChatController {
 
   private activeStream?: Subscription;
 
-  private isLoadingChatData = false;
+  public isLoadingChatData = false;
   private isPendingResponse = false;
+  public isChatListLoading = false;
 
   //Failed state
   private isFailedState = false;
@@ -193,7 +207,7 @@ export class LuxChatAiComponent extends LuxChatController {
   }
 
   private loadChatFromIdOrCreateNew(chatId?: string): void {
-    console.log('Load chat by id: ', chatId);
+    console.log('Load chat by id or create new: ', chatId);
 
     this.isLoadingChatData = true;
 
@@ -223,6 +237,8 @@ export class LuxChatAiComponent extends LuxChatController {
   private createNewEmptyChat(): void {
     this.cleanupCurrentSession();
 
+    this.loadedChats = undefined;
+
     this.luxChatData = this.newPreparedChatData('', new Date());
     this._loadedChatId = 'new-chat';
     this.isLoadingChatData = false;
@@ -247,7 +263,7 @@ export class LuxChatAiComponent extends LuxChatController {
           callback?.();
         },
         error: (error: any) => {
-          this.setAndShowError(`Fehler beim Laden eines Chats: ${error}. (Eventuell keine Verbindung zum Server möglich)`); //TODO: format error msg
+          this.setAndShowError(`Fehler beim Laden eines Chats: ${error.message}. (Eventuell keine Verbindung zum Server möglich)`); //TODO: format error msg
         }
       });
   }
@@ -256,7 +272,7 @@ export class LuxChatAiComponent extends LuxChatController {
     console.log('LOAD CHAT FROM TIMELINE DTO: ', timelineDto);
 
     const createdAt = new Date(timelineDto.created_at);
-    const chatData = this.newPreparedChatData(timelineDto.title ?? 'Kein Titel', createdAt);
+    const chatData = this.newPreparedChatData(timelineDto.title ?? '', createdAt);
     chatData.metadata.chat_id = timelineDto.chat_id;
 
     //Create messages from the timelineDto.items
@@ -290,8 +306,7 @@ export class LuxChatAiComponent extends LuxChatController {
       //TODO: what to do when turn is active (postMessage was called) but the page is reloaded?
       //TMP solution: failed state -> user has to reload
 
-      this.isFailedState = true;
-      this.failedStateErrorMessage = 'Page reloaded while turn is still active. Try to refresh again in a few seconds.';
+      throw new Error('Page reloaded while turn is still active. Try to refresh again in a few seconds.');
     } else if (turnDto.status === 'awaiting_elicitation') {
       //TODO: implement
     } else {
@@ -469,7 +484,7 @@ export class LuxChatAiComponent extends LuxChatController {
           });
         },
         error: (error: any) => {
-          this.setAndShowError(`Fehler beim Erstellen eines Chats: ${error}. (Eventuell keine Verbindung zum Server möglich)`); //TODO: format error msg
+          this.setAndShowError(`Fehler beim Erstellen eines Chats: ${error.message}. (Eventuell keine Verbindung zum Server möglich)`); //TODO: format error msg
         }
       });
   }
@@ -504,7 +519,7 @@ export class LuxChatAiComponent extends LuxChatController {
           },
           error: (error: any) => {
             this.setAndShowError(
-              `Fehler beim Streamen der Antwort des Chatbots: ${error}. (Eventuell keine Verbindung zum Server möglich)`
+              `Fehler beim Streamen der Antwort des Chatbots: ${error.message}. (Eventuell keine Verbindung zum Server möglich)`
             ); //TODO: format error msg
           }
         })
@@ -934,19 +949,24 @@ export class LuxChatAiComponent extends LuxChatController {
   //=====================================
 
   private checkAndGenerateChatTitle(chatId?: string): void {
-    //Only generate title if it has not been generated yet
-    if (!chatId || this.luxChatData.title !== '') return;
+    console.log('Check and create title', this.luxChatData.messages.length);
+    //Generate title on all 3 first user messages
+    if (!chatId || this.luxChatData.messages.length > 7) return;
 
     this.luxChatAiService
       .generateTitleForChat(this.luxBaseUrl(), chatId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (chatSummary) => {
-          this.luxChatData.title = chatSummary.title ?? 'Neuer Chat';
+          this.luxChatData.title = chatSummary.title ?? '';
+          this.loadedChats = undefined;
+          this.showHistorySidebar = false;
           this.changeDetection.markForCheck();
         },
-        error: (error: unknown) => {
-          this.setAndShowError(`Fehler beim Generieren eines neuen Chat-Titels: ${error}. (Eventuell keine Verbindung zum Server möglich)`); //TODO: format error msg
+        error: (error: any) => {
+          this.setAndShowError(
+            `Fehler beim Generieren eines neuen Chat-Titels: ${error.message}. (Eventuell keine Verbindung zum Server möglich)`
+          ); //TODO: format error msg
         }
       });
   }
@@ -988,6 +1008,47 @@ export class LuxChatAiComponent extends LuxChatController {
   public onChatEnterButtonPressed(): void {
     if (!this.canSendMessage()) return;
     this.luxChat()?.onChatEnterButtonPressed();
+  }
+
+  public onCreateNewChatPressed(): void {
+    this.luxChatId.set(undefined);
+    this.showHistorySidebar = false;
+  }
+
+  public onOpenLeftSidebarButtonPressed(): void {
+    if (!this.loadedChats) {
+      this.isChatListLoading = true;
+
+      //TODO: offset and limit
+      this.luxChatAiService
+        .listAllChats(this.luxBaseUrl())
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: (chatList) => {
+            for (const chat of chatList) {
+              chat._time = new Date(chat.updated_at);
+            }
+
+            this.loadedChats = chatList;
+          },
+          complete: () => {
+            this.isChatListLoading = false;
+          },
+          error: (error) => {
+            this.isChatListLoading = false;
+            this.setAndShowError(`Error while loading all chats: ${error.message}`);
+          }
+        });
+    }
+
+    this.showHistorySidebar = !this.showHistorySidebar;
+  }
+
+  public onChatHistoryItemClicked(chatSummary: ChatSummaryDto): void {
+    this.loadChatFromId(chatSummary.chat_id, () => {
+      this.showHistorySidebar = false;
+      this.luxChatId.set(chatSummary.chat_id);
+    });
   }
 
   public canSendMessage(): boolean {

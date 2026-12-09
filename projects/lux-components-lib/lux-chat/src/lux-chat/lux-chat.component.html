@@ -1,47 +1,55 @@
-<div class="lux-chat">
-  <!-- Chat header -->
-  <div class="lux-chat-header">
-    <ng-container *ngTemplateOutlet="luxChatHeaderComponent()?.templateRef() || defaultChatHeader"></ng-container>
-  </div>
+<div class="lux-chat-container">
+  @if (luxChatSidebarLeftComponent()) {
+    <div class="lux-chat-sidebar left">
+      <ng-container *ngTemplateOutlet="luxChatSidebarLeftComponent()?.templateRef()"></ng-container>
+    </div>
+  }
 
-  <lux-divider class="lux-chat-header-divider" [luxInset]="false"></lux-divider>
+  <div class="lux-chat">
+    <!-- Chat header -->
+    <div class="lux-chat-header">
+      <ng-container *ngTemplateOutlet="luxChatHeaderComponent()?.templateRef() || defaultChatHeader"></ng-container>
+    </div>
 
-  <!-- Chat base -->
-  <div class="lux-chat-base" tabindex="0" #chatBase>
-    @for (item of luxChatData()?.messages; track $index) {
-      @if (item.metadata['_showDateSplit']) {
-        <div class="lux-chat-entry-date-split">
-          {{ item.time | luxChatRelativeUntilTimestamp: undefined : undefined : -2 : 0 : locale }}
+    <lux-divider class="lux-chat-header-divider" [luxInset]="false"></lux-divider>
+
+    <!-- Chat base -->
+    <div class="lux-chat-base" tabindex="0" #chatBase>
+      @for (item of luxChatData()?.messages; track $index) {
+        @if (item.metadata['_showDateSplit']) {
+          <div class="lux-chat-entry-date-split">
+            {{ item.time | luxChatRelativeUntilTimestamp: undefined : undefined : -2 : 0 : locale }}
+          </div>
+        }
+
+        <div
+          [ngClass]="{
+            'lux-chat-entry-container': true,
+            'lux-chat-entry-container-left': !item.metadata._isUser,
+            'lux-chat-entry-container-right': item.metadata._isUser
+          }"
+        >
+          <div class="lux-chat-entry-header">
+            @if (item.metadata['_showEntryHeaderTime']) {
+              @if (item.user !== luxChatUserName()) {
+                <span>{{ item.user }}</span>
+              }
+              <span>{{ item.time | date: 'HH:mm' }}</span>
+            }
+          </div>
+          <div class="lux-chat-entry-card">
+            <ng-container
+              *ngTemplateOutlet="luxChatEntryComponent()?.templateRef() || defaultChatEntry; context: { $implicit: item }"
+            ></ng-container>
+          </div>
         </div>
       }
+    </div>
 
-      <div
-        [ngClass]="{
-          'lux-chat-entry-container': true,
-          'lux-chat-entry-container-left': !item.metadata._isUser,
-          'lux-chat-entry-container-right': item.metadata._isUser
-        }"
-      >
-        <div class="lux-chat-entry-header">
-          @if (item.metadata['_showEntryHeaderTime']) {
-            @if (item.user !== luxChatUserName()) {
-              <span>{{ item.user }}</span>
-            }
-            <span>{{ item.time | date: 'HH:mm' }}</span>
-          }
-        </div>
-        <div class="lux-chat-entry-card">
-          <ng-container
-            *ngTemplateOutlet="luxChatEntryComponent()?.templateRef() || defaultChatEntry; context: { $implicit: item }"
-          ></ng-container>
-        </div>
-      </div>
-    }
-  </div>
-
-  <!-- Chat action -->
-  <div class="lux-chat-action-container">
-    <ng-container *ngTemplateOutlet="luxChatActionComponent()?.templateRef() || defaultChatAction"></ng-container>
+    <!-- Chat action -->
+    <div class="lux-chat-action-container">
+      <ng-container *ngTemplateOutlet="luxChatActionComponent()?.templateRef() || defaultChatAction"></ng-container>
+    </div>
   </div>
 </div>
 

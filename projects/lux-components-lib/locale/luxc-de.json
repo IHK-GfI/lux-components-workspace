@@ -53,6 +53,8 @@
       "turn_running": "Eine Antwort wird erstellt.",
       "compacting": "Der Verlauf wird zusammengefasst.",
       "retry": "Erneut senden",
+      "button_sidebar_left.arialabel": "Deine Chats",
+      "button_sidebar_left.new_chat": "Neuer Chat",
       "button_fullscreen.arialabel": "Vollbild",
       "button_close.arialabel": "Schließen"
     },

@@ -11,6 +11,7 @@ export interface ChatSummaryDto {
   title: string | null;
   created_at: string;
   updated_at: string;
+  _time?: Date;
 }
 
 export interface ChatSourceDto {

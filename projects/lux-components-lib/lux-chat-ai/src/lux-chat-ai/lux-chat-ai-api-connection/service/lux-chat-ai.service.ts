@@ -37,6 +37,14 @@ export class LuxChatAiService {
     return this.http.get<ChatTimelineDto>(this.endpoint(url, `/chats/${encodeURIComponent(chatId)}`), { params });
   }
 
+  public listAllChats(url: string | undefined, offset = 0, limit = 20): Observable<ChatSummaryDto[]> {
+    let params = new HttpParams();
+    params = params.set('offset', offset);
+    params = params.set('limit', limit);
+
+    return this.http.get<ChatSummaryDto[]>(this.endpoint(url, '/chats'), { params });
+  }
+
   public postChatMessageStream(
     url: string | undefined,
     content: string,

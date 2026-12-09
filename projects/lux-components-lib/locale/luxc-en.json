@@ -53,6 +53,8 @@
       "turn_running": "A response is being generated.",
       "compacting": "The conversation is being summarized.",
       "retry": "Send again",
+      "button_sidebar_left.arialabel": "Your Chats",
+      "button_sidebar_left.new_chat": "New Chat",
       "button_fullscreen.arialabel": "Fullscreen",
       "button_close.arialabel": "Close"
     },

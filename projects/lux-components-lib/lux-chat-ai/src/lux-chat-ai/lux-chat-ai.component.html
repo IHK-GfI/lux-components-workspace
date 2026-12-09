@@ -12,14 +12,26 @@
   >
     <lux-chat-header>
       <ng-template>
-        <p class="lux-chat-header-title" tabindex="0">
-          <span class="lux-chat-header-title-text"> {{ luxChatData.title }} ---- TITLE </span>
+        <div class="lux-flex lux-gap-4">
+          @if (!showHistorySidebar) {
+            <lux-button
+              luxColor="primary"
+              luxTagId="lux-chat-header-btn-sidebar-left"
+              [luxIconButton]="true"
+              [luxIconName]="'lux-interface-layout-9'"
+              (luxClicked)="onOpenLeftSidebarButtonPressed()"
+              [luxAriaLabel]="'luxc.chat.button_sidebar_left.arialabel' | transloco"
+            ></lux-button>
+          }
+          <p class="lux-chat-header-title" tabindex="0">
+            <span class="lux-chat-header-title-text"> {{ luxChatData.title || 'Leerer Chat' }} </span>
 
-          <br />
-          <span class="lux-chat-header-sub-title">
-            {{ 'luxc.chat.title.created_at' | transloco }}{{ luxChatData.createdAt | date: 'dd.MM HH:mm' }}
-          </span>
-        </p>
+            <br />
+            <span class="lux-chat-header-sub-title">
+              {{ 'luxc.chat.title.created_at' | transloco }}{{ luxChatData.createdAt | date: 'dd.MM HH:mm' }}
+            </span>
+          </p>
+        </div>
 
         @if (chatPopupMode()) {
           <div class="lux-flex lux-gap-4">
@@ -44,6 +56,90 @@
         }
       </ng-template>
     </lux-chat-header>
+
+    @if (showHistorySidebar) {
+      <lux-chat-sidebar-left>
+        <ng-template>
+          @if (isLoadingChatData) {
+            <lux-progress
+              luxType="Spinner"
+              luxTagId="lux-chat-ai-loading-spinner"
+              [luxColor]="'gray'"
+              [luxMode]="'indeterminate'"
+              [luxSize]="'small'"
+            >
+            </lux-progress>
+          } @else {
+            <div class="lux-chat-ai-sidebar-left-header">
+              <p class="lux-chat-ai-sidebar-left-header-title">Deine Chats</p>
+              <div class="lux-flex lux-gap-4">
+                <lux-button
+                  luxColor="primary"
+                  luxTagId="lux-chat-header-btn-sidebar-left-new-chat"
+                  [luxIconButton]="true"
+                  [luxIconName]="'lux-interface-edit-layer-add-1'"
+                  (luxClicked)="onCreateNewChatPressed()"
+                  [luxAriaLabel]="'luxc.chat.button_sidebar_left.new_chat.arialabel' | transloco"
+                ></lux-button>
+
+                <lux-button
+                  luxColor="primary"
+                  luxTagId="lux-chat-header-btn-sidebar-left-2"
+                  [luxIconButton]="true"
+                  [luxIconName]="'lux-interface-layout-9'"
+                  (luxClicked)="onOpenLeftSidebarButtonPressed()"
+                  [luxAriaLabel]="'luxc.chat.button_sidebar_left.arialabel' | transloco"
+                ></lux-button>
+              </div>
+            </div>
+
+            <lux-divider class="lux-chat-header-divider" [luxInset]="false"></lux-divider>
+
+            <div class="lux-chat-ai-sidebar-left-chats-container">
+              @if (isChatListLoading) {
+                <lux-progress
+                  luxType="Spinner"
+                  luxTagId="lux-chat-ai-sidebar-left-chats-loading"
+                  [luxColor]="'gray'"
+                  [luxMode]="'indeterminate'"
+                  [luxSize]="'small'"
+                >
+                </lux-progress>
+              } @else {
+                @for (loadedChat of loadedChats; track loadedChat.chat_id) {
+                  <div
+                    [ngClass]="{ 'lux-chat-ai-sidebar-left-chats-container-item': true, selected: luxChatId() === loadedChat.chat_id }"
+                    (click)="onChatHistoryItemClicked(loadedChat)"
+                    tabindex="0"
+                    (keydown.enter)="onChatHistoryItemClicked(loadedChat)"
+                  >
+                    <div class="lux-chat-ai-history-item-header">
+                      <div class="lux-chat-ai-history-item-title">
+                        {{ loadedChat.title || 'Leerer Chat' }}
+                      </div>
+                      <div class="lux-chat-ai-history-item-subtitle">
+                        {{ loadedChat._time! | luxChatRelativeUntilTimestamp: undefined : undefined : -7 : 0 : locale }}
+                      </div>
+                    </div>
+                    <!-- TODO: Maybe in the future add actions for the chat history. (Delete, Pin, ...) -->
+                    <!-- <div class="lux-chat-ai-history-item-actions">
+                      <lux-button
+                        luxColor="primary"
+                        luxIconSize="1x"
+                        luxTagId="test"
+                        [luxIconButton]="true"
+                        [luxIconName]="'lux-interface-delete-bin-5'"
+                        [luxAriaLabel]="'luxc.chat.button_fullscreen.arialabel' | transloco"
+                      ></lux-button>
+                    </div> -->
+                  </div>
+                }
+              }
+            </div>
+          }
+        </ng-template>
+      </lux-chat-sidebar-left>
+    }
 
     <lux-chat-entry>
       <ng-template let-item>
@@ -145,3 +241,13 @@
     </lux-chat-action>
   </lux-chat>
 }
+<!-- @else {
+  <lux-progress
+    luxType="Spinner"
+    luxTagId="lux-chat-ai-loading-spinner"
+    [luxColor]="'gray'"
+    [luxMode]="'indeterminate'"
+    [luxSize]="'small'"
+  >
+  </lux-progress>
+} -->
