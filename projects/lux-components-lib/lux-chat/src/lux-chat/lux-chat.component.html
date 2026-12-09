@@ -44,6 +44,10 @@
           </div>
         </div>
       }
+
+      @if (luxScrollMode() === 'anchor-last-message') {
+        <div class="lux-chat-scroll-spacer" [style.min-height.px]="scrollSpacerHeight()" #spacerElement></div>
+      }
     </div>
 
     <!-- Chat action -->

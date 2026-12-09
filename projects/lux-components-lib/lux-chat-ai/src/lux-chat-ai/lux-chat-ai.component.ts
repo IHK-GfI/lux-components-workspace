@@ -214,7 +214,11 @@ export class LuxChatAiComponent extends LuxChatController {
     if (chatId === undefined) {
       this.createNewEmptyChat();
     } else {
-      this.loadChatFromId(chatId);
+      this.loadChatFromId(chatId, () => {
+        console.log('LOADED CHAT READY:', this.luxChat());
+        this.changeDetection.markForCheck();
+        this.luxChat()?.scrollToBottom();
+      });
     }
   }
 
@@ -500,6 +504,10 @@ export class LuxChatAiComponent extends LuxChatController {
     //Render user message locally
     this.luxChatData.addMessage(newChatMessage);
 
+    // if (!this.isChatNearBottom()) {
+    //   this.luxChat()?.scrollToBottom();
+    // }
+
     const subscription = new Subscription();
     this.activeStream = subscription;
 
@@ -530,7 +538,7 @@ export class LuxChatAiComponent extends LuxChatController {
 
   private parseSse(sse: LuxSseDto): void {
     //Check if chat should scroll automatically
-    const shouldScroll = this.isChatNearBottom();
+    // const shouldScroll = this.isChatNearBottom();
 
     //Reset local reasoning delta timer when getting other steps
     if (sse.type !== 'reasoning_delta' && this.sseStreamingAssistantReply) {
@@ -609,7 +617,7 @@ export class LuxChatAiComponent extends LuxChatController {
 
     //Detect changes and scroll if autoscrolling was determined
     this.changeDetection.markForCheck();
-    if (shouldScroll) this.luxChat()?.scrollToBottom();
+    // if (shouldScroll) this.luxChat()?.scrollToBottom();
   }
 
   private parseSse_turn_started(sse: LuxSseDto<TurnStartedEvent>): void {

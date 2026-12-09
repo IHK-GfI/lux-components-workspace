@@ -1,4 +1,19 @@
-import { Component, contentChild, effect, ElementRef, inject, input, model, output, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  ApplicationRef,
+  Component,
+  computed,
+  contentChild,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  model,
+  output,
+  signal,
+  viewChild
+} from '@angular/core';
 import { LuxChatData } from './lux-chat-data';
 import { LuxChatMessageData } from './lux-chat-message-data';
 import { LuxChatController } from './lux-chat-controller';
@@ -21,6 +36,8 @@ import { LuxChatSidebarLeftComponent } from './lux-chat-subcomponents/lux-chat-s
 const HEADER_SHOW_TIME_OFFSET = 1000 * 60 * 10;
 const DAY_IN_MILLIS = 1000 * 60 * 60 * 24;
 
+export type LuxChatScrollMode = 'bottom' | 'noscroll' | 'anchor-last-message';
+
 @Component({
   selector: 'lux-chat',
   providers: [{ provide: LuxChatController, useExisting: LuxChatComponent }],
@@ -38,20 +55,27 @@ const DAY_IN_MILLIS = 1000 * 60 * 60 * 24;
 })
 export class LuxChatComponent extends LuxChatController {
   private tService = inject(TranslocoService);
+  private appRef = inject(ApplicationRef);
+  private destroyRef = inject(DestroyRef);
+  private pendingAnchorScroll = false;
+  private userMessageCountBeforeSend = 0;
 
   public luxChatData = input<LuxChatData>();
   public luxChatUserName = input<string>();
   public chatPopupMode = model<boolean>();
   public luxAutoFocus = input<boolean>(false);
+  public luxScrollMode = input<LuxChatScrollMode>('bottom');
 
   public chatInput = '';
 
   public chatBase = viewChild<ElementRef>('chatBase');
+  public spacerElement = viewChild<ElementRef>('spacerElement');
 
   public luxChatOutput = output<string>();
   public chatClose = output<void>();
   public chatFullscreen = output<boolean>();
   public _chatFullscreen = false;
+  public scrollSpacerHeight = signal<number>(0);
 
   public luxChatHeaderComponent = contentChild(LuxChatHeaderComponent);
   public luxChatEntryComponent = contentChild(LuxChatEntryComponent);
@@ -98,6 +122,37 @@ export class LuxChatComponent extends LuxChatController {
         const message = _chatData.messages[index];
         this.updateTimeSplits(message, index);
       }
+
+      // Waits for the new user message, so the anchor scroll must not be overridden.
+      if (!this.pendingAnchorScroll && this.luxScrollMode() !== 'noscroll') {
+        this.scrollSpacerHeight.set(0);
+        this.scrollToBottom();
+      }
+    });
+
+    //When scroll mode anchors to last message we need to observe the changes made to the element so we can calculate the spacerHeight
+    afterNextRender(() => {
+      const container = this.chatBase()?.nativeElement as HTMLElement | undefined;
+      if (!container) return;
+
+      let frame = 0;
+      const observer = new MutationObserver(() => {
+        if (this.luxScrollMode() !== 'anchor-last-message') return;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          if (this.pendingAnchorScroll && this.scrollToLastMessage()) {
+            this.pendingAnchorScroll = false;
+          } else {
+            this.updateSpacerHeight();
+          }
+        });
+      });
+      observer.observe(container, { childList: true, subtree: true, characterData: true });
+
+      this.destroyRef.onDestroy(() => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+      });
     });
   }
 
@@ -141,19 +196,29 @@ export class LuxChatComponent extends LuxChatController {
     //Prevent Enter key from being processed
     event.preventDefault();
 
-    this.luxChatOutput.emit(this.chatInput);
-
-    this.chatInput = '';
-
-    this.scrollToBottom();
+    this.onChatEnterButtonPressed();
   }
 
   public onChatEnterButtonPressed(): void {
+    this.userMessageCountBeforeSend = this.chatBase()?.nativeElement.querySelectorAll('.lux-chat-entry-container-right').length ?? 0;
+
     this.luxChatOutput.emit(this.chatInput);
 
     this.chatInput = '';
 
-    this.scrollToBottom();
+    if (this.luxScrollMode() === 'bottom') {
+      this.scrollToBottom();
+    } else if (this.luxScrollMode() === 'anchor-last-message') {
+      this.pendingAnchorScroll = true;
+
+      // The new user message may be added later (e.g. after an async chat creation),
+      // in that case the MutationObserver triggers the scroll.
+      setTimeout(() => {
+        if (this.pendingAnchorScroll && this.scrollToLastMessage()) {
+          this.pendingAnchorScroll = false;
+        }
+      }, 2);
+    }
   }
 
   public onCloseChatClicked(): void {
@@ -169,11 +234,65 @@ export class LuxChatComponent extends LuxChatController {
     setTimeout(() => {
       const el = this.chatBase()?.nativeElement;
       if (!el) return;
+
       el.scrollTo({
         top: el.scrollHeight - el.clientHeight,
         left: 0
       });
     }, 2);
+  }
+
+  /**
+   * Scrolls the newly sent user message to the top of the chat.
+   * @returns true, if the new user message was found and the scroll was executed.
+   */
+  private scrollToLastMessage(): boolean {
+    const chatBaseContainer = this.chatBase()?.nativeElement as HTMLElement | undefined;
+    const spacerElement = this.spacerElement()?.nativeElement as HTMLElement | undefined;
+
+    if (!chatBaseContainer || !spacerElement) return false;
+
+    const userMessages = chatBaseContainer.querySelectorAll<HTMLElement>('.lux-chat-entry-container-right');
+    if (userMessages.length <= this.userMessageCountBeforeSend) return false;
+
+    const lastUserMessage = userMessages[userMessages.length - 1];
+    const paddingTop = parseFloat(getComputedStyle(chatBaseContainer).paddingTop) || 0;
+
+    this.updateSpacerHeight();
+    // Render the new spacer height now, otherwise the scrollable area is too small.
+    this.appRef.tick();
+
+    const offset = lastUserMessage.getBoundingClientRect().top - chatBaseContainer.getBoundingClientRect().top;
+    chatBaseContainer.scrollTo({ top: chatBaseContainer.scrollTop + offset - paddingTop, left: 0 });
+
+    return true;
+  }
+
+  private updateSpacerHeight(): void {
+    const chatBaseContainer = this.chatBase()?.nativeElement as HTMLElement | undefined;
+    const spacerElement = this.spacerElement()?.nativeElement as HTMLElement | undefined;
+
+    if (!chatBaseContainer || !spacerElement) return;
+
+    const userMessages = chatBaseContainer.querySelectorAll<HTMLElement>('.lux-chat-entry-container-right');
+    const lastUserMessage = userMessages[userMessages.length - 1];
+
+    if (!lastUserMessage) {
+      this.scrollSpacerHeight.set(0);
+      return;
+    }
+
+    const style = getComputedStyle(chatBaseContainer);
+    const paddingTop = parseFloat(style.paddingTop) || 0;
+    const paddingBottom = parseFloat(style.paddingBottom) || 0;
+
+    const messageTop = lastUserMessage.getBoundingClientRect().top;
+    const spacerTop = spacerElement.getBoundingClientRect().top;
+
+    const contentHeight = spacerTop - messageTop;
+    const visibleHeight = chatBaseContainer.clientHeight - paddingTop - paddingBottom;
+
+    this.scrollSpacerHeight.set(Math.max(0, visibleHeight - contentHeight));
   }
 
   private parseMatLocale(matLocale: string) {
