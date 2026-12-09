@@ -128,7 +128,6 @@ export class LuxAppHeaderAcSessionTimerService {
       // Dann ist die Zeit abgelaufen, solange noch ein (abgelaufenes) Ende gespeichert ist. Bei explizitem Reset ist es gelöscht.
       const expiredWithoutLastSecondTick = remainingMs === 0 && this.getStoredEndTime() > 0;
       if ((remainingMs <= 1000 && remainingMs !== 0) || expiredWithoutLastSecondTick) {
-        //if (remainingMs <= 1000 && remainingMs !== 0) {
         if (this.currentDialogRef) {
           this.currentDialogRef.closeDialog();
           this.currentDialogRef = null;
