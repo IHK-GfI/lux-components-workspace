@@ -101,5 +101,9 @@
         </div>
       }
     </div>
+  } @else if (luxFormComponent().wrapperState().showHiddenError) {
+    <mat-error class="lux-sr-only" [id]="luxFormComponent().uid() + '-error'">
+      {{ luxFormComponent().errorMessage() }}
+    </mat-error>
   }
 </div>

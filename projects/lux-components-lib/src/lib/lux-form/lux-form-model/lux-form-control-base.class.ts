@@ -67,6 +67,8 @@ export interface LuxFormControlWrapperState {
   readonly readonly: boolean;
   readonly required: boolean;
   readonly showError: boolean;
+  /** Der Fehler wird bei ausgeblendetem unteren Bereich nur für Screenreader gerendert. */
+  readonly showHiddenError: boolean;
 }
 
 /**
@@ -174,6 +176,7 @@ export abstract class LuxFormControlBase<T = unknown> {
   /**
    * Id eines externen beschreibenden Elements (z.B. eine gemeinsame Meldung mehrerer Felder).
    * Wird im "aria-describedby" des nativen Eingabeelements vor die eigene Hinweis- bzw. Fehler-Id gestellt.
+   * Bei luxNoBottomLabel oder luxNoLabels ersetzt sie die eigene Fehlermeldung.
    */
   readonly luxAriaDescribedby = input<string | undefined>(undefined);
   /**
@@ -182,9 +185,8 @@ export abstract class LuxFormControlBase<T = unknown> {
    */
   readonly luxNoTopLabel = input(false);
   /**
-   * Entfernt den unteren Bereich (Hint, Fehlermeldung, Counter) aus dem DOM. Damit entfällt auch
-   * die per aria-describedby referenzierte Fehlermeldung - nur einsetzen, wenn Fehler an anderer
-   * Stelle wahrnehmbar gemacht werden, z.B. über luxAriaDescribedby auf eine gemeinsame Meldung.
+   * Blendet den unteren Bereich aus. Der Fehlertext bleibt für Screenreader verfügbar, außer
+   * luxAriaDescribedby verweist auf eine externe Meldung.
    */
   readonly luxNoBottomLabel = input(false);
   /** Kombination aus luxNoTopLabel und luxNoBottomLabel. */
@@ -338,11 +340,21 @@ export abstract class LuxFormControlBase<T = unknown> {
    */
   readonly showError = computed(() => !!this.errorMessage() && this.isTouched() && !this.isReadonly());
 
+  private readonly bottomHidden = computed(() => this.luxNoBottomLabel() || this.luxNoLabels());
+
+  /**
+   * Ob der Fehler bei ausgeblendetem unteren Bereich nur für Screenreader gerendert wird. Verweist
+   * luxAriaDescribedby auf eine externe Meldung (z.B. die gemeinsame Meldung von lux-min-max-input),
+   * ersetzt diese den eigenen Fehler, sonst würde er doppelt vorgelesen.
+   */
+  private readonly showHiddenError = computed(() => this.showError() && this.bottomHidden() && !this.luxAriaDescribedby());
+
   readonly wrapperState = computed<LuxFormControlWrapperState>(() => ({
     disabled: this.isDisabled(),
     readonly: this.isReadonly(),
     required: this.isRequired(),
-    showError: this.showError()
+    showError: this.showError(),
+    showHiddenError: this.showHiddenError()
   }));
 
   /**
@@ -355,13 +367,12 @@ export abstract class LuxFormControlBase<T = unknown> {
   });
 
   /**
-   * Die Id der eigenen Fehler- bzw. Hint-Zeile (Fehlermeldung vor Hint). Wird nur geliefert, wenn die
-   * Zeile auch gerendert wird (nicht bei luxNoBottomLabel oder luxNoLabels), damit aria-describedby
-   * nie auf eine Id zeigt, die nicht im DOM ist.
+   * Die Id der eigenen Fehler- bzw. Hint-Zeile, nur wenn sie im DOM ist. Bei ausgeblendetem
+   * unteren Bereich gibt es keinen Hinweis und den Fehler nur unter den Bedingungen von showHiddenError.
    */
   private readonly ownDescribedBy = computed(() => {
-    if (this.luxNoBottomLabel() || this.luxNoLabels()) {
-      return undefined;
+    if (this.bottomHidden()) {
+      return this.showHiddenError() ? this.uid() + '-error' : undefined;
     }
 
     if (this.showError()) {

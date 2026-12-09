@@ -505,6 +505,28 @@ describe('LuxDatepickerComponent', () => {
       expect(datepickerComponent.formControl.errors).toBeNull();
     });
 
+    it('Sollte nach form.reset() nicht mehr auf die entfernte Fehlerzeile verweisen (#396)', async () => {
+      const inputEl: HTMLInputElement = fixture.debugElement.query(By.css('input')).nativeElement;
+      LuxTestHelper.typeInElement(inputEl, '99.99.abc');
+      await LuxTestHelper.wait(fixture);
+      LuxTestHelper.dispatchFakeEvent(inputEl, 'focusout');
+      inputEl.blur();
+      await LuxTestHelper.wait(fixture);
+
+      const error: HTMLElement = fixture.debugElement.query(By.css('mat-error')).nativeElement;
+      expect(inputEl.getAttribute('aria-invalid')).toEqual('true');
+      expect(inputEl.getAttribute('aria-describedby')).toEqual(error.id);
+
+      // Änderungen durchführen
+      testComponent.form.reset();
+      await LuxTestHelper.wait(fixture);
+
+      // Nachbedingungen testen: ohne Hinweis entfällt das Attribut
+      expect(fixture.debugElement.query(By.css('mat-error'))).toBeNull();
+      expect(inputEl.getAttribute('aria-invalid')).toEqual('false');
+      expect(inputEl.hasAttribute('aria-describedby')).toBe(false);
+    });
+
     it('Sollte required sein', async () => {
       testComponent.formControl.setValidators(Validators.required);
       await LuxTestHelper.wait(fixture);
@@ -1474,7 +1496,7 @@ describe('LuxDatepickerComponent', () => {
       expect(input.getAttribute('aria-describedby')).toEqual('externe-meldung ' + datepicker.uid() + '-hint');
     });
 
-    it('Sollte bei luxNoBottomLabel nicht auf die ausgeblendete Fehlerzeile verweisen', async () => {
+    it('Sollte bei luxNoBottomLabel nur auf die externe Id verweisen, die den eigenen Fehler ersetzt', async () => {
       testComponent.required.set(true);
       await LuxTestHelper.wait(fixture);
       datepicker.formControl.markAsTouched();
