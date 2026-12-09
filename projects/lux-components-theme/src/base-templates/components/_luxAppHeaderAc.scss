@@ -73,7 +73,7 @@ lux-app-header-ac {
   }
 
   .lux-app-header-top-bar-bg {
-    background-color: var(--lux-primitive-palette-neutral-100);
+    background-color: var(--lux-base-surface-container-lowest-color);
   }
   .lux-centered {
     margin: 0 auto;
@@ -83,40 +83,38 @@ lux-app-header-ac {
     min-height: 60px;
     font-size: var(--lux-primitive-font-size-4);
     // color: var(--mdc-theme-on-surface) entfernt (#404): Material 3 setzt das MDC-Token nicht mehr, die Farbe war schon geerbt.
-    background-color: var(--lux-primitive-palette-neutral-100);
+    background-color: var(--lux-base-surface-container-lowest-color);
     box-sizing: border-box;
     display: grid;
     grid-template-columns: 1fr var(--lux-primitive-sizing-10) 1fr;
     align-items: center;
 
+    // Abstand der Aktionen 16 px, auch mobil (Figma header-action-menu, #407; bisher 8 px, mobil 4 px)
     .header-menu-container {
-      gap: var(--lux-primitive-spacing-2);
+      gap: var(--lux-primitive-spacing-4);
     }
 
     &.lux-mobile {
       padding: var(--lux-primitive-spacing-1);
       grid-template-columns: auto 1fr;
       height: 50px;
-      .header-menu-container {
-        gap: var(--lux-primitive-spacing-1);
-      }
     }
   }
+
+  // Nav-Bar mit eigenem Token (#407): in Green #e3ebf5 wie der App-Footer, der alte lux-app-header bleibt weiß
   .lux-app-header-nav-bar-bg {
-    // stylelint-disable-next-line custom-property-pattern -- App-Header folgt mit Welle 5/6 (--lux-component-app-header-background-color)
-    background-color: var(--lux-theme-app-header-bg);
+    background-color: var(--lux-component-app-header-ac-background-color);
   }
 
   .lux-app-header-nav-bar {
-    // stylelint-disable-next-line custom-property-pattern -- App-Header folgt mit Welle 5/6 (--lux-component-app-header-background-color)
-    background-color: var(--lux-theme-app-header-bg);
+    background-color: var(--lux-component-app-header-ac-background-color);
     padding: var(--lux-primitive-spacing-1) var(--lux-primitive-spacing-6);
     min-height: var(--lux-primitive-sizing-11);
     box-sizing: border-box;
     z-index: 10000;
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 1em;
+    gap: var(--lux-primitive-spacing-4);
     align-items: center;
     &.lux-mobile {
       padding: var(--lux-primitive-spacing-1);
@@ -128,9 +126,10 @@ lux-app-header-ac {
       font-weight: var(--lux-primitive-font-weight-400);
       font-family: var(--lux-base-text-headline-font-family), var(--lux-base-text-body-font-family);
 
+      // Mobil Gewicht 500 (Blogger Sans Medium, Figma LUX-App, #407)
       &.lux-mobile {
         font-size: var(--lux-primitive-font-size-5);
-        font-weight: var(--lux-primitive-font-weight-400);
+        font-weight: var(--lux-primitive-font-weight-500);
       }
     }
     .lux-header-ac-nav-menu {

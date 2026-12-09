@@ -6,7 +6,7 @@ lux-file-list {
     .lux-file-list-entries {
       .lux-file-list-entry {
         .lux-file-list-entry-label:not(.lux-file-list-entry-label-disabled) {
-          color: var(--lux-theme-dark-secondary-text);
+          color: var(--lux-base-text-secondary-color);
         }
       }
     }
@@ -17,8 +17,8 @@ lux-file-list {
       mat-card-content,
       .lux-file-icon,
       span {
-        color: var(--lux-theme-dark-disabled-text);
-        text-decoration-color: var(--lux-theme-dark-disabled-text);
+        color: var(--lux-base-text-disabled-color);
+        text-decoration-color: var(--lux-base-text-disabled-color);
       }
     }
   }
@@ -31,7 +31,7 @@ lux-file-list {
   }
 
   .lux-error {
-    padding: 4px;
+    padding: var(--lux-primitive-spacing-1);
   }
 
   .lux-file-list-error-message {
@@ -42,13 +42,14 @@ lux-file-list {
   .lux-file-list {
     &:focus-visible {
       @include luxfocus.focus-dark-mixin;
-      border-radius: var(--lux-theme-app-border-radius);
+      // Fokusrahmen mit dem Radius der Karte (Figma lux-file-list an card/border-radius, #407; Green 16 statt 14 px)
+      border-radius: var(--lux-component-card-border-radius);
     }
 
     .lux-file-list-entry {
       &:focus-visible {
         @include luxfocus.focus-dark-mixin;
-        border-radius: var(--lux-theme-app-border-radius);
+        border-radius: var(--lux-base-border-radius);
       }
     }
   }

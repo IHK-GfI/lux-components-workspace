@@ -51,20 +51,20 @@ Ab Version 22 folgen die CSS-Variablen einer neuen Namenskonvention mit drei Stu
 | ----------- | ------------------------------------------------------------------- | ------------------------------------------------ |
 | `primitive` | Rohwerte ohne Theme-Unterschied: Paletten, Markenfarben, Skalen     | `--lux-primitive-palette-primary-20`             |
 | `base`      | Rollen und Zustände für alle Komponenten, je Theme mit eigenem Wert | `--lux-base-text-primary-color`                  |
-| `component` | Werte einer Komponente (Wellen 1 bis 4, weitere folgen)             | `--lux-component-button-flat-primary-text-color` |
+| `component` | Werte einer Komponente (Wellen 1 bis 6)                             | `--lux-component-button-flat-primary-text-color` |
 
 - Skalen tragen einen Faktor statt einer Größenangabe: `--lux-primitive-spacing-4` = 4 × 4 px = 16 px, `--lux-primitive-spacing-1-5` = 6 px. Schriftgrößen stehen in `rem` (`--lux-primitive-font-size-4` = 1 rem).
 - Die Themes Authentic und Green stehen nie im Namen. Sie sind zwei Wertesätze für dieselben Namen.
 - Die bisherigen Namen (`--lux-theme-*`, `--lux-z-*`) bleiben als Aliase der neuen Namen erhalten. Sie sind **deprecated** und entfallen mit Version 23.
-- Wer Variablen in der eigenen Anwendung überschreibt, sollte die neuen Namen setzen. Eine Überschreibung des alten Namens erreicht nur Stellen, die noch den alten Namen lesen. Button, Button-Toggle, Link-Plain, Divider, die Formulare, Messagebox, Textbox, Badge, Progress, Spinner, Snackbar, Chips, Tabs, Breadcrumb und Menü lesen nur noch die neuen Namen.
+- Wer Variablen in der eigenen Anwendung überschreibt, sollte die neuen Namen setzen. Eine Überschreibung des alten Namens erreicht nur Stellen, die noch den alten Namen lesen. Button, Button-Toggle, Link-Plain, Divider, die Formulare, Messagebox, Textbox, Badge, Progress, Spinner, Snackbar, Chips, Tabs, Breadcrumb, Menü, Card, Liste, Listenauswahl, Kacheln, Accordion, Dialog, Popup, Tooltip, Tabelle, App-Header, App-Footer, Datei-Upload, Dateiliste, Stepper-Large und Paginator lesen nur noch die neuen Namen.
 - Bei einigen Paaren hat der neue Name den Wert aus Figma und der alte seinen bisherigen Wert (z. B. `--lux-primitive-palette-error-40` `#c00013`, `--lux-theme-warn-40` `#ba1a1a`). Die Liste steht im CHANGELOG zu Version 22.0.0.
 
 Die Tabellen in den folgenden Abschnitten nennen in der Spalte „Variable“ den neuen Namen und in der Spalte „Bisher“ den alten:
 
 - ¹ Der alte Name ist kein Alias, er behält seinen bisherigen Wert. Der neue Name hat den Wert aus Figma.
-- „–“ in der Spalte „Bisher“: Die Variable hat noch keinen neuen Namen (Komponenten der Wellen 5 und 6, z. B. Stepper, Accordion, Card, Tile, Popup).
-- Alte Namen, die ohne Nachfolger entfallen, stehen im Abschnitt [Ohne Nachfolger](#ohne-nachfolger). Bereits entfernte Variablen (z. B. `--lux-theme-menu-panel-option-padding`) nennt das CHANGELOG.
-- Neue Tokens ohne Vorgänger (z. B. `--lux-component-breadcrumb-padding-bottom`) fehlen in den Tabellen. Alle Component Tokens der Wellen 1 bis 4 stehen in [`tokens/Uebergabe-Component-Tokens.csv`](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Uebergabe-Component-Tokens.csv).
+- „–“ in der Spalte „Bisher“: Die Variable hat noch keinen neuen Namen (z. B. Stepper, Side-Nav, Icon-Farben, Tour-Hint, File-Input).
+- Alte Namen, die ohne Nachfolger entfallen, stehen im Abschnitt [Ohne Nachfolger](#ohne-nachfolger). Bereits entfernte Variablen (z. B. `--lux-theme-menu-panel-option-padding`, `--lux-theme-tile-ac-hover-bg-color`) nennt das CHANGELOG.
+- Neue Tokens ohne Vorgänger (z. B. `--lux-component-breadcrumb-padding-bottom`) fehlen in den Tabellen. Alle Component Tokens der Wellen 1 bis 6 stehen in [`tokens/Uebergabe-Component-Tokens.csv`](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Uebergabe-Component-Tokens.csv).
 
 Die Zuordnung alter zu neuer Namen steht in der Datei [`tokens/Token-Umbenennung.csv`](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“). Beispiele:
 
@@ -230,128 +230,125 @@ Die Zuordnung alter zu neuer Namen steht in der Datei [`tokens/Token-Umbenennung
 
 ### App-Grundlayout & Zustände
 
-| Variable                                       | Bisher                                  | Beschreibung                                                |
-| ---------------------------------------------- | --------------------------------------- | ----------------------------------------------------------- |
-| `--lux-theme-app-header-item-border-radius`    | –                                       | Anwendungsweites App-Token für „header-item-border-radius“. |
-| `--lux-theme-app-header-bg`                    | –                                       | Anwendungsweites App-Token für „header-bg“.                 |
-| `--lux-base-surface-color`                     | `--lux-theme-app-content-bg`            | Anwendungsweites App-Token für „content-bg“.                |
-| `--lux-theme-app-footer-bg`                    | –                                       | Anwendungsweites App-Token für „footer-bg“.                 |
-| `--lux-theme-app-footer-border-color`          | –                                       | Anwendungsweites App-Token für „footer-border-color“.       |
-| `--lux-base-surface-container-lowest-color`    | `--lux-theme-app-data-bg`               | Anwendungsweites App-Token für „data-bg“.                   |
-| `--lux-base-gradient-background-image`         | `--lux-theme-app-gradient`              | Anwendungsweites App-Token für „gradient“.                  |
-| `--lux-base-gradient-reverse-background-image` | `--lux-theme-app-gradient-reverse`      | Anwendungsweites App-Token für „gradient-reverse“.          |
-| `--lux-base-border-color`                      | `--lux-theme-app-border-color` ¹        | Anwendungsweites App-Token für „border-color“.              |
-| `--lux-base-border-radius`                     | `--lux-theme-app-border-radius`         | Anwendungsweites App-Token für „border-radius“.             |
-| `--lux-base-hover-state-layer-opacity`         | `--lux-theme-hover-state-layer-opacity` | Token für Hover-Zustände.                                   |
-| `--lux-base-focus-outline-width`               | `--lux-theme-outline-width`             | Token für Fokus-/Outline-Darstellung.                       |
-| `--lux-base-focus-outline-style`               | `--lux-theme-outline-style`             | Token für Fokus-/Outline-Darstellung.                       |
-| `--lux-base-focus-outline-inverse-color`       | `--lux-theme-outline-color-bright`      | Token für Fokus-/Outline-Darstellung.                       |
-| `--lux-base-focus-outline-color`               | `--lux-theme-outline-color-dark`        | Token für Fokus-/Outline-Darstellung.                       |
-| `--lux-base-hover-state-layer-color`           | `--lux-theme-hover-color` ¹             | Token für Hover-Zustände.                                   |
-| `--lux-base-hover-content-color`               | `--lux-theme-on-hover-color`            | Token für Hover-Zustände.                                   |
-| `--lux-base-selected-border-color`             | `--lux-theme-selected-border-color`     | Token für ausgewählten Zustand.                             |
-| `--lux-base-selected-background-color`         | `--lux-theme-selected-bg-color` ¹       | Token für ausgewählten Zustand.                             |
-| `--lux-base-selected-content-color`            | `--lux-theme-on-selected-color`         | Token für ausgewählten Zustand.                             |
+| Variable                                        | Bisher                                      | Beschreibung                                         |
+| ----------------------------------------------- | ------------------------------------------- | ---------------------------------------------------- |
+| `--lux-component-app-header-item-border-radius` | `--lux-theme-app-header-item-border-radius` | Anwendungsweites App-Token für „item-border-radius“. |
+| `--lux-component-app-header-background-color`   | `--lux-theme-app-header-bg`                 | Anwendungsweites App-Token für „background-color“.   |
+| `--lux-base-surface-color`                      | `--lux-theme-app-content-bg`                | Anwendungsweites App-Token für „content-bg“.         |
+| `--lux-component-app-footer-background-color`   | `--lux-theme-app-footer-bg`                 | Anwendungsweites App-Token für „background-color“.   |
+| `--lux-component-app-footer-border-color`       | `--lux-theme-app-footer-border-color`       | Anwendungsweites App-Token für „border-color“.       |
+| `--lux-base-surface-container-lowest-color`     | `--lux-theme-app-data-bg`                   | Anwendungsweites App-Token für „data-bg“.            |
+| `--lux-base-gradient-background-image`          | `--lux-theme-app-gradient`                  | Anwendungsweites App-Token für „gradient“.           |
+| `--lux-base-gradient-reverse-background-image`  | `--lux-theme-app-gradient-reverse`          | Anwendungsweites App-Token für „gradient-reverse“.   |
+| `--lux-base-border-color`                       | `--lux-theme-app-border-color` ¹            | Anwendungsweites App-Token für „border-color“.       |
+| `--lux-base-border-radius`                      | `--lux-theme-app-border-radius`             | Anwendungsweites App-Token für „border-radius“.      |
+| `--lux-base-hover-state-layer-opacity`          | `--lux-theme-hover-state-layer-opacity`     | Token für Hover-Zustände.                            |
+| `--lux-base-focus-outline-width`                | `--lux-theme-outline-width`                 | Token für Fokus-/Outline-Darstellung.                |
+| `--lux-base-focus-outline-style`                | `--lux-theme-outline-style`                 | Token für Fokus-/Outline-Darstellung.                |
+| `--lux-base-focus-outline-inverse-color`        | `--lux-theme-outline-color-bright`          | Token für Fokus-/Outline-Darstellung.                |
+| `--lux-base-focus-outline-color`                | `--lux-theme-outline-color-dark`            | Token für Fokus-/Outline-Darstellung.                |
+| `--lux-base-hover-state-layer-color`            | `--lux-theme-hover-color` ¹                 | Token für Hover-Zustände.                            |
+| `--lux-base-hover-content-color`                | `--lux-theme-on-hover-color`                | Token für Hover-Zustände.                            |
+| `--lux-base-selected-border-color`              | `--lux-theme-selected-border-color`         | Token für ausgewählten Zustand.                      |
+| `--lux-base-selected-background-color`          | `--lux-theme-selected-bg-color` ¹           | Token für ausgewählten Zustand.                      |
+| `--lux-base-selected-content-color`             | `--lux-theme-on-selected-color`             | Token für ausgewählten Zustand.                      |
 
 ### Formulare & Eingaben
 
-| Variable                                                          | Bisher                                                        | Beschreibung                                                                         |
-| ----------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `--lux-component-form-border-width`                               | `--lux-theme-form-border-width`                               | Formular-Token für „border-width“.                                                   |
-| `--lux-component-form-height`                                     | `--lux-theme-form-min-height` ¹                               | Formular-Token für „height“.                                                         |
-| `--lux-component-form-dense-height`                               | `--lux-theme-form-dense-min-height` ¹                         | Formular-Token für „dense-height“.                                                   |
-| `--lux-component-form-label-margin`                               | `--lux-theme-form-control-label-margin` ¹                     | Formular-Token für „label-margin“.                                                   |
-| `--lux-component-form-message-margin`                             | `--lux-theme-form-control-error-margin` ¹                     | Formular-Token für „message-margin“.                                                 |
-| `--lux-component-form-border-color`                               | `--lux-theme-form-border-color` ¹                             | Formular-Token für „border-color“.                                                   |
-| `--lux-component-form-hover-border-color`                         | `--lux-theme-form-hover-border-color`                         | Formular-Token für „hover-border-color“.                                             |
-| `--lux-component-form-focus-border-color`                         | `--lux-theme-form-focus-border-color`                         | Formular-Token für „focus-border-color“.                                             |
-| `--lux-component-form-focus-box-shadow`                           | `--lux-theme-form-focus-box-shadow`                           | Formular-Token für „focus-box-shadow“.                                               |
-| `--lux-component-form-error-border-color`                         | `--lux-theme-form-error-border-color` ¹                       | Formular-Token für „error-border-color“.                                             |
-| `--lux-component-form-error-box-shadow`                           | `--lux-theme-form-error-box-shadow` ¹                         | Formular-Token für „error-box-shadow“.                                               |
-| `--lux-component-form-input-font-size`                            | `--lux-theme-form-control-font-size`                          | Formular-Token für „input-font-size“.                                                |
-| `--lux-component-form-error-message-background-color`             | `--lux-theme-form-error-msg-background` ¹                     | Formular-Token für „error-message-background-color“.                                 |
-| `--lux-component-form-autofill-background-color`                  | `--lux-theme-form-autofill-background-color` ¹                | Formular-Token für „autofill-background-color“.                                      |
-| `--lux-component-form-readonly-text-color`                        | `--lux-theme-form-readonly-color`                             | Formular-Token für „readonly-text-color“.                                            |
-| `--lux-component-form-readonly-background-color`                  | `--lux-theme-form-readonly-bg-color` ¹                        | Formular-Token für „readonly-background-color“.                                      |
-| `--lux-component-datepicker-icon-color`                           | `--lux-theme-datepicker-icon-color`                           | Datepicker-Komponente; steuert „icon-color“.                                         |
-| `--lux-component-datepicker-panel-border-radius`                  | `--lux-theme-datepicker-panel-shape`                          | Datepicker-Komponente; steuert „panel-border-radius“.                                |
-| `--lux-component-datepicker-panel-text-color`                     | `--lux-theme-datepicker-panel-text-color`                     | Datepicker-Komponente; steuert „panel-text-color“.                                   |
-| `--lux-component-datepicker-panel-font-size`                      | `--lux-theme-datepicker-panel-font-size`                      | Datepicker-Komponente; steuert „panel-font-size“.                                    |
-| `--lux-component-datepicker-panel-date-border-radius`             | `--lux-theme-datepicker-panel-date-border-radius`             | Datepicker-Komponente; steuert „panel-date-border-radius“.                           |
-| `--lux-component-datepicker-panel-date-background-color`          | `--lux-theme-datepicker-panel-date-background-color`          | Datepicker-Komponente; steuert „panel-date-background-color“.                        |
-| `--lux-component-datepicker-panel-date-selected-text-color`       | `--lux-theme-datepicker-panel-date-selected-color` ¹          | Datepicker-Komponente; steuert „panel-date-selected-text-color“.                     |
-| `--lux-component-datepicker-panel-date-selected-background-color` | `--lux-theme-datepicker-panel-date-selected-background-color` | Datepicker-Komponente; steuert „panel-date-selected-background-color“.               |
-| `--lux-component-datepicker-panel-date-hover-background-color`    | `--lux-theme-datepicker-panel-date-hover-background-color` ¹  | Datepicker-Komponente; steuert „panel-date-hover-background-color“.                  |
-| `--lux-theme-file-upload-padding`                                 | –                                                             | File-Upload-Komponente; steuert „padding“.                                           |
-| `--lux-theme-file-upload-background-image`                        | –                                                             | File-Upload-Komponente; steuert „background-image“.                                  |
-| `--lux-theme-file-upload-item-container-border`                   | –                                                             | File-Upload-Komponente; steuert „item-container-border“.                             |
-| `--lux-theme-file-upload-item-disabled-container-border`          | –                                                             | File-Upload-Komponente; steuert „item-disabled-container-border“.                    |
-| `--lux-theme-file-upload-item-background-color`                   | –                                                             | File-Upload-Komponente; steuert „item-background-color“.                             |
-| `--lux-theme-file-upload-item-margin`                             | –                                                             | File-Upload-Komponente; steuert „item-margin“.                                       |
-| `--lux-theme-file-upload-item-padding`                            | –                                                             | File-Upload-Komponente; steuert „item-padding“.                                      |
-| `--lux-theme-file-upload-item-border`                             | –                                                             | File-Upload-Komponente; steuert „item-border“.                                       |
-| `--lux-theme-file-upload-item-border-bottom`                      | –                                                             | File-Upload-Komponente; steuert „item-border-bottom“.                                |
-| `--lux-theme-file-upload-item-border-bottom-left-radius`          | –                                                             | File-Upload-Komponente; steuert „item-border-bottom-left-radius“.                    |
-| `--lux-theme-file-upload-item-border-bottom-right-radius`         | –                                                             | File-Upload-Komponente; steuert „item-border-bottom-right-radius“.                   |
-| `--lux-theme-file-upload-item-disabled-border`                    | –                                                             | File-Upload-Komponente; steuert „item-disabled-border“.                              |
-| `--lux-theme-file-upload-item-disabled-border-bottom`             | –                                                             | File-Upload-Komponente; steuert „item-disabled-border-bottom“.                       |
-| `--lux-component-lookup-invalid-option-text-color`                | `--lux-theme-lookup-invalid-option-text-color` ¹              | Lookup-/Autocomplete-Komponente; steuert „invalid-option-text-color“.                |
-| `--lux-component-lookup-invalid-option-font-weight`               | `--lux-theme-lookup-invalid-option-font-weight`               | Lookup-/Autocomplete-Komponente; steuert „invalid-option-font-weight“.               |
-| `--lux-component-dropdown-background-color`                       | `--lux-theme-panel-bg-color`                                  | Panel-/Optionslisten-Komponente; steuert „dropdown-background-color“.                |
-| `--lux-component-option-label-font-size`                          | `--lux-theme-panel-option-label-text-size`                    | Panel-/Optionslisten-Komponente; steuert „option-label-font-size“.                   |
-| `--lux-component-option-label-text-color`                         | `--lux-theme-panel-option-label-text-color`                   | Panel-/Optionslisten-Komponente; steuert „option-label-text-color“.                  |
-| `--lux-base-selected-background-color`                            | `--lux-theme-panel-option-selected-state-layer-color` ¹       | Panel-/Optionslisten-Komponente; steuert „option-selected-state-layer-color“.        |
-| `--lux-base-hover-state-layer-color`                              | `--lux-theme-panel-option-hover-state-layer-color` ¹          | Panel-/Optionslisten-Komponente; steuert „option-hover-state-layer-color“.           |
-| `--lux-base-focus-state-layer-color`                              | `--lux-theme-panel-option-focus-state-layer-color` ¹          | Panel-/Optionslisten-Komponente; steuert „option-focus-state-layer-color“.           |
-| `--lux-component-option-selected-disabled-checkmark-color`        | `--lux-theme-panel-option-disabled-selected-checkmark-color`  | Panel-/Optionslisten-Komponente; steuert „option-selected-disabled-checkmark-color“. |
-| `--lux-component-option-selected-checkmark-color`                 | `--lux-theme-panel-option-selected-checkmark-color`           | Panel-/Optionslisten-Komponente; steuert „option-selected-checkmark-color“.          |
+| Variable                                                                          | Bisher                                                        | Beschreibung                                                                         |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `--lux-component-form-border-width`                                               | `--lux-theme-form-border-width`                               | Formular-Token für „border-width“.                                                   |
+| `--lux-component-form-height`                                                     | `--lux-theme-form-min-height` ¹                               | Formular-Token für „height“.                                                         |
+| `--lux-component-form-dense-height`                                               | `--lux-theme-form-dense-min-height` ¹                         | Formular-Token für „dense-height“.                                                   |
+| `--lux-component-form-label-margin`                                               | `--lux-theme-form-control-label-margin` ¹                     | Formular-Token für „label-margin“.                                                   |
+| `--lux-component-form-message-margin`                                             | `--lux-theme-form-control-error-margin` ¹                     | Formular-Token für „message-margin“.                                                 |
+| `--lux-component-form-border-color`                                               | `--lux-theme-form-border-color` ¹                             | Formular-Token für „border-color“.                                                   |
+| `--lux-component-form-hover-border-color`                                         | `--lux-theme-form-hover-border-color`                         | Formular-Token für „hover-border-color“.                                             |
+| `--lux-component-form-focus-border-color`                                         | `--lux-theme-form-focus-border-color`                         | Formular-Token für „focus-border-color“.                                             |
+| `--lux-component-form-focus-box-shadow`                                           | `--lux-theme-form-focus-box-shadow`                           | Formular-Token für „focus-box-shadow“.                                               |
+| `--lux-component-form-error-border-color`                                         | `--lux-theme-form-error-border-color` ¹                       | Formular-Token für „error-border-color“.                                             |
+| `--lux-component-form-error-box-shadow`                                           | `--lux-theme-form-error-box-shadow` ¹                         | Formular-Token für „error-box-shadow“.                                               |
+| `--lux-component-form-input-font-size`                                            | `--lux-theme-form-control-font-size`                          | Formular-Token für „input-font-size“.                                                |
+| `--lux-component-form-error-message-background-color`                             | `--lux-theme-form-error-msg-background` ¹                     | Formular-Token für „error-message-background-color“.                                 |
+| `--lux-component-form-autofill-background-color`                                  | `--lux-theme-form-autofill-background-color` ¹                | Formular-Token für „autofill-background-color“.                                      |
+| `--lux-component-form-readonly-text-color`                                        | `--lux-theme-form-readonly-color`                             | Formular-Token für „readonly-text-color“.                                            |
+| `--lux-component-form-readonly-background-color`                                  | `--lux-theme-form-readonly-bg-color` ¹                        | Formular-Token für „readonly-background-color“.                                      |
+| `--lux-component-datepicker-icon-color`                                           | `--lux-theme-datepicker-icon-color`                           | Datepicker-Komponente; steuert „icon-color“.                                         |
+| `--lux-component-datepicker-panel-border-radius`                                  | `--lux-theme-datepicker-panel-shape`                          | Datepicker-Komponente; steuert „panel-border-radius“.                                |
+| `--lux-component-datepicker-panel-text-color`                                     | `--lux-theme-datepicker-panel-text-color`                     | Datepicker-Komponente; steuert „panel-text-color“.                                   |
+| `--lux-component-datepicker-panel-font-size`                                      | `--lux-theme-datepicker-panel-font-size`                      | Datepicker-Komponente; steuert „panel-font-size“.                                    |
+| `--lux-component-datepicker-panel-date-border-radius`                             | `--lux-theme-datepicker-panel-date-border-radius`             | Datepicker-Komponente; steuert „panel-date-border-radius“.                           |
+| `--lux-component-datepicker-panel-date-background-color`                          | `--lux-theme-datepicker-panel-date-background-color`          | Datepicker-Komponente; steuert „panel-date-background-color“.                        |
+| `--lux-component-datepicker-panel-date-selected-text-color`                       | `--lux-theme-datepicker-panel-date-selected-color` ¹          | Datepicker-Komponente; steuert „panel-date-selected-text-color“.                     |
+| `--lux-component-datepicker-panel-date-selected-background-color`                 | `--lux-theme-datepicker-panel-date-selected-background-color` | Datepicker-Komponente; steuert „panel-date-selected-background-color“.               |
+| `--lux-component-datepicker-panel-date-hover-background-color`                    | `--lux-theme-datepicker-panel-date-hover-background-color` ¹  | Datepicker-Komponente; steuert „panel-date-hover-background-color“.                  |
+| `--lux-component-file-upload-padding-top/-bottom`                                 | `--lux-theme-file-upload-padding`                             | File-Upload-Komponente; steuert „padding“.                                           |
+| `--lux-component-file-upload-drop-zone-background-color`                          | `--lux-theme-file-upload-background-image` ¹                  | File-Upload-Komponente; steuert „drop-zone-background-color“.                        |
+| `--lux-component-file-upload-item-container-border-width/-color/-radius`          | `--lux-theme-file-upload-item-container-border` ¹             | File-Upload-Komponente; steuert „item-container-border“.                             |
+| `--lux-component-file-upload-item-container-disabled-border-width/-color/-radius` | `--lux-theme-file-upload-item-disabled-container-border` ¹    | File-Upload-Komponente; steuert „item-disabled-container-border“.                    |
+| `--lux-component-file-upload-item-background-color`                               | `--lux-theme-file-upload-item-background-color`               | File-Upload-Komponente; steuert „item-background-color“.                             |
+| `--lux-component-file-upload-item-margin-bottom`                                  | `--lux-theme-file-upload-item-margin`                         | File-Upload-Komponente; steuert „item-margin“.                                       |
+| `--lux-component-file-upload-item-padding-{top,right,bottom,left}`                | `--lux-theme-file-upload-item-padding` ¹                      | File-Upload-Komponente; steuert „item-padding“.                                      |
+| `--lux-component-file-upload-item-border-width/-color`                            | `--lux-theme-file-upload-item-border` ¹                       | File-Upload-Komponente; steuert „item-border“.                                       |
+| `--lux-component-file-upload-item-border-bottom-width/-color`                     | `--lux-theme-file-upload-item-border-bottom`                  | File-Upload-Komponente; steuert „item-border-bottom“.                                |
+| `--lux-component-file-upload-item-disabled-border-width/-color`                   | `--lux-theme-file-upload-item-disabled-border` ¹              | File-Upload-Komponente; steuert „item-disabled-border“.                              |
+| `--lux-component-file-upload-item-disabled-border-bottom-width/-color`            | `--lux-theme-file-upload-item-disabled-border-bottom`         | File-Upload-Komponente; steuert „item-disabled-border-bottom“.                       |
+| `--lux-component-lookup-invalid-option-text-color`                                | `--lux-theme-lookup-invalid-option-text-color` ¹              | Lookup-/Autocomplete-Komponente; steuert „invalid-option-text-color“.                |
+| `--lux-component-lookup-invalid-option-font-weight`                               | `--lux-theme-lookup-invalid-option-font-weight`               | Lookup-/Autocomplete-Komponente; steuert „invalid-option-font-weight“.               |
+| `--lux-component-dropdown-background-color`                                       | `--lux-theme-panel-bg-color`                                  | Panel-/Optionslisten-Komponente; steuert „dropdown-background-color“.                |
+| `--lux-component-option-label-font-size`                                          | `--lux-theme-panel-option-label-text-size`                    | Panel-/Optionslisten-Komponente; steuert „option-label-font-size“.                   |
+| `--lux-component-option-label-text-color`                                         | `--lux-theme-panel-option-label-text-color`                   | Panel-/Optionslisten-Komponente; steuert „option-label-text-color“.                  |
+| `--lux-base-selected-background-color`                                            | `--lux-theme-panel-option-selected-state-layer-color` ¹       | Panel-/Optionslisten-Komponente; steuert „option-selected-state-layer-color“.        |
+| `--lux-base-hover-state-layer-color`                                              | `--lux-theme-panel-option-hover-state-layer-color` ¹          | Panel-/Optionslisten-Komponente; steuert „option-hover-state-layer-color“.           |
+| `--lux-base-focus-state-layer-color`                                              | `--lux-theme-panel-option-focus-state-layer-color` ¹          | Panel-/Optionslisten-Komponente; steuert „option-focus-state-layer-color“.           |
+| `--lux-component-option-selected-disabled-checkmark-color`                        | `--lux-theme-panel-option-disabled-selected-checkmark-color`  | Panel-/Optionslisten-Komponente; steuert „option-selected-disabled-checkmark-color“. |
+| `--lux-component-option-selected-checkmark-color`                                 | `--lux-theme-panel-option-selected-checkmark-color`           | Panel-/Optionslisten-Komponente; steuert „option-selected-checkmark-color“.          |
 
 ### Navigation & Struktur
 
-| Variable                                                               | Bisher                                           | Beschreibung                                                                    |
-| ---------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `--lux-component-link-plain-hover-text-color`                          | `--lux-theme-breadcrumb-hover-color`             | Breadcrumb-Komponente; Hover-Farbe der Einträge (gemeinsam mit Link-Plain).     |
-| `--lux-component-menu-item-text-color`                                 | `--lux-theme-menu-item-font-color`               | Menü-Komponente; steuert „item-text-color“.                                     |
-| `--lux-component-menu-item-subtitle-text-color`                        | `--lux-theme-menu-item-subtitle-font-color` ¹    | Menü-Komponente; steuert „item-subtitle-text-color“.                            |
-| `--lux-component-menu-item-subtitle-font-size`                         | `--lux-theme-menu-item-subtitle-font-size` ¹     | Menü-Komponente; steuert „item-subtitle-font-size“.                             |
-| `--lux-component-menu-panel-header-text-color`                         | `--lux-theme-menu-panel-header-font-color`       | Menü-Komponente; steuert „panel-header-text-color“.                             |
-| `--lux-component-menu-panel-header-font-weight`                        | `--lux-theme-menu-panel-header-font-weight`      | Menü-Komponente; steuert „panel-header-font-weight“.                            |
-| `--lux-component-menu-panel-header-font-size`                          | `--lux-theme-menu-panel-header-font-size` ¹      | Menü-Komponente; steuert „panel-header-font-size“.                              |
-| `--lux-component-menu-item-icon-size`                                  | `--lux-theme-menu-item-icon-size`                | Menü-Komponente; steuert „item-icon-size“.                                      |
-| `--lux-component-menu-item-icon-large-size`                            | `--lux-theme-menu-item-icon-size-large`          | Menü-Komponente; steuert „item-icon-large-size“.                                |
-| `--lux-component-menu-item-font-size`                                  | `--lux-theme-menu-item-font-size` ¹              | Menü-Komponente; steuert „item-font-size“.                                      |
-| `--lux-component-menu-button-item-font-size`                           | `--lux-theme-menu-button-item-font-size` ¹       | Menü-Komponente; steuert „button-item-font-size“.                               |
-| `--lux-component-menu-button-text-border-radius`                       | `--lux-theme-menu-button-text-container-shape` ¹ | Menü-Komponente; steuert „button-text-border-radius“.                           |
-| `--lux-component-menu-height`                                          | `--lux-theme-menu-container-height` ¹            | Menü-Komponente; steuert „height“.                                              |
-| `--lux-theme-stepper-large-nav-item-font-size`                         | –                                                | Stepper-Komponente; steuert „large-nav-item-font-size“.                         |
-| `--lux-theme-stepper-large-nav-item-font-weight`                       | –                                                | Stepper-Komponente; steuert „large-nav-item-font-weight“.                       |
-| `--lux-theme-stepper-large-nav-item-line-height`                       | –                                                | Stepper-Komponente; steuert „large-nav-item-line-height“.                       |
-| `--lux-theme-stepper-large-nav-item-completed-font-size`               | –                                                | Stepper-Komponente; steuert „large-nav-item-completed-font-size“.               |
-| `--lux-theme-stepper-large-nav-item-completed-font-weight`             | –                                                | Stepper-Komponente; steuert „large-nav-item-completed-font-weight“.             |
-| `--lux-theme-stepper-large-nav-item-completed-line-height`             | –                                                | Stepper-Komponente; steuert „large-nav-item-completed-line-height“.             |
-| `--lux-theme-stepper-large-nav-item-number-container-background-color` | –                                                | Stepper-Komponente; steuert „large-nav-item-number-container-background-color“. |
-| `--lux-theme-stepper-large-nav-item-number-container-width`            | –                                                | Stepper-Komponente; steuert „large-nav-item-number-container-width“.            |
-| `--lux-theme-stepper-large-nav-item-number-container-height`           | –                                                | Stepper-Komponente; steuert „large-nav-item-number-container-height“.           |
-| `--lux-theme-stepper-large-nav-item-number-container-padding`          | –                                                | Stepper-Komponente; steuert „large-nav-item-number-container-padding“.          |
-| `--lux-theme-stepper-large-nav-item-number-container-radius`           | –                                                | Stepper-Komponente; steuert „large-nav-item-number-container-radius“.           |
-| `--lux-theme-stepper-large-nav-item-completed-icon-width`              | –                                                | Stepper-Komponente; steuert „large-nav-item-completed-icon-width“.              |
-| `--lux-theme-stepper-large-nav-item-completed-icon-height`             | –                                                | Stepper-Komponente; steuert „large-nav-item-completed-icon-height“.             |
-| `--lux-theme-stepper-large-nav-item-completed-icon-margin`             | –                                                | Stepper-Komponente; steuert „large-nav-item-completed-icon-margin“.             |
-| `--lux-theme-stepper-large-backdrop-bg`                                | –                                                | Stepper-Komponente; steuert „large-backdrop-bg“.                                |
-| `--lux-theme-stepper-large-completed-fc`                               | –                                                | Stepper-Komponente; steuert „large-completed-fc“.                               |
-| `--lux-theme-stepper-large-nav-item-active-fc`                         | –                                                | Stepper-Komponente; steuert „large-nav-item-active-fc“.                         |
-| `--lux-theme-stepper-large-nav-item-active-bg`                         | –                                                | Stepper-Komponente; steuert „large-nav-item-active-bg“.                         |
-| `--lux-theme-stepper-large-nav-item-disabled-fg`                       | –                                                | Stepper-Komponente; steuert „large-nav-item-disabled-fg“.                       |
-| `--lux-theme-stepper-large-nav-item-disabled-bg`                       | –                                                | Stepper-Komponente; steuert „large-nav-item-disabled-bg“.                       |
-| `--lux-theme-stepper-large-nav-item-completed-fg`                      | –                                                | Stepper-Komponente; steuert „large-nav-item-completed-fg“.                      |
-| `--lux-theme-stepper-large-nav-item-completed-bg`                      | –                                                | Stepper-Komponente; steuert „large-nav-item-completed-bg“.                      |
-| `--lux-theme-stepper-large-nav-item-not-touched-fg`                    | –                                                | Stepper-Komponente; steuert „large-nav-item-not-touched-fg“.                    |
-| `--lux-theme-stepper-large-nav-item-not-touched-bg`                    | –                                                | Stepper-Komponente; steuert „large-nav-item-not-touched-bg“.                    |
-| `--lux-theme-side-nav-button-color`                                    | –                                                | Side-Navigation-Komponente; steuert „button-color“.                             |
-| `--lux-component-tabs-font-family`                                     | `--lux-theme-tabs-text-font` ¹                   | Tabs-Komponente; steuert „font-family“.                                         |
-| `--lux-component-tabs-label-font-size`                                 | `--lux-theme-tabs-label-text-size`               | Tabs-Komponente; steuert „label-font-size“.                                     |
-| `--lux-component-tabs-label-font-weight`                               | `--lux-theme-tabs-label-text-weight` ¹           | Tabs-Komponente; steuert „label-font-weight“.                                   |
-| `--lux-component-tabs-border-radius`                                   | `--lux-theme-tabs-border-radius`                 | Tabs-Komponente; steuert „border-radius“.                                       |
+| Variable                                                              | Bisher                                                                 | Beschreibung                                                                |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `--lux-component-link-plain-hover-text-color`                         | `--lux-theme-breadcrumb-hover-color`                                   | Breadcrumb-Komponente; Hover-Farbe der Einträge (gemeinsam mit Link-Plain). |
+| `--lux-component-menu-item-text-color`                                | `--lux-theme-menu-item-font-color`                                     | Menü-Komponente; steuert „item-text-color“.                                 |
+| `--lux-component-menu-item-subtitle-text-color`                       | `--lux-theme-menu-item-subtitle-font-color` ¹                          | Menü-Komponente; steuert „item-subtitle-text-color“.                        |
+| `--lux-component-menu-item-subtitle-font-size`                        | `--lux-theme-menu-item-subtitle-font-size` ¹                           | Menü-Komponente; steuert „item-subtitle-font-size“.                         |
+| `--lux-component-menu-panel-header-text-color`                        | `--lux-theme-menu-panel-header-font-color`                             | Menü-Komponente; steuert „panel-header-text-color“.                         |
+| `--lux-component-menu-panel-header-font-weight`                       | `--lux-theme-menu-panel-header-font-weight`                            | Menü-Komponente; steuert „panel-header-font-weight“.                        |
+| `--lux-component-menu-panel-header-font-size`                         | `--lux-theme-menu-panel-header-font-size` ¹                            | Menü-Komponente; steuert „panel-header-font-size“.                          |
+| `--lux-component-menu-item-icon-size`                                 | `--lux-theme-menu-item-icon-size`                                      | Menü-Komponente; steuert „item-icon-size“.                                  |
+| `--lux-component-menu-item-icon-large-size`                           | `--lux-theme-menu-item-icon-size-large`                                | Menü-Komponente; steuert „item-icon-large-size“.                            |
+| `--lux-component-menu-item-font-size`                                 | `--lux-theme-menu-item-font-size` ¹                                    | Menü-Komponente; steuert „item-font-size“.                                  |
+| `--lux-component-menu-button-item-font-size`                          | `--lux-theme-menu-button-item-font-size` ¹                             | Menü-Komponente; steuert „button-item-font-size“.                           |
+| `--lux-component-menu-button-text-border-radius`                      | `--lux-theme-menu-button-text-container-shape` ¹                       | Menü-Komponente; steuert „button-text-border-radius“.                       |
+| `--lux-component-menu-height`                                         | `--lux-theme-menu-container-height` ¹                                  | Menü-Komponente; steuert „height“.                                          |
+| `--lux-component-stepper-large-nav-item-font-size`                    | `--lux-theme-stepper-large-nav-item-font-size` ¹                       | Stepper-Komponente; steuert „nav-item-font-size“.                           |
+| `--lux-component-stepper-large-nav-item-font-weight`                  | `--lux-theme-stepper-large-nav-item-font-weight`                       | Stepper-Komponente; steuert „nav-item-font-weight“.                         |
+| `--lux-component-stepper-large-nav-item-line-height`                  | `--lux-theme-stepper-large-nav-item-line-height` ¹                     | Stepper-Komponente; steuert „nav-item-line-height“.                         |
+| `--lux-component-stepper-large-nav-item-completed-font-size`          | `--lux-theme-stepper-large-nav-item-completed-font-size` ¹             | Stepper-Komponente; steuert „nav-item-completed-font-size“.                 |
+| `--lux-component-stepper-large-nav-item-completed-font-weight`        | `--lux-theme-stepper-large-nav-item-completed-font-weight` ¹           | Stepper-Komponente; steuert „nav-item-completed-font-weight“.               |
+| `--lux-component-stepper-large-nav-item-completed-line-height`        | `--lux-theme-stepper-large-nav-item-completed-line-height` ¹           | Stepper-Komponente; steuert „nav-item-completed-line-height“.               |
+| `--lux-component-stepper-large-nav-item-number-background-color`      | `--lux-theme-stepper-large-nav-item-number-container-background-color` | Stepper-Komponente; steuert „nav-item-number-background-color“.             |
+| `--lux-component-stepper-large-nav-item-number-width`                 | `--lux-theme-stepper-large-nav-item-number-container-width` ¹          | Stepper-Komponente; steuert „nav-item-number-width“.                        |
+| `--lux-component-stepper-large-nav-item-number-height`                | `--lux-theme-stepper-large-nav-item-number-container-height` ¹         | Stepper-Komponente; steuert „nav-item-number-height“.                       |
+| `--lux-component-stepper-large-nav-item-number-padding`               | `--lux-theme-stepper-large-nav-item-number-container-padding`          | Stepper-Komponente; steuert „nav-item-number-padding“.                      |
+| `--lux-component-stepper-large-nav-item-border-radius`                | `--lux-theme-stepper-large-nav-item-number-container-radius` ¹         | Stepper-Komponente; steuert „nav-item-border-radius“.                       |
+| `--lux-component-stepper-large-nav-item-icon-width`                   | `--lux-theme-stepper-large-nav-item-completed-icon-width` ¹            | Stepper-Komponente; steuert „nav-item-icon-width“.                          |
+| `--lux-component-stepper-large-nav-item-icon-height`                  | `--lux-theme-stepper-large-nav-item-completed-icon-height` ¹           | Stepper-Komponente; steuert „nav-item-icon-height“.                         |
+| `--lux-component-stepper-large-backdrop-background-color`             | `--lux-theme-stepper-large-backdrop-bg`                                | Stepper-Komponente; steuert „backdrop-background-color“.                    |
+| `--lux-component-stepper-large-completed-text-color`                  | `--lux-theme-stepper-large-completed-fc` ¹                             | Stepper-Komponente; steuert „completed-text-color“.                         |
+| `--lux-component-stepper-large-nav-item-active-text-color`            | `--lux-theme-stepper-large-nav-item-active-fc`                         | Stepper-Komponente; steuert „nav-item-active-text-color“.                   |
+| `--lux-component-stepper-large-nav-item-active-background-color`      | `--lux-theme-stepper-large-nav-item-active-bg`                         | Stepper-Komponente; steuert „nav-item-active-background-color“.             |
+| `--lux-component-stepper-large-nav-item-disabled-text-color`          | `--lux-theme-stepper-large-nav-item-disabled-fg`                       | Stepper-Komponente; steuert „nav-item-disabled-text-color“.                 |
+| `--lux-component-stepper-large-nav-item-disabled-background-color`    | `--lux-theme-stepper-large-nav-item-disabled-bg`                       | Stepper-Komponente; steuert „nav-item-disabled-background-color“.           |
+| `--lux-component-stepper-large-nav-item-completed-text-color`         | `--lux-theme-stepper-large-nav-item-completed-fg`                      | Stepper-Komponente; steuert „nav-item-completed-text-color“.                |
+| `--lux-component-stepper-large-nav-item-completed-background-color`   | `--lux-theme-stepper-large-nav-item-completed-bg`                      | Stepper-Komponente; steuert „nav-item-completed-background-color“.          |
+| `--lux-component-stepper-large-nav-item-not-touched-text-color`       | `--lux-theme-stepper-large-nav-item-not-touched-fg`                    | Stepper-Komponente; steuert „nav-item-not-touched-text-color“.              |
+| `--lux-component-stepper-large-nav-item-not-touched-background-color` | `--lux-theme-stepper-large-nav-item-not-touched-bg`                    | Stepper-Komponente; steuert „nav-item-not-touched-background-color“.        |
+| `--lux-theme-side-nav-button-color`                                   | –                                                                      | Side-Navigation-Komponente; steuert „button-color“.                         |
+| `--lux-component-tabs-font-family`                                    | `--lux-theme-tabs-text-font` ¹                                         | Tabs-Komponente; steuert „font-family“.                                     |
+| `--lux-component-tabs-label-font-size`                                | `--lux-theme-tabs-label-text-size`                                     | Tabs-Komponente; steuert „label-font-size“.                                 |
+| `--lux-component-tabs-label-font-weight`                              | `--lux-theme-tabs-label-text-weight` ¹                                 | Tabs-Komponente; steuert „label-font-weight“.                               |
+| `--lux-component-tabs-border-radius`                                  | `--lux-theme-tabs-border-radius`                                       | Tabs-Komponente; steuert „border-radius“.                                   |
 
 ### Buttons
 
@@ -422,54 +419,52 @@ Die Zuordnung alter zu neuer Namen steht in der Datei [`tokens/Token-Umbenennung
 
 ### Container & Inhalte
 
-| Variable                                                       | Bisher | Beschreibung                                                                             |
-| -------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------- |
-| `--lux-theme-accordion-panel-container-elevation-shadow-width` | –      | Accordion-Komponente; steuert „panel-container-elevation-shadow-width“.                  |
-| `--lux-theme-accordion-header-color-neutral`                   | –      | Accordion-Komponente; steuert „header-color-neutral“.                                    |
-| `--lux-theme-accordion-header-color-on-neutral`                | –      | Accordion-Komponente; steuert „header-color-on-neutral“.                                 |
-| `--lux-theme-accordion-header-hover-color-on-neutral`          | –      | Accordion-Komponente; steuert „header-hover-color-on-neutral“.                           |
-| `--lux-theme-accordion-header-focus-color-on-neutral`          | –      | Accordion-Komponente; steuert „header-focus-color-on-neutral“.                           |
-| `--lux-theme-accordion-header-color-primary`                   | –      | Accordion-Komponente; steuert „header-color-primary“.                                    |
-| `--lux-theme-accordion-header-color-on-primary`                | –      | Accordion-Komponente; steuert „header-color-on-primary“.                                 |
-| `--lux-theme-accordion-header-hover-color-on-primary`          | –      | Accordion-Komponente; steuert „header-hover-color-on-primary“.                           |
-| `--lux-theme-accordion-header-focus-color-on-primary`          | –      | Accordion-Komponente; steuert „header-focus-color-on-primary“.                           |
-| `--lux-theme-accordion-header-color-accent`                    | –      | Accordion-Komponente; steuert „header-color-accent“.                                     |
-| `--lux-theme-accordion-header-color-on-accent`                 | –      | Accordion-Komponente; steuert „header-color-on-accent“.                                  |
-| `--lux-theme-accordion-header-hover-color-on-accent`           | –      | Accordion-Komponente; steuert „header-hover-color-on-accent“.                            |
-| `--lux-theme-accordion-header-focus-color-on-accent`           | –      | Accordion-Komponente; steuert „header-focus-color-on-accent“.                            |
-| `--lux-theme-accordion-header-color-warn`                      | –      | Accordion-Komponente; steuert „header-color-warn“.                                       |
-| `--lux-theme-accordion-header-color-on-warn`                   | –      | Accordion-Komponente; steuert „header-color-on-warn“.                                    |
-| `--lux-theme-accordion-header-hover-color-on-warn`             | –      | Accordion-Komponente; steuert „header-hover-color-on-warn“.                              |
-| `--lux-theme-accordion-header-focus-color-on-warn`             | –      | Accordion-Komponente; steuert „header-focus-color-on-warn“.                              |
-| `--lux-theme-card-title-line-height`                           | –      | Card-Komponente; steuert „title-line-height“.                                            |
-| `--lux-theme-card-title-text-size`                             | –      | Card-Komponente; steuert „title-text-size“.                                              |
-| `--lux-theme-card-title-text-weight`                           | –      | Card-Komponente; steuert „title-text-weight“.                                            |
-| `--lux-theme-card-subtitle-text-size`                          | –      | Card-Komponente; steuert „subtitle-text-size“.                                           |
-| `--lux-theme-card-subtitle-text-weight`                        | –      | Card-Komponente; steuert „subtitle-text-weight“.                                         |
-| `--lux-theme-card-subtitle-text-color`                         | –      | Card-Komponente; steuert „subtitle-text-color“.                                          |
-| `--lux-theme-card-outline-color`                               | –      | Card-Komponente; steuert „outline-color“.                                                |
-| `--lux-theme-card-shape`                                       | –      | Card-Komponente; steuert „shape“.                                                        |
-| `--lux-theme-card-background-color`                            | –      | Card-Komponente; steuert „background-color“.                                             |
-| `--lux-theme-card-padding`                                     | –      | Card-Komponente; steuert „padding“.                                                      |
-| `--lux-theme-dialog-close-button-hover-color`                  | –      | Dialog-Komponente; steuert „close-button-hover-color“.                                   |
-| `--lux-theme-dialog-close-button-hover-background-color`       | –      | Dialog-Komponente; steuert „close-button-hover-background-color“.                        |
-| `--lux-theme-popup-background-color`                           | –      | Popup-Komponente; steuert „background-color“.                                            |
-| `--lux-theme-popup-fade-in-duration`                           | –      | Popup-Komponente; steuert „fade-in-duration“.                                            |
-| `--lux-theme-popup-panel-padding`                              | –      | Popup-Komponente; steuert „panel-padding“.                                               |
-| `--lux-theme-popup-title-font-size`                            | –      | Popup-Komponente; steuert „title-font-size“.                                             |
-| `--lux-theme-popup-title-line-height`                          | –      | Popup-Komponente; steuert „title-line-height“.                                           |
-| `--lux-theme-popup-title-font-weight`                          | –      | Popup-Komponente; steuert „title-font-weight“.                                           |
-| `--lux-theme-popup-font-size`                                  | –      | Popup-Komponente; steuert „font-size“.                                                   |
-| `--lux-theme-popup-line-height`                                | –      | Popup-Komponente; steuert „line-height“.                                                 |
-| `--lux-theme-popup-font-weight`                                | –      | Popup-Komponente; steuert „font-weight“.                                                 |
-| `--lux-theme-tabble-alternate-row-bg-color`                    | –      | Tabellen-Token (vermutlich Schreibvariante von table); steuert „alternate-row-bg-color“. |
-| `--lux-theme-tile-font-hover-color`                            | –      | Tile-Komponente; steuert „font-hover-color“.                                             |
-| `--lux-theme-tile-icon-color`                                  | –      | Tile-Komponente; steuert „icon-color“.                                                   |
-| `--lux-theme-tile-border-radius`                               | –      | Tile-Komponente; steuert „border-radius“.                                                |
-| `--lux-theme-tile-bottom-line-color`                           | –      | Tile-Komponente; steuert „bottom-line-color“.                                            |
-| `--lux-theme-tile-ac-icon-color`                               | –      | Tile-Komponente; steuert „ac-icon-color“.                                                |
-| `--lux-theme-tile-ac-hover-bg-color`                           | –      | Tile-Komponente; steuert „ac-hover-bg-color“.                                            |
-| `--lux-theme-tile-ac-hover-border-color`                       | –      | Tile-Komponente; steuert „ac-hover-border-color“.                                        |
+| Variable                                                           | Bisher                                                         | Beschreibung                                                                                     |
+| ------------------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `--lux-component-accordion-panel-container-elevation-shadow-width` | `--lux-theme-accordion-panel-container-elevation-shadow-width` | Accordion-Komponente; steuert „panel-container-elevation-shadow-width“.                          |
+| `--lux-component-accordion-header-neutral-background-color`        | `--lux-theme-accordion-header-color-neutral`                   | Accordion-Komponente; steuert „header-neutral-background-color“.                                 |
+| `--lux-component-accordion-header-neutral-text-color`              | `--lux-theme-accordion-header-color-on-neutral`                | Accordion-Komponente; steuert „header-neutral-text-color“.                                       |
+| `--lux-component-accordion-header-neutral-hover-state-layer-color` | `--lux-theme-accordion-header-hover-color-on-neutral` ¹        | Accordion-Komponente; steuert „header-neutral-hover-state-layer-color“.                          |
+| `--lux-component-accordion-header-neutral-focus-state-layer-color` | `--lux-theme-accordion-header-focus-color-on-neutral` ¹        | Accordion-Komponente; steuert „header-neutral-focus-state-layer-color“.                          |
+| `--lux-component-accordion-header-primary-background-color`        | `--lux-theme-accordion-header-color-primary` ¹                 | Accordion-Komponente; steuert „header-primary-background-color“.                                 |
+| `--lux-component-accordion-header-primary-text-color`              | `--lux-theme-accordion-header-color-on-primary`                | Accordion-Komponente; steuert „header-primary-text-color“.                                       |
+| `--lux-component-accordion-header-primary-hover-state-layer-color` | `--lux-theme-accordion-header-hover-color-on-primary` ¹        | Accordion-Komponente; steuert „header-primary-hover-state-layer-color“.                          |
+| `--lux-component-accordion-header-primary-focus-state-layer-color` | `--lux-theme-accordion-header-focus-color-on-primary` ¹        | Accordion-Komponente; steuert „header-primary-focus-state-layer-color“.                          |
+| `--lux-component-accordion-header-accent-background-color`         | `--lux-theme-accordion-header-color-accent` ¹                  | Accordion-Komponente; steuert „header-accent-background-color“.                                  |
+| `--lux-component-accordion-header-accent-text-color`               | `--lux-theme-accordion-header-color-on-accent` ¹               | Accordion-Komponente; steuert „header-accent-text-color“.                                        |
+| `--lux-component-accordion-header-accent-hover-state-layer-color`  | `--lux-theme-accordion-header-hover-color-on-accent` ¹         | Accordion-Komponente; steuert „header-accent-hover-state-layer-color“.                           |
+| `--lux-component-accordion-header-accent-focus-state-layer-color`  | `--lux-theme-accordion-header-focus-color-on-accent` ¹         | Accordion-Komponente; steuert „header-accent-focus-state-layer-color“.                           |
+| `--lux-component-accordion-header-warn-background-color`           | `--lux-theme-accordion-header-color-warn` ¹                    | Accordion-Komponente; steuert „header-warn-background-color“.                                    |
+| `--lux-component-accordion-header-warn-text-color`                 | `--lux-theme-accordion-header-color-on-warn`                   | Accordion-Komponente; steuert „header-warn-text-color“.                                          |
+| `--lux-component-accordion-header-warn-hover-state-layer-color`    | `--lux-theme-accordion-header-hover-color-on-warn` ¹           | Accordion-Komponente; steuert „header-warn-hover-state-layer-color“.                             |
+| `--lux-component-accordion-header-warn-focus-state-layer-color`    | `--lux-theme-accordion-header-focus-color-on-warn` ¹           | Accordion-Komponente; steuert „header-warn-focus-state-layer-color“.                             |
+| `--lux-component-card-title-line-height`                           | `--lux-theme-card-title-line-height`                           | Card-Komponente; steuert „title-line-height“.                                                    |
+| `--lux-component-card-title-font-size`                             | `--lux-theme-card-title-text-size`                             | Card-Komponente; steuert „title-font-size“.                                                      |
+| `--lux-component-card-title-font-weight`                           | `--lux-theme-card-title-text-weight`                           | Card-Komponente; steuert „title-font-weight“.                                                    |
+| `--lux-component-card-subtitle-font-size`                          | `--lux-theme-card-subtitle-text-size`                          | Card-Komponente; steuert „subtitle-font-size“.                                                   |
+| `--lux-component-card-subtitle-font-weight`                        | `--lux-theme-card-subtitle-text-weight`                        | Card-Komponente; steuert „subtitle-font-weight“.                                                 |
+| `--lux-component-card-subtitle-text-color`                         | `--lux-theme-card-subtitle-text-color`                         | Card-Komponente; steuert „subtitle-text-color“.                                                  |
+| `--lux-component-card-outline-color`                               | `--lux-theme-card-outline-color` ¹                             | Card-Komponente; steuert „outline-color“.                                                        |
+| `--lux-component-card-border-radius`                               | `--lux-theme-card-shape`                                       | Card-Komponente; steuert „border-radius“.                                                        |
+| `--lux-component-card-background-color`                            | `--lux-theme-card-background-color`                            | Card-Komponente; steuert „background-color“.                                                     |
+| `--lux-component-card-padding`                                     | `--lux-theme-card-padding`                                     | Card-Komponente; steuert „padding“.                                                              |
+| `--lux-component-dialog-close-button-hover-text-color`             | `--lux-theme-dialog-close-button-hover-color`                  | Dialog-Komponente; steuert „close-button-hover-text-color“.                                      |
+| `--lux-component-dialog-close-button-hover-background-color`       | `--lux-theme-dialog-close-button-hover-background-color` ¹     | Dialog-Komponente; steuert „close-button-hover-background-color“.                                |
+| `--lux-component-popup-background-color`                           | `--lux-theme-popup-background-color`                           | Popup-Komponente; steuert „background-color“.                                                    |
+| `--lux-component-popup-fade-in-duration`                           | `--lux-theme-popup-fade-in-duration`                           | Popup-Komponente; steuert „fade-in-duration“.                                                    |
+| `--lux-component-popup-panel-padding`                              | `--lux-theme-popup-panel-padding`                              | Popup-Komponente; steuert „panel-padding“.                                                       |
+| `--lux-component-popup-title-font-size`                            | `--lux-theme-popup-title-font-size` ¹                          | Popup-Komponente; steuert „title-font-size“.                                                     |
+| `--lux-component-popup-title-line-height`                          | `--lux-theme-popup-title-line-height`                          | Popup-Komponente; steuert „title-line-height“.                                                   |
+| `--lux-component-popup-title-font-weight`                          | `--lux-theme-popup-title-font-weight`                          | Popup-Komponente; steuert „title-font-weight“.                                                   |
+| `--lux-component-popup-font-size`                                  | `--lux-theme-popup-font-size` ¹                                | Popup-Komponente; steuert „font-size“.                                                           |
+| `--lux-component-popup-line-height`                                | `--lux-theme-popup-line-height`                                | Popup-Komponente; steuert „line-height“.                                                         |
+| `--lux-component-popup-font-weight`                                | `--lux-theme-popup-font-weight`                                | Popup-Komponente; steuert „font-weight“.                                                         |
+| `--lux-component-table-alternate-row-background-color`             | `--lux-theme-tabble-alternate-row-bg-color`                    | Tabellen-Token (vermutlich Schreibvariante von table); steuert „alternate-row-background-color“. |
+| `--lux-component-tile-hover-text-color`                            | `--lux-theme-tile-font-hover-color`                            | Tile-Komponente; steuert „hover-text-color“.                                                     |
+| `--lux-component-tile-icon-color`                                  | `--lux-theme-tile-icon-color`                                  | Tile-Komponente; steuert „icon-color“.                                                           |
+| `--lux-component-tile-border-radius`                               | `--lux-theme-tile-border-radius` ¹                             | Tile-Komponente; steuert „border-radius“.                                                        |
+| `--lux-component-tile-bottom-line-color`                           | `--lux-theme-tile-bottom-line-color`                           | Tile-Komponente; steuert „bottom-line-color“.                                                    |
+| `--lux-component-tile-ac-icon-color`                               | `--lux-theme-tile-ac-icon-color`                               | Tile-Komponente; steuert „icon-color“.                                                           |
 
 ### Feedback & Hinweise
 
@@ -599,17 +594,20 @@ Die Zuordnung alter zu neuer Namen steht in der Datei [`tokens/Token-Umbenennung
 
 Diese Variablen sind **deprecated** und entfallen mit Version 23 ohne neuen Namen. Die Spalte „Stattdessen“ nennt, wo vorhanden, die naheliegende Variable.
 
-| Variable                                      | Beschreibung                                                                                                               | Stattdessen                                 |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `--lux-theme-accent-color`                    | Akzentfarbe.                                                                                                               | –                                           |
-| `--lux-theme-warn-color`                      | Warnfarbe.                                                                                                                 | –                                           |
-| `--lux-theme-component-bg-{farbe}`            | Hintergrundfarbe für Komponentenvarianten (red, green, purple, blue, gray, orange, black, white, yellow, pink, lightblue). | `--lux-base-extended-{farbe}-color`         |
-| `--lux-theme-component-font-color-{farbe}`    | Schriftfarbe für Komponentenvarianten (Farben wie oben).                                                                   | `--lux-base-extended-{farbe}-content-color` |
-| `--lux-theme-app-state-layer-color`           | Anwendungsweites App-Token für „state-layer-color“.                                                                        | –                                           |
-| `--lux-theme-outline-dark`                    | Token für Fokus-/Outline-Darstellung.                                                                                      | –                                           |
-| `--lux-theme-outline-bright`                  | Token für Fokus-/Outline-Darstellung.                                                                                      | –                                           |
-| `--lux-theme-hover-color-for-dark-background` | Token für Hover-Zustände.                                                                                                  | –                                           |
-| `--lux-theme-tile-borderradius`               | Tile-Komponente; steuert „borderradius“.                                                                                   | `--lux-theme-tile-border-radius`            |
+| Variable                                                   | Beschreibung                                                                                                               | Stattdessen                                 |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `--lux-theme-accent-color`                                 | Akzentfarbe.                                                                                                               | –                                           |
+| `--lux-theme-warn-color`                                   | Warnfarbe.                                                                                                                 | –                                           |
+| `--lux-theme-component-bg-{farbe}`                         | Hintergrundfarbe für Komponentenvarianten (red, green, purple, blue, gray, orange, black, white, yellow, pink, lightblue). | `--lux-base-extended-{farbe}-color`         |
+| `--lux-theme-component-font-color-{farbe}`                 | Schriftfarbe für Komponentenvarianten (Farben wie oben).                                                                   | `--lux-base-extended-{farbe}-content-color` |
+| `--lux-theme-app-state-layer-color`                        | Anwendungsweites App-Token für „state-layer-color“.                                                                        | –                                           |
+| `--lux-theme-outline-dark`                                 | Token für Fokus-/Outline-Darstellung.                                                                                      | –                                           |
+| `--lux-theme-outline-bright`                               | Token für Fokus-/Outline-Darstellung.                                                                                      | –                                           |
+| `--lux-theme-hover-color-for-dark-background`              | Token für Hover-Zustände.                                                                                                  | –                                           |
+| `--lux-theme-tile-borderradius`                            | Tile-Komponente; steuert „borderradius“.                                                                                   | `--lux-theme-tile-border-radius`            |
+| `--lux-theme-file-upload-item-border-bottom-left-radius`   | File-Upload-Komponente; steuert „item-border-bottom-left-radius“.                                                          | –                                           |
+| `--lux-theme-file-upload-item-border-bottom-right-radius`  | File-Upload-Komponente; steuert „item-border-bottom-right-radius“.                                                         | –                                           |
+| `--lux-theme-stepper-large-nav-item-completed-icon-margin` | Stepper-Komponente; steuert „large-nav-item-completed-icon-margin“.                                                        | –                                           |
 
 ## CSS-Klassen
 
@@ -1547,9 +1545,10 @@ Diese Variablen sind **deprecated** und entfallen mit Version 23 ohne neuen Name
 | `.lux-whitespace-nowrap`             | Utility-Klasse mit folgenden Deklarationen: white-space: nowrap.                                                                                                                                                                                                                                           |
 | `.lux-whitespace-normal`             | Utility-Klasse mit folgenden Deklarationen: white-space: normal.                                                                                                                                                                                                                                           |
 | `.lux-bg-transparent`                | Utility-Klasse mit folgenden Deklarationen: background: transparent.                                                                                                                                                                                                                                       |
-| `.lux-bg-header`                     | Utility-Klasse mit folgenden Deklarationen: background-color: var(--lux-theme-app-header-bg).                                                                                                                                                                                                              |
+| `.lux-bg-header`                     | Utility-Klasse mit folgenden Deklarationen: background-color: var(--lux-component-app-header-background-color).                                                                                                                                                                                            |
+| `.lux-bg-header-ac`                  | Utility-Klasse mit folgenden Deklarationen: background-color: var(--lux-component-app-header-ac-background-color).                                                                                                                                                                                         |
 | `.lux-bg-content`                    | Utility-Klasse mit folgenden Deklarationen: background-color: var(--lux-theme-app-content-bg).                                                                                                                                                                                                             |
-| `.lux-bg-footer`                     | Utility-Klasse mit folgenden Deklarationen: background-color: var(--lux-theme-app-footer-bg).                                                                                                                                                                                                              |
+| `.lux-bg-footer`                     | Utility-Klasse mit folgenden Deklarationen: background-color: var(--lux-component-app-footer-background-color).                                                                                                                                                                                            |
 | `.lux-bg-primary`                    | Utility-Klasse mit folgenden Deklarationen: background-color: var(--lux-theme-primary-color).                                                                                                                                                                                                              |
 | `.lux-text-primary`                  | Utility-Klasse mit folgenden Deklarationen: color: var(--lux-theme-primary-color).                                                                                                                                                                                                                         |
 | `.lux-text-dark`                     | Utility-Klasse mit folgenden Deklarationen: color: var(--lux-theme-dark-primary-text).                                                                                                                                                                                                                     |

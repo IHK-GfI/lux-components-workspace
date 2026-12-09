@@ -210,8 +210,9 @@ export const PATTERNS: LuxV22Pattern[] = [
     fileEndings: ['.scss', '.css', '.ts', '.html'],
     hint:
       'Alter Token-Name (deprecated bis Version 23). Überschreibungen auf den neuen Namen umstellen (Tabelle Token-Umbenennung.csv, siehe Update-Guide). ' +
-      'Bei Button, Button-Toggle, Link, Divider, Formularen, Messagebox, Textbox, Badge, Progress, Snackbar, Chips, Tabs, Breadcrumb, Menü und ' +
-      'Navigationsmenü (lux-app-header-ac) wirkt der alte Name nicht mehr.'
+      'Bei Button, Button-Toggle, Link, Divider, Formularen, Messagebox, Textbox, Badge, Progress, Snackbar, Chips, Tabs, Breadcrumb, Menü, ' +
+      'Navigationsmenü (lux-app-header-ac), Card, Liste, Kacheln, Accordion, Dialog, Popup, Tooltip, Tabelle, App-Header, App-Footer, ' +
+      'Datei-Upload, Stepper-Large und Paginator wirkt der alte Name nicht mehr.'
   },
   {
     category: 'tests',

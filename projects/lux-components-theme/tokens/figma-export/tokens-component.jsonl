@@ -24,7 +24,7 @@
 {"n":"component/app-header-ac-nav-menu/trigger-icon-size","t":"F","a":[null,18],"g":0}
 {"n":"component/app-header-ac/background-color","t":"C","a":["base/surface/container-highest-color","#d5e3ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
 {"n":"component/app-header/background-color","t":"C","a":["base/surface/container-highest-color","#d5e3ff"],"g":["base/surface/container-lowest-color","#ffffff"]}
-{"n":"component/app-header/item-border-radius","t":"F","a":["primitive/radius/1",4],"g":[null,18]}
+{"n":"component/app-header/item-border-radius","t":"F","a":["primitive/radius/1",4],"g":["primitive/radius/4-5",18]}
 {"n":"component/badge/black-muted-border-color","t":"C","a":["base/extended/black-color","#1c1b1b"],"g":0,"d":"Rand des muted-Badges, Hauptfarbe"}
 {"n":"component/badge/blue-muted-border-color","t":"C","a":["base/extended/blue-color","#003366"],"g":0,"d":"Rand des muted-Badges, Hauptfarbe"}
 {"n":"component/badge/border-radius","t":"F","a":["primitive/radius/2",8],"g":0}
@@ -141,6 +141,11 @@
 {"n":"component/dropdown/background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":["primitive/palette/neutral/100","#ffffff"]}
 {"n":"component/file-upload/drop-zone-background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":["base/surface/container-lowest-color","#ffffff"],"d":"Füllung der Drop-Zone. Authentic lux-tile-ac-Ton (container-medium), Green immer weiß. Darüber liegt eine Zustandsfläche: Dragactive base/selected/background-color (beide Themes), Focus-Visible drop-zone-focus-state-layer-color (nur Authentic). Disabled ist in beiden Themes weiß. Hover betrifft nur den Link „Dateien durchsuchen“."}
 {"n":"component/file-upload/drop-zone-focus-state-layer-color","t":"C","a":["base/focus/state-layer-color","#3a5f94@0.1"],"g":[null,"#ffffff@0"],"d":"Zustandsfläche der Drop-Zone im Fokus (Focus-Visible), über drop-zone-background-color. Authentic base/focus/state-layer-color (10 %), Green transparent: Die Drop-Zone bleibt weiß, nur der Fokusrahmen zeigt den Fokus."}
+{"n":"component/file-upload/error-border-radius","t":"F","a":["primitive/radius/1",4],"g":["primitive/radius/1",4],"d":"Radius des Fehlerkastens (file-upload-error-Message), alle vier Ecken. 4 px in beiden Themes (Entscheidung 07.12.2026). Green vorher 14 px im Code (app-border-radius)."}
+{"n":"component/file-upload/error-padding-bottom","t":"F","a":["primitive/spacing/3",12],"g":["primitive/spacing/4",16],"d":"Innenabstand des Fehlerkastens (file-upload-error-Message). Oben und unten Authentic 12 px, Green 16 px. Links und rechts wie der Dateieintrag (links item-padding-left: Authentic 20 px, Green 24 px, rechts 16 px in beiden Themes), damit Warndreieck und Schließen-Icon mit den Icons eines Dateieintrags fluchten (Entscheidung 07.12.2026)."}
+{"n":"component/file-upload/error-padding-left","t":"F","a":["component/file-upload/item-padding-left",20],"g":["component/file-upload/item-padding-left",24],"d":"Innenabstand des Fehlerkastens (file-upload-error-Message). Oben und unten Authentic 12 px, Green 16 px. Links und rechts wie der Dateieintrag (links item-padding-left: Authentic 20 px, Green 24 px, rechts 16 px in beiden Themes), damit Warndreieck und Schließen-Icon mit den Icons eines Dateieintrags fluchten (Entscheidung 07.12.2026)."}
+{"n":"component/file-upload/error-padding-right","t":"F","a":["primitive/spacing/4",16],"g":["primitive/spacing/4",16],"d":"Innenabstand des Fehlerkastens (file-upload-error-Message). Oben und unten Authentic 12 px, Green 16 px. Links und rechts wie der Dateieintrag (links item-padding-left: Authentic 20 px, Green 24 px, rechts 16 px in beiden Themes), damit Warndreieck und Schließen-Icon mit den Icons eines Dateieintrags fluchten (Entscheidung 07.12.2026)."}
+{"n":"component/file-upload/error-padding-top","t":"F","a":["primitive/spacing/3",12],"g":["primitive/spacing/4",16],"d":"Innenabstand des Fehlerkastens (file-upload-error-Message). Oben und unten Authentic 12 px, Green 16 px. Links und rechts wie der Dateieintrag (links item-padding-left: Authentic 20 px, Green 24 px, rechts 16 px in beiden Themes), damit Warndreieck und Schließen-Icon mit den Icons eines Dateieintrags fluchten (Entscheidung 07.12.2026)."}
 {"n":"component/file-upload/item-background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
 {"n":"component/file-upload/item-border-bottom-left-radius","t":"F","a":["primitive/radius/0",0],"g":["base/border/radius",14],"d":"Entfällt (07.12.2026): ersetzt durch component/file-upload/item-border-radius (Authentic 0, Green 4 px). In Figma nicht gebunden."}
 {"n":"component/file-upload/item-border-bottom-right-radius","t":"F","a":["primitive/radius/0",0],"g":["base/border/radius",14],"d":"Entfällt (07.12.2026): ersetzt durch component/file-upload/item-border-radius (Authentic 0, Green 4 px). In Figma nicht gebunden."}
@@ -153,8 +158,8 @@
 {"n":"component/file-upload/item-container-border-width","t":"F","a":["primitive/border-width/0-25",1],"g":["primitive/border-width/0",0]}
 {"n":"component/file-upload/item-margin-bottom","t":"F","a":["primitive/spacing/0",0],"g":["primitive/spacing/3",12]}
 {"n":"component/file-upload/item-padding-bottom","t":"F","a":["primitive/spacing/3",12],"g":[null,18]}
-{"n":"component/file-upload/item-padding-left","t":"F","a":["primitive/spacing/5",20],"g":[null,26]}
-{"n":"component/file-upload/item-padding-right","t":"F","a":["primitive/spacing/5",20],"g":[null,15]}
+{"n":"component/file-upload/item-padding-left","t":"F","a":["primitive/spacing/5",20],"g":["primitive/spacing/6",24]}
+{"n":"component/file-upload/item-padding-right","t":"F","a":["primitive/spacing/4",16],"g":["primitive/spacing/4",16]}
 {"n":"component/file-upload/item-padding-top","t":"F","a":["primitive/spacing/3",12],"g":[null,18]}
 {"n":"component/file-upload/padding-bottom","t":"F","a":["primitive/spacing/3",12],"g":["primitive/spacing/6",24]}
 {"n":"component/file-upload/padding-top","t":"F","a":["primitive/spacing/4",16],"g":["primitive/spacing/6",24]}
@@ -293,7 +298,7 @@
 {"n":"component/stepper-large/nav-item-mobile-font-size","t":"F","a":["primitive/font/size-4-5",18],"g":0}
 {"n":"component/stepper-large/nav-item-mobile-icon-height","t":"F","a":[null,18],"g":0}
 {"n":"component/stepper-large/nav-item-mobile-icon-width","t":"F","a":[null,18],"g":0}
-{"n":"component/stepper-large/nav-item-not-touched-background-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":["primitive/brand/gray-light","#eff3f6"]}
+{"n":"component/stepper-large/nav-item-not-touched-background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/gray-light","#eff3f6"]}
 {"n":"component/stepper-large/nav-item-not-touched-text-color","t":"C","a":["base/primary/color","#003366"],"g":0}
 {"n":"component/stepper-large/nav-item-number-height","t":"F","a":["primitive/sizing/9",36],"g":[null,45]}
 {"n":"component/stepper-large/nav-item-number-width","t":"F","a":["primitive/sizing/9",36],"g":[null,45]}
