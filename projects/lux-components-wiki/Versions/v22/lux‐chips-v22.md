@@ -103,12 +103,12 @@ Um den Inhalt eines einzelnen Chips zu definieren, erwartet die LuxChipGroup ein
 
 #### @Input
 
-| Name         | Typ             | Beschreibung                                                                                                                                                                                                                                   |
-| ------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| luxLabels    | string[]        | Enthält das Array mit den Labels, die in den einzelnen LuxChips angezeigt werden. Beim Hinzufügen oder Entfernen eines Chips wird ein **neues** Array erzeugt; damit der Aufrufer die Änderung erhält, `[(luxLabels)]` verwenden. Default: []. |
-| luxColor     | LuxThemePalette | Definiert die Farbe der LuxChips innerhalb dieser LuxGroup. Mögliche Werte: 'primary', 'accent' und 'warn'. Default: 'primary'.                                                                                                                |
-| luxDisabled  | boolean         | Boolean-Flag, das definiert, ob die LuxChips in dieser LuxGroup deaktiviert sind oder nicht. Two-Way-Binding über `[(luxDisabled)]` möglich. Default: false.                                                                                   |
-| luxRemovable | boolean         | Boolean-Flag, das definiert, ob die LuxChips in dieser LuxGroup entfernt werden können oder nicht. Default: true.                                                                                                                              |
+| Name         | Typ          | Beschreibung                                                                                                                                                                                                                                   |
+| ------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| luxLabels    | string[]     | Enthält das Array mit den Labels, die in den einzelnen LuxChips angezeigt werden. Beim Hinzufügen oder Entfernen eines Chips wird ein **neues** Array erzeugt; damit der Aufrufer die Änderung erhält, `[(luxLabels)]` verwenden. Default: []. |
+| luxColor     | LuxChipColor | Definiert die Farbe der LuxChips innerhalb dieser LuxGroup. Mögliche Werte: 'primary', 'accent', 'warn' und 'neutral' (weiß mit Rahmen). Ohne Farbe (undefined) oder bei einem unbekannten Wert sind die Chips neutral. Default: 'primary'.    |
+| luxDisabled  | boolean      | Boolean-Flag, das definiert, ob die LuxChips in dieser LuxGroup deaktiviert sind oder nicht. Two-Way-Binding über `[(luxDisabled)]` möglich. Default: false.                                                                                   |
+| luxRemovable | boolean      | Boolean-Flag, das definiert, ob die LuxChips in dieser LuxGroup entfernt werden können oder nicht. Default: true.                                                                                                                              |
 
 #### @Output
 
@@ -132,11 +132,11 @@ Stellt einen einzelnen Chip dar.
 
 #### @Input
 
-| Name         | Typ             | Beschreibung                                                                                                                                                                                                              |
-| ------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| luxColor     | LuxThemePalette | Definiert die Farbe dieses LuxChip. Mögliche Werte: 'primary', 'accent' und 'warn'. Default: 'primary'.                                                                                                                   |
-| luxDisabled  | boolean         | Boolean-Flag, das definiert, ob dieser LuxChip deaktiviert ist oder nicht. Wenn auf true gesetzt, wird das Icon für das Entfernen dieses Chips versteckt. Two-Way-Binding über `[(luxDisabled)]` möglich. Default: false. |
-| luxRemovable | boolean         | Boolean-Flag, das definiert, ob dieser LuxChip entfernt werden kann oder nicht. Ist der Wert true, wird ein Icon mit einem "x"-Symbol dargestellt, welches beim Klick das Remove-Event anstößt. Default: true.            |
+| Name         | Typ          | Beschreibung                                                                                                                                                                                                              |
+| ------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| luxColor     | LuxChipColor | Definiert die Farbe dieses LuxChip. Mögliche Werte: 'primary', 'accent', 'warn' und 'neutral' (weiß mit Rahmen). Ohne Farbe (undefined) oder bei einem unbekannten Wert ist der Chip neutral. Default: 'primary'.         |
+| luxDisabled  | boolean      | Boolean-Flag, das definiert, ob dieser LuxChip deaktiviert ist oder nicht. Wenn auf true gesetzt, wird das Icon für das Entfernen dieses Chips versteckt. Two-Way-Binding über `[(luxDisabled)]` möglich. Default: false. |
+| luxRemovable | boolean      | Boolean-Flag, das definiert, ob dieser LuxChip entfernt werden kann oder nicht. Ist der Wert true, wird ein Icon mit einem "x"-Symbol dargestellt, welches beim Klick das Remove-Event anstößt. Default: true.            |
 
 #### @Output
 
@@ -207,6 +207,7 @@ Html
   <lux-chip luxColor="primary">Primary Farbe</lux-chip>
   <lux-chip luxColor="warn">Warn Farbe</lux-chip>
   <lux-chip luxColor="accent">Accent Farbe</lux-chip>
+  <lux-chip luxColor="neutral">Neutral</lux-chip>
   <lux-chip [luxDisabled]="true" (luxChipClicked)="chipClicked($event)"
     >Deaktivierter Chip</lux-chip
   >

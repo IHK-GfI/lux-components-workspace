@@ -1,7 +1,7 @@
 import { OutputRef, Signal } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import type { Field } from '@angular/forms/signals';
-import { LuxThemePalette } from '../../lux-util/lux-colors.enum';
+import { LuxChipColor } from '../../lux-util/lux-colors.enum';
 
 /**
  * Der Ausschnitt einer LUX-FormComponent, den der Filter benötigt.
@@ -32,7 +32,7 @@ export class LuxFilterItem<T = any> {
   defaultValues: any[] = [...LuxFilterItem.DEFAULT_VALUES];
   resetValue: T = this.defaultValues[0];
   value: T = this.defaultValues[0];
-  color: LuxThemePalette = 'primary';
+  color: LuxChipColor | undefined = 'primary';
   disabled = false;
   hidden = false;
   multiValueIndex = -1;

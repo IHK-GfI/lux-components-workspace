@@ -43,7 +43,7 @@
     "util:wait-and-start-demo": "wait-on dist/lux-components-lib/types/ihk-gfi-lux-components.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-accordion-aria.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-chat.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-conditional.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-file-preview.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-html.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-leave-guard.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-list-select.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-loading.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-markdown.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-min-max-input.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-paginator.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-skeleton.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-snackbar.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-lux-quill.d.ts dist/lux-components-lib/types/ihk-gfi-lux-components-test-utils.d.ts dist/theme/prebuilt-themes/luxtheme-authentic.css && npm run start",
     "vrt": "node scripts/vrt.js",
     "vrt:build": "npm run pack:theme && npm run pack:components && npm run pack:demo",
-    "vrt:update": "node scripts/vrt.js --update-snapshots",
+    "vrt:update": "node scripts/vrt.js --update-snapshots=changed",
     "vrt:report": "npm install --prefix e2e --no-audit --no-fund && npm run report --prefix e2e",
     "watch:components": "npm run watch lux-components-lib",
     "watch:theme": "npm run watch --workspace=projects/lux-components-theme",

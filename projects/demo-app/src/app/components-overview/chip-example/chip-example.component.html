@@ -33,7 +33,6 @@
           (luxChipRemoved)="log(showOutputEvents(), '[GROUP] Chip removed', $event)"
           (luxChipAdded)="log(showOutputEvents(), '[GROUP] Chip added', $event)"
           (luxChipClicked)="log(showOutputEvents(), '[GROUP] Chip clicked', $event)"
-          (luxChipSelected)="log(showOutputEvents(), '[GROUP] Chip selected', $event)"
           #signalChipGroup
         />
       </lux-chips>
@@ -70,7 +69,6 @@
             (luxChipRemoved)="log(showOutputEvents(), '[GROUP] Chip removed', $event)"
             (luxChipAdded)="log(showOutputEvents(), '[GROUP] Chip added', $event)"
             (luxChipClicked)="log(showOutputEvents(), '[GROUP] Chip clicked', $event)"
-            (luxChipSelected)="log(showOutputEvents(), '[GROUP] Chip selected', $event)"
             #chipGroupForm
           />
         </lux-chips>
@@ -109,7 +107,6 @@
           (luxChipRemoved)="log(showOutputEvents(), '[GROUP] Chip removed', $event)"
           (luxChipAdded)="log(showOutputEvents(), '[GROUP] Chip added', $event)"
           (luxChipClicked)="log(showOutputEvents(), '[GROUP] Chip clicked', $event)"
-          (luxChipSelected)="log(showOutputEvents(), '[GROUP] Chip selected', $event)"
           #freistehendChipGroup
         />
       </lux-chips>
@@ -140,7 +137,6 @@
             [luxDisabled]="chip.disabled"
             [luxColor]="chip.color"
             [luxRemovable]="chip.removable"
-            (luxChipSelected)="log(showOutputEvents(), 'Chip selected', $event)"
             (luxChipClicked)="log(showOutputEvents(), 'Chip clicked', $event)"
             (luxChipRemoved)="chipRemoved($event)"
           >
@@ -278,7 +274,7 @@
                 />
                 <lux-select
                   luxLabel="luxColor"
-                  luxHint="Bestimmt die Farbe der Chips für eine LuxChipGroup."
+                  luxHint="Bestimmt die Farbe des Chips."
                   [value]="chip.color"
                   (valueChange)="updateChip(i, { color: $event })"
                   [luxOptions]="colors"

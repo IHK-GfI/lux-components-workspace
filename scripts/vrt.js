@@ -3,7 +3,7 @@
 // immer im selben Linux-Image erzeugt und verglichen – lokal wie in CI.
 //
 // Aufruf:  npm run vrt [-- <playwright-Argumente>]
-//          npm run vrt:update
+//          npm run vrt:update [-- <playwright-Argumente>]
 // Engine:  VRT_CONTAINER_ENGINE=docker npm run vrt   (Standard: podman)
 const { spawnSync } = require('child_process');
 const fs = require('fs');

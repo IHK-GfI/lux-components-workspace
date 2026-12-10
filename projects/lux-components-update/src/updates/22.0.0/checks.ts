@@ -200,7 +200,7 @@ export const PATTERNS: LuxV22Pattern[] = [
     fileEndings: ['.scss', '.css', '.ts', '.html'],
     hint:
       'Alter Token-Name (deprecated bis Version 23). Überschreibungen auf den neuen Namen umstellen (Tabelle Token-Umbenennung.csv, siehe Update-Guide). ' +
-      'Bei Button, Button-Toggle, Link, Divider, Formularen, Messagebox, Textbox, Badge, Progress und Snackbar wirkt der alte Name nicht mehr.'
+      'Bei Button, Button-Toggle, Link, Divider, Formularen, Messagebox, Textbox, Badge, Progress, Snackbar und Chips wirkt der alte Name nicht mehr.'
   },
   {
     category: 'tests',

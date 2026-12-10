@@ -9,7 +9,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { By } from '@angular/platform-browser';
 import { LuxA11yTestHelper, LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
-import { LuxThemePalette } from '../../lux-util/lux-colors.enum';
+import { LuxChipColor } from '../../lux-util/lux-colors.enum';
 import { LuxConsoleService } from '../../lux-util/lux-console.service';
 import { LuxChipsComponent, LuxChipsOrientation } from './lux-chips.component';
 import { LuxChipGroupComponent } from './lux-chips-subcomponents/lux-chip-group.component';
@@ -68,6 +68,63 @@ describe('LuxChipComponent-Authentic', () => {
       chipElements = fixture.debugElement.queryAll(By.css('mat-chip-row'));
       expect(chipElements.length).toBe(7);
       await LuxTestHelper.wait(fixture);
+    });
+
+    it('Sollte die Farbklassen der Chips setzen (ohne Farbe und unbekannte Werte neutral)', async () => {
+      // Änderungen durchführen
+      testComponent.chips.set([
+        { label: 'Ohne Farbe', color: undefined, removable: true, disabled: false, selected: false },
+        { label: 'Primary', color: 'primary', removable: true, disabled: false, selected: false },
+        { label: 'Warn', color: 'warn', removable: true, disabled: false, selected: false },
+        { label: 'Accent', color: 'accent', removable: true, disabled: false, selected: false },
+        { label: 'Neutral', color: 'neutral', removable: true, disabled: false, selected: false },
+        { label: 'Unbekannt', color: 'gelb' as unknown as LuxChipColor, removable: true, disabled: false, selected: false }
+      ]);
+      await LuxTestHelper.wait(fixture);
+
+      // Nachbedingungen prüfen
+      const chipElements: HTMLElement[] = fixture.debugElement.queryAll(By.css('mat-chip-row')).map((de) => de.nativeElement);
+      const colorClasses = chipElements.map((chip) => Array.from(chip.classList).filter((c) => c.startsWith('lux-chip-color-')));
+      expect(colorClasses).toEqual([
+        ['lux-chip-color-neutral'],
+        ['lux-chip-color-primary'],
+        ['lux-chip-color-warn'],
+        ['lux-chip-color-accent'],
+        ['lux-chip-color-neutral'],
+        ['lux-chip-color-neutral']
+      ]);
+      // Material kennt "neutral" nicht, die Klasse bleibt wie ohne Farbe bei mat-primary.
+      expect(chipElements[4].classList).toContain('mat-primary');
+      expect(chipElements[2].classList).toContain('mat-warn');
+    });
+
+    it('Sollte die Farbklasse der Chip-Group setzen', async () => {
+      // Vorbedingungen testen
+      testComponent.addMockGroupLabels();
+      await LuxTestHelper.wait(fixture);
+
+      let groupChips: HTMLElement[] = fixture.debugElement.queryAll(By.css('mat-chip-row')).map((de) => de.nativeElement);
+      expect(groupChips.length).toBe(3);
+      groupChips.forEach((chip) => expect(chip.classList).toContain('lux-chip-color-neutral'));
+
+      // Änderungen durchführen
+      testComponent.groupColor.set('accent');
+      await LuxTestHelper.wait(fixture);
+
+      // Nachbedingungen prüfen
+      groupChips = fixture.debugElement.queryAll(By.css('mat-chip-row')).map((de) => de.nativeElement);
+      groupChips.forEach((chip) => {
+        expect(chip.classList).toContain('lux-chip-color-accent');
+        expect(chip.classList).not.toContain('lux-chip-color-neutral');
+      });
+
+      // Änderungen durchführen
+      testComponent.groupColor.set('neutral');
+      await LuxTestHelper.wait(fixture);
+
+      // Nachbedingungen prüfen
+      groupChips = fixture.debugElement.queryAll(By.css('mat-chip-row')).map((de) => de.nativeElement);
+      groupChips.forEach((chip) => expect(chip.classList).toContain('lux-chip-color-neutral'));
     });
 
     it('Sollte das Label ausblenden, wenn kein Input erlaubt ist', async () => {
@@ -977,7 +1034,7 @@ class LuxFormRequiredValueComponent {
       }
       <lux-chip-group
         [luxRemovable]="groupRemovable()"
-        [luxColor]="groupColor"
+        [luxColor]="groupColor()"
         [(luxLabels)]="groupLabels"
         [luxDisabled]="groupDisabled()"
         (luxChipRemoved)="groupChipRemoved($event)"
@@ -1002,7 +1059,7 @@ class ChipsComponent {
   chips = signal<
     {
       label: string;
-      color: LuxThemePalette;
+      color: LuxChipColor | undefined;
       removable: boolean;
       disabled: boolean;
       selected: boolean;
@@ -1011,7 +1068,7 @@ class ChipsComponent {
 
   groupRemovable = signal(true);
   groupDisabled = signal(false);
-  groupColor: LuxThemePalette = undefined;
+  groupColor = signal<LuxChipColor | undefined>(undefined);
   groupLabels = signal<string[]>([]);
 
   chipGroup = signal<LuxChipGroupComponent | undefined>(undefined);
@@ -1079,7 +1136,7 @@ class LuxRequiredNoGroupComponent {
   chips = signal<
     {
       label: string;
-      color: LuxThemePalette;
+      color: LuxChipColor | undefined;
       removable: boolean;
       disabled: boolean;
     }[]
@@ -1117,7 +1174,7 @@ class LuxFormRequiredNoGroupInFormComponent {
 
   chips: {
     label: string;
-    color: LuxThemePalette;
+    color: LuxChipColor | undefined;
     removable: boolean;
     disabled: boolean;
   }[] = [];
