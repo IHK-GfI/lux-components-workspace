@@ -35,13 +35,14 @@
 
 ### @Input
 
-| Name                | Typ    | Beschreibung                                                                                                                                         |
-| ------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| luxEmptyIconName    | string | Bestimmt das Icon, welches angezeigt werden soll wenn keine Einträge in der Liste vorhanden sind. Default: 'lux-interface-alert-information-circle'. |
-| luxEmptyIconSize    | string | Bestimmt die Größe des Icons (reicht von 1x bis 5x). Default: '5x'.                                                                                  |
-| luxEmptyLabel       | string | Bestimmt das Label, welches angezeigt werden soll wenn keine Einträge in der Liste vorhanden sind.                                                   |
-| luxLabel            | string | Bestimmt das Aria-Label, welches für die Barrierefreiheit verwendet wird.                                                                            |
-| luxSelectedPosition | number | Diese Property bestimmt das selektierte ListItem dieser Liste. Default: 0.                                                                           |
+| Name                | Typ     | Beschreibung                                                                                                                                         |
+| ------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| luxEmptyIconName    | string  | Bestimmt das Icon, welches angezeigt werden soll wenn keine Einträge in der Liste vorhanden sind. Default: 'lux-interface-alert-information-circle'. |
+| luxEmptyIconSize    | string  | Bestimmt die Größe des Icons (reicht von 1x bis 5x). Default: '5x'.                                                                                  |
+| luxEmptyLabel       | string  | Bestimmt das Label, welches angezeigt werden soll wenn keine Einträge in der Liste vorhanden sind.                                                   |
+| luxLabel            | string  | Bestimmt das Aria-Label, welches für die Barrierefreiheit verwendet wird.                                                                            |
+| luxLoading          | boolean | Zeigt während des Ladens Skeleton-Platzhalter anstelle der Einträge und des Leer-Hinweises an. Default: false.                                       |
+| luxSelectedPosition | number  | Diese Property bestimmt das selektierte ListItem dieser Liste. Default: 0.                                                                           |
 
 ### @Output
 

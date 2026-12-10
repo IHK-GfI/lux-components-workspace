@@ -137,7 +137,7 @@ export class ComponentsOverviewNavigationService {
     this.create('layout', 'Card'),
     this.create('layout', 'Checkbox-Container'),
     this.create('layout', 'Divider'),
-    this.create('layout', 'List'),
+    this.create('layout', 'List', DemoMarkerType.Updated),
     this.create('layout', 'List-Select'),
     {
       onclick: () => this.router.navigate(['components-overview/master-detail']),

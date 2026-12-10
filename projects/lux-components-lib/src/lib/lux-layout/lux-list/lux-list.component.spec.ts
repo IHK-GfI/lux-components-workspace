@@ -473,6 +473,45 @@ describe('LuxListComponent', () => {
     });
   });
 
+  describe('Ladestatus', () => {
+    it('Sollte Skeleton-Platzhalter statt Einträgen und Leer-Hinweis anzeigen', () => {
+      testComponent.addListItems(3);
+      testComponent.loading.set(true);
+      fixture.detectChanges();
+
+      const element: HTMLElement = fixture.nativeElement;
+      expect(element.querySelectorAll('lux-skeleton .lux-skeleton__item').length).toBe(5);
+      expect(element.querySelector('.lux-card-title')).toBeNull();
+      expect(element.querySelector('span.lux-list-empty-icon-text')).toBeNull();
+    });
+
+    it('Sollte nach dem Ladevorgang die Einträge anzeigen', () => {
+      testComponent.addListItems(3);
+      testComponent.loading.set(true);
+      fixture.detectChanges();
+      testComponent.loading.set(false);
+      fixture.detectChanges();
+
+      const element: HTMLElement = fixture.nativeElement;
+      expect(element.querySelector('lux-skeleton')).toBeNull();
+      expect(element.querySelectorAll('.lux-card-title').length).toBe(3);
+    });
+
+    it('Sollte aria-busy setzen und die Liste während des Ladens aus der Tab-Reihenfolge nehmen', () => {
+      const host: HTMLElement = fixture.debugElement.query(By.directive(LuxListComponent)).nativeElement;
+
+      testComponent.loading.set(true);
+      fixture.detectChanges();
+      expect(host.getAttribute('aria-busy')).toBe('true');
+      expect(host.getAttribute('tabindex')).toBe('-1');
+
+      testComponent.loading.set(false);
+      fixture.detectChanges();
+      expect(host.getAttribute('aria-busy')).toBeNull();
+      expect(host.getAttribute('tabindex')).toBe('0');
+    });
+  });
+
   describe('A11y', () => {
     beforeAll(() => {
       LuxA11yTestHelper.addA11yMatchers();
@@ -518,6 +557,7 @@ class MockListWithoutLabelComponent {}
       luxEmptyLabel="Empty-Label"
       luxEmptyIconName="lux-interface-delete-1"
       luxEmptyIconSize="5x"
+      [luxLoading]="loading()"
       [luxSelectedPosition]="selectedPosition()"
       (luxSelectedPositionChange)="onSelected($event)"
       (luxFocusedPositionChange)="onFocused($event)"
@@ -538,6 +578,7 @@ class MockListWithoutLabelComponent {}
 })
 class MockListComponent {
   selectedPosition = signal<number | undefined>(undefined);
+  loading = signal(false);
 
   list = signal<
     {
