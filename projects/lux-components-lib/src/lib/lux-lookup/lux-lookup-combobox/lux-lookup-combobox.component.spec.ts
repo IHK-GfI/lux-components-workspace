@@ -67,6 +67,8 @@ describe('LuxLookupComboboxComponent', () => {
     });
 
     beforeEach(async () => {
+      // whenStable() wartet auf geplante Render-Callbacks, bevor LuxTestHelper Fake-Timer vorspult.
+      vi.useRealTimers();
       fixture = TestBed.createComponent(LuxLoadingLookupComboboxComponent);
       await LuxTestHelper.wait(fixture);
     });
@@ -97,21 +99,23 @@ describe('LuxLookupComboboxComponent', () => {
       await LuxA11yTestHelper.expectNoA11yViolations(document.querySelector('.cdk-overlay-container') as HTMLElement);
     });
 
-    it('Sollte nach dem Laden die Skeletons entfernen', async () => {
+    it('Sollte nach dem Laden die Skeletons entfernen und die Optionen anzeigen', async () => {
       fixture.componentInstance.loading.set(true);
       await LuxTestHelper.wait(fixture);
-      fixture.componentInstance.loading.set(false);
-      await LuxTestHelper.wait(fixture);
       openPanel();
+      await LuxTestHelper.wait(fixture);
+      expect(document.querySelector('.lux-skeleton-option')).not.toBeNull();
+
+      fixture.componentInstance.loading.set(false);
       await LuxTestHelper.wait(fixture);
 
       const select = fixture.debugElement.query(By.css('mat-select'));
       expect(document.querySelector('.lux-skeleton-option')).toBeNull();
+      expect(document.querySelectorAll('mat-option').length).toBeGreaterThan(0);
       expect(select.nativeElement.getAttribute('aria-busy')).toBeNull();
     });
 
     it('Sollte den Fokus des offenen Filters beim Wechsel des Ladezustands beibehalten', async () => {
-      vi.useRealTimers();
       fixture.componentInstance.enableFilter.set(true);
       await LuxTestHelper.wait(fixture);
       openPanel();

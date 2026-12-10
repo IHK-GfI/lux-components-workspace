@@ -56,6 +56,8 @@ describe('LuxSelectComponent', () => {
     });
 
     beforeEach(async () => {
+      // whenStable() wartet auf geplante Render-Callbacks, bevor LuxTestHelper Fake-Timer vorspult.
+      vi.useRealTimers();
       fixture = TestBed.createComponent(LuxLoadingSelectComponent);
       await LuxTestHelper.wait(fixture);
     });
@@ -85,9 +87,11 @@ describe('LuxSelectComponent', () => {
     it('Sollte nach dem Laden die Skeletons entfernen und die Optionen anzeigen', async () => {
       fixture.componentInstance.loading.set(true);
       await LuxTestHelper.wait(fixture);
-      fixture.componentInstance.loading.set(false);
-      await LuxTestHelper.wait(fixture);
       openPanel();
+      await LuxTestHelper.wait(fixture);
+      expect(document.querySelector('.lux-skeleton-option')).not.toBeNull();
+
+      fixture.componentInstance.loading.set(false);
       await LuxTestHelper.wait(fixture);
 
       const select = fixture.debugElement.query(By.css('mat-select'));
@@ -97,7 +101,6 @@ describe('LuxSelectComponent', () => {
     });
 
     it('Sollte Fokus und Eingabe des offenen Filters beim Wechsel des Ladezustands beibehalten', async () => {
-      vi.useRealTimers();
       fixture.componentInstance.enableFilter.set(true);
       await LuxTestHelper.wait(fixture);
       openPanel();
