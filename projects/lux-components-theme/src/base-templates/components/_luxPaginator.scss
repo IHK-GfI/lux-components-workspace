@@ -51,49 +51,56 @@ lux-paginator {
   // Skeleton bildet die Maße des Paginators nach (Material-Tokens, damit Theme und Dichte ohne Layout-Sprung übernommen werden).
   // Die Breiten der beiden Texte sind inhaltsabhängig und lassen sich über die Custom Properties anpassen.
   .lux-paginator-skeleton {
-    --lux-paginator-skeleton-inline-padding: var(--lux-primitive-spacing-2); // entspricht dem Padding von .mat-mdc-paginator-container
-    --lux-paginator-skeleton-gap: var(--lux-primitive-spacing-1); // Abstand um Labels und Select
-    --lux-paginator-skeleton-select-height: var(--mat-paginator-form-field-container-height);
-    --lux-paginator-skeleton-button-size: var(--mat-icon-button-state-layer-size);
-    --lux-paginator-skeleton-button-icon-size: var(--mat-icon-button-icon-size);
+    --lux-component-paginator-skeleton-inline-padding: var(
+      --lux-primitive-spacing-2
+    ); // entspricht dem Padding von .mat-mdc-paginator-container
+    --lux-component-paginator-skeleton-gap: var(--lux-primitive-spacing-1); // Abstand um Labels und Select
+    --lux-component-paginator-skeleton-select-height: var(--mat-paginator-form-field-container-height);
+    --lux-component-paginator-skeleton-button-size: var(--mat-icon-button-state-layer-size);
+    --lux-component-paginator-skeleton-button-icon-size: var(--mat-icon-button-icon-size);
 
-    height: var(--mat-paginator-container-size);
-    padding-inline: var(--lux-paginator-skeleton-inline-padding);
+    flex-wrap: wrap;
+    min-height: var(--mat-paginator-container-size, 56px);
+    padding-inline: var(--lux-component-paginator-skeleton-inline-padding);
+
+    &.lux-no-wrap {
+      flex-wrap: nowrap;
+    }
 
     &.lux-dense {
-      --lux-paginator-skeleton-select-height: var(--lux-component-paginator-skeleton-dense-select-height);
+      --lux-component-paginator-skeleton-select-height: var(--lux-component-paginator-skeleton-dense-select-height);
     }
 
     .lux-paginator-skeleton-page-size {
-      margin-inline-end: var(--lux-paginator-skeleton-inline-padding);
+      margin-inline-end: var(--lux-component-paginator-skeleton-inline-padding);
     }
 
     .lux-paginator-skeleton-page-size-label {
-      width: var(--lux-paginator-skeleton-page-size-label-width, var(--lux-component-paginator-skeleton-page-size-label-width));
-      margin-inline: var(--lux-paginator-skeleton-gap);
+      width: var(--lux-component-paginator-skeleton-page-size-label-width);
+      margin-inline: var(--lux-component-paginator-skeleton-gap);
     }
 
     .lux-paginator-skeleton-page-size-select {
-      --lux-skeleton-height: var(--lux-paginator-skeleton-select-height);
+      --lux-component-skeleton-height: var(--lux-component-paginator-skeleton-select-height);
 
       width: var(--mat-paginator-page-size-select-width);
-      margin-inline: var(--lux-paginator-skeleton-gap);
+      margin-inline: var(--lux-component-paginator-skeleton-gap);
     }
 
     .lux-paginator-skeleton-actions {
-      height: var(--lux-paginator-skeleton-button-size);
+      height: var(--lux-component-paginator-skeleton-button-size);
     }
 
     .lux-paginator-skeleton-range-label {
-      width: var(--lux-paginator-skeleton-range-label-width, var(--lux-component-paginator-skeleton-range-label-width));
-      margin-inline: var(--lux-paginator-skeleton-gap);
+      width: var(--lux-component-paginator-skeleton-range-label-width);
+      margin-inline: var(--lux-component-paginator-skeleton-gap);
     }
 
     .lux-paginator-skeleton-button {
-      --lux-skeleton-width: var(--lux-paginator-skeleton-button-icon-size);
+      --lux-component-skeleton-width: var(--lux-component-paginator-skeleton-button-icon-size);
 
-      width: var(--lux-paginator-skeleton-button-size);
-      height: var(--lux-paginator-skeleton-button-size);
+      width: var(--lux-component-paginator-skeleton-button-size);
+      height: var(--lux-component-paginator-skeleton-button-size);
     }
   }
 }

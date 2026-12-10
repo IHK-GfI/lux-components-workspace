@@ -30,8 +30,8 @@ lux-table {
   }
 
   .lux-table-skeleton-checkbox {
-    --lux-skeleton-width: var(--lux-component-table-skeleton-checkbox-size);
-    --lux-skeleton-height: var(--lux-component-table-skeleton-checkbox-size);
+    --lux-component-skeleton-width: var(--lux-component-table-skeleton-checkbox-size);
+    --lux-component-skeleton-height: var(--lux-component-table-skeleton-checkbox-size);
 
     margin-left: var(--lux-component-table-skeleton-checkbox-offset);
   }

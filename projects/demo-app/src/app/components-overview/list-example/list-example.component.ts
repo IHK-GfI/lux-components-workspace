@@ -100,18 +100,14 @@ export class ListExampleComponent {
   private destroyRef = inject(DestroyRef);
 
   constructor() {
-    // setTimeout simuliert asynchrones Laden (z.B. aus einer API). Der Ladezustand dauert 5 Minuten,
-    // damit das Skeleton in Ruhe betrachtet werden kann.
-    const fillTimeout = setTimeout(
-      () => {
-        this.fill(30);
-        this.loading.set(false);
-        this.emptyLabel.set('Keine Daten vorhanden');
-        this.emptyIconName.set('lux-exclamation-mark');
-        this.emptyIconSize.set('5x');
-      },
-      5 * 60 * 1000
-    );
+    // setTimeout simuliert asynchrones Laden (z.B. aus einer API).
+    const fillTimeout = setTimeout(() => {
+      this.fill(30);
+      this.loading.set(false);
+      this.emptyLabel.set('Keine Daten vorhanden');
+      this.emptyIconName.set('lux-exclamation-mark');
+      this.emptyIconSize.set('5x');
+    }, 2000);
     this.destroyRef.onDestroy(() => clearTimeout(fillTimeout));
   }
 

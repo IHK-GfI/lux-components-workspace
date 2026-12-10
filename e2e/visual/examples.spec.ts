@@ -39,7 +39,7 @@ const STYLES: Record<string, string> = {
  * Beispielkomponente selbst; Seiten, die ihre Daten verzögert laden, warten auf den geladenen Inhalt.
  */
 const READY: Record<string, (exampleArea: Locator) => Locator> = {
-  // Die Liste wird per setTimeout (2 s) gefüllt, vorher steht dort "Lade Daten...".
+  // Die Liste zeigt bis zum Ende der simulierten Ladezeit Skeletons.
   list: (exampleArea) => exampleArea.locator('lux-list-item').first(),
   'table-server': (exampleArea) => exampleArea.locator('lux-table .lux-row').first(),
   // Der Quill-Editor entsteht erst nach dem ersten Rendern (afterNextRender).

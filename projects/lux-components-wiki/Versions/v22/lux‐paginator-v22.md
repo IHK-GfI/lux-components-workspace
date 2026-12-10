@@ -37,7 +37,7 @@
 | luxHidePageSize         | boolean                      | false             | Verstecke die Seitengrößen-Auswahl                                                 |
 | luxDisabled             | boolean                      | false             | Deaktiviere den Paginator                                                          |
 | luxDense                | boolean                      | true              | Reduziert die Höhe der Komponente (kompakter Modus)                                |
-| luxNoWrap               | boolean                      | false             | Verhindert einen Umbruch innerhalb des Paginators                                  |
+| luxNoWrap               | boolean                      | false             | Verhindert einen Umbruch innerhalb des Paginators und seines Skeletons             |
 | luxLoading              | boolean                      | false             | Ersetzt den Paginator durch ein Skeleton (z. B. während Daten laden). Der Paginator bleibt dabei im DOM |
 | luxItemsPerPageLabel    | string \| undefined          | undefined         | Optionales Override für das Label der Seitengrößen-Auswahl                         |
 | luxNextPageLabel        | string \| undefined          | undefined         | Optionales Override für das Label des Nächste-Seite-Buttons                        |
@@ -88,7 +88,7 @@ Die Beschriftungen des Paginators (Seitengröße, Vor/Zurück, Erste/Letzte Seit
 
 Das Skeleton (`luxLoading`) verwendet Material-Tokens für die Höhe des Paginators (`--mat-paginator-container-size`), die Breite und Höhe der Seitengrößenauswahl (`--mat-paginator-page-size-select-width` und `--mat-paginator-form-field-container-height`) sowie die Größe der Buttons und ihrer Icons (`--mat-icon-button-state-layer-size` und `--mat-icon-button-icon-size`).
 
-Bei `luxDense` bestimmt `--lux-component-paginator-skeleton-dense-select-height` die Höhe der Auswahl. Die Standardbreiten der Textplatzhalter kommen aus `--lux-component-paginator-skeleton-page-size-label-width` und `--lux-component-paginator-skeleton-range-label-width`. Für einzelne Paginatoren lassen sich diese Breiten weiterhin über `--lux-paginator-skeleton-page-size-label-width` und `--lux-paginator-skeleton-range-label-width` überschreiben.
+Bei `luxDense` bestimmt `--lux-component-paginator-skeleton-dense-select-height` die Höhe der Auswahl. Die Breiten der Textplatzhalter lassen sich für einzelne Paginatoren über `--lux-component-paginator-skeleton-page-size-label-width` und `--lux-component-paginator-skeleton-range-label-width` überschreiben.
 
 ## Beispiele
 

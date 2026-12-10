@@ -50,20 +50,20 @@
     #selectFilter="luxSelectFilter"
     #select
   >
+    @if (luxEnableFilter()) {
+      <lux-select-panel-filter
+        [placeholder]="luxFilterPlaceholder()"
+        [filterValue]="luxFilterValue()"
+        [clearAriaLabel]="luxFilterClearAriaLabel()"
+        [filterDirective]="selectFilter"
+      />
+    }
     @if (luxLoading()) {
       <!-- während des Ladens Skeleton-Platzhalter anstelle der Optionen anzeigen -->
       <mat-option class="lux-skeleton-option" [disabled]="true" [attr.aria-label]="'luxc.loading.options' | transloco">
         <lux-skeleton luxVariant="rect" luxHeight="calc(var(--lux-component-option-min-height) - 8px)" [luxCount]="3" />
       </mat-option>
     } @else {
-      @if (luxEnableFilter()) {
-        <lux-select-panel-filter
-          [placeholder]="luxFilterPlaceholder()"
-          [filterValue]="luxFilterValue()"
-          [clearAriaLabel]="luxFilterClearAriaLabel()"
-          [filterDirective]="selectFilter"
-        />
-      }
       @for (i of renderOptionIndexes(); track i) {
         <mat-option
           [value]="luxPickValue() ? luxOptionsPickValue()[i] : luxOptions()[i]"

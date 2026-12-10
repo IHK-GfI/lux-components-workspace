@@ -10,7 +10,7 @@ import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/com
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { By } from '@angular/platform-browser';
 import { LuxA11yTestHelper, LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
-import { Observable, of, throwError, timer } from 'rxjs';
+import { NEVER, Observable, of, throwError, timer } from 'rxjs';
 import { delay, ignoreElements, switchMap, tap } from 'rxjs/operators';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
 import { LuxConsoleService } from '../../lux-util/lux-console.service';
@@ -977,6 +977,14 @@ describe('LuxTableComponent', () => {
       expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
 
       await vi.runAllTimersAsync();
+    });
+
+    it('Sollte bei einer großen Seitengröße höchstens zehn Skeleton-Zeilen anzeigen', async () => {
+      component.pageSize.set(1000);
+      component.httpDao().loadData = () => NEVER;
+      await detectChangesAndFlush(fixture);
+
+      expect(fixture.nativeElement.querySelectorAll('.lux-table-skeleton tbody tr')).toHaveLength(10);
     });
 
     it('Sollte während des Ladens ein Skeleton anstelle der Tabelle anzeigen und aria-busy setzen', async () => {
@@ -2216,7 +2224,7 @@ class TableCursorBoundComponent {
       luxColumnStorageKey="test-table"
       [luxShowPagination]="true"
       [luxShowFilter]="true"
-      [luxPageSize]="5"
+      [luxPageSize]="pageSize()"
       [(luxSelected)]="selected"
       [luxMultiSelect]="true"
     >
@@ -2259,6 +2267,7 @@ class TableCursorBoundComponent {
 })
 class HttpDaoTableComponent {
   httpDao = signal<TestHttpDao>(new TestHttpDao());
+  pageSize = signal(5);
   showProgress = signal(true);
   loadingChanges: boolean[] = [];
   tableLoading = false;

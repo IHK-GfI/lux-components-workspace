@@ -17,12 +17,21 @@ import { LuxPickValueFnType } from '../lux-form-model/lux-form-selectable-base.c
 import { LuxSelectComponent } from './lux-select.component';
 
 @Component({
-  template: ` <lux-select luxLabel="Hobbys" [luxOptions]="options" luxOptionLabelProp="label" [luxLoading]="loading()"></lux-select> `,
+  template: `
+    <lux-select
+      luxLabel="Hobbys"
+      luxOptionLabelProp="label"
+      [luxOptions]="options"
+      [luxLoading]="loading()"
+      [luxEnableFilter]="enableFilter()"
+    />
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LuxSelectComponent]
 })
 class LuxLoadingSelectComponent {
   loading = signal(false);
+  enableFilter = signal(false);
   options = [
     { label: 'Reiten', value: 'r' },
     { label: 'Fußball', value: 'f' }
@@ -85,6 +94,28 @@ describe('LuxSelectComponent', () => {
       expect(document.querySelector('.lux-skeleton-option')).toBeNull();
       expect(document.querySelectorAll('mat-option').length).toBe(2);
       expect(select.nativeElement.getAttribute('aria-busy')).toBeNull();
+    });
+
+    it('Sollte Fokus und Eingabe des offenen Filters beim Wechsel des Ladezustands beibehalten', async () => {
+      vi.useRealTimers();
+      fixture.componentInstance.enableFilter.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const filter = document.querySelector<HTMLInputElement>('input.lux-select-panel-filter-input')!;
+      expect(document.activeElement).toBe(filter);
+      filter.value = 'Rei';
+      LuxTestHelper.dispatchFakeEvent(filter, 'input');
+
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(document.activeElement).toBe(filter);
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      expect(document.activeElement).toBe(filter);
+      expect(filter.value).toBe('Rei');
     });
   });
 

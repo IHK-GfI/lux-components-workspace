@@ -34,6 +34,7 @@ const toLocalYYYYMMDD = (date: Date) =>
       [luxParameters]="params"
       [luxLabel]="'Label'"
       [luxLoading]="loading()"
+      [luxEnableFilter]="enableFilter()"
     ></lux-lookup-combobox>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,6 +46,7 @@ class LuxLoadingLookupComboboxComponent {
     fields: [LuxFieldValues.kurz, LuxFieldValues.lang1, LuxFieldValues.lang2]
   });
   loading = signal(false);
+  enableFilter = signal(false);
 }
 
 describe('LuxLookupComboboxComponent', () => {
@@ -106,6 +108,25 @@ describe('LuxLookupComboboxComponent', () => {
       const select = fixture.debugElement.query(By.css('mat-select'));
       expect(document.querySelector('.lux-skeleton-option')).toBeNull();
       expect(select.nativeElement.getAttribute('aria-busy')).toBeNull();
+    });
+
+    it('Sollte den Fokus des offenen Filters beim Wechsel des Ladezustands beibehalten', async () => {
+      vi.useRealTimers();
+      fixture.componentInstance.enableFilter.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const filter = document.querySelector<HTMLInputElement>('input.lux-select-panel-filter-input')!;
+      expect(document.activeElement).toBe(filter);
+
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(document.activeElement).toBe(filter);
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      expect(document.activeElement).toBe(filter);
     });
   });
 

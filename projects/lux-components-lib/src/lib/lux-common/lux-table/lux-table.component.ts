@@ -679,11 +679,11 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
   }
 
   /**
-   * Anzahl der Skeleton-Zeilen: die Seitengröße bei aktivem Paginator, sonst 5.
+   * Anzahl der Skeleton-Zeilen: bis zu 10 entsprechend der Seitengröße, ohne Paginator 5.
    */
   protected skeletonRows(): number[] {
     const rowCount = this.luxShowPagination() ? this.getPaginatorPageSize() : 5;
-    return Array.from({ length: Math.max(1, rowCount) }, (_, i) => i);
+    return Array.from({ length: Math.min(10, Math.max(1, rowCount)) }, (_, i) => i);
   }
 
   /**

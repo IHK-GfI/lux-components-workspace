@@ -250,9 +250,11 @@ describe('LuxPaginatorComponent', () => {
 
       fixture.componentRef.setInput('luxShowFirstLastButtons', false);
       fixture.componentRef.setInput('luxHidePageSize', true);
+      fixture.componentRef.setInput('luxNoWrap', true);
       fixture.detectChanges();
 
       expect(fixture.nativeElement.querySelectorAll('.lux-paginator-skeleton lux-skeleton').length).toBe(3);
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton').classList).toContain('lux-no-wrap');
 
       fixture.componentRef.setInput('luxLoading', false);
       fixture.detectChanges();
