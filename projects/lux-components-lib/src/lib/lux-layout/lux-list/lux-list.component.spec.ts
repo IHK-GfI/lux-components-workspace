@@ -481,6 +481,7 @@ describe('LuxListComponent', () => {
 
       const element: HTMLElement = fixture.nativeElement;
       expect(element.querySelectorAll('lux-skeleton .lux-skeleton__item').length).toBe(5);
+      expect(element.querySelector('[role="status"].lux-sr-only')?.textContent?.trim()).toBe('Verarbeitung läuft.');
       expect(element.querySelector('.lux-card-title')).toBeNull();
       expect(element.querySelector('span.lux-list-empty-icon-text')).toBeNull();
     });
@@ -515,6 +516,14 @@ describe('LuxListComponent', () => {
   describe('A11y', () => {
     beforeAll(() => {
       LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    it('Sollte während des Ladens keine Barrierefreiheitsverletzungen haben', async () => {
+      testComponent.addListItems(3);
+      testComponent.loading.set(true);
+      fixture.detectChanges();
+
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
     });
 
     it('Sollte bei leerer Liste keine Barrierefreiheitsverletzungen haben', async () => {

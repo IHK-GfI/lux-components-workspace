@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, afterEach, expect, vi } from 'vitest';
+import { describe, it, beforeAll, beforeEach, afterEach, expect, vi } from 'vitest';
 // noinspection DuplicatedCode
 import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, inject, TestBed } from '@angular/core/testing';
@@ -9,7 +9,7 @@ import { NgStyle } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { By } from '@angular/platform-browser';
-import { LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
+import { LuxA11yTestHelper, LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { Observable, of, throwError, timer } from 'rxjs';
 import { delay, ignoreElements, switchMap, tap } from 'rxjs/operators';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
@@ -1460,6 +1460,51 @@ describe('LuxTableComponent', () => {
       expect(luxTableComponent['loadHttpDAOData']).toHaveBeenCalled();
 
       await LuxTestHelper.wait(fixture);
+    });
+  });
+
+  describe('A11y (Ladezustand)', () => {
+    beforeAll(() => {
+      LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    it('Sollte während des Filterns (Debounce) keine A11y-Verstöße haben', async () => {
+      const fixture = TestBed.createComponent(TableComponent);
+      const component = fixture.componentInstance;
+      const luxTableComponent: LuxTableComponent = fixture.debugElement.query(By.directive(LuxTableComponent)).componentInstance;
+      component.dataSource.set([
+        { c1: 1, c2: 'Hydrogen' },
+        { c1: 2, c2: 'Helium' }
+      ]);
+      component.showFilter.set(true);
+      await detectChangesAndFlush(fixture);
+
+      luxTableComponent.filtered$.next('Hel');
+      fixture.detectChanges();
+
+      expect(luxTableComponent.isLoading()).toBe(true);
+      expect(fixture.nativeElement.querySelector('lux-progress')).not.toBeNull();
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
+
+      await vi.runAllTimersAsync();
+    });
+
+    it('Sollte während des Ladens über HTTP-DAO (Skeleton, aria-busy, Progressbar) keine A11y-Verstöße haben', async () => {
+      const fixture = TestBed.createComponent(HttpDaoTableComponent);
+      const component = fixture.componentInstance;
+      component.httpDao().loadData = () =>
+        of({ items: component.httpDao().dataSourceFix, totalCount: component.httpDao().dataSourceFix.length }).pipe(delay(1000));
+      await detectChangesAndFlush(fixture);
+
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('.lux-table[aria-busy="true"]')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton[role="status"] .lux-sr-only').textContent.trim()).toBe(
+        'Verarbeitung läuft.'
+      );
+      expect(fixture.nativeElement.querySelector('lux-progress')).not.toBeNull();
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
+
+      await vi.runAllTimersAsync();
     });
   });
 

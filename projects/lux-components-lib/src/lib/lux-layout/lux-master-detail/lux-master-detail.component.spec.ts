@@ -1,24 +1,26 @@
-import { describe, it, beforeEach, expect } from 'vitest';
+import { describe, it, beforeAll, beforeEach, expect } from 'vitest';
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
+import { LuxA11yTestHelper, LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
 import { LuxDetailViewComponent } from './lux-detail-view/lux-detail-view.component';
+import { LuxMasterListComponent } from './lux-master-list/lux-master-list.component';
 import { LuxMasterDetailComponent } from './lux-master-detail.component';
 
 @Component({
   template: `
     <lux-master-detail [luxMasterIsLoading]="loading()" [luxMasterList]="items()">
+      <lux-master-list luxTitleProp="name" />
       <lux-detail-view>
         <ng-template>Detail</ng-template>
       </lux-detail-view>
     </lux-master-detail>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LuxMasterDetailComponent, LuxDetailViewComponent]
+  imports: [LuxMasterDetailComponent, LuxDetailViewComponent, LuxMasterListComponent]
 })
 class MockMasterDetailComponent {
   readonly loading = signal(false);
@@ -65,6 +67,27 @@ describe('LuxMasterDetailComponent', () => {
 
       expect(fixture.nativeElement.querySelector('.lux-skeleton__item')).toBeNull();
       expect(spinnerContainer()).toBeTruthy();
+    });
+  });
+
+  describe('A11y (Ladezustand)', () => {
+    beforeAll(() => {
+      LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    it('Sollte bei leerer Liste während des Ladens keine Barrierefreiheitsverletzungen haben', async () => {
+      fixture.componentInstance.items.set([]);
+      await LuxTestHelper.wait(fixture);
+
+      await setLoading(true);
+
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
+    });
+
+    it('Sollte bei gefüllter Liste während des Nachladens keine Barrierefreiheitsverletzungen haben', async () => {
+      await setLoading(true);
+
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
     });
   });
 

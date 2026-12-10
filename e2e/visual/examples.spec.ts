@@ -1,7 +1,7 @@
 import { expect, Locator, Page, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { fitViewportToContent, openStable, screenshotSoft } from './vrt-helper';
+import { FIXED_TIME, fitViewportToContent, openStable, screenshotSoft } from './vrt-helper';
 
 /**
  * Screenshot-Test für jede Beispielseite unter /components-overview/example/*.
@@ -124,4 +124,21 @@ test('example/breadcrumb-wrap', async ({ page }) => {
   expect(secondBox!.x).toBeGreaterThan(iconBox!.x + iconBox!.width);
 
   await screenshotSoft(page, breadcrumb, 'breadcrumb-wrap.png');
+});
+
+test('example/table-server-loading', async ({ page }) => {
+  // Die Server-Demo lädt ihre Daten per Timer (1 s). Der Skeleton ist nur in diesem Zeitfenster sichtbar.
+  await page.clock.install({ time: FIXED_TIME });
+  await page.goto('/components-overview/example/table-server');
+  const table = page.locator('.example-base-content lux-table').first();
+  const skeleton = table.locator('.lux-table-skeleton');
+  await expect(skeleton).toBeVisible({ timeout: 15_000 });
+
+  // Uhr kurz nach dem Skeleton anhalten, damit der Timer der Datenladung nicht mehr feuert.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 200));
+  await page.evaluate(() => document.fonts.ready);
+  await fitViewportToContent(page);
+  await expect(skeleton).toBeVisible();
+
+  await expect(table).toHaveScreenshot('table-server-loading.png', { animations: 'disabled' });
 });

@@ -20,8 +20,11 @@
 }
 <!-- während des Ladens Skeleton-Platzhalter anzeigen (ersetzt die Einträge und den Leer-Hinweis) -->
 @if (luxLoading()) {
-  <div class="lux-flex lux-flex-col lux-p-2">
-    <lux-skeleton luxVariant="rect" [luxCount]="5" />
+  <div role="row">
+    <div class="lux-flex lux-flex-col lux-p-2" role="gridcell">
+      <span class="lux-sr-only" role="status">{{ 'luxc.loading.busy' | transloco }}</span>
+      <lux-skeleton luxVariant="rect" [luxCount]="5" />
+    </div>
   </div>
 } @else {
   <!-- die tatsächlichen LuxListItems via Content-Projection einbinden -->

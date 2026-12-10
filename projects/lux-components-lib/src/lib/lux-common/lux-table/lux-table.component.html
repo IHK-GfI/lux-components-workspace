@@ -56,7 +56,8 @@
 
     <!-- während des Ladens Skeleton-Platzhalter anstelle der Tabelle anzeigen -->
     @if (showSkeleton()) {
-      <div class="lux-table-skeleton lux-p-2">
+      <div class="lux-table-skeleton lux-p-2" role="status">
+        <span class="lux-sr-only">{{ 'luxc.loading.busy' | transloco }}</span>
         <lux-skeleton luxVariant="rect" [luxCount]="5" />
       </div>
     }

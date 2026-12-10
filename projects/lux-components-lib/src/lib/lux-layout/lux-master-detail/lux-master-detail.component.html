@@ -68,18 +68,28 @@
           </lux-list-item>
         }
 
-        <div
-          #masterSpinnerCard
-          class="lux-master-progress-container"
-          [ngClass]="{ 'lux-spinner-hidden': !luxMasterIsLoading(), 'lux-spinner-fade-in': spinnerFadeIn() }"
-        >
-          @if (luxMasterIsLoading()) {
-            <br />
-          }
-          <mat-progress-spinner class="lux-m-space-2" color="primary" mode="indeterminate" diameter="48"> </mat-progress-spinner>
-          @if (luxMasterIsLoading()) {
-            <br />
-          }
+        <div role="row">
+          <div
+            #masterSpinnerCard
+            role="gridcell"
+            class="lux-master-progress-container"
+            [ngClass]="{ 'lux-spinner-hidden': !luxMasterIsLoading(), 'lux-spinner-fade-in': spinnerFadeIn() }"
+          >
+            @if (luxMasterIsLoading()) {
+              <br />
+            }
+            <mat-progress-spinner
+              class="lux-m-3"
+              color="primary"
+              mode="indeterminate"
+              diameter="48"
+              [attr.aria-label]="'luxc.loading.busy' | transloco"
+            >
+            </mat-progress-spinner>
+            @if (luxMasterIsLoading()) {
+              <br />
+            }
+          </div>
         </div>
       </lux-list>
     </div>
