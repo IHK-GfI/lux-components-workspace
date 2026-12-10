@@ -11,6 +11,8 @@ import { Observable, of } from 'rxjs';
 import { LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
 import { ValidatorFnType } from '../../lux-form/lux-form-model/lux-form-component-base.class';
+import { LuxInputPrefixComponent } from '../../lux-form/lux-input/lux-input-subcomponents/lux-input-prefix.component';
+import { LuxInputSuffixComponent } from '../../lux-form/lux-input/lux-input-subcomponents/lux-input-suffix.component';
 import { LuxConsoleService } from '../../lux-util/lux-console.service';
 import { LuxLookupCompareFn, luxLookupCompareKeyFn, luxLookupCompareKurzTextFn } from '../lux-lookup-model/lux-lookup-component';
 import { LuxFieldValues, LuxLookupParameters } from '../lux-lookup-model/lux-lookup-parameters';
@@ -180,7 +182,48 @@ describe('LuxLookupAutocompleteComponent', () => {
       });
     });
   });
+
+  describe('Präfix und Suffix', () => {
+    it('Sollte Präfix und Suffix vor bzw. nach dem Eingabefeld anzeigen', async () => {
+      const fixture = TestBed.createComponent(LuxPrefixSuffixComponent);
+      await LuxTestHelper.wait(fixture);
+
+      const prefixContainer = fixture.debugElement.query(By.css('.lux-input-prefix-container'));
+      const suffixContainer = fixture.debugElement.query(By.css('.lux-input-suffix-container'));
+      expect(prefixContainer.nativeElement.textContent.trim()).toEqual('Präfix');
+      expect(suffixContainer.nativeElement.textContent.trim()).toEqual('Suffix');
+
+      const row: HTMLElement = fixture.debugElement.query(By.css('.lux-input-row-authentic')).nativeElement;
+      const children = Array.from(row.children);
+      const input = row.querySelector('input')!;
+      expect(children.indexOf(prefixContainer.nativeElement)).toBeLessThan(children.indexOf(input));
+      expect(children.indexOf(suffixContainer.nativeElement)).toBeGreaterThan(children.indexOf(input));
+    });
+
+    it('Sollte ohne Präfix und Suffix keine Container rendern', async () => {
+      const fixture = TestBed.createComponent(LuxNoFormComponent);
+      await LuxTestHelper.wait(fixture);
+
+      expect(fixture.debugElement.query(By.css('.lux-input-prefix-container'))).toBeNull();
+      expect(fixture.debugElement.query(By.css('.lux-input-suffix-container'))).toBeNull();
+    });
+  });
 });
+
+@Component({
+  selector: 'lux-prefix-suffix-component',
+  template: `
+    <lux-lookup-autocomplete luxTableNo="1004" [luxParameters]="params" luxLookupId="test" luxLabel="Label">
+      <lux-input-prefix>Präfix</lux-input-prefix>
+      <lux-input-suffix>Suffix</lux-input-suffix>
+    </lux-lookup-autocomplete>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxLookupAutocompleteComponent, LuxInputPrefixComponent, LuxInputSuffixComponent]
+})
+class LuxPrefixSuffixComponent {
+  params = new LuxLookupParameters({ knr: 101, fields: [LuxFieldValues.kurz] });
+}
 
 @Component({
   selector: 'lux-no-form-component',

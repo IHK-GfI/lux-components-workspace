@@ -25,7 +25,6 @@
 
 | Name                   | Typ                    | Beschreibung                                                                                                                                                                                                                                                                                                               |
 | ---------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| luxColor | LuxSliderColor | Bestimmt das Farbschema (abhängig vom Theme) des Sliders (Typ `LuxSliderColor`). Mögliche Werte: 'primary', 'accent', 'warn'. Default: 'primary'. |
 | luxShowThumbLabel | boolean | Bestimmt, ob beim Ziehen des Sliders ein Label mit dem aktuellen Wert angezeigt wird. Default: true. |
 | formField              | FieldTree\<T\>         | Bindet das Element an ein Feld eines [Angular Signal Forms](https://angular.dev/guide/forms/signals/overview) (Direktive `FormField` aus `@angular/forms/signals`). Pflichtfeld, Deaktivierung und Fehler werden aus dem Schema übernommen.                                                                                |
 | value                  | number                 | Der Wert des Elements. Two-Way-Binding über `[(value)]`. Innerhalb eines Signal Forms wird stattdessen `[formField]` verwendet.                                                                                                                                                                                            |
@@ -108,7 +107,6 @@ Html
 Ts
 
 ```typescript
-readonly color: LuxSliderColor = 'warn';
 readonly disabled = signal(false);
 readonly showThumbLabel = signal(true);
 readonly value = signal(30);
@@ -122,7 +120,6 @@ Html
 
 ```html
 <lux-slider
-  [luxColor]="color"
   [luxDisabled]="disabled()"
   [luxShowThumbLabel]="showThumbLabel()"
   [(value)]="value"
@@ -143,7 +140,6 @@ Html
 Ts
 
 ```typescript
-readonly color: LuxSliderColor = 'primary';
 readonly showThumbLabel = true;
 readonly max = 100;
 readonly min = 10;
@@ -162,7 +158,6 @@ Html
 ```html
 <div [formGroup]="formGroup">
   <lux-slider
-    [luxColor]="color"
     [luxShowThumbLabel]="showThumbLabel"
     [luxMax]="max"
     [luxMin]="min"

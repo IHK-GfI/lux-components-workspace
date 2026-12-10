@@ -3,25 +3,25 @@
 lux-button.lux-icon-button {
   @include mat.icon-button-overrides(
     (
-      container-shape: var(--lux-theme-button-icon-container-shape),
-      icon-color: var(--lux-theme-button-icon-default-text-color),
-      icon-size: var(--lux-theme-button-icon-size),
-      state-layer-size: var(--lux-theme-button-icon-container-size),
-      state-layer-color: var(--lux-theme-state-layer-color),
-      touch-target-size: var(--lux-theme-button-icon-container-size)
+      container-shape: var(--lux-component-button-rounded-border-radius),
+      icon-color: var(--lux-component-button-rounded-stroked-default-text-color),
+      icon-size: var(--lux-component-button-rounded-icon-size),
+      state-layer-size: var(--lux-component-button-rounded-height),
+      state-layer-color: var(--lux-component-button-icon-state-layer-color),
+      touch-target-size: var(--lux-component-button-rounded-height)
     )
   );
 
   lux-icon,
   .lux-icon {
-    width: var(--lux-theme-button-icon-size);
-    height: var(--lux-theme-button-icon-size);
+    width: var(--lux-component-button-rounded-icon-size);
+    height: var(--lux-component-button-rounded-icon-size);
   }
 
   .mat-primary {
     @include mat.icon-button-overrides(
       (
-        icon-color: var(--lux-theme-button-icon-primary-text-color)
+        icon-color: var(--lux-component-button-rounded-stroked-primary-text-color)
       )
     );
   }
@@ -29,7 +29,7 @@ lux-button.lux-icon-button {
   .mat-accent {
     @include mat.icon-button-overrides(
       (
-        icon-color: var(--lux-theme-button-icon-accent-text-color)
+        icon-color: var(--lux-component-button-rounded-stroked-accent-text-color)
       )
     );
   }
@@ -37,7 +37,7 @@ lux-button.lux-icon-button {
   .mat-warn {
     @include mat.icon-button-overrides(
       (
-        icon-color: var(--lux-theme-button-icon-warn-text-color)
+        icon-color: var(--lux-component-button-rounded-stroked-warn-text-color)
       )
     );
   }

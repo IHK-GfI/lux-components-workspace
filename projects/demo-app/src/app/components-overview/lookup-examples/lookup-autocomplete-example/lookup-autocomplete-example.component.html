@@ -37,7 +37,14 @@
         luxLookupId="normalautocomplete"
         luxTagId="lkpexample1"
         #firstlookup
-      />
+      >
+        @if (showPrefix()) {
+          <lux-input-prefix><lux-icon luxIconName="lux-interface-search" /></lux-input-prefix>
+        }
+        @if (showSuffix()) {
+          <lux-input-suffix>ABC</lux-input-suffix>
+        }
+      </lux-lookup-autocomplete>
       <example-signal-form-value [field]="signalForm.lookupValue" />
     </div>
     <div class="lux-flex lux-flex-col" [formGroup]="form">
@@ -72,7 +79,14 @@
         (luxBlur)="log(showOutputEvents(), 'luxBlur', $event)"
         luxLookupId="reactiveautocomplete"
         luxTagId="lkpexample2"
-      />
+      >
+        @if (showPrefix()) {
+          <lux-input-prefix><lux-icon luxIconName="lux-interface-search" /></lux-input-prefix>
+        }
+        @if (showSuffix()) {
+          <lux-input-suffix>ABC</lux-input-suffix>
+        }
+      </lux-lookup-autocomplete>
       <example-form-value [form]="form" [controlBinding]="controlBinding" />
     </div>
     <div class="lux-flex lux-flex-col">
@@ -101,7 +115,14 @@
         [luxErrorMessage]="useErrorMessage() ? errorMessage() : undefined"
         [luxErrorCallback]="useErrorMessage() ? emptyCallback : errorCallback"
         luxLookupId="plainautocomplete"
-      />
+      >
+        @if (showPrefix()) {
+          <lux-input-prefix><lux-icon luxIconName="lux-interface-search" /></lux-input-prefix>
+        }
+        @if (showSuffix()) {
+          <lux-input-suffix>ABC</lux-input-suffix>
+        }
+      </lux-lookup-autocomplete>
       <example-value [value]="plainValue()" />
     </div>
     <div class="lux-flex lux-flex-col">
@@ -130,7 +151,14 @@
         [luxErrorMessage]="useErrorMessage() ? errorMessage() : undefined"
         [luxErrorCallback]="useErrorMessage() ? emptyCallback : errorCallback"
         luxLookupId="plainluxautocomplete"
-      />
+      >
+        @if (showPrefix()) {
+          <lux-input-prefix><lux-icon luxIconName="lux-interface-search" /></lux-input-prefix>
+        }
+        @if (showSuffix()) {
+          <lux-input-suffix>ABC</lux-input-suffix>
+        }
+      </lux-lookup-autocomplete>
       <example-value [value]="value()" />
     </div>
   </example-base-content>
@@ -185,6 +213,18 @@
         <b>In diesem Beispiel wird stattdessen für die Reactive-Form Component der Validator.required für das Form-Control gesetzt.</b>
       </lux-form-hint>
     </lux-toggle>
+    <lux-toggle
+      [(checked)]="showPrefix"
+      luxLabel="Präfix einblenden"
+      luxHint="Blendet einen 'lux-input-prefix' ein."
+      [luxNoTopLabel]="true"
+    />
+    <lux-toggle
+      [(checked)]="showSuffix"
+      luxLabel="Suffix einblenden"
+      luxHint="Blendet einen 'lux-input-suffix' ein."
+      [luxNoTopLabel]="true"
+    />
     <lux-toggle
       [(checked)]="denseFormat"
       luxLabel="luxDense"

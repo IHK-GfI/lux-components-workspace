@@ -8,6 +8,11 @@
   luxTagId="luxLookupAutocompleteWrapper"
 >
   <div class="lux-input-row-authentic">
+    @if (inputPrefix()) {
+      <span class="lux-input-prefix-container" [attr.aria-disabled]="isDisabled() ? 'true' : null" matPrefix>
+        <ng-content select="lux-input-ac-prefix, lux-input-prefix" />
+      </span>
+    }
     <input
       type="text"
       [placeholder]="luxPlaceholder()"
@@ -32,6 +37,11 @@
       [luxAriaLabelledby]="luxAriaLabelledby()"
       #autoCompleteInput
     />
+    @if (inputSuffix()) {
+      <span class="lux-input-suffix-container" [attr.aria-disabled]="isDisabled() ? 'true' : null" matSuffix>
+        <ng-content select="lux-input-ac-suffix, lux-input-suffix" />
+      </span>
+    }
     @if (showClearButton()) {
       <span
         class="lux-input-clear-btn-container"

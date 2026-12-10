@@ -48,6 +48,21 @@ $figma-only-palettes: (
   "error": (5: #2d0001, 15: #540004)
 );
 
+// Stufen, bei denen Figma vom Code-Wert abweicht und Figma gilt (Issue #395, Stufe 3). Die Error-Palette ist in Figma
+// eine eigene Palette (error-40 = #c00013), Material erzeugt aus der Sass-Map #ba1a1a. Nur die Primitives folgen Figma,
+// die Sass-Maps und damit --mat-sys-error bleiben bis zum Ticket "Brücke" unverändert.
+// prettier-ignore
+$figma-overrides: (
+  "error": (20: #690006, 25: #7d0008, 30: #93000c, 35: #a9000f, 40: #c00013, 60: #ff544a, 70: #ff897e),
+  "yellow": (80: #fbd12c),
+  "tertiary": (90: #b2f2b3),
+  // Ausgangsfarben der Sonderfarben (Figma ersetzt damit den Tonwert dieser Stufe)
+  "lightblue": (70: #4fa8e8),
+  "orange": (60: #fc791f),
+  "pink": (60: #fc6b85),
+  "purple": (40: #715289)
+);
+
 // Reihenfolge der Paletten in der Ausgabe.
 $palette-order:
   "primary", "secondary", "tertiary", "neutral", "neutral-variant", "error", "orange", "yellow", "pink", "purple", "lightblue";
@@ -128,8 +143,12 @@ $breakpoints: (
   }
 }
 
-/// Wert einer Palettenstufe: zuerst der Code-Wert (Sass-Map des Themes), sonst der Figma-Wert.
+/// Wert einer Palettenstufe: zuerst eine Figma-Korrektur ($figma-overrides), dann der Code-Wert
+/// (Sass-Map des Themes), sonst der Figma-Wert ($figma-only-palettes).
 @function _palette-value($name, $stop, $luxPalettes, $luxCustomPalettes) {
+  @if map.has-key($figma-overrides, $name) and map.has-key(map.get($figma-overrides, $name), $stop) {
+    @return map.get($figma-overrides, $name, $stop);
+  }
   @if map.has-key($core-palettes, $name) and list.index($core-palette-stops, $stop) {
     @return map.get($luxPalettes, map.get($core-palettes, $name), $stop);
   }

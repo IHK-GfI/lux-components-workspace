@@ -21,6 +21,11 @@ export interface FormControlSpec {
   signalFormRequiredMessage?: string;
   /** Das bedienbare Element im Control (input, combobox, ...). */
   field: (control: Locator) => Locator;
+  /**
+   * Weitere Beispielbereiche mit demselben Control (z. B. Multiselect), exakte Überschrift. Die Screenshot-Tests
+   * verlassen sie im Fehlerzustand ebenfalls leer, damit auch dort die Pflichtfeld-Meldung erscheint.
+   */
+  extraExamples?: RegExp[];
   /** Leert das Control (falls nötig) und verlässt es wieder, sodass es "touched" ist. */
   leaveEmpty: (control: Locator) => Promise<void>;
   /** Trägt einen Wert wie ein Benutzer ein. */
@@ -170,6 +175,7 @@ export const FORM_CONTROLS: FormControlSpec[] = [
     id: 'select',
     route: 'select',
     tag: 'lux-select',
+    extraExamples: [/^Signal Form — \[formField\] Multiselect$/, /^Reactive-Form — luxControlBinding Multiselect$/],
     role: 'combobox',
     label: 'Label',
     requiredMessage: () => luxMessage('util.error_message.required'),
@@ -259,6 +265,7 @@ export const FORM_CONTROLS: FormControlSpec[] = [
     id: 'lookup-combobox',
     route: 'lookup-combobox',
     tag: 'lux-lookup-combobox',
+    extraExamples: [/^Signal Form — \[formField\] Multiselect$/],
     role: 'combobox',
     label: 'Label',
     requiredMessage: () => luxMessage('util.error_message.required'),

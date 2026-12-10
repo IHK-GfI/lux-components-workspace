@@ -3,14 +3,22 @@
 :root {
   @include mat.core-overrides(
     (
-      option-label-text-size: var(--lux-theme-panel-option-label-text-size),
-      option-label-text-color: var(--lux-theme-panel-option-label-text-color),
-      option-selected-state-label-text-color: var(--lux-theme-panel-option-label-text-color),
+      option-label-text-size: var(--lux-component-option-label-font-size),
+      option-label-text-line-height: var(--lux-component-option-label-line-height),
+      option-label-text-color: var(--lux-component-option-label-text-color),
+      option-selected-state-label-text-color: var(--lux-component-option-label-text-color),
+      // Nicht --lux-base-selected-background-color: das Base Token liest selbst --mat-option-selected-state-layer-color.
       option-selected-state-layer-color: var(--lux-theme-panel-option-selected-state-layer-color),
-      option-hover-state-layer-color: var(--lux-theme-panel-option-hover-state-layer-color),
-      option-focus-state-layer-color: var(--lux-theme-panel-option-focus-state-layer-color)
+      option-hover-state-layer-color: var(--lux-base-hover-state-layer-color),
+      option-focus-state-layer-color: var(--lux-base-focus-state-layer-color)
     )
   );
+}
+
+// Zeile so hoch wie ein Eingabefeld (Authentic 48 px wie der Material-Standard, Green 51 px). Zwei Klassen,
+// weil die Komponenten-Styles von Material (min-height: 48px) nach dem Theme geladen werden.
+.mat-mdc-option.mdc-list-item {
+  min-height: var(--lux-component-option-min-height);
 }
 
 .mat-mdc-option {
@@ -18,8 +26,8 @@
   .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-indeterminate::after {
     @include mat.pseudo-checkbox-overrides(
       (
-        minimal-selected-checkmark-color: var(--lux-theme-panel-option-selected-checkmark-color),
-        minimal-disabled-selected-checkmark-color: var(--lux-theme-panel-option-disabled-selected-checkmark-color)
+        minimal-selected-checkmark-color: var(--lux-component-option-selected-checkmark-color),
+        minimal-disabled-selected-checkmark-color: var(--lux-component-option-selected-disabled-checkmark-color)
       )
     );
   }

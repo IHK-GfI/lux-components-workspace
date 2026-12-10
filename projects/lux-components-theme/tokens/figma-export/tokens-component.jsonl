@@ -1,0 +1,304 @@
+{"n":"component/accordion/header-accent-background-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":["primitive/brand/secondary/200","#e4f1e4"]}
+{"n":"component/accordion/header-accent-focus-state-layer-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":["primitive/brand/secondary/200","#e4f1e4"]}
+{"n":"component/accordion/header-accent-hover-state-layer-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":["primitive/brand/secondary/200","#e4f1e4"]}
+{"n":"component/accordion/header-accent-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":[null,"#ffffff"]}
+{"n":"component/accordion/header-neutral-background-color","t":"C","a":["base/surface/color","#ffffff"],"g":0}
+{"n":"component/accordion/header-neutral-focus-state-layer-color","t":"C","a":["base/surface/color","#ffffff"],"g":0}
+{"n":"component/accordion/header-neutral-hover-state-layer-color","t":"C","a":["base/surface/color","#ffffff"],"g":0}
+{"n":"component/accordion/header-neutral-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/accordion/header-primary-background-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":0}
+{"n":"component/accordion/header-primary-focus-state-layer-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":0}
+{"n":"component/accordion/header-primary-hover-state-layer-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":0}
+{"n":"component/accordion/header-primary-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/accordion/header-warn-background-color","t":"C","a":["base/error/container-color","#ffdad6"],"g":["component/form/error-message-background-color","#ffdad6"]}
+{"n":"component/accordion/header-warn-focus-state-layer-color","t":"C","a":["base/error/container-color","#ffdad6"],"g":["component/form/error-message-background-color","#ffdad6"]}
+{"n":"component/accordion/header-warn-hover-state-layer-color","t":"C","a":["base/error/container-color","#ffdad6"],"g":["component/form/error-message-background-color","#ffdad6"]}
+{"n":"component/accordion/header-warn-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/app-footer/background-color","t":"C","a":["base/surface/container-highest-color","#d5e3ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
+{"n":"component/app-footer/border-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/app-header-ac-nav-menu/trigger-icon-size","t":"F","a":[null,18],"g":0}
+{"n":"component/app-header/background-color","t":"C","a":["base/surface/container-highest-color","#d5e3ff"],"g":["base/surface/container-lowest-color","#ffffff"]}
+{"n":"component/app-header/item-border-radius","t":"F","a":["primitive/radius/1",4],"g":[null,18]}
+{"n":"component/badge/black-muted-border-color","t":"C","a":["base/extended/black-color","#1c1b1b"],"g":0,"d":"Rand des muted-Badges, Hauptfarbe"}
+{"n":"component/badge/blue-muted-border-color","t":"C","a":["base/extended/blue-color","#003366"],"g":0,"d":"Rand des muted-Badges, Hauptfarbe"}
+{"n":"component/badge/border-radius","t":"F","a":["primitive/radius/2",8],"g":0}
+{"n":"component/badge/gray-muted-border-color","t":"C","a":["primitive/palette/neutral/80","#c9c6c5"],"g":0,"d":"Rand des muted-Badges, Palettenstufe 80"}
+{"n":"component/badge/green-muted-background-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":0,"d":"Fläche des muted-Badges, Stufe 98 (heller als der Container)"}
+{"n":"component/badge/green-muted-border-color","t":"C","a":["primitive/palette/tertiary/80","#75dc81"],"g":0,"d":"Rand des muted-Badges, Palettenstufe 80"}
+{"n":"component/badge/large-font-size","t":"F","a":["primitive/font/size-5",20],"g":0}
+{"n":"component/badge/lightblue-muted-border-color","t":"C","a":["primitive/palette/lightblue/80","#91cdff"],"g":0,"d":"Rand des muted-Badges, Palettenstufe 80"}
+{"n":"component/badge/medium-font-size","t":"F","a":["primitive/font/size-4",16],"g":0}
+{"n":"component/badge/orange-muted-border-color","t":"C","a":["primitive/palette/orange/80","#ffb68d"],"g":0,"d":"Rand des muted-Badges, Palettenstufe 80"}
+{"n":"component/badge/pink-muted-border-color","t":"C","a":["primitive/palette/pink/80","#ffb0ce"],"g":0,"d":"Rand des muted-Badges, Palettenstufe 80"}
+{"n":"component/badge/purple-muted-border-color","t":"C","a":["primitive/palette/purple/80","#d2bbff"],"g":0,"d":"Rand des muted-Badges, Palettenstufe 80"}
+{"n":"component/badge/red-muted-border-color","t":"C","a":["primitive/palette/error/80","#ffb4ab"],"g":0,"d":"Rand des muted-Badges, Palettenstufe 80"}
+{"n":"component/badge/small-font-size","t":"F","a":["primitive/font/size-3",12],"g":0}
+{"n":"component/badge/xsmall-font-size","t":"F","a":["primitive/font/size-2-5",10],"g":0}
+{"n":"component/badge/yellow-muted-border-color","t":"C","a":["primitive/palette/yellow/80","#fbd12c"],"g":0,"d":"Rand des muted-Badges, Palettenstufe 80"}
+{"n":"component/button-toggle/border-radius","t":"F","a":["component/button/border-radius",4],"g":["component/button/border-radius",18]}
+{"n":"component/button-toggle/content-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button-toggle/dense-height","t":"F","a":[null,24],"g":[null,34]}
+{"n":"component/button-toggle/disabled-background-color","t":"C","a":["primitive/color/transparent","#ffffff@0"],"g":0}
+{"n":"component/button-toggle/disabled-content-color","t":"C","a":["base/text/disabled-color","#929090"],"g":["base/text/disabled-color","#636d76"]}
+{"n":"component/button-toggle/disabled-divider-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/button-toggle/divider-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button-toggle/height","t":"F","a":["component/button/height",36],"g":["component/button/height",45]}
+{"n":"component/button-toggle/hover-state-layer-color","t":"C","a":["base/hover/state-layer-color","#3a5f94@0.08"],"g":["base/hover/state-layer-color","#335c85@0.08"]}
+{"n":"component/button-toggle/selected-background-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":0}
+{"n":"component/button-toggle/selected-disabled-background-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/button/border-radius","t":"F","a":["primitive/radius/1",4],"g":["primitive/radius/4-5",18]}
+{"n":"component/button/container-font-size","t":"F","a":["primitive/font/size-3-5",14],"g":["primitive/font/size-5-5",22]}
+{"n":"component/button/container-font-weight","t":"F","a":["primitive/font/weight-600",600],"g":["primitive/font/weight-400",400]}
+{"n":"component/button/disabled-background-color","t":"C","a":[null,"#1c1b1b@0.12"],"g":0}
+{"n":"component/button/disabled-border-color","t":"C","a":[null,"#1c1b1b@0.12"],"g":0}
+{"n":"component/button/disabled-text-color","t":"C","a":[null,"#1c1b1b@0.38"],"g":0}
+{"n":"component/button/fab-accent-background-color","t":"C","a":["base/tertiary/color","#56bd66"],"g":0}
+{"n":"component/button/fab-accent-text-color","t":"C","a":["base/tertiary/content-color","#1c1b1b"],"g":["base/tertiary/content-color","#003366"]}
+{"n":"component/button/fab-border-radius","t":"F","a":["primitive/radius/full",999],"g":["primitive/radius/4-5",18]}
+{"n":"component/button/fab-default-background-color","t":"C","a":["primitive/palette/neutral/100","#ffffff"],"g":0}
+{"n":"component/button/fab-default-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/button/fab-height","t":"F","a":["primitive/sizing/14",56],"g":0}
+{"n":"component/button/fab-icon-size","t":"F","a":["primitive/sizing/6",24],"g":0}
+{"n":"component/button/fab-mini-focusindicator-height","t":"F","a":["component/button/rounded-focusindicator-height",38],"g":["component/button/rounded-focusindicator-height",47],"h":1,"d":"Nur Figma (Position des Focus-Indicators). Kein Code-Token: Im Code wird die Outline mit outline-offset gesetzt."}
+{"n":"component/button/fab-mini-height","t":"F","a":["component/button/rounded-height",36],"g":["component/button/rounded-height",45]}
+{"n":"component/button/fab-mini-icon-size","t":"F","a":["component/button/rounded-icon-size",18],"g":0}
+{"n":"component/button/fab-primary-background-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button/fab-primary-text-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":0}
+{"n":"component/button/fab-warn-background-color","t":"C","a":["base/error/color","#c00013"],"g":["base/error/color","#ad000f"]}
+{"n":"component/button/fab-warn-text-color","t":"C","a":["base/error/content-color","#ffffff"],"g":0}
+{"n":"component/button/flat-accent-background-color","t":"C","a":["base/tertiary/color","#56bd66"],"g":0}
+{"n":"component/button/flat-accent-text-color","t":"C","a":["base/tertiary/content-color","#1c1b1b"],"g":["base/tertiary/content-color","#003366"]}
+{"n":"component/button/flat-default-background-color","t":"C","a":["primitive/palette/neutral/100","#ffffff"],"g":0}
+{"n":"component/button/flat-default-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/button/flat-primary-background-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button/flat-primary-text-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":0}
+{"n":"component/button/flat-warn-background-color","t":"C","a":["base/error/color","#c00013"],"g":["base/error/color","#ad000f"]}
+{"n":"component/button/flat-warn-text-color","t":"C","a":["base/error/content-color","#ffffff"],"g":0}
+{"n":"component/button/focusindicator-height","t":"F","a":[null,40],"g":[null,49],"h":1,"d":"Nur Figma (Position des Focus-Indicators). Kein Code-Token: Im Code wird die Outline mit outline-offset gesetzt."}
+{"n":"component/button/height","t":"F","a":["primitive/sizing/9",36],"g":[null,45]}
+{"n":"component/button/raised-accent-background-color","t":"C","a":["base/tertiary/color","#56bd66"],"g":0}
+{"n":"component/button/raised-accent-text-color","t":"C","a":["base/tertiary/content-color","#1c1b1b"],"g":["base/tertiary/content-color","#003366"]}
+{"n":"component/button/raised-default-background-color","t":"C","a":["primitive/palette/neutral/100","#ffffff"],"g":0}
+{"n":"component/button/raised-default-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/button/raised-primary-background-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button/raised-primary-text-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":["primitive/palette/neutral/100","#ffffff"]}
+{"n":"component/button/raised-warn-background-color","t":"C","a":["base/error/color","#c00013"],"g":["base/error/color","#ad000f"]}
+{"n":"component/button/raised-warn-text-color","t":"C","a":["base/error/content-color","#ffffff"],"g":0}
+{"n":"component/button/rounded-accent-background-color","t":"C","a":["base/tertiary/color","#56bd66"],"g":0}
+{"n":"component/button/rounded-accent-text-color","t":"C","a":["base/tertiary/content-color","#1c1b1b"],"g":["base/tertiary/content-color","#003366"]}
+{"n":"component/button/rounded-border-radius","t":"F","a":["primitive/radius/full",999],"g":["primitive/radius/4-5",18]}
+{"n":"component/button/rounded-default-background-color","t":"C","a":["primitive/palette/neutral/100","#ffffff"],"g":0}
+{"n":"component/button/rounded-default-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/button/rounded-focusindicator-height","t":"F","a":[null,38],"g":[null,47],"h":1,"d":"Nur Figma (Position des Focus-Indicators). Kein Code-Token: Im Code wird die Outline mit outline-offset gesetzt."}
+{"n":"component/button/rounded-height","t":"F","a":["primitive/sizing/9",36],"g":[null,45]}
+{"n":"component/button/rounded-icon-size","t":"F","a":[null,18],"g":0}
+{"n":"component/button/rounded-primary-background-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button/rounded-primary-text-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":["primitive/palette/neutral/100","#ffffff"]}
+{"n":"component/button/rounded-stroked-accent-text-color","t":"C","a":["base/tertiary/container-content-color","#00531d"],"g":0}
+{"n":"component/button/rounded-stroked-default-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/button/rounded-stroked-primary-text-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button/rounded-stroked-warn-text-color","t":"C","a":["base/error/color","#c00013"],"g":["base/error/color","#ad000f"]}
+{"n":"component/button/rounded-warn-background-color","t":"C","a":["base/error/color","#c00013"],"g":["base/error/color","#ad000f"]}
+{"n":"component/button/rounded-warn-text-color","t":"C","a":["base/error/content-color","#ffffff"],"g":0}
+{"n":"component/button/stroked-accent-text-color","t":"C","a":["base/tertiary/container-content-color","#00531d"],"g":0}
+{"n":"component/button/stroked-default-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/button/stroked-primary-text-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button/stroked-warn-text-color","t":"C","a":["base/error/color","#c00013"],"g":["base/error/color","#ad000f"]}
+{"n":"component/button/text-accent-text-color","t":"C","a":["base/tertiary/container-content-color","#00531d"],"g":0}
+{"n":"component/button/text-default-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/button/text-primary-text-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/button/text-warn-text-color","t":"C","a":["base/error/color","#c00013"],"g":["base/error/color","#ad000f"]}
+{"n":"component/card/background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":0}
+{"n":"component/card/border-radius","t":"F","a":["base/border/radius",4],"g":[null,16]}
+{"n":"component/card/icon-color","t":"C","a":["base/primary/container-content-color","#003366"],"g":0}
+{"n":"component/card/outline-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/card/padding","t":"F","a":[null,20],"g":0}
+{"n":"component/card/subtitle-font-size","t":"F","a":[null,16],"g":0}
+{"n":"component/card/subtitle-font-weight","t":"F","a":[null,500],"g":0}
+{"n":"component/card/subtitle-text-color","t":"C","a":["base/text/secondary-color","#605e5e"],"g":["base/text/secondary-color","#335c85"]}
+{"n":"component/card/title-font-size","t":"F","a":[null,24],"g":0}
+{"n":"component/card/title-font-weight","t":"F","a":[null,500],"g":0}
+{"n":"component/card/title-line-height","t":"F","a":[null,32],"g":0}
+{"n":"component/datepicker/icon-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/datepicker/panel-border-radius","t":"F","a":["base/border/radius",4],"g":["base/border/radius",14]}
+{"n":"component/datepicker/panel-date-background-color","t":"C","a":["component/dropdown/background-color","#f9f9ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
+{"n":"component/datepicker/panel-date-border-radius","t":"F","a":["primitive/radius/full",999],"g":["primitive/radius/0",0]}
+{"n":"component/datepicker/panel-date-hover-background-color","t":"C","a":["base/hover/state-layer-color","#3a5f94@0.08"],"g":["base/hover/state-layer-color","#335c85@0.08"]}
+{"n":"component/datepicker/panel-date-selected-background-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/datepicker/panel-date-selected-text-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":0}
+{"n":"component/datepicker/panel-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-4-5",18]}
+{"n":"component/datepicker/panel-text-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/dialog/close-button-hover-background-color","t":"C","a":["base/hover/state-layer-color","#3a5f94@0.08"],"g":["base/hover/state-layer-color","#335c85@0.08"]}
+{"n":"component/dialog/close-button-hover-text-color","t":"C","a":["base/hover/content-color","#003366"],"g":0}
+{"n":"component/divider/color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/dropdown/background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":["primitive/palette/neutral/100","#ffffff"]}
+{"n":"component/file-upload/background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
+{"n":"component/file-upload/item-border-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/file-upload/item-container-border-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["base/border/color","#003366@0.1"]}
+{"n":"component/form/autofill-background-color","t":"C","a":["primitive/palette/primary/95","#ecf1ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
+{"n":"component/form/background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":0,"d":"Hintergrund des Eingabefelds"}
+{"n":"component/form/border-color","t":"C","a":["base/border/outline-color","#929090"],"g":["base/border/outline-color","#003366"]}
+{"n":"component/form/border-radius","t":"F","a":["primitive/radius/1",4],"g":0}
+{"n":"component/form/border-width","t":"F","a":["primitive/border-width/0-25",1],"g":0}
+{"n":"component/form/dense-height","t":"F","a":[null,40],"g":[null,43],"d":"Gewünschte Höhe des Eingabefelds dense (Design). Figma: Padding 8 px und Zeilenhöhe (input-line-height). Umsetzung im Code klären die Entwickler."}
+{"n":"component/form/disabled-border-color","t":"C","a":["base/border/color","#e5e2e1"],"g":["primitive/brand/gray-light","#eff3f6"],"d":"Rahmen des Eingabefelds im Zustand Disabled"}
+{"n":"component/form/disabled-text-color","t":"C","a":["base/text/disabled-color","#929090"],"g":["base/text/disabled-color","#636d76"],"d":"Textfarbe: Text, Label und Hinweis im Zustand Disabled"}
+{"n":"component/form/error-border-color","t":"C","a":["base/error/color","#c00013"],"g":["primitive/brand/red-aaa","#ad000f"]}
+{"n":"component/form/error-message-background-color","t":"C","a":["base/error/container-color","#ffdad6"],"g":0}
+{"n":"component/form/error-message-text-color","t":"C","a":["base/error/container-content-color","#93000c"],"g":["base/error/container-content-color","#ad000f"],"d":"Textfarbe: Fehlermeldung"}
+{"n":"component/form/focus-border-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/form/height","t":"F","a":[null,48],"g":[null,51],"d":"Gewünschte Höhe des Eingabefelds (Design). Ergibt sich in Figma aus Padding 12 px und Zeilenhöhe (input-line-height). Ob im Code min-height, height oder Padding nötig ist, klären die Entwickler."}
+{"n":"component/form/hint-text-color","t":"C","a":["base/text/secondary-color","#605e5e"],"g":["base/text/primary-color","#003366"],"d":"Textfarbe: Hinweistext"}
+{"n":"component/form/hover-border-color","t":"C","a":["primitive/palette/neutral/10","#1c1b1b"],"g":0}
+{"n":"component/form/input-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-4-5",18]}
+{"n":"component/form/input-line-height","t":"F","a":[null,24],"g":[null,27]}
+{"n":"component/form/input-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"],"d":"Textfarbe: Eingabetext, ausgewählte Option, Datum"}
+{"n":"component/form/label-font-size","t":"F","a":["primitive/font/size-3",12],"g":["primitive/font/size-3-5",14]}
+{"n":"component/form/label-line-height","t":"F","a":[null,14.399999618530273],"g":[null,16.799999237060547]}
+{"n":"component/form/label-text-color","t":"C","a":["base/primary/color","#003366"],"g":0,"d":"Textfarbe: Label und Pflichtstern"}
+{"n":"component/form/placeholder-text-color","t":"C","a":["base/text/secondary-color","#605e5e"],"g":["primitive/brand/secondary/700","#247929"],"d":"Textfarbe: Platzhalter"}
+{"n":"component/form/prefix-icon-color","t":"C","a":["base/extended/black-color","#1c1b1b"],"g":["base/primary/color","#003366"],"d":"Icon vor dem Eingabetext (Präfix), nicht klickbar. Authentic schwarz, Green Primary"}
+{"n":"component/form/readonly-background-color","t":"C","a":["primitive/palette/neutral/95","#f4f0ef"],"g":0,"d":"Hintergrund des Eingabefelds im Zustand Readonly. Disabled-Felder sind weiß (form/background-color)"}
+{"n":"component/form/readonly-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"],"d":"Textfarbe: Text und Label im Zustand Readonly"}
+{"n":"component/form/selection-border-color","t":"C","a":["base/text/secondary-color","#605e5e"],"g":["base/text/primary-color","#003366"],"d":"Rahmen und Icon von Checkbox und Radio, nicht ausgewählt (Default)"}
+{"n":"component/form/selection-disabled-color","t":"C","a":["base/surface/content-color","#1c1b1b"],"g":0,"d":"Rahmen und Icon von Checkbox und Radio, deaktiviert (Ebene mit 38 % Deckkraft)"}
+{"n":"component/form/selection-hover-border-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"],"d":"Rahmen und Icon von Checkbox und Radio, nicht ausgewählt, Hover und Fokus"}
+{"n":"component/form/selection-selected-color","t":"C","a":["base/primary/color","#003366"],"g":0,"d":"Füllung der ausgewählten Checkbox, Icon des ausgewählten Radio"}
+{"n":"component/form/selection-selected-content-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":0,"d":"Häkchen auf der ausgewählten Checkbox"}
+{"n":"component/form/suffix-icon-button-color","t":"C","a":["component/button/rounded-stroked-default-text-color","#1c1b1b"],"g":["component/button/rounded-stroked-default-text-color","#003366"],"d":"Klickbares Icon im Feld (Lösch-Icon), Farbe wie der Iconbutton. Authentic schwarz, Green Primary"}
+{"n":"component/form/suffix-icon-color","t":"C","a":["base/extended/black-color","#1c1b1b"],"g":["base/primary/color","#003366"],"d":"Icon nach dem Eingabetext (Suffix), nicht klickbar. Authentic schwarz, Green Primary"}
+{"n":"component/link-plain/hover-background-color","t":"C","a":["base/primary/container-color","#d5e3ff"],"g":["primitive/brand/secondary/200","#e4f1e4"]}
+{"n":"component/link-plain/hover-text-color","t":"C","a":["base/primary/container-content-color","#003366"],"g":["primitive/brand/secondary/700","#247929"]}
+{"n":"component/link-plain/icon-color","t":"C","a":["primitive/palette/primary/40","#3a5f94"],"g":["primitive/brand/secondary/700","#247929"]}
+{"n":"component/link-plain/text-color","t":"C","a":["primitive/palette/primary/40","#3a5f94"],"g":["base/primary/color","#003366"]}
+{"n":"component/lookup/invalid-option-font-weight","t":"F","a":["primitive/font/weight-300",300],"g":0}
+{"n":"component/lookup/invalid-option-text-color","t":"C","a":["base/error/container-content-color","#93000c"],"g":["primitive/brand/red-aaa","#ad000f"]}
+{"n":"component/menu-item/font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-4-5",18]}
+{"n":"component/menu-item/icon-large-size","t":"F","a":[null,40],"g":0}
+{"n":"component/menu-item/icon-size","t":"F","a":[null,20],"g":0}
+{"n":"component/menu-item/subtitle-font-size","t":"F","a":["primitive/font/size-3-5",14],"g":["primitive/font/size-4",16]}
+{"n":"component/menu-item/subtitle-text-color","t":"C","a":["base/secondary/container-color","#3a5f94"],"g":0}
+{"n":"component/menu-item/text-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/menu-panel-header/font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-4-5",18]}
+{"n":"component/menu-panel-header/font-weight","t":"F","a":["primitive/font/weight-600",600],"g":0}
+{"n":"component/menu-panel-header/text-color","t":"C","a":["base/text/secondary-color","#605e5e"],"g":["base/text/secondary-color","#335c85"]}
+{"n":"component/menu/button-item-font-size","t":"F","a":["primitive/font/size-3-5",14],"g":["primitive/font/size-4",16]}
+{"n":"component/menu/button-text-border-radius","t":"F","a":["primitive/radius/1",4],"g":0}
+{"n":"component/option/label-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-4-5",18]}
+{"n":"component/option/label-line-height","t":"F","a":["component/form/input-line-height",24],"g":["component/form/input-line-height",27],"d":"Zeilenhöhe des Optionstexts, wie das Eingabefeld (mat-menu: item-label-text-line-height)."}
+{"n":"component/option/label-text-color","t":"C","a":["base/primary/container-content-color","#003366"],"g":0}
+{"n":"component/option/min-height","t":"F","a":["component/form/height",48],"g":["component/form/height",51],"d":"Kontrollmaß der Optionszeile, wie das Eingabefeld (mat-menu-item hat dafür min-height, Standard 48 px). Entwickler prüfen im Code."}
+{"n":"component/popup/background-color","t":"C","a":["base/surface/container-medium-color","#f9f9ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
+{"n":"component/popup/font-size","t":"F","a":["primitive/font/size-3-5",14],"g":["primitive/font/size-4",16]}
+{"n":"component/popup/font-weight","t":"F","a":["primitive/font/weight-400",400],"g":0}
+{"n":"component/popup/panel-padding","t":"F","a":["primitive/spacing/4",16],"g":0}
+{"n":"component/popup/title-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-4-5",18]}
+{"n":"component/popup/title-font-weight","t":"F","a":["primitive/font/weight-600",600],"g":0}
+{"n":"component/progress/blue-indicator-color","t":"C","a":["base/extended/blue-color","#003366"],"g":0}
+{"n":"component/progress/blue-muted-indicator-color","t":"C","a":["primitive/palette/primary/80","#a7c8ff"],"g":0}
+{"n":"component/progress/blue-muted-track-color","t":"C","a":["primitive/palette/primary/95","#ecf1ff"],"g":0}
+{"n":"component/progress/blue-track-color","t":"C","a":["primitive/palette/primary/90","#d5e3ff"],"g":0}
+{"n":"component/progress/gray-indicator-color","t":"C","a":["base/extended/gray-color","#605e5e"],"g":0}
+{"n":"component/progress/gray-muted-indicator-color","t":"C","a":["primitive/palette/neutral/80","#c9c6c5"],"g":0}
+{"n":"component/progress/gray-muted-track-color","t":"C","a":["primitive/palette/neutral/95","#f4f0ef"],"g":0}
+{"n":"component/progress/gray-track-color","t":"C","a":["primitive/palette/neutral/90","#e5e2e1"],"g":0}
+{"n":"component/progress/green-indicator-color","t":"C","a":["base/extended/green-color","#56bd66"],"g":0}
+{"n":"component/progress/green-muted-indicator-color","t":"C","a":["primitive/palette/tertiary/80","#75dc81"],"g":0}
+{"n":"component/progress/green-muted-track-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":0}
+{"n":"component/progress/green-track-color","t":"C","a":["base/extended/green-container-color","#c6ffc5"],"g":0}
+{"n":"component/progress/orange-indicator-color","t":"C","a":["base/extended/orange-color","#fc791f"],"g":0}
+{"n":"component/progress/orange-muted-indicator-color","t":"C","a":["primitive/palette/orange/80","#ffb68d"],"g":0}
+{"n":"component/progress/orange-muted-track-color","t":"C","a":["primitive/palette/orange/95","#ffede4"],"g":0}
+{"n":"component/progress/orange-track-color","t":"C","a":["primitive/palette/orange/90","#ffdbc8"],"g":0}
+{"n":"component/progress/purple-indicator-color","t":"C","a":["base/extended/purple-color","#715289"],"g":0}
+{"n":"component/progress/purple-muted-indicator-color","t":"C","a":["primitive/palette/purple/80","#d2bbff"],"g":0}
+{"n":"component/progress/purple-muted-track-color","t":"C","a":["primitive/palette/purple/95","#f4eeff"],"g":0}
+{"n":"component/progress/purple-track-color","t":"C","a":["primitive/palette/purple/90","#e9ddff"],"g":0}
+{"n":"component/progress/red-indicator-color","t":"C","a":["base/extended/red-color","#c00013"],"g":["base/extended/red-color","#ad000f"]}
+{"n":"component/progress/red-muted-indicator-color","t":"C","a":["primitive/palette/error/80","#ffb4ab"],"g":0}
+{"n":"component/progress/red-muted-track-color","t":"C","a":["primitive/palette/error/95","#ffedea"],"g":0}
+{"n":"component/progress/red-track-color","t":"C","a":["primitive/palette/error/90","#ffdad6"],"g":0}
+{"n":"component/progress/spinner-track-color","t":"C","a":["base/hover/state-layer-color","#3a5f94@0.08"],"g":["base/hover/state-layer-color","#335c85@0.08"]}
+{"n":"component/slider/disabled-active-color","t":"C","a":["primitive/alpha/neutral-10/38","#1c1b1b@0.38"],"g":0,"d":"Wert-Spur und Daumen, deaktiviert (on-surface mit 38 %, über weißer Fläche)"}
+{"n":"component/slider/disabled-inactive-track-color","t":"C","a":["primitive/alpha/neutral-10/12","#1c1b1b@0.12"],"g":0,"d":"Spur, deaktiviert (on-surface mit 12 %, über weißer Fläche)"}
+{"n":"component/slider/inactive-track-color","t":"C","a":["primitive/alpha/primary-50/24","#5478af@0.24"],"g":0,"d":"Spur des Sliders, nicht gefüllter Bereich: primary-50 mit 24 % Deckkraft (Code: inactive-track-color)"}
+{"n":"component/snackbar/background-color","t":"C","a":["base/surface/inverse-color","#313030"],"g":0,"d":"Fläche der Snackbar, Rolle base/surface/inverse-color (bisher fest #333333)"}
+{"n":"component/snackbar/blue-content-color","t":"C","a":["primitive/palette/primary/80","#a7c8ff"],"g":0}
+{"n":"component/snackbar/blue-high-contrast-content-color","t":"C","a":["primitive/palette/primary/80","#a7c8ff"],"g":0}
+{"n":"component/snackbar/border-radius","t":"F","a":["primitive/radius/1",4],"g":0,"d":"Radius der Snackbar"}
+{"n":"component/snackbar/green-content-color","t":"C","a":[null,"#53b12b"],"g":0}
+{"n":"component/snackbar/green-high-contrast-content-color","t":"C","a":["primitive/palette/tertiary/80","#75dc81"],"g":0}
+{"n":"component/snackbar/icon-size-1x","t":"F","a":[null,14],"g":0,"h":1,"d":"Nur Figma: Icon-Größe der Snackbar (iconSize 1x, Vielfache von 14 px), kein Code-Token"}
+{"n":"component/snackbar/icon-size-2x","t":"F","a":[null,28],"g":0,"h":1,"d":"Nur Figma: Icon-Größe der Snackbar (iconSize 2x, Vielfache von 14 px), kein Code-Token"}
+{"n":"component/snackbar/icon-size-3x","t":"F","a":[null,42],"g":0,"h":1,"d":"Nur Figma: Icon-Größe der Snackbar (iconSize 3x, Vielfache von 14 px), kein Code-Token"}
+{"n":"component/snackbar/icon-size-4x","t":"F","a":[null,56],"g":0,"h":1,"d":"Nur Figma: Icon-Größe der Snackbar (iconSize 4x, Vielfache von 14 px), kein Code-Token"}
+{"n":"component/snackbar/icon-size-5x","t":"F","a":[null,70],"g":0,"h":1,"d":"Nur Figma: Icon-Größe der Snackbar (iconSize 5x, Vielfache von 14 px), kein Code-Token"}
+{"n":"component/snackbar/orange-content-color","t":"C","a":[null,"#ec9c1b"],"g":0}
+{"n":"component/snackbar/orange-high-contrast-content-color","t":"C","a":[null,"#fbd12c"],"g":0}
+{"n":"component/snackbar/red-content-color","t":"C","a":[null,"#f17474"],"g":0}
+{"n":"component/snackbar/red-high-contrast-content-color","t":"C","a":["primitive/palette/error/80","#ffb4ab"],"g":0}
+{"n":"component/snackbar/white-content-color","t":"C","a":["base/text/inverse-primary-color","#ffffff"],"g":0,"d":"Text, Icon und Aktion auf der Snackbar, neutrale Variante"}
+{"n":"component/snackbar/width","t":"F","a":[null,400],"g":0,"d":"Feste Breite der Snackbar (Code: --lux-theme-snackbar-width)"}
+{"n":"component/snackbar/yellow-content-color","t":"C","a":["base/extended/yellow-color","#fbd12c"],"g":["primitive/palette/yellow/80","#fbd12c"]}
+{"n":"component/snackbar/yellow-high-contrast-content-color","t":"C","a":[null,"#fbd12c"],"g":0}
+{"n":"component/stepper-large/backdrop-background-color","t":"C","a":[null,"#636d76"],"g":0}
+{"n":"component/stepper-large/completed-text-color","t":"C","a":["primitive/brand/secondary/700","#247929"],"g":0}
+{"n":"component/stepper-large/nav-item-active-background-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/stepper-large/nav-item-active-text-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":0}
+{"n":"component/stepper-large/nav-item-completed-background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/secondary/700","#247929"]}
+{"n":"component/stepper-large/nav-item-completed-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-6",24]}
+{"n":"component/stepper-large/nav-item-completed-font-weight","t":"F","a":["primitive/font/weight-400",400],"g":0}
+{"n":"component/stepper-large/nav-item-completed-line-height","t":"F","a":[null,1.5],"g":[null,2]}
+{"n":"component/stepper-large/nav-item-completed-text-color","t":"C","a":["primitive/brand/secondary/700","#247929"],"g":["base/primary/content-color","#ffffff"]}
+{"n":"component/stepper-large/nav-item-disabled-background-color","t":"C","a":["base/surface/container-lowest-color","#ffffff"],"g":["primitive/brand/gray-light","#eff3f6"]}
+{"n":"component/stepper-large/nav-item-disabled-text-color","t":"C","a":["base/text/disabled-color","#929090"],"g":["base/primary/color","#003366"]}
+{"n":"component/stepper-large/nav-item-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-6",24]}
+{"n":"component/stepper-large/nav-item-font-weight","t":"F","a":["primitive/font/weight-600",600],"g":["primitive/font/weight-400",400]}
+{"n":"component/stepper-large/nav-item-line-height","t":"F","a":[null,1.5],"g":[null,2]}
+{"n":"component/stepper-large/nav-item-not-touched-background-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":["primitive/brand/gray-light","#eff3f6"]}
+{"n":"component/stepper-large/nav-item-not-touched-text-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/stepper-large/nav-item-number-border-radius","t":"F","a":["primitive/radius/full",999],"g":["primitive/radius/4-5",18]}
+{"n":"component/stepper-large/nav-item-number-height","t":"F","a":["primitive/font/size-4",16],"g":[null,45]}
+{"n":"component/stepper-large/nav-item-number-width","t":"F","a":["primitive/font/size-4",16],"g":[null,45]}
+{"n":"component/table/alternate-row-background-color","t":"C","a":["base/surface/container-high-color","#ecf1ff"],"g":["primitive/brand/primary/100","#e3ebf5"]}
+{"n":"component/tabs/border-radius","t":"F","a":["component/card/border-radius",4],"g":["component/card/border-radius",16]}
+{"n":"component/tabs/font-family","t":"S","a":["base/text/body-font-family","Source Sans Pro"],"g":["base/text/headline-font-family","Blogger Sans"]}
+{"n":"component/tabs/label-font-size","t":"F","a":["primitive/font/size-4",16],"g":["primitive/font/size-6",24]}
+{"n":"component/tabs/label-font-weight","t":"F","a":[null,600],"g":0}
+{"n":"component/textbox/blue-background-color","t":"C","a":["primitive/palette/primary/95","#ecf1ff"],"g":0}
+{"n":"component/textbox/blue-border-color","t":"C","a":["primitive/palette/primary/50","#5478af"],"g":0}
+{"n":"component/textbox/blue-icon-color","t":"C","a":["base/extended/blue-color","#003366"],"g":0}
+{"n":"component/textbox/blue-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/textbox/default-background-color","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"component/textbox/default-border-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/textbox/default-icon-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/textbox/default-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/textbox/green-background-color","t":"C","a":["primitive/palette/tertiary/98","#ebffe6"],"g":0}
+{"n":"component/textbox/green-border-color","t":"C","a":["base/extended/green-color","#56bd66"],"g":0}
+{"n":"component/textbox/green-icon-color","t":"C","a":["base/extended/green-color","#56bd66"],"g":0}
+{"n":"component/textbox/green-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/textbox/red-background-color","t":"C","a":["base/extended/red-container-color","#ffedea"],"g":0}
+{"n":"component/textbox/red-border-color","t":"C","a":["base/extended/red-color","#c00013"],"g":["base/extended/red-color","#ad000f"]}
+{"n":"component/textbox/red-icon-color","t":"C","a":["base/extended/red-color","#c00013"],"g":["base/extended/red-color","#ad000f"]}
+{"n":"component/textbox/red-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/textbox/yellow-background-color","t":"C","a":["base/extended/yellow-container-color","#ffefd3"],"g":0}
+{"n":"component/textbox/yellow-border-color","t":"C","a":["base/extended/yellow-color","#fbd12c"],"g":["base/extended/yellow-color","#fdc600"]}
+{"n":"component/textbox/yellow-icon-color","t":"C","a":["base/extended/yellow-color","#fbd12c"],"g":["base/extended/yellow-color","#fdc600"]}
+{"n":"component/textbox/yellow-text-color","t":"C","a":["base/text/primary-color","#1c1b1b"],"g":["base/text/primary-color","#003366"]}
+{"n":"component/tile-ac/icon-color","t":"C","a":["base/primary/color","#003366"],"g":0}
+{"n":"component/tile/background-color","t":"C","a":["base/surface/container-low-color","#fdfbff"],"g":[null,"#ffffff"]}
+{"n":"component/tile/border-radius","t":"F","a":["base/border/radius",4],"g":[null,24]}
+{"n":"component/tile/bottom-line-color","t":"C","a":["base/tertiary/color","#56bd66"],"g":["primitive/brand/secondary/500","#56bd66"]}
+{"n":"component/tile/hover-text-color","t":"C","a":["base/tertiary/container-content-color","#00531d"],"g":["primitive/brand/secondary/700","#247929"]}
+{"n":"component/tile/icon-color","t":"C","a":["base/tertiary/color","#56bd66"],"g":["primitive/brand/secondary/500","#56bd66"]}
+{"n":"component/toggle/disabled-selected-handle-color","t":"C","a":["base/surface/color","#ffffff"],"g":0,"d":"Schalter, eingeschaltet, deaktiviert"}
+{"n":"component/toggle/disabled-track-color","t":"C","a":["primitive/alpha/neutral-10/10","#1c1b1b@0.1"],"g":0,"d":"Schiene eingeschaltet und Rand ausgeschaltet, deaktiviert"}
+{"n":"component/toggle/disabled-unselected-handle-color","t":"C","a":["base/surface/content-color","#1c1b1b"],"g":0,"d":"Schalter, ausgeschaltet, deaktiviert (Deckkraft 38 % an der Ebene)"}
+{"n":"component/toggle/disabled-unselected-track-color","t":"C","a":["primitive/alpha/neutral-40/10","#605e5e@0.1"],"g":0,"d":"Schiene, ausgeschaltet, deaktiviert"}
+{"n":"component/toggle/selected-handle-color","t":"C","a":["base/primary/content-color","#ffffff"],"g":0,"d":"Schalter, eingeschaltet"}
+{"n":"component/toggle/selected-handle-hover-color","t":"C","a":["base/primary/container-color","#d5e3ff"],"g":0,"d":"Schalter, eingeschaltet, Hover und Fokus"}
+{"n":"component/toggle/selected-track-color","t":"C","a":["base/primary/color","#003366"],"g":0,"d":"Schiene, eingeschaltet"}
+{"n":"component/toggle/unselected-handle-color","t":"C","a":["base/border/outline-color","#929090"],"g":["base/border/outline-color","#003366"],"d":"Schalter, ausgeschaltet"}
+{"n":"component/toggle/unselected-handle-hover-color","t":"C","a":["base/surface/variant-content-color","#605e5e"],"g":0,"d":"Schalter, ausgeschaltet, Hover und Fokus"}
+{"n":"component/toggle/unselected-track-border-color","t":"C","a":["base/border/outline-color","#929090"],"g":["base/border/outline-color","#003366"],"d":"Rand der Schiene, ausgeschaltet"}
+{"n":"component/toggle/unselected-track-color","t":"C","a":["base/surface/variant-color","#f9f9ff"],"g":["base/surface/variant-color","#ffffff"],"d":"Schiene, ausgeschaltet"}

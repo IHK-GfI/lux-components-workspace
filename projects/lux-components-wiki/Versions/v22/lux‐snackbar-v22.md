@@ -65,7 +65,7 @@ Ohne `provideLuxSnackbar()` kann der `LuxSnackbarService` trotzdem verwendet wer
 Neue Nachrichten ersetzen keine vorhandenen, sondern werden oben eingefügt. Wie viele Nachrichten gleichzeitig sichtbar sind, bestimmen die [Limits](#luxsnackbarlimits) (Default: 1).
 Liegen mehr Nachrichten vor, als angezeigt werden dürfen, erscheint unter den sichtbaren Nachrichten der Hinweis "und X weitere Nachrichten". Ein Klick darauf zeigt alle Nachrichten an; die Liste ist scrollbar, wenn sie höher als der verfügbare Platz wird. Über "Weniger anzeigen" wird sie wieder zugeklappt.
 
-Alle Nachrichten sind gleich breit (Theme-Variable `--lux-theme-snackbar-width`, Default: 400px); längere Texte brechen um. Auf kleinen Bildschirmen nutzen die Nachrichten die volle Breite. Die Ecken werden über `--lux-theme-snackbar-border-radius` gesteuert.
+Alle Nachrichten sind gleich breit (Design-Token `--lux-component-snackbar-width`, Default: 400px); längere Texte brechen um. Auf kleinen Bildschirmen nutzen die Nachrichten die volle Breite. Die Ecken werden über `--lux-component-snackbar-border-radius` gesteuert (Default: 4px).
 
 Die Anzeigedauer einer Nachricht läuft erst, wenn sie sichtbar ist. Solange die Maus über der Snackbar steht, der Fokus in ihr liegt oder die Liste aufgeklappt ist, pausieren alle Nachrichten und laufen danach mit ihrer Restzeit weiter.
 

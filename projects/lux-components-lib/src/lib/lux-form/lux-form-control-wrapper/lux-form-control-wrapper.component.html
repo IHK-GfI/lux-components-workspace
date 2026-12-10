@@ -26,8 +26,9 @@
         @if (luxFormComponent().formLabelComponent() || luxFormComponent().luxLabel()) {
           <label class="lux-form-label-authentic" [id]="luxFormComponent().uid() + '-label'" [for]="luxFormComponent().uid()">
             @if (luxFormComponent().luxLabel()) {
-              <!-- Text im ng-container ohne Leerraum drumherum, sonst werden die Zeilenumbrüche als Leerzeichen gerendert. -->
-              <ng-container>&nbsp;{{ luxFormComponent().luxLabel() }}&nbsp;</ng-container>
+              <!-- Text im ng-container ohne Leerraum drumherum, sonst werden die Zeilenumbrüche als Leerzeichen gerendert
+                   und das Label steht nicht mehr bündig mit dem Feldrand. Den Abstand zum Stern setzt dessen &nbsp;. -->
+              <ng-container>{{ luxFormComponent().luxLabel() }}</ng-container>
             } @else {
               <!-- Nicht in die nächste Zeile verschieben, sonst bricht das Label an dem Leerzeichen um. -->
               <ng-container *ngTemplateOutlet="luxFormComponent().formLabelComponent()?.templateRef() ?? null"></ng-container>
@@ -64,6 +65,8 @@
             @if (luxDisplayClearErrorButton()) {
               <lux-icon
                 luxIconName="lux-interface-delete-1"
+                luxIconSize="0.875rem"
+                luxPadding="1px"
                 luxAriaLabel="{{ 'luxc.form.delete.error.button' | transloco }}"
                 class="lux-error-icon"
                 [tabIndex]="0"

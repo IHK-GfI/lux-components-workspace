@@ -6,7 +6,6 @@ import {
   LuxFormHintComponent,
   LuxInputComponent,
   LuxSelectComponent,
-  LuxSliderColor,
   LuxSliderComponent,
   LuxToggleComponent
 } from '@ihk-gfi/lux-components';
@@ -69,11 +68,6 @@ export class SliderExampleComponent {
   readonly useErrorMessage = signal(true);
   readonly useDisplayFn = signal(false);
   readonly showOutputEvents = signal(false);
-  readonly colorOptions = [
-    { label: 'Primary', value: 'primary' },
-    { label: 'Accent', value: 'accent' },
-    { label: 'Warn', value: 'warn' }
-  ];
   readonly validatorOptions = [
     { value: Validators.max(100), label: 'Validators.max(100)' },
     { value: Validators.min(25), label: 'Validators.min(25)' }
@@ -85,7 +79,6 @@ export class SliderExampleComponent {
   readonly labelLongFormat = signal(false);
   readonly value = signal(0);
   readonly displayWithFnString: string = this.displayFn + '';
-  readonly color = signal<LuxSliderColor>('primary');
   readonly showThumbLabel = signal(true);
   readonly step = signal(1);
   readonly controlBinding = 'sliderExample';
@@ -111,10 +104,6 @@ export class SliderExampleComponent {
     this.form = new FormGroup<SliderDummyForm>({
       sliderExample: new FormControl<number>(0)
     });
-  }
-
-  colorChanged(color: { label: string; value: LuxSliderColor }) {
-    this.color.set(color.value);
   }
 
   percentChanged(percent: number) {

@@ -153,7 +153,12 @@ $lux-quill-list-styles: (decimal, lower-alpha, lower-roman);
   .ql-editor {
     flex: 1 1 auto;
     box-sizing: border-box;
-    padding: var(--lux-theme-form-control-textarea-padding) 0.5rem;
+    // Innenabstand wie lux-textarea (_luxFormControlWrapper.scss): oben und unten aus Feldhöhe und Zeilenhöhe,
+    // seitlich wie alle Formularfelder 16 px (dense 12 px, siehe unten).
+    padding: calc(
+        (var(--lux-component-form-height) - 2 * var(--lux-component-form-border-width) - var(--lux-component-form-input-line-height)) / 2
+      )
+      var(--lux-primitive-spacing-4);
     outline: none;
     text-align: left;
     white-space: pre-wrap;
@@ -238,8 +243,8 @@ $lux-quill-list-styles: (decimal, lower-alpha, lower-roman);
 
     &.ql-blank::before {
       position: absolute;
-      left: 0.5rem;
-      right: 0.5rem;
+      left: var(--lux-primitive-spacing-4);
+      right: var(--lux-primitive-spacing-4);
       color: var(--lux-theme-dark-secondary-text);
       font-style: italic;
       content: attr(data-placeholder);
@@ -260,8 +265,19 @@ $lux-quill-list-styles: (decimal, lower-alpha, lower-roman);
 
     &.lux-dense-authentic {
       .ql-editor {
-        padding-top: var(--lux-theme-form-control-textarea-dense-padding);
-        padding-bottom: var(--lux-theme-form-control-textarea-dense-padding);
+        $padding: calc(
+          (
+              var(--lux-component-form-dense-height) - 2 *
+                var(--lux-component-form-border-width) - var(--lux-component-form-input-line-height)
+            ) /
+            2
+        );
+        padding: $padding var(--lux-primitive-spacing-3);
+
+        &.ql-blank::before {
+          left: var(--lux-primitive-spacing-3);
+          right: var(--lux-primitive-spacing-3);
+        }
       }
 
       .lux-quill-editor {
@@ -270,8 +286,8 @@ $lux-quill-list-styles: (decimal, lower-alpha, lower-roman);
     }
 
     &:not(.lux-form-control-disabled-authentic).lux-form-control-readonly-authentic .lux-form-control-container-authentic {
-      color: var(--lux-theme-form-readonly-color);
-      background-color: var(--lux-theme-form-readonly-bg-color);
+      color: var(--lux-component-form-readonly-text-color);
+      background-color: var(--lux-component-form-readonly-background-color);
     }
 
     &.lux-form-control-disabled-authentic .lux-quill-content {
@@ -282,7 +298,7 @@ $lux-quill-list-styles: (decimal, lower-alpha, lower-roman);
   // Toolbar (Flex-Layout im Component-SCSS der Toolbar)
   .lux-quill-toolbar {
     padding: 0.25rem;
-    border-bottom: var(--lux-theme-form-border-width) solid var(--lux-theme-form-border-color);
+    border-bottom: var(--lux-component-form-border-width) solid var(--lux-component-form-border-color);
   }
 
   .lux-quill-toolbar-control {
@@ -328,9 +344,9 @@ $lux-quill-list-styles: (decimal, lower-alpha, lower-roman);
 
   .lux-quill-toolbar-separator {
     align-self: stretch;
-    width: var(--lux-theme-form-border-width);
+    width: var(--lux-component-form-border-width);
     margin: 0.25rem 0.125rem;
-    background-color: var(--lux-theme-form-border-color);
+    background-color: var(--lux-component-form-border-color);
   }
 }
 

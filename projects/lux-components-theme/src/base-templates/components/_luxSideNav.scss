@@ -16,11 +16,11 @@ lux-side-nav {
     @include luxelevations.lux-elevation-z16();
 
     .lux-side-nav-header {
-      border-bottom: 1px solid var(--lux-theme-dark-dividers);
+      border-bottom: 1px solid var(--lux-component-divider-color);
     }
 
     .lux-side-nav-footer {
-      border-top: 1px solid var(--lux-theme-dark-dividers);
+      border-top: 1px solid var(--lux-component-divider-color);
     }
 
     .lux-side-nav-content {

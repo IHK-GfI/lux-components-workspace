@@ -1,0 +1,365 @@
+{"n":"primitive/alpha/error-40/10","t":"C","a":[null,"#c00013@0.1"],"g":0,"d":"error-40 mit 10 % Deckkraft"}
+{"n":"primitive/alpha/error-40/16","t":"C","a":[null,"#c00013@0.16"],"g":0,"d":"error-40 mit 16 % Deckkraft"}
+{"n":"primitive/alpha/error-40/8","t":"C","a":[null,"#c00013@0.08"],"g":0,"d":"error-40 mit 8 % Deckkraft"}
+{"n":"primitive/alpha/neutral-0/32","t":"C","a":[null,"#000000@0.32"],"g":0,"d":"neutral-0 mit 32 % Deckkraft"}
+{"n":"primitive/alpha/neutral-10/10","t":"C","a":[null,"#1c1b1b@0.1"],"g":0,"d":"neutral-10 mit 10 % Deckkraft"}
+{"n":"primitive/alpha/neutral-10/12","t":"C","a":[null,"#1c1b1b@0.12"],"g":0,"d":"neutral-10 mit 12 % Deckkraft"}
+{"n":"primitive/alpha/neutral-10/16","t":"C","a":[null,"#1c1b1b@0.16"],"g":0,"d":"neutral-10 mit 16 % Deckkraft"}
+{"n":"primitive/alpha/neutral-10/38","t":"C","a":[null,"#1c1b1b@0.38"],"g":0,"d":"neutral-10 mit 38 % Deckkraft"}
+{"n":"primitive/alpha/neutral-10/8","t":"C","a":[null,"#1c1b1b@0.08"],"g":0,"d":"neutral-10 mit 8 % Deckkraft"}
+{"n":"primitive/alpha/neutral-100/10","t":"C","a":[null,"#ffffff@0.1"],"g":0,"d":"neutral-100 mit 10 % Deckkraft"}
+{"n":"primitive/alpha/neutral-100/16","t":"C","a":[null,"#ffffff@0.16"],"g":0,"d":"neutral-100 mit 16 % Deckkraft"}
+{"n":"primitive/alpha/neutral-100/8","t":"C","a":[null,"#ffffff@0.08"],"g":0,"d":"neutral-100 mit 8 % Deckkraft"}
+{"n":"primitive/alpha/neutral-40/10","t":"C","a":[null,"#605e5e@0.1"],"g":0,"d":"neutral-40 mit 10 % Deckkraft"}
+{"n":"primitive/alpha/neutral-40/16","t":"C","a":[null,"#605e5e@0.16"],"g":0,"d":"neutral-40 mit 16 % Deckkraft"}
+{"n":"primitive/alpha/neutral-40/8","t":"C","a":[null,"#605e5e@0.08"],"g":0,"d":"neutral-40 mit 8 % Deckkraft"}
+{"n":"primitive/alpha/primary-20/10","t":"C","a":[null,"#003366@0.1"],"g":0,"d":"primary-20 mit 10 % Deckkraft"}
+{"n":"primitive/alpha/primary-20/16","t":"C","a":[null,"#003366@0.16"],"g":0,"d":"primary-20 mit 16 % Deckkraft"}
+{"n":"primitive/alpha/primary-20/8","t":"C","a":[null,"#003366@0.08"],"g":0,"d":"primary-20 mit 8 % Deckkraft"}
+{"n":"primitive/alpha/primary-40/10","t":"C","a":[null,"#3a5f94@0.1"],"g":0,"d":"primary-40 mit 10 % Deckkraft"}
+{"n":"primitive/alpha/primary-40/16","t":"C","a":[null,"#3a5f94@0.16"],"g":0,"d":"primary-40 mit 16 % Deckkraft"}
+{"n":"primitive/alpha/primary-40/8","t":"C","a":[null,"#3a5f94@0.08"],"g":0,"d":"primary-40 mit 8 % Deckkraft"}
+{"n":"primitive/alpha/primary-400/10","t":"C","a":[null,"#335c85@0.1"],"g":0,"d":"IHK24 primary.400 mit 10 % Deckkraft"}
+{"n":"primitive/alpha/primary-400/16","t":"C","a":[null,"#335c85@0.16"],"g":0,"d":"IHK24 primary.400 mit 16 % Deckkraft"}
+{"n":"primitive/alpha/primary-400/8","t":"C","a":[null,"#335c85@0.08"],"g":0,"d":"IHK24 primary.400 mit 8 % Deckkraft"}
+{"n":"primitive/alpha/primary-50/24","t":"C","a":[null,"#5478af@0.24"],"g":0,"d":"primary-50 mit 24 % Deckkraft"}
+{"n":"primitive/alpha/tertiary-70/10","t":"C","a":[null,"#56bd66@0.1"],"g":0,"d":"tertiary-70 mit 10 % Deckkraft"}
+{"n":"primitive/alpha/tertiary-70/16","t":"C","a":[null,"#56bd66@0.16"],"g":0,"d":"tertiary-70 mit 16 % Deckkraft"}
+{"n":"primitive/alpha/tertiary-70/8","t":"C","a":[null,"#56bd66@0.08"],"g":0,"d":"tertiary-70 mit 8 % Deckkraft"}
+{"n":"primitive/alpha/yellow-80/10","t":"C","a":[null,"#fbd12c@0.1"],"g":0,"d":"yellow mit 10 % Deckkraft"}
+{"n":"primitive/alpha/yellow-80/16","t":"C","a":[null,"#fbd12c@0.16"],"g":0,"d":"yellow mit 16 % Deckkraft"}
+{"n":"primitive/alpha/yellow-80/8","t":"C","a":[null,"#fbd12c@0.08"],"g":0,"d":"yellow mit 8 % Deckkraft"}
+{"n":"primitive/border-width/0","t":"F","a":[null,0],"g":0}
+{"n":"primitive/border-width/0-25","t":"F","a":[null,1],"g":0}
+{"n":"primitive/border-width/0-5","t":"F","a":[null,2],"g":0}
+{"n":"primitive/border-width/1","t":"F","a":[null,4],"g":0}
+{"n":"primitive/brand/gray-light","t":"C","a":[null,"#eff3f6"],"g":0}
+{"n":"primitive/brand/primary/050","t":"C","a":[null,"#f0f2f5"],"g":0,"d":"IHK24 primary.050"}
+{"n":"primitive/brand/primary/100","t":"C","a":[null,"#e3ebf5"],"g":0,"d":"IHK24 primary.100, bisher Leichtblau"}
+{"n":"primitive/brand/primary/200","t":"C","a":[null,"#ccd7e6"],"g":0,"d":"IHK24 primary.200, bisher Hellblau"}
+{"n":"primitive/brand/primary/300","t":"C","a":[null,"#b0c4d6"],"g":0,"d":"IHK24 primary.300, bisher Mittelblau"}
+{"n":"primitive/brand/primary/400","t":"C","a":[null,"#335c85"],"g":0,"d":"IHK24 primary.400, bisher Dunkelblau"}
+{"n":"primitive/brand/primary/500","t":"C","a":[null,"#003366"],"g":0,"d":"IHK24 primary.500, bisher Blau"}
+{"n":"primitive/brand/primary/600","t":"C","a":[null,"#002346"],"g":0,"d":"IHK24 primary.600"}
+{"n":"primitive/brand/red-aaa","t":"C","a":[null,"#ad000f"],"g":0}
+{"n":"primitive/brand/secondary/100","t":"C","a":[null,"#ebf2eb"],"g":0,"d":"IHK24 secondary.100"}
+{"n":"primitive/brand/secondary/200","t":"C","a":[null,"#e4f1e4"],"g":0,"d":"IHK24 secondary.200, bisher Leichtgrün"}
+{"n":"primitive/brand/secondary/300","t":"C","a":[null,"#9ad7a3"],"g":0,"d":"IHK24 secondary.300, bisher Mittelgrün"}
+{"n":"primitive/brand/secondary/500","t":"C","a":[null,"#56bd66"],"g":0,"d":"IHK24 secondary.500, bisher Grün"}
+{"n":"primitive/brand/secondary/700","t":"C","a":[null,"#247929"],"g":0,"d":"IHK24 secondary.700, bisher Dunkelgrün"}
+{"n":"primitive/brand/warning","t":"C","a":[null,"#fdc600"],"g":0,"d":"IHK24 feedback-warning"}
+{"n":"primitive/breakpoint/lg","t":"F","a":[null,1919],"g":0}
+{"n":"primitive/breakpoint/md","t":"F","a":[null,1279],"g":0}
+{"n":"primitive/breakpoint/sm","t":"F","a":[null,959],"g":0}
+{"n":"primitive/breakpoint/xl","t":"F","a":[null,4999],"g":0}
+{"n":"primitive/breakpoint/xs","t":"F","a":[null,599],"g":0}
+{"n":"primitive/color/transparent","t":"C","a":[null,"#ffffff@0"],"g":0}
+{"n":"primitive/duration/100","t":"F","a":[null,100],"g":0}
+{"n":"primitive/duration/125","t":"F","a":[null,125],"g":0}
+{"n":"primitive/duration/150","t":"F","a":[null,150],"g":0}
+{"n":"primitive/duration/200","t":"F","a":[null,200],"g":0}
+{"n":"primitive/duration/250","t":"F","a":[null,250],"g":0}
+{"n":"primitive/duration/300","t":"F","a":[null,300],"g":0}
+{"n":"primitive/easing/standard-accelerate","t":"S","a":[null,"cubic-bezier(0.3, 0, 1, 1)"],"g":0}
+{"n":"primitive/easing/standard-decelerate","t":"S","a":[null,"cubic-bezier(0, 0, 0, 1)"],"g":0}
+{"n":"primitive/font/family-blogger-sans","t":"S","a":[null,"Blogger Sans"],"g":0}
+{"n":"primitive/font/family-source-sans-pro","t":"S","a":[null,"Source Sans Pro"],"g":0}
+{"n":"primitive/font/letter-spacing-0","t":"F","a":[null,0],"g":0}
+{"n":"primitive/font/letter-spacing-0-25","t":"F","a":[null,0.25],"g":0}
+{"n":"primitive/font/letter-spacing-0-5","t":"F","a":[null,0.5],"g":0}
+{"n":"primitive/font/letter-spacing-1","t":"F","a":[null,1],"g":0}
+{"n":"primitive/font/letter-spacing-1-25","t":"F","a":[null,1.25],"g":0}
+{"n":"primitive/font/size-10-5","t":"F","a":[null,42],"g":0}
+{"n":"primitive/font/size-16","t":"F","a":[null,64],"g":0}
+{"n":"primitive/font/size-2-5","t":"F","a":[null,10],"g":0}
+{"n":"primitive/font/size-3","t":"F","a":[null,12],"g":0}
+{"n":"primitive/font/size-3-5","t":"F","a":[null,14],"g":0}
+{"n":"primitive/font/size-4","t":"F","a":[null,16],"g":0}
+{"n":"primitive/font/size-4-5","t":"F","a":[null,18],"g":0}
+{"n":"primitive/font/size-5","t":"F","a":[null,20],"g":0}
+{"n":"primitive/font/size-5-5","t":"F","a":[null,22],"g":0}
+{"n":"primitive/font/size-6","t":"F","a":[null,24],"g":0}
+{"n":"primitive/font/size-7","t":"F","a":[null,28],"g":0}
+{"n":"primitive/font/size-8","t":"F","a":[null,32],"g":0}
+{"n":"primitive/font/size-9","t":"F","a":[null,36],"g":0}
+{"n":"primitive/font/style-200","t":"S","a":[null,"Extra Light"],"g":0}
+{"n":"primitive/font/style-300","t":"S","a":[null,"Light"],"g":0}
+{"n":"primitive/font/style-400","t":"S","a":[null,"Regular"],"g":0}
+{"n":"primitive/font/style-500","t":"S","a":[null,"Medium"],"g":0}
+{"n":"primitive/font/style-600","t":"S","a":[null,"Semibold"],"g":0}
+{"n":"primitive/font/style-700","t":"S","a":[null,"Bold"],"g":0}
+{"n":"primitive/font/style-900","t":"S","a":[null,"Black"],"g":0}
+{"n":"primitive/font/weight-200","t":"F","a":[null,200],"g":0}
+{"n":"primitive/font/weight-300","t":"F","a":[null,300],"g":0}
+{"n":"primitive/font/weight-400","t":"F","a":[null,400],"g":0}
+{"n":"primitive/font/weight-500","t":"F","a":[null,500],"g":0}
+{"n":"primitive/font/weight-600","t":"F","a":[null,600],"g":0}
+{"n":"primitive/font/weight-700","t":"F","a":[null,700],"g":0}
+{"n":"primitive/font/weight-900","t":"F","a":[null,900],"g":0}
+{"n":"primitive/opacity/10","t":"F","a":[null,10],"g":0}
+{"n":"primitive/opacity/12","t":"F","a":[null,12],"g":0}
+{"n":"primitive/opacity/16","t":"F","a":[null,16],"g":0}
+{"n":"primitive/opacity/24","t":"F","a":[null,24],"g":0}
+{"n":"primitive/opacity/38","t":"F","a":[null,38],"g":0}
+{"n":"primitive/opacity/8","t":"F","a":[null,8],"g":0}
+{"n":"primitive/palette/error/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/error/10","t":"C","a":[null,"#410002"],"g":0}
+{"n":"primitive/palette/error/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/error/15","t":"C","a":[null,"#540004"],"g":0}
+{"n":"primitive/palette/error/20","t":"C","a":[null,"#690006"],"g":0}
+{"n":"primitive/palette/error/25","t":"C","a":[null,"#7d0008"],"g":0}
+{"n":"primitive/palette/error/30","t":"C","a":[null,"#93000c"],"g":0}
+{"n":"primitive/palette/error/35","t":"C","a":[null,"#a9000f"],"g":0}
+{"n":"primitive/palette/error/40","t":"C","a":[null,"#c00013"],"g":0}
+{"n":"primitive/palette/error/5","t":"C","a":[null,"#2d0001"],"g":0}
+{"n":"primitive/palette/error/50","t":"C","a":[null,"#ec2125"],"g":0}
+{"n":"primitive/palette/error/60","t":"C","a":[null,"#ff544a"],"g":0}
+{"n":"primitive/palette/error/70","t":"C","a":[null,"#ff897e"],"g":0}
+{"n":"primitive/palette/error/80","t":"C","a":[null,"#ffb4ab"],"g":0}
+{"n":"primitive/palette/error/90","t":"C","a":[null,"#ffdad6"],"g":0}
+{"n":"primitive/palette/error/95","t":"C","a":[null,"#ffedea"],"g":0}
+{"n":"primitive/palette/error/98","t":"C","a":[null,"#fff8f7"],"g":0}
+{"n":"primitive/palette/error/99","t":"C","a":[null,"#fffbff"],"g":0}
+{"n":"primitive/palette/lightblue/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/lightblue/10","t":"C","a":[null,"#001e31"],"g":0}
+{"n":"primitive/palette/lightblue/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/lightblue/15","t":"C","a":[null,"#002940"],"g":0}
+{"n":"primitive/palette/lightblue/20","t":"C","a":[null,"#003450"],"g":0}
+{"n":"primitive/palette/lightblue/25","t":"C","a":[null,"#003f60"],"g":0}
+{"n":"primitive/palette/lightblue/30","t":"C","a":[null,"#004b70"],"g":0}
+{"n":"primitive/palette/lightblue/35","t":"C","a":[null,"#005882"],"g":0}
+{"n":"primitive/palette/lightblue/40","t":"C","a":[null,"#006493"],"g":0}
+{"n":"primitive/palette/lightblue/5","t":"C","a":[null,"#001321"],"g":0}
+{"n":"primitive/palette/lightblue/50","t":"C","a":[null,"#007eb8"],"g":0}
+{"n":"primitive/palette/lightblue/60","t":"C","a":[null,"#0099de"],"g":0}
+{"n":"primitive/palette/lightblue/70","t":"C","a":[null,"#4fa8e8"],"g":0,"d":"Ausgangsfarbe der Sonderfarbe lightblue (ersetzt den Tonwert dieser Stufe)"}
+{"n":"primitive/palette/lightblue/80","t":"C","a":[null,"#91cdff"],"g":0}
+{"n":"primitive/palette/lightblue/90","t":"C","a":[null,"#cce5ff"],"g":0}
+{"n":"primitive/palette/lightblue/95","t":"C","a":[null,"#e6f2ff"],"g":0}
+{"n":"primitive/palette/lightblue/98","t":"C","a":[null,"#f5faff"],"g":0}
+{"n":"primitive/palette/lightblue/99","t":"C","a":[null,"#fafcff"],"g":0}
+{"n":"primitive/palette/neutral-variant/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/neutral-variant/10","t":"C","a":[null,"#191c21"],"g":0}
+{"n":"primitive/palette/neutral-variant/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/neutral-variant/15","t":"C","a":[null,"#23262b"],"g":0}
+{"n":"primitive/palette/neutral-variant/20","t":"C","a":[null,"#2e3036"],"g":0}
+{"n":"primitive/palette/neutral-variant/25","t":"C","a":[null,"#393b41"],"g":0}
+{"n":"primitive/palette/neutral-variant/30","t":"C","a":[null,"#44474d"],"g":0}
+{"n":"primitive/palette/neutral-variant/35","t":"C","a":[null,"#505258"],"g":0}
+{"n":"primitive/palette/neutral-variant/40","t":"C","a":[null,"#5c5e64"],"g":0}
+{"n":"primitive/palette/neutral-variant/5","t":"C","a":[null,"#0e1116"],"g":0}
+{"n":"primitive/palette/neutral-variant/50","t":"C","a":[null,"#75777d"],"g":0}
+{"n":"primitive/palette/neutral-variant/60","t":"C","a":[null,"#8f9097"],"g":0}
+{"n":"primitive/palette/neutral-variant/70","t":"C","a":[null,"#a9abb2"],"g":0}
+{"n":"primitive/palette/neutral-variant/80","t":"C","a":[null,"#c5c6cd"],"g":0}
+{"n":"primitive/palette/neutral-variant/90","t":"C","a":[null,"#e1e2e9"],"g":0}
+{"n":"primitive/palette/neutral-variant/95","t":"C","a":[null,"#f0f0f8"],"g":0}
+{"n":"primitive/palette/neutral-variant/98","t":"C","a":[null,"#f9f9ff"],"g":0}
+{"n":"primitive/palette/neutral-variant/99","t":"C","a":[null,"#fdfbff"],"g":0}
+{"n":"primitive/palette/neutral/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/neutral/10","t":"C","a":[null,"#1c1b1b"],"g":0}
+{"n":"primitive/palette/neutral/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/neutral/15","t":"C","a":[null,"#262625"],"g":0}
+{"n":"primitive/palette/neutral/20","t":"C","a":[null,"#313030"],"g":0}
+{"n":"primitive/palette/neutral/25","t":"C","a":[null,"#3c3b3b"],"g":0}
+{"n":"primitive/palette/neutral/30","t":"C","a":[null,"#484646"],"g":0}
+{"n":"primitive/palette/neutral/35","t":"C","a":[null,"#535252"],"g":0}
+{"n":"primitive/palette/neutral/40","t":"C","a":[null,"#605e5e"],"g":0}
+{"n":"primitive/palette/neutral/5","t":"C","a":[null,"#111111"],"g":0}
+{"n":"primitive/palette/neutral/50","t":"C","a":[null,"#797776"],"g":0}
+{"n":"primitive/palette/neutral/60","t":"C","a":[null,"#929090"],"g":0}
+{"n":"primitive/palette/neutral/70","t":"C","a":[null,"#adaaaa"],"g":0}
+{"n":"primitive/palette/neutral/80","t":"C","a":[null,"#c9c6c5"],"g":0}
+{"n":"primitive/palette/neutral/90","t":"C","a":[null,"#e5e2e1"],"g":0}
+{"n":"primitive/palette/neutral/95","t":"C","a":[null,"#f4f0ef"],"g":0}
+{"n":"primitive/palette/neutral/98","t":"C","a":[null,"#fcf8f8"],"g":0}
+{"n":"primitive/palette/neutral/99","t":"C","a":[null,"#f6feff"],"g":0}
+{"n":"primitive/palette/orange/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/orange/10","t":"C","a":[null,"#2f1500"],"g":0}
+{"n":"primitive/palette/orange/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/orange/15","t":"C","a":[null,"#411b00"],"g":0}
+{"n":"primitive/palette/orange/20","t":"C","a":[null,"#532200"],"g":0}
+{"n":"primitive/palette/orange/25","t":"C","a":[null,"#662900"],"g":0}
+{"n":"primitive/palette/orange/30","t":"C","a":[null,"#793100"],"g":0}
+{"n":"primitive/palette/orange/35","t":"C","a":[null,"#8b3900"],"g":0}
+{"n":"primitive/palette/orange/40","t":"C","a":[null,"#9e4300"],"g":0}
+{"n":"primitive/palette/orange/5","t":"C","a":[null,"#1f0c00"],"g":0}
+{"n":"primitive/palette/orange/50","t":"C","a":[null,"#c55500"],"g":0}
+{"n":"primitive/palette/orange/60","t":"C","a":[null,"#fc791f"],"g":0,"d":"Ausgangsfarbe der Sonderfarbe orange (ersetzt den Tonwert dieser Stufe)"}
+{"n":"primitive/palette/orange/70","t":"C","a":[null,"#ff8d46"],"g":0}
+{"n":"primitive/palette/orange/80","t":"C","a":[null,"#ffb68d"],"g":0}
+{"n":"primitive/palette/orange/90","t":"C","a":[null,"#ffdbc8"],"g":0}
+{"n":"primitive/palette/orange/95","t":"C","a":[null,"#ffede4"],"g":0}
+{"n":"primitive/palette/orange/98","t":"C","a":[null,"#fff8f4"],"g":0}
+{"n":"primitive/palette/orange/99","t":"C","a":[null,"#fffbfa"],"g":0}
+{"n":"primitive/palette/pink/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/pink/10","t":"C","a":[null,"#400021"],"g":0}
+{"n":"primitive/palette/pink/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/pink/15","t":"C","a":[null,"#52002c"],"g":0}
+{"n":"primitive/palette/pink/20","t":"C","a":[null,"#650038"],"g":0}
+{"n":"primitive/palette/pink/25","t":"C","a":[null,"#790044"],"g":0}
+{"n":"primitive/palette/pink/30","t":"C","a":[null,"#8e0051"],"g":0}
+{"n":"primitive/palette/pink/35","t":"C","a":[null,"#a3005e"],"g":0}
+{"n":"primitive/palette/pink/40","t":"C","a":[null,"#b8006c"],"g":0}
+{"n":"primitive/palette/pink/5","t":"C","a":[null,"#2d0016"],"g":0}
+{"n":"primitive/palette/pink/50","t":"C","a":[null,"#e50087"],"g":0}
+{"n":"primitive/palette/pink/60","t":"C","a":[null,"#fc6b85"],"g":0,"d":"Ausgangsfarbe der Sonderfarbe pink (ersetzt den Tonwert dieser Stufe)"}
+{"n":"primitive/palette/pink/70","t":"C","a":[null,"#ff82b7"],"g":0}
+{"n":"primitive/palette/pink/80","t":"C","a":[null,"#ffb0ce"],"g":0}
+{"n":"primitive/palette/pink/90","t":"C","a":[null,"#ffd8e6"],"g":0}
+{"n":"primitive/palette/pink/95","t":"C","a":[null,"#ffecf2"],"g":0}
+{"n":"primitive/palette/pink/98","t":"C","a":[null,"#fff7fa"],"g":0}
+{"n":"primitive/palette/pink/99","t":"C","a":[null,"#fffbfc"],"g":0}
+{"n":"primitive/palette/primary/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/primary/10","t":"C","a":[null,"#001b3c"],"g":0}
+{"n":"primitive/palette/primary/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/primary/15","t":"C","a":[null,"#00264e"],"g":0}
+{"n":"primitive/palette/primary/20","t":"C","a":[null,"#003366"],"g":0}
+{"n":"primitive/palette/primary/25","t":"C","a":[null,"#0f3b6f"],"g":0}
+{"n":"primitive/palette/primary/30","t":"C","a":[null,"#1f477b"],"g":0}
+{"n":"primitive/palette/primary/35","t":"C","a":[null,"#2d5387"],"g":0}
+{"n":"primitive/palette/primary/40","t":"C","a":[null,"#3a5f94"],"g":0}
+{"n":"primitive/palette/primary/5","t":"C","a":[null,"#001129"],"g":0}
+{"n":"primitive/palette/primary/50","t":"C","a":[null,"#5478af"],"g":0}
+{"n":"primitive/palette/primary/60","t":"C","a":[null,"#6e92ca"],"g":0}
+{"n":"primitive/palette/primary/70","t":"C","a":[null,"#89ace7"],"g":0}
+{"n":"primitive/palette/primary/80","t":"C","a":[null,"#a7c8ff"],"g":0}
+{"n":"primitive/palette/primary/90","t":"C","a":[null,"#d5e3ff"],"g":0}
+{"n":"primitive/palette/primary/95","t":"C","a":[null,"#ecf1ff"],"g":0}
+{"n":"primitive/palette/primary/98","t":"C","a":[null,"#f9f9ff"],"g":0}
+{"n":"primitive/palette/primary/99","t":"C","a":[null,"#fdfbff"],"g":0}
+{"n":"primitive/palette/purple/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/purple/10","t":"C","a":[null,"#080863"],"g":0}
+{"n":"primitive/palette/purple/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/purple/15","t":"C","a":[null,"#1e136f"],"g":0}
+{"n":"primitive/palette/purple/20","t":"C","a":[null,"#2e1e7c"],"g":0}
+{"n":"primitive/palette/purple/25","t":"C","a":[null,"#3c2a89"],"g":0}
+{"n":"primitive/palette/purple/30","t":"C","a":[null,"#4a3597"],"g":0}
+{"n":"primitive/palette/purple/35","t":"C","a":[null,"#5841a4"],"g":0}
+{"n":"primitive/palette/purple/40","t":"C","a":[null,"#715289"],"g":0,"d":"Ausgangsfarbe der Sonderfarbe purple (ersetzt den Tonwert dieser Stufe)"}
+{"n":"primitive/palette/purple/5","t":"C","a":[null,"#000050"],"g":0}
+{"n":"primitive/palette/purple/50","t":"C","a":[null,"#8165ce"],"g":0}
+{"n":"primitive/palette/purple/60","t":"C","a":[null,"#9d7eea"],"g":0}
+{"n":"primitive/palette/purple/70","t":"C","a":[null,"#b99aff"],"g":0}
+{"n":"primitive/palette/purple/80","t":"C","a":[null,"#d2bbff"],"g":0}
+{"n":"primitive/palette/purple/90","t":"C","a":[null,"#e9ddff"],"g":0}
+{"n":"primitive/palette/purple/95","t":"C","a":[null,"#f4eeff"],"g":0}
+{"n":"primitive/palette/purple/98","t":"C","a":[null,"#fbf8ff"],"g":0}
+{"n":"primitive/palette/purple/99","t":"C","a":[null,"#fdfbff"],"g":0}
+{"n":"primitive/palette/secondary/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/secondary/10","t":"C","a":[null,"#151c28"],"g":0}
+{"n":"primitive/palette/secondary/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/secondary/15","t":"C","a":[null,"#1f2632"],"g":0}
+{"n":"primitive/palette/secondary/20","t":"C","a":[null,"#2a313d"],"g":0}
+{"n":"primitive/palette/secondary/25","t":"C","a":[null,"#353c49"],"g":0}
+{"n":"primitive/palette/secondary/30","t":"C","a":[null,"#404754"],"g":0}
+{"n":"primitive/palette/secondary/35","t":"C","a":[null,"#4c5360"],"g":0}
+{"n":"primitive/palette/secondary/40","t":"C","a":[null,"#585f6c"],"g":0}
+{"n":"primitive/palette/secondary/5","t":"C","a":[null,"#0a111c"],"g":0}
+{"n":"primitive/palette/secondary/50","t":"C","a":[null,"#707786"],"g":0}
+{"n":"primitive/palette/secondary/60","t":"C","a":[null,"#8a91a0"],"g":0}
+{"n":"primitive/palette/secondary/70","t":"C","a":[null,"#a4abbb"],"g":0}
+{"n":"primitive/palette/secondary/80","t":"C","a":[null,"#c0c6d7"],"g":0}
+{"n":"primitive/palette/secondary/90","t":"C","a":[null,"#dce2f3"],"g":0}
+{"n":"primitive/palette/secondary/95","t":"C","a":[null,"#ecf1ff"],"g":0}
+{"n":"primitive/palette/secondary/98","t":"C","a":[null,"#f9f9ff"],"g":0}
+{"n":"primitive/palette/secondary/99","t":"C","a":[null,"#fdfbff"],"g":0}
+{"n":"primitive/palette/tertiary/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/tertiary/10","t":"C","a":[null,"#002107"],"g":0}
+{"n":"primitive/palette/tertiary/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/tertiary/15","t":"C","a":[null,"#002d0c"],"g":0}
+{"n":"primitive/palette/tertiary/20","t":"C","a":[null,"#003911"],"g":0}
+{"n":"primitive/palette/tertiary/25","t":"C","a":[null,"#004617"],"g":0}
+{"n":"primitive/palette/tertiary/30","t":"C","a":[null,"#00531d"],"g":0}
+{"n":"primitive/palette/tertiary/35","t":"C","a":[null,"#006022"],"g":0}
+{"n":"primitive/palette/tertiary/40","t":"C","a":[null,"#006e29"],"g":0}
+{"n":"primitive/palette/tertiary/5","t":"C","a":[null,"#001503"],"g":0}
+{"n":"primitive/palette/tertiary/50","t":"C","a":[null,"#198939"],"g":0}
+{"n":"primitive/palette/tertiary/60","t":"C","a":[null,"#3ca450"],"g":0}
+{"n":"primitive/palette/tertiary/70","t":"C","a":[null,"#56bd66"],"g":0}
+{"n":"primitive/palette/tertiary/80","t":"C","a":[null,"#75dc81"],"g":0}
+{"n":"primitive/palette/tertiary/90","t":"C","a":[null,"#b2f2b3"],"g":0}
+{"n":"primitive/palette/tertiary/95","t":"C","a":[null,"#c6ffc5"],"g":0}
+{"n":"primitive/palette/tertiary/98","t":"C","a":[null,"#ebffe6"],"g":0}
+{"n":"primitive/palette/tertiary/99","t":"C","a":[null,"#f6fff1"],"g":0}
+{"n":"primitive/palette/yellow/0","t":"C","a":[null,"#000000"],"g":0}
+{"n":"primitive/palette/yellow/10","t":"C","a":[null,"#251a00"],"g":0}
+{"n":"primitive/palette/yellow/100","t":"C","a":[null,"#ffffff"],"g":0}
+{"n":"primitive/palette/yellow/15","t":"C","a":[null,"#312400"],"g":0}
+{"n":"primitive/palette/yellow/20","t":"C","a":[null,"#3e2e00"],"g":0}
+{"n":"primitive/palette/yellow/25","t":"C","a":[null,"#4c3900"],"g":0}
+{"n":"primitive/palette/yellow/30","t":"C","a":[null,"#5a4400"],"g":0}
+{"n":"primitive/palette/yellow/35","t":"C","a":[null,"#684f00"],"g":0}
+{"n":"primitive/palette/yellow/40","t":"C","a":[null,"#765b00"],"g":0}
+{"n":"primitive/palette/yellow/5","t":"C","a":[null,"#181000"],"g":0}
+{"n":"primitive/palette/yellow/50","t":"C","a":[null,"#947200"],"g":0}
+{"n":"primitive/palette/yellow/60","t":"C","a":[null,"#b48b00"],"g":0}
+{"n":"primitive/palette/yellow/70","t":"C","a":[null,"#d4a400"],"g":0}
+{"n":"primitive/palette/yellow/80","t":"C","a":[null,"#fbd12c"],"g":0,"d":"Ausgangsfarbe der Sonderfarbe yellow (ersetzt den Tonwert dieser Stufe)"}
+{"n":"primitive/palette/yellow/90","t":"C","a":[null,"#ffdf9f"],"g":0}
+{"n":"primitive/palette/yellow/95","t":"C","a":[null,"#ffefd3"],"g":0}
+{"n":"primitive/palette/yellow/98","t":"C","a":[null,"#fff9ee"],"g":0}
+{"n":"primitive/palette/yellow/99","t":"C","a":[null,"#fffcf7"],"g":0}
+{"n":"primitive/radius/0","t":"F","a":[null,0],"g":0}
+{"n":"primitive/radius/0-5","t":"F","a":[null,2],"g":0}
+{"n":"primitive/radius/1","t":"F","a":[null,4],"g":0}
+{"n":"primitive/radius/2","t":"F","a":[null,8],"g":0}
+{"n":"primitive/radius/3","t":"F","a":[null,12],"g":0}
+{"n":"primitive/radius/3-5","t":"F","a":[null,14],"g":0}
+{"n":"primitive/radius/4","t":"F","a":[null,16],"g":0}
+{"n":"primitive/radius/4-5","t":"F","a":[null,18],"g":0}
+{"n":"primitive/radius/5","t":"F","a":[null,20],"g":0}
+{"n":"primitive/radius/6","t":"F","a":[null,24],"g":0}
+{"n":"primitive/radius/full","t":"F","a":[null,999],"g":0}
+{"n":"primitive/sizing/0","t":"F","a":[null,0],"g":0}
+{"n":"primitive/sizing/0-5","t":"F","a":[null,2],"g":0}
+{"n":"primitive/sizing/1","t":"F","a":[null,4],"g":0}
+{"n":"primitive/sizing/1-5","t":"F","a":[null,6],"g":0}
+{"n":"primitive/sizing/10","t":"F","a":[null,40],"g":0}
+{"n":"primitive/sizing/11","t":"F","a":[null,44],"g":0}
+{"n":"primitive/sizing/12","t":"F","a":[null,48],"g":0}
+{"n":"primitive/sizing/14","t":"F","a":[null,56],"g":0}
+{"n":"primitive/sizing/16","t":"F","a":[null,64],"g":0}
+{"n":"primitive/sizing/18","t":"F","a":[null,72],"g":0}
+{"n":"primitive/sizing/2","t":"F","a":[null,8],"g":0}
+{"n":"primitive/sizing/2-5","t":"F","a":[null,10],"g":0}
+{"n":"primitive/sizing/20","t":"F","a":[null,80],"g":0}
+{"n":"primitive/sizing/24","t":"F","a":[null,96],"g":0}
+{"n":"primitive/sizing/28","t":"F","a":[null,112],"g":0}
+{"n":"primitive/sizing/3","t":"F","a":[null,12],"g":0}
+{"n":"primitive/sizing/3-5","t":"F","a":[null,14],"g":0}
+{"n":"primitive/sizing/32","t":"F","a":[null,128],"g":0}
+{"n":"primitive/sizing/36","t":"F","a":[null,144],"g":0}
+{"n":"primitive/sizing/4","t":"F","a":[null,16],"g":0}
+{"n":"primitive/sizing/40","t":"F","a":[null,160],"g":0}
+{"n":"primitive/sizing/44","t":"F","a":[null,176],"g":0}
+{"n":"primitive/sizing/48","t":"F","a":[null,192],"g":0}
+{"n":"primitive/sizing/5","t":"F","a":[null,20],"g":0}
+{"n":"primitive/sizing/52","t":"F","a":[null,208],"g":0}
+{"n":"primitive/sizing/56","t":"F","a":[null,224],"g":0}
+{"n":"primitive/sizing/6","t":"F","a":[null,24],"g":0}
+{"n":"primitive/sizing/60","t":"F","a":[null,240],"g":0}
+{"n":"primitive/sizing/64","t":"F","a":[null,256],"g":0}
+{"n":"primitive/sizing/7","t":"F","a":[null,28],"g":0}
+{"n":"primitive/sizing/72","t":"F","a":[null,288],"g":0}
+{"n":"primitive/sizing/8","t":"F","a":[null,32],"g":0}
+{"n":"primitive/sizing/80","t":"F","a":[null,320],"g":0}
+{"n":"primitive/sizing/9","t":"F","a":[null,36],"g":0}
+{"n":"primitive/sizing/96","t":"F","a":[null,384],"g":0}
+{"n":"primitive/spacing/0","t":"F","a":[null,0],"g":0}
+{"n":"primitive/spacing/0-5","t":"F","a":[null,2],"g":0}
+{"n":"primitive/spacing/1","t":"F","a":[null,4],"g":0}
+{"n":"primitive/spacing/1-5","t":"F","a":[null,6],"g":0}
+{"n":"primitive/spacing/10","t":"F","a":[null,40],"g":0}
+{"n":"primitive/spacing/12","t":"F","a":[null,48],"g":0}
+{"n":"primitive/spacing/16","t":"F","a":[null,64],"g":0}
+{"n":"primitive/spacing/2","t":"F","a":[null,8],"g":0}
+{"n":"primitive/spacing/2-5","t":"F","a":[null,10],"g":0}
+{"n":"primitive/spacing/20","t":"F","a":[null,80],"g":0}
+{"n":"primitive/spacing/24","t":"F","a":[null,96],"g":0}
+{"n":"primitive/spacing/3","t":"F","a":[null,12],"g":0}
+{"n":"primitive/spacing/3-5","t":"F","a":[null,14],"g":0}
+{"n":"primitive/spacing/4","t":"F","a":[null,16],"g":0}
+{"n":"primitive/spacing/5","t":"F","a":[null,20],"g":0}
+{"n":"primitive/spacing/6","t":"F","a":[null,24],"g":0}
+{"n":"primitive/spacing/8","t":"F","a":[null,32],"g":0}

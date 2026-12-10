@@ -167,7 +167,6 @@ export { LuxSelectComponent as LuxSelectAcComponent } from './lib/lux-form/lux-s
 export {
   LuxSliderComponent as LuxSliderAcComponent,
   type LuxDisplayWithFnType as LuxDisplayWithAcFnType,
-  type LuxSliderColor as LuxSliderAcColor,
   type LuxSliderTickInterval as LuxSliderAcTickInterval
 } from './lib/lux-form/lux-slider/lux-slider.component';
 export { LuxTextareaComponent as LuxTextareaAcComponent } from './lib/lux-form/lux-textarea/lux-textarea.component';

@@ -18,6 +18,8 @@ export interface LuxDateValueFinding {
 export interface LuxUsagePattern {
   /** Der reguläre Ausdruck, der zeilenweise geprüft wird (ohne g-Flag). */
   regexp: RegExp;
+  /** Optional: Nur Dateien, deren gesamter Inhalt diesen Ausdruck enthält (z. B. für Start-Tags über mehrere Zeilen). */
+  fileRegexp?: RegExp;
   /** Die Dateiendungen, in denen gesucht wird (z.B. ".html" oder ".spec.ts"). */
   fileEndings: string[];
   /** Der Hinweis für die Fundstelle. */
@@ -48,9 +50,13 @@ export function findUsages<P extends LuxUsagePattern>(tree: Tree, rootPath: stri
     rootPath,
     false,
     (filePath: string, content: string) => {
+      const filePatterns = patterns.filter(
+        (pattern) =>
+          pattern.fileEndings.some((ending) => filePath.endsWith(ending)) && (!pattern.fileRegexp || pattern.fileRegexp.test(content))
+      );
       content.split(/\r?\n/).forEach((text, index) => {
-        patterns
-          .filter((pattern) => pattern.fileEndings.some((ending) => filePath.endsWith(ending)) && pattern.regexp.test(text))
+        filePatterns
+          .filter((pattern) => pattern.regexp.test(text))
           .forEach((pattern) => usages.push({ filePath, line: index + 1, pattern }));
       });
     },

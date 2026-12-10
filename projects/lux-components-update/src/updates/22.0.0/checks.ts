@@ -18,6 +18,7 @@ export const CATEGORIES = {
   animations: { title: 'Animationen', anchor: 'animationen' },
   options: { title: 'Entfernte Optionen', anchor: 'entfernte-optionen' },
   styling: { title: 'Styling', anchor: 'styling' },
+  tokens: { title: 'Design-Tokens', anchor: 'design-tokens' },
   tests: { title: 'Test-Utilities', anchor: 'test-utilities' },
   ac: { title: 'Komponenten ohne "-ac" (optional)', anchor: 'komponenten-ohne--ac' }
 } as const;
@@ -99,7 +100,6 @@ const DEPRECATED_AC_CLASSES = [
   'LuxRadioAcComponent',
   'LuxSelectAcComponent',
   'LuxSliderAcComponent',
-  'LuxSliderAcColor',
   'LuxSliderAcTickInterval',
   'LuxDisplayWithAcFnType',
   'LuxTextareaAcComponent',
@@ -158,6 +158,22 @@ export const PATTERNS: LuxV22Pattern[] = [
   },
   {
     category: 'options',
+    // Das Start-Tag steht oft über mehrere Zeilen: die Datei muss luxColor im Start-Tag von lux-slider enthalten,
+    // gemeldet wird die Zeile mit luxColor.
+    regexp: /\bluxColor\b/,
+    fileRegexp: /<lux-slider(-ac)?\b[^>]*\bluxColor\b/,
+    fileEndings: ['.ts'],
+    hint: 'luxColor an lux-slider entfällt, der Slider hat nur noch die Primary-Darstellung (Inline-Template).'
+  },
+  {
+    category: 'options',
+    regexp: /\b(LuxSliderColor|LuxSliderAcColor)\b/,
+    fileEndings: ['.ts'],
+    oncePerFile: true,
+    hint: 'Der Typ LuxSliderColor (LuxSliderAcColor) entfällt mit luxColor an lux-slider.'
+  },
+  {
+    category: 'options',
     // Nur Zugriffe über eine Variable, deren Name "tooltip" enthält, sonst gäbe es zu viele Fehltreffer (z.B. eigenes "luxMenu").
     regexp: /\b\w*[tT]ooltip\w*(\(\))?!?\??\.(luxButton|luxLinkPlain|luxLink|luxMenu|luxActionNavAc|luxActionNav)\b/,
     fileEndings: ['.ts'],
@@ -176,6 +192,15 @@ export const PATTERNS: LuxV22Pattern[] = [
     fileEndings: ['.scss', '.css'],
     oncePerFile: true,
     hint: 'Eigenes !important gegen LUX-Styles ist ggf. nicht mehr nötig, weil das Theme kaum noch !important verwendet.'
+  },
+  {
+    category: 'tokens',
+    // Auch Komponenten-Styles in .ts (styles: [...]) und style-Attribute bzw. [style.--…]-Bindungen in .html
+    regexp: /--lux-(theme|z)-[\w-]+/,
+    fileEndings: ['.scss', '.css', '.ts', '.html'],
+    hint:
+      'Alter Token-Name (deprecated bis Version 23). Überschreibungen auf den neuen Namen umstellen (Tabelle Token-Umbenennung.csv, siehe Update-Guide). ' +
+      'Bei Button, Button-Toggle, Link, Divider, Formularen, Messagebox, Textbox, Badge, Progress und Snackbar wirkt der alte Name nicht mehr.'
   },
   {
     category: 'tests',

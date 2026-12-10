@@ -4,23 +4,23 @@ lux-button.lux-stroked,
 lux-link.lux-stroked {
   @include mat.button-overrides(
     (
-      outlined-label-text-tracking: var(--lux-theme-button-stroked-text-tracking),
-      outlined-label-text-font: var(--lux-theme-button-stroked-font),
-      outlined-label-text-size: var(--lux-theme-button-stroked-text-size),
-      outlined-label-text-weight: var(--lux-theme-button-stroked-text-weight),
-      outlined-container-shape: var(--lux-theme-button-stroked-container-shape),
-      outlined-horizontal-padding: 16px,
-      outlined-container-height: var(--lux-theme-button-stroked-container-height),
-      outlined-label-text-color: var(--lux-theme-button-stroked-primary-text-color),
-      outlined-outline-color: var(--lux-theme-button-stroked-primary-text-color)
+      outlined-label-text-tracking: var(--lux-component-button-stroked-letter-spacing),
+      outlined-label-text-font: var(--lux-component-button-stroked-font-family),
+      outlined-label-text-size: var(--lux-component-button-container-font-size),
+      outlined-label-text-weight: var(--lux-component-button-container-font-weight),
+      outlined-container-shape: var(--lux-component-button-border-radius),
+      outlined-horizontal-padding: var(--lux-primitive-spacing-4),
+      outlined-container-height: var(--lux-component-button-height),
+      outlined-label-text-color: var(--lux-component-button-stroked-primary-text-color),
+      outlined-outline-color: var(--lux-component-button-stroked-primary-text-color)
     )
   );
 
   .mat-primary {
     @include mat.button-overrides(
       (
-        outlined-label-text-color: var(--lux-theme-button-stroked-primary-text-color),
-        outlined-outline-color: var(--lux-theme-button-stroked-primary-text-color)
+        outlined-label-text-color: var(--lux-component-button-stroked-primary-text-color),
+        outlined-outline-color: var(--lux-component-button-stroked-primary-text-color)
       )
     );
   }
@@ -28,8 +28,8 @@ lux-link.lux-stroked {
   .mat-accent {
     @include mat.button-overrides(
       (
-        outlined-label-text-color: var(--lux-theme-button-stroked-accent-text-color),
-        outlined-outline-color: var(--lux-theme-button-stroked-accent-text-color)
+        outlined-label-text-color: var(--lux-component-button-stroked-accent-text-color),
+        outlined-outline-color: var(--lux-component-button-stroked-accent-text-color)
       )
     );
   }
@@ -37,8 +37,8 @@ lux-link.lux-stroked {
   .mat-warn {
     @include mat.button-overrides(
       (
-        outlined-label-text-color: var(--lux-theme-button-stroked-warn-text-color),
-        outlined-outline-color: var(--lux-theme-button-stroked-warn-text-color)
+        outlined-label-text-color: var(--lux-component-button-stroked-warn-text-color),
+        outlined-outline-color: var(--lux-component-button-stroked-warn-text-color)
       )
     );
   }

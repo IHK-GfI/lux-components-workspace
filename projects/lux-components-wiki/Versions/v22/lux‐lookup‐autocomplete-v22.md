@@ -19,6 +19,7 @@
     - [1. Signal Forms](#1-signal-forms)
     - [2. Simple Lookup-Autocomplete](#2-simple-lookup-autocomplete)
     - [3. Custom Styling](#3-custom-styling)
+    - [4. Mit Präfix und Suffix](#4-mit-präfix-und-suffix)
 
 ## Overview / API
 
@@ -296,4 +297,24 @@ Html
   [luxCustomStyles]="customValidStyles"
   [luxCustomInvalidStyles]="customInvalidStyles"
 />
+```
+
+### 4. Mit Präfix und Suffix
+
+Wie bei `lux-input` und `lux-autocomplete` können vor und nach dem Eingabetext `lux-input-prefix` und `lux-input-suffix` stehen. Den Abstand von 12 px zum Eingabetext setzt das Theme.
+
+Html
+
+```html
+<lux-lookup-autocomplete
+  luxLabel="Land"
+  luxRenderProp="kurzText"
+  [luxParameters]="parameters"
+  luxTableNo="1032"
+  [(value)]="selected"
+  luxLookupId="land"
+>
+  <lux-input-prefix><lux-icon luxIconName="lux-interface-search" /></lux-input-prefix>
+  <lux-input-suffix>DE</lux-input-suffix>
+</lux-lookup-autocomplete>
 ```

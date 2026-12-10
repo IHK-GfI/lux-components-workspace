@@ -8,7 +8,7 @@ lux-link {
     mat-progress-spinner {
       @include mat.progress-spinner-overrides(
         (
-          active-indicator-color: var(--lux-theme-button-flat-default-text-color)
+          active-indicator-color: var(--lux-component-button-flat-default-text-color)
         )
       );
     }
@@ -17,7 +17,7 @@ lux-link {
       mat-progress-spinner {
         @include mat.progress-spinner-overrides(
           (
-            active-indicator-color: var(--lux-theme-button-flat-primary-text-color)
+            active-indicator-color: var(--lux-component-button-flat-primary-text-color)
           )
         );
       }
@@ -26,7 +26,7 @@ lux-link {
       mat-progress-spinner {
         @include mat.progress-spinner-overrides(
           (
-            active-indicator-color: var(--lux-theme-button-flat-accent-text-color)
+            active-indicator-color: var(--lux-component-button-flat-accent-text-color)
           )
         );
       }
@@ -35,7 +35,7 @@ lux-link {
       mat-progress-spinner {
         @include mat.progress-spinner-overrides(
           (
-            active-indicator-color: var(--lux-theme-button-flat-warn-text-color)
+            active-indicator-color: var(--lux-component-button-flat-warn-text-color)
           )
         );
       }
@@ -45,7 +45,7 @@ lux-link {
   mat-progress-spinner {
     @include mat.progress-spinner-overrides(
       (
-        active-indicator-color: var(--lux-theme-button-text-default-text-color)
+        active-indicator-color: var(--lux-component-button-text-default-text-color)
       )
     );
   }
@@ -54,7 +54,7 @@ lux-link {
     mat-progress-spinner {
       @include mat.progress-spinner-overrides(
         (
-          active-indicator-color: var(--lux-theme-button-text-primary-text-color)
+          active-indicator-color: var(--lux-component-button-text-primary-text-color)
         )
       );
     }
@@ -63,7 +63,7 @@ lux-link {
     mat-progress-spinner {
       @include mat.progress-spinner-overrides(
         (
-          active-indicator-color: var(--lux-theme-button-text-accent-text-color)
+          active-indicator-color: var(--lux-component-button-text-accent-text-color)
         )
       );
     }
@@ -72,7 +72,7 @@ lux-link {
     mat-progress-spinner {
       @include mat.progress-spinner-overrides(
         (
-          active-indicator-color: var(--lux-theme-button-text-warn-text-color)
+          active-indicator-color: var(--lux-component-button-text-warn-text-color)
         )
       );
     }

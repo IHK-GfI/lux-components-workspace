@@ -5,7 +5,10 @@ import { disabled, FormField, form, readonly, required } from '@angular/forms/si
 import {
   LuxAutofocusDirective,
   LuxFormHintComponent,
+  LuxIconComponent,
   LuxInputComponent,
+  LuxInputPrefixComponent,
+  LuxInputSuffixComponent,
   LuxLookupAutocompleteComponent,
   LuxSelectComponent,
   LuxToggleComponent
@@ -29,6 +32,9 @@ import { LookupExampleComponent } from '../lookup-example.component';
     LuxToggleComponent,
     LuxSelectComponent,
     LuxInputComponent,
+    LuxInputPrefixComponent,
+    LuxInputSuffixComponent,
+    LuxIconComponent,
     LuxFormHintComponent,
     LuxAutofocusDirective,
     ExampleBaseStructureComponent,
@@ -57,6 +63,8 @@ export class LookupAutocompleteExampleComponent extends LookupExampleComponent i
   readonly labelLongFormat = signal(false);
   readonly denseFormat = signal(false);
   readonly clearable = signal(false);
+  readonly showPrefix = signal(false);
+  readonly showSuffix = signal(false);
 
   override ngOnInit() {
     super.ngOnInit();

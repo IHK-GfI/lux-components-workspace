@@ -14,7 +14,7 @@ const STATES: { name: string; apply: (example: FormExamplePage, spec: FormContro
     apply: async (example, spec) => {
       await example.options.useValidatorErrorMessages();
       await example.options.setSwitch('luxRequired', true);
-      for (const heading of EXAMPLES) {
+      for (const heading of [...EXAMPLES, ...(spec.extraExamples ?? [])]) {
         const section = example.section(heading, spec.tag);
         await spec.leaveEmpty(section.control);
         await expect(section.error).toBeVisible();

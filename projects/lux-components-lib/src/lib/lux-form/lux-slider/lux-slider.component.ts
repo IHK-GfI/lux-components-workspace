@@ -24,7 +24,6 @@ import { LuxFormLegacyValueBase } from '../lux-form-model/lux-form-legacy/lux-fo
 
 export declare type LuxDisplayWithFnType = (value: number) => string;
 export declare type LuxSliderTickInterval = 'auto' | number;
-export declare type LuxSliderColor = 'primary' | 'accent' | 'warn';
 
 const defaultDisplayWithFn: LuxDisplayWithFnType = (value: number) => (value ? '' + value : '0');
 
@@ -48,7 +47,6 @@ const defaultDisplayWithFn: LuxDisplayWithFnType = (value: number) => (value ? '
   ]
 })
 export class LuxSliderComponent extends LuxFormLegacyValueBase<number> {
-  readonly luxColor = input<LuxSliderColor>('primary');
   readonly luxShowThumbLabel = input(true);
   readonly luxMax = input(100);
   readonly luxMin = input(0);

@@ -1,9 +1,19 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnInit, input, signal, viewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnInit,
+  contentChild,
+  input,
+  signal,
+  viewChild
+} from '@angular/core';
 import { ValidatorFn } from '@angular/forms';
 import { MatAutocomplete, MatAutocompleteSelectedEvent, MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import { MatOption } from '@angular/material/core';
-import { MatSuffix } from '@angular/material/form-field';
+import { MatPrefix, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { debounceTime, distinctUntilChanged, map, startWith } from 'rxjs/operators';
@@ -16,6 +26,8 @@ import { LuxFormControlWrapperComponent } from '../../lux-form/lux-form-control-
 import { LuxValidationErrors } from '../../lux-form/lux-form-model/lux-form-component-base.class';
 import { provideLuxFormControl } from '../../lux-form/lux-form-model/lux-form-control-base.class';
 import { LuxMatInputErrorDirective } from '../../lux-form/lux-form-model/lux-mat-input-error.directive';
+import { LuxInputPrefixComponent } from '../../lux-form/lux-input/lux-input-subcomponents/lux-input-prefix.component';
+import { LuxInputSuffixComponent } from '../../lux-form/lux-input/lux-input-subcomponents/lux-input-suffix.component';
 import { LuxLookupComponent } from '../lux-lookup-model/lux-lookup-component';
 import { LuxLookupTableEntry } from '../lux-lookup-model/lux-lookup-table-entry';
 @Component({
@@ -37,6 +49,7 @@ import { LuxLookupTableEntry } from '../lux-lookup-model/lux-lookup-table-entry'
     MatOption,
     NgClass,
     NgStyle,
+    MatPrefix,
     MatSuffix,
     LuxButtonComponent,
     TranslocoPipe
@@ -47,6 +60,9 @@ export class LuxLookupAutocompleteComponent<T = LuxLookupTableEntry | null> exte
   readonly luxMaximumDisplayed = input(50);
   readonly luxClearable = input(false);
   readonly luxClearAriaLabel = input('');
+
+  readonly inputPrefix = contentChild(LuxInputPrefixComponent);
+  readonly inputSuffix = contentChild(LuxInputSuffixComponent);
 
   readonly matInput = viewChild('autoCompleteInput', { read: ElementRef });
   readonly matAutocomplete = viewChild(MatAutocomplete);

@@ -21,17 +21,22 @@ $enter-easing: cubic-bezier(0, 0, 0.2, 1);
   align-items: flex-end;
   gap: 8px;
   overflow-y: auto;
-  // Platz für den Schatten der Nachrichten, sonst schneidet overflow ihn ab.
-  padding: 4px 8px 8px;
-  margin: -4px -8px -8px;
-  // Der Overlay-Pane lässt Klicks durch (siehe LuxSnackbarService); die Liste nimmt sie an, damit ihre
-  // Scrollleiste bedienbar bleibt.
-  pointer-events: auto;
+  // Platz für den Schatten der Nachrichten (Elevation-Level 3 reicht ca. 18 px zur Seite und 19 px nach unten),
+  // sonst schneidet overflow ihn hart ab. Der negative Rand gleicht das Padding im Layout aus.
+  padding: 16px 20px 20px;
+  margin: -16px -20px -20px;
+  // Der Overlay-Pane lässt Klicks durch (siehe LuxSnackbarService). Die Fläche des Paddings um die Nachrichten
+  // soll keine Klicks auf die Seite abfangen, deshalb nehmen nur die Nachrichten selbst Klicks an.
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
 }
 
-// Leer behält die Liste durch ihr Padding eine Fläche, die sonst Klicks auf die Seite abfangen würde.
-.lux-snackbar-list-empty {
-  pointer-events: none;
+// Aufgeklappt kann die Liste scrollen; die Liste nimmt dann Klicks an, damit ihre Scrollleiste bedienbar bleibt.
+.lux-snackbar-list-expanded {
+  pointer-events: auto;
 }
 
 .lux-snackbar-more {

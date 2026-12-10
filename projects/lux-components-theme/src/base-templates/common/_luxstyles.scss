@@ -99,13 +99,13 @@ h6.lux-h6 {
 }
 
 a:not(.lux-link) {
-  background-color: var(--lux-theme-link-plain-background-color);
-  color: var(--lux-theme-link-plain-color);
+  background-color: var(--lux-component-link-plain-background-color);
+  color: var(--lux-component-link-plain-text-color);
   text-decoration: underline;
 
   &:hover:not(:disabled):not(.lux-disabled) {
-    background-color: var(--lux-theme-link-plain-hover-background-color);
-    color: var(--lux-theme-link-plain-hover-color);
+    background-color: var(--lux-component-link-plain-hover-background-color);
+    color: var(--lux-component-link-plain-hover-text-color);
     cursor: pointer;
   }
 
@@ -154,11 +154,11 @@ a:not(.lux-link) {
 }
 
 .lux-color-dark-divider {
-  color: var(--lux-theme-dark-dividers);
+  color: var(--lux-component-divider-color);
 }
 
 .lux-color-light-divider {
-  color: var(--lux-theme-light-dividers);
+  color: var(--lux-component-divider-inverse-color);
 }
 
 .lux-outline-color-light {
@@ -195,7 +195,7 @@ a:not(.lux-link) {
   border-radius: 4px;
   margin: 16px 0;
   padding: 16px 16px;
-  border: 1px solid var(--lux-theme-dark-dividers);
+  border: 1px solid var(--lux-component-divider-color);
   display: flex;
   word-break: break-word;
 

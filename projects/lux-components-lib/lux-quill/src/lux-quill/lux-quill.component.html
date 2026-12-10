@@ -16,8 +16,11 @@
     <div class="lux-label-authentic">
       @if (luxLabel()) {
         <span class="lux-form-label-authentic" [id]="uid() + '-label'"
-          >&nbsp;{{ luxLabel() }}&nbsp;@if (isRequired()) {<span aria-hidden="true">*</span>}</span
-        >
+          >{{ luxLabel() }}
+          @if (isRequired()) {
+            <span aria-hidden="true">&nbsp;*</span>
+          }
+        </span>
       }
     </div>
   </div>

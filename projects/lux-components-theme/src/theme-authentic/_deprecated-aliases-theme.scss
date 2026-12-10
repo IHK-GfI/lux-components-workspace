@@ -3,7 +3,7 @@
 //
 // Aliase mit einem eigenen Ziel in diesem Theme (Theme authentic).
 // @deprecated Die alten Namen (--lux-theme-*, --lux-z-*) sind Aliase der neuen Namen und entfallen mit Version 23.
-// Neuer Code und Überschreibungen in Anwendungen verwenden die neuen Namen (--lux-primitive-*, --lux-base-*).
+// Neuer Code und Überschreibungen in Anwendungen verwenden die neuen Namen (--lux-primitive-*, --lux-base-*, --lux-component-*).
 //
 // Die Datei wird nach den Theme-Variablen geladen. Ein alter Name darf deshalb nicht zusätzlich in einer
 // Media Query auf :root gesetzt werden, der Alias würde diese Überschreibung verdecken (prüft check-tokens.mjs).
