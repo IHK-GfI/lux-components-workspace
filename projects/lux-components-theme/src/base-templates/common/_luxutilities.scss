@@ -244,8 +244,14 @@ $line-heights: (
   background: transparent;
 }
 
+// Farbe des alten lux-app-header (Green weiß)
 .lux-bg-header {
-  background-color: var(--lux-theme-app-header-bg);
+  background-color: var(--lux-component-app-header-background-color);
+}
+
+// Farbe der Nav-Bar von lux-app-header-ac (Green #e3ebf5, #407)
+.lux-bg-header-ac {
+  background-color: var(--lux-component-app-header-ac-background-color);
 }
 
 .lux-bg-content {
@@ -253,7 +259,7 @@ $line-heights: (
 }
 
 .lux-bg-footer {
-  background-color: var(--lux-theme-app-footer-bg);
+  background-color: var(--lux-component-app-footer-background-color);
 }
 
 .lux-bg-primary {

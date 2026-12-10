@@ -2,6 +2,11 @@
 
 $fileUploadProgressSize: 8px;
 
+// Zustandsfläche über der Füllung (wie Card und Kachel in Welle 5)
+@mixin state-layer($color) {
+  background-image: linear-gradient(#{$color}, #{$color});
+}
+
 lux-file-upload {
   // Ladebalken in der Drop-Zone
   .lux-file-upload-drop-container-progress {
@@ -19,18 +24,26 @@ lux-file-upload {
     flex-direction: column;
     flex: 1 1 auto;
 
+    // Liste der Dateien: Authentic mit Rahmen und Radius 4 px, Green ohne (die Einträge sind einzeln gerundet)
     .lux-file-upload-view-container {
-      margin-left: var(--lux-theme-outline-width);
-      margin-right: var(--lux-theme-outline-width);
+      margin-left: var(--lux-base-focus-outline-width);
+      margin-right: var(--lux-base-focus-outline-width);
 
       &:not(.lux-empty) {
-        margin-top: 16px;
-        margin-bottom: 16px;
-        border-radius: 4px;
-        border: var(--lux-theme-file-upload-item-container-border);
+        margin-top: var(--lux-primitive-spacing-4);
+        margin-bottom: var(--lux-primitive-spacing-4);
+        border-radius: var(--lux-component-file-upload-item-container-border-radius);
+        border: var(--lux-component-file-upload-item-container-border-width) solid
+          var(--lux-component-file-upload-item-container-border-color);
       }
     }
 
+    &.lux-file-upload-container-disabled .lux-file-upload-view-container:not(.lux-empty) {
+      border: var(--lux-component-file-upload-item-container-disabled-border-width) solid
+        var(--lux-component-file-upload-item-container-disabled-border-color);
+    }
+
+    // Drop-Zone: Vollton statt Verlauf (#407), Zustandsflächen bei Drag und Fokus
     .lux-file-upload-drop-container {
       display: flex;
       flex-direction: column;
@@ -38,13 +51,11 @@ lux-file-upload {
       align-items: center;
       flex: 1 1 auto;
 
-      border: 1px solid var(--lux-theme-primary-20);
-      border-radius: 4px;
-      color: var(--lux-theme-primary-20);
-
-      &:not(.lux-file-upload-drag-active):not(.lux-file-upload-drop-container-disabled) {
-        background-image: var(--lux-theme-file-upload-background-image);
-      }
+      border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-primary-color);
+      border-radius: var(--lux-primitive-radius-1);
+      color: var(--lux-base-primary-color);
+      font-size: var(--lux-base-text-body-font-size);
+      background-color: var(--lux-component-file-upload-drop-zone-background-color);
 
       .lux-file-upload-drop-label-container {
         display: flex;
@@ -52,9 +63,10 @@ lux-file-upload {
         justify-content: space-between;
         align-items: center;
         flex: 1 1 auto;
-        gap: 12px;
+        gap: var(--lux-primitive-spacing-3);
 
-        padding: var(--lux-theme-file-upload-padding);
+        padding: var(--lux-component-file-upload-padding-top) var(--lux-primitive-spacing-12)
+          var(--lux-component-file-upload-padding-bottom) var(--lux-primitive-spacing-12);
       }
 
       .lux-file-upload-drop-container-no-progress {
@@ -62,18 +74,23 @@ lux-file-upload {
       }
 
       &.lux-file-upload-drop-container-disabled {
-        color: var(--lux-theme-dark-disabled-text);
-        background-color: var(--lux-theme-app-data-bg);
-        border: 1px solid var(--lux-theme-dark-disabled-text);
+        color: var(--lux-base-text-disabled-color);
+        background-color: var(--lux-base-surface-container-lowest-color);
+        border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-text-disabled-color);
 
+        // Green rendert den Link als einfaches <a> ohne Disabled-Zustand: ohne die folgenden Regeln behielt er
+        // Linkfarbe und Hover-Fläche der globalen a-Regel (_luxstyles.scss).
         .lux-file-upload-link {
+          color: var(--lux-base-text-disabled-color);
+          background-color: transparent;
           cursor: default;
           text-decoration: none;
+          pointer-events: none;
         }
       }
 
       &.lux-file-upload-drag-active {
-        background-color: var(--lux-theme-selected-bg-color);
+        @include state-layer(var(--lux-base-selected-background-color));
       }
 
       .lux-file-upload-icon {
@@ -93,23 +110,25 @@ lux-file-upload {
       }
     }
 
+    // Fehlerkasten: Padding und Radius aus eigenen Tokens (#407), Icons fluchten mit denen der Dateieinträge
     .lux-file-upload-error-container {
       display: flex;
       flex-direction: row;
       justify-content: space-between;
       align-items: center;
       flex: 1 1 auto;
-      gap: 12px;
+      gap: var(--lux-primitive-spacing-3);
 
-      border: 1px solid var(--lux-theme-warn-20);
-      border-radius: var(--lux-theme-app-border-radius);
-      color: var(--lux-theme-warn-20);
+      border: var(--lux-primitive-border-width-0-25) solid var(--lux-primitive-palette-error-20);
+      border-radius: var(--lux-component-file-upload-error-border-radius);
+      color: var(--lux-primitive-palette-error-20);
       background-color: var(--lux-component-form-error-message-background-color);
-      padding: 18px 15px 15px 26px;
-      margin-top: 16px;
+      padding: var(--lux-component-file-upload-error-padding-top) var(--lux-component-file-upload-error-padding-right)
+        var(--lux-component-file-upload-error-padding-bottom) var(--lux-component-file-upload-error-padding-left);
+      margin-top: var(--lux-primitive-spacing-4);
       margin-bottom: 0;
-      margin-left: var(--lux-theme-outline-width);
-      margin-right: var(--lux-theme-outline-width);
+      margin-left: var(--lux-base-focus-outline-width);
+      margin-right: var(--lux-base-focus-outline-width);
 
       .lux-file-upload-error-icon {
         display: flex;
@@ -126,14 +145,14 @@ lux-file-upload {
         align-items: center;
 
         button {
-          border-radius: 8px;
-          min-width: 24px;
-          min-height: 24px;
+          border-radius: var(--lux-primitive-radius-2);
+          min-width: var(--lux-primitive-sizing-6);
+          min-height: var(--lux-primitive-sizing-6);
           padding: 0;
           margin: 0;
 
           .lux-button-icon .lux-icon {
-            color: var(--lux-theme-warn-20);
+            color: var(--lux-primitive-palette-error-20);
             width: 1.125rem;
             height: 1.125rem;
           }
@@ -148,52 +167,64 @@ lux-file-upload {
       justify-content: flex-start;
       width: fit-content;
 
-      margin: 2px 5px;
-      font-size: 0.75rem;
+      margin: var(--lux-primitive-spacing-0-5) 5px;
+      font-size: var(--lux-primitive-font-size-3);
       background-color: var(--lux-component-form-error-message-background-color);
-      border-radius: 4px;
-      padding-left: 2px;
-      padding-right: 2px;
+      border-radius: var(--lux-primitive-radius-1);
+      padding-left: var(--lux-primitive-spacing-0-5);
+      padding-right: var(--lux-primitive-spacing-0-5);
       color: var(--lux-component-form-error-message-text-color);
     }
 
     .lux-file-upload-hint-container {
-      margin-top: 4px;
-      padding-left: var(--lux-theme-outline-width);
-      padding-right: var(--lux-theme-outline-width);
+      margin-top: var(--lux-primitive-spacing-1);
+      padding-left: var(--lux-base-focus-outline-width);
+      padding-right: var(--lux-base-focus-outline-width);
     }
 
     .lux-file-upload-no-hint-container {
       min-height: 0;
     }
 
+    // Dateieintrag: Padding, Ränder und Radius aus Einzelwerten (#407). In der Liste behalten der erste Eintrag oben
+    // und der letzte unten 4 px (folgt der Liste in Authentic und dem Eintrag in Green).
     .lux-file-upload-view-item-container {
       display: flex;
       flex-direction: row;
       justify-content: space-between;
       align-items: center;
       flex: 1 1 auto;
-      gap: 12px;
-      color: var(--lux-theme-primary-20);
-      background-color: var(--lux-theme-file-upload-item-background-color);
-      padding: var(--lux-theme-file-upload-item-padding);
-      border-radius: 4px;
-      border: var(--lux-theme-file-upload-item-border);
-      border-bottom: var(--lux-theme-file-upload-item-border-bottom);
-      border-bottom-left-radius: var(--lux-theme-file-upload-item-border-bottom-left-radius);
-      border-bottom-right-radius: var(--lux-theme-file-upload-item-border-bottom-right-radius);
-      margin: var(--lux-theme-file-upload-item-margin);
+      gap: var(--lux-primitive-spacing-3);
+      color: var(--lux-base-primary-color);
+      font-size: var(--lux-base-text-body-font-size);
+      background-color: var(--lux-component-file-upload-item-background-color);
+      padding: var(--lux-component-file-upload-item-padding-top) var(--lux-component-file-upload-item-padding-right)
+        var(--lux-component-file-upload-item-padding-bottom) var(--lux-component-file-upload-item-padding-left);
+      border: var(--lux-component-file-upload-item-border-width) solid var(--lux-component-file-upload-item-border-color);
+      border-bottom: var(--lux-component-file-upload-item-border-bottom-width) solid
+        var(--lux-component-file-upload-item-border-bottom-color);
+      border-radius: var(--lux-component-file-upload-item-border-radius);
+      margin: 0 0 var(--lux-component-file-upload-item-margin-bottom) 0;
 
+      &:first-child {
+        border-top-left-radius: var(--lux-primitive-radius-1);
+        border-top-right-radius: var(--lux-primitive-radius-1);
+      }
+
+      // Der letzte Eintrag hat unten den Rand der übrigen Seiten (Authentic keinen, die Liste hat einen Rahmen)
       &:last-child {
-        border: var(--lux-theme-file-upload-item-border);
-        border-radius: 4px;
+        border-bottom: var(--lux-component-file-upload-item-border-width) solid var(--lux-component-file-upload-item-border-color);
+        border-bottom-left-radius: var(--lux-primitive-radius-1);
+        border-bottom-right-radius: var(--lux-primitive-radius-1);
       }
 
       &.lux-file-upload-view-item-disabled {
-        color: var(--lux-theme-dark-disabled-text);
-        background-color: var(--lux-theme-app-data-bg);
-        border: var(--lux-theme-file-upload-item-disabled-border);
-        border-bottom: var(--lux-theme-file-upload-item-disabled-border-bottom);
+        color: var(--lux-base-text-disabled-color);
+        background-color: var(--lux-base-surface-container-lowest-color);
+        border: var(--lux-component-file-upload-item-disabled-border-width) solid
+          var(--lux-component-file-upload-item-disabled-border-color);
+        border-bottom: var(--lux-component-file-upload-item-disabled-border-bottom-width) solid
+          var(--lux-component-file-upload-item-disabled-border-bottom-color);
       }
 
       .lux-file-upload-view-item {
@@ -202,15 +233,15 @@ lux-file-upload {
         justify-content: space-between;
         align-items: center;
         flex: 1 1 auto;
-        gap: 12px;
+        gap: var(--lux-primitive-spacing-3);
 
         .lux-file-upload-view-item-icon {
           display: flex;
-          flex: 0 0 20px;
+          flex: 0 0 var(--lux-primitive-spacing-5);
         }
 
         .lux-file-upload-label-file-size {
-          margin-right: 20px;
+          margin-right: var(--lux-primitive-spacing-5);
         }
 
         .lux-file-upload-label-text {
@@ -218,7 +249,7 @@ lux-file-upload {
           word-break: break-all;
 
           lux-link-plain .link-wrapper .lux-link-plain-text {
-            color: var(--lux-theme-primary-color);
+            color: var(--lux-base-primary-color);
             text-decoration: underline;
           }
         }
@@ -240,14 +271,14 @@ lux-file-upload {
           button {
             padding: 0;
             margin: 0;
-            color: var(--lux-theme-primary-color);
-            border-radius: 8px;
-            min-width: 24px;
-            min-height: 24px;
+            color: var(--lux-base-primary-color);
+            border-radius: var(--lux-primitive-radius-2);
+            min-width: var(--lux-primitive-sizing-6);
+            min-height: var(--lux-primitive-sizing-6);
           }
 
           button:disabled {
-            color: var(--lux-theme-dark-disabled-text);
+            color: var(--lux-base-text-disabled-color);
             background-color: transparent;
           }
         }
@@ -261,11 +292,15 @@ lux-file-upload {
   }
 
   .lux-file-upload-drop-container {
-    margin-left: var(--lux-theme-outline-width);
-    margin-right: var(--lux-theme-outline-width);
+    margin-left: var(--lux-base-focus-outline-width);
+    margin-right: var(--lux-base-focus-outline-width);
 
     &:focus-visible {
-      outline: var(--lux-theme-outline-dark);
+      outline: var(--lux-base-focus-outline-width) var(--lux-base-focus-outline-style) var(--lux-base-focus-outline-color);
+
+      &:not(.lux-file-upload-drag-active) {
+        @include state-layer(var(--lux-component-file-upload-drop-zone-focus-state-layer-color));
+      }
     }
   }
 }

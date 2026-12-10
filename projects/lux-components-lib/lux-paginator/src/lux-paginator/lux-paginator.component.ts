@@ -25,7 +25,7 @@ import { LuxPaginatorIntl } from './lux-paginator-intl';
 import { LuxPageEvent, LuxRangeLabelFn } from './lux-paginator-model/lux-page-event';
 
 const customPaginatorOptions: MatPaginatorDefaultOptions = {
-  formFieldAppearance: 'fill'
+  formFieldAppearance: 'outline'
 };
 
 @Component({

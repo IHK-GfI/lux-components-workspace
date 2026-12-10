@@ -112,3 +112,18 @@ export function sameValue(a, b) {
   if (la !== null && lb !== null) return Math.abs(la - lb) < 0.01;
   return canonical(a) === canonical(b);
 }
+
+/**
+ * Gleichheit von Werten aus mehreren Teilen (Kurzschreibweisen wie padding, margin oder border, Issue #407): Die Teile
+ * werden einzeln mit sameValue verglichen, Box-Werte aus 1 bis 4 Längen in der Form mit vier Werten
+ * ("24px 48px" = "24px 48px 24px 48px", "0" = "0 0 0 0").
+ */
+export function sameParts(a, b) {
+  if (a === undefined || b === undefined) return a === b;
+  const parts = (v) => splitTop(String(v).trim().replace(/\s+/g, ' '), ' ');
+  const box = (p) =>
+    p.length <= 4 && p.every((x) => parseLength(x) !== null) ? [p[0], p[1] ?? p[0], p[2] ?? p[0], p[3] ?? p[1] ?? p[0]] : p;
+  const pa = box(parts(a));
+  const pb = box(parts(b));
+  return pa.length === pb.length && pa.every((x, i) => sameValue(x, pb[i]));
+}

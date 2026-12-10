@@ -7,7 +7,7 @@
     Mit dem Button kann der Dialog manuell geöffnet werden.
     <lux-button luxLabel="Dialog öffnen" [luxFlat]="true" luxColor="primary" (luxClicked)="timerService.openDialog()" />
     <lux-toggle luxLabel="Session darf verlängert werden" luxColor="primary" [(checked)]="canExtendSession" />
-    <div class="lux-mt-3"></div>
+    <div class="lux-mt-space-2"></div>
     <lux-input luxLabel="Startzeit der Session in Sekunden" [(value)]="startingSeconds" />
     <lux-button luxLabel="Zeit setzen" [luxFlat]="true" luxColor="primary" (luxClicked)="setTimer()" />
     <lux-button luxLabel="Timer zurücksetzen" [luxFlat]="true" luxColor="primary" (luxClicked)="timerService.clearTimer()" />

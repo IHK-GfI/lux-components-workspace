@@ -26,9 +26,9 @@
         [luxButtonDialogCancel]="buttonDialogCancel()"
         [luxButtonDialogClose]="buttonDialogClose()"
         [luxDisableShortcut]="disableShortcut()"
-        class="lux-ml-1 lux-mr-1 lux-mb-3 lux-flex-grow-1 lux-flex-shrink-1 lux-flex-basis-auto"
+        class="lux-ml-space-0-5 lux-mr-space-0-5 lux-mb-space-2 lux-flex-grow-1 lux-flex-shrink-1 lux-flex-basis-auto"
       >
-        <div class="lux-grid lux-grid-cols-12 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-4">
+        <div class="lux-grid lux-grid-cols-12 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-space-4">
           <lux-lookup-autocomplete
             class="lux-col-span-6 lt-md:lux-col-span-1"
             luxLabel="Lookup Autocomplete"
@@ -169,7 +169,7 @@
           />
         </div>
       </lux-filter-form>
-      <div class="lux-highlight-section column lux-ml-2 lux-mr-2">
+      <div class="lux-highlight-section column lux-ml-space-1 lux-mr-space-1">
         <h2 class="lux-highlight-section-label">Filter</h2>
         <pre tabindex="0">{{ currentFilter() | json }}</pre>
       </div>
@@ -190,12 +190,12 @@
         [luxButtonDialogClose]="buttonDialogClose()"
         [luxDisableShortcut]="disableShortcut()"
       >
-        <div class="lux-grid lux-grid-cols-2 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-4">
+        <div class="lux-grid lux-grid-cols-2 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-space-4">
           <lux-input luxLabel="Suchbegriff" [formField]="signalFilterForm.input" luxFilterItem [luxFilterDefaultValues]="['']" />
           <lux-toggle luxLabel="Aktiv" [formField]="signalFilterForm.toggle" luxFilterItem />
         </div>
       </lux-filter-form>
-      <div class="lux-highlight-section column lux-ml-2 lux-mr-2">
+      <div class="lux-highlight-section column lux-ml-space-1 lux-mr-space-1">
         <h2 class="lux-highlight-section-label">Signal-Filter</h2>
         <pre tabindex="0">{{ signalFilterResult() | json }}</pre>
       </div>
@@ -408,77 +408,77 @@
   </example-base-simple-options>
   <example-base-advanced-options class="lux-flex lux-flex-col lux-gap-4">
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Input</div>
+      <div class="lux-flex-auto lux-pb-space-2">Input</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="inputDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="inputHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Lookup-Autocomplete</div>
+      <div class="lux-flex-auto lux-pb-space-2">Lookup-Autocomplete</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="autoCompleteLookupDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="autoCompleteLookupHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Lookup-Combobox</div>
+      <div class="lux-flex-auto lux-pb-space-2">Lookup-Combobox</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="selectLookupDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="selectLookupHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Autocomplete</div>
+      <div class="lux-flex-auto lux-pb-space-2">Autocomplete</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="autoCompleteDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="autoCompleteHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Datepicker</div>
+      <div class="lux-flex-auto lux-pb-space-2">Datepicker</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="datepickerDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="datepickerHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Datepicker + Timepicker (kombiniert)</div>
+      <div class="lux-flex-auto lux-pb-space-2">Datepicker + Timepicker (kombiniert)</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="combinedDateTimeDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="combinedDateTimeHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Single-Select</div>
+      <div class="lux-flex-auto lux-pb-space-2">Single-Select</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="singleSelectDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="singleSelectHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Multi-Select</div>
+      <div class="lux-flex-auto lux-pb-space-2">Multi-Select</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="multiSelectDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="multiSelectHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Toggle</div>
+      <div class="lux-flex-auto lux-pb-space-2">Toggle</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="toggleSelectDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="toggleSelectHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Radio</div>
+      <div class="lux-flex-auto lux-pb-space-2">Radio</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="radioSelectDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="radioSelectHidden" [luxNoLabels]="true" />
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <div class="lux-flex-auto lux-pb-3">Custom-Component</div>
+      <div class="lux-flex-auto lux-pb-space-2">Custom-Component</div>
       <div class="lux-flex lt-lg:lux-flex-col gt-md:lux-gap-16">
         <lux-toggle luxLabel="luxFilterDisabled" [(checked)]="customDisabled" [luxNoLabels]="true" />
         <lux-toggle luxLabel="luxFilterHidden" [(checked)]="customHidden" [luxNoLabels]="true" />

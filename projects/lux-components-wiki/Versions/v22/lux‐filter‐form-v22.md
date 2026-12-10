@@ -284,9 +284,9 @@ Html
   (luxOnDelete)="onDelete($event)"
   [luxShowChips]="showFilterChips()"
   [luxStoredFilters]="storedFilters()"
-  class="lux-ml-1 lux-mr-1 lux-mb-3"
+  class="lux-ml-space-0-5 lux-mr-space-0-5 lux-mb-space-2"
 >
-  <div class="lux-grid lux-grid-cols-3 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-4">
+  <div class="lux-grid lux-grid-cols-3 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-space-4">
     <lux-input
       luxLabel="Input"
       luxName="filter_input"
@@ -387,7 +387,7 @@ Ts - Custom Component
   imports: [LuxInputComponent, LuxFilterItemDirective, LuxToggleComponent],
   templateUrl: './custom-filter-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'lux-grid lux-grid-cols-12 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-4 lux-items-center' }
+  host: { class: 'lux-grid lux-grid-cols-12 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-space-4 lux-items-center' }
 })
 export class CustomFilterItemComponent implements AfterViewInit {
   readonly filterDisabled = input<boolean>(true);
@@ -441,7 +441,7 @@ Html - Filter
 ```html
 <lux-filter-form ...>
   ...
-  <div class="lux-grid lux-grid-cols-12 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-4">
+  <div class="lux-grid lux-grid-cols-12 lt-md:lux-grid-cols-1 lux-gap-4 lux-mt-space-4">
     <lux-input
       class="lux-col-span-6 lt-md:lux-col-span-1"
       luxLabel="Input"

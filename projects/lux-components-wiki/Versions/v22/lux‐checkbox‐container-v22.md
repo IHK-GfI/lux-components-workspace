@@ -122,7 +122,7 @@ Html
 </lux-checkbox-container>
 
 @if (submitted() && optionsForm.options().invalid()) {
-  <div class="lux-pl-3 lux-form-error-container">
+  <div class="lux-pl-space-2 lux-form-error-container">
     <lux-icon
       class="lux-form-error-icon"
       luxIconName="lux-interface-alert-warning-triangle"
@@ -180,7 +180,7 @@ Html
   </lux-checkbox-container>
 
   @if (form.hasError('luxAtLeastOneCheckboxChecked') && form.touched) {
-    <div class="lux-pl-3 lux-form-error-container">
+    <div class="lux-pl-space-2 lux-form-error-container">
       <lux-icon
         class="lux-form-error-icon"
         luxIconName="lux-interface-alert-warning-triangle"
@@ -240,7 +240,7 @@ Html
 </lux-checkbox-container>
 
 @if (submitted() && !luxAtLeastOneChecked([opt1(), opt2(), opt3()])) {
-  <div class="lux-pl-3 lux-form-error-container">
+  <div class="lux-pl-space-2 lux-form-error-container">
     <lux-icon
       class="lux-form-error-icon"
       luxIconName="lux-interface-alert-warning-triangle"

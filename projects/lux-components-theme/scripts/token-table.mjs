@@ -102,14 +102,16 @@ export const COMPONENT_ALIAS_ARTS = new Set(['Rename', 'Zusammenführung']);
  * Component Tokens der Übergabe mit den Korrekturen aus token-config.mjs (handoverOverrides, extendedRefs).
  * Ergebnis je Token: { name, art, old, komponente, welle, value: {theme: Figma-Wert}, ref: {theme: Verweis oder ''},
  * css: {theme: CSS-Wert} (nur bei handoverOverrides mit css) }. Zeilen ohne CSS-Namen (nur Figma) und zurückgestellte
- * Tokens (Art „Zurückgestellt“, z. B. button-fab-* bis Issue #334) fehlen, ebenso Zeilen späterer Wellen (config.maxWelle).
+ * Tokens (Art „Zurückgestellt“, z. B. button-fab-* bis Issue #334), entfallene Tokens (Art „Entfällt“) und Zeilen späterer
+ * Wellen (config.maxWelle) fehlen.
  * handoverOverrides: ref (Verweis in beiden Themes), css (CSS-Wert je Theme), value (erwarteter Wert je Theme),
  * art (ersetzt die Art), noExtendedRef (Wert der Übergabe behalten, kein extended-Verweis).
  */
 export function componentTokens(handover, config) {
   const extended = config.extendedRefs && new RegExp(config.extendedRefs.pattern);
+  // Art „Entfällt“ (seit Welle 6): Das Token wird nicht angelegt, der alte Name behält in _variables.scss seinen Wert (@deprecated).
   return handover
-    .filter((r) => r.name && r.art !== 'Zurückgestellt' && (!config.maxWelle || r.welle <= config.maxWelle))
+    .filter((r) => r.name && !['Zurückgestellt', 'Entfällt'].includes(r.art) && (!config.maxWelle || r.welle <= config.maxWelle))
     .map((r) => {
       const o = config.handoverOverrides?.[r.name];
       const ref = { ...r.ref };
@@ -152,7 +154,8 @@ export function cssValue(token, theme) {
   if (/^-?[\d.]+$/.test(value)) {
     const n = Number(value);
     if (/-font-size$/.test(token.name)) return `${num(n / 16)}rem`;
-    if (/-(font-weight|opacity)$/.test(token.name) || n === 0) return num(n);
+    // Zeilenhöhe als Faktor (z. B. 1.5, stepper-large, Welle 6) bleibt ohne Einheit, Pixelwerte (24, 32) bekommen px.
+    if (/-(font-weight|opacity)$/.test(token.name) || n === 0 || (/-line-height$/.test(token.name) && n < 4)) return num(n);
     return `${num(Math.round(n * 100) / 100)}px`;
   }
   return value;

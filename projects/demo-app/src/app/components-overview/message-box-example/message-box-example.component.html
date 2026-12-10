@@ -86,7 +86,7 @@
         [luxRounded]="true"
         [luxDisabled]="!newMessage.text"
         luxTagId="example-msg-add"
-        class="lux-mt-4 lux-mb-4"
+        class="lux-mt-space-4 lux-mb-space-4"
       />
     </div>
 
@@ -95,13 +95,13 @@
       @for (message of messages(); track message; let i = $index) {
         <lux-panel [luxHideToggle]="true">
           <lux-panel-header-title>
-            <div class="lux-flex lux-flex-basis-full lux-justify-between lux-items-center lux-pt-2">
+            <div class="lux-flex lux-flex-basis-full lux-justify-between lux-items-center lux-pt-space-1">
               <span>{{ message.text }}</span>
             </div>
           </lux-panel-header-title>
           <lux-panel-header-description />
           <lux-panel-content>
-            <div class="lux-flex lux-flex-col lux-pt-3 lux-gap-2">
+            <div class="lux-flex lux-flex-col lux-pt-space-2 lux-gap-2">
               <lux-textarea
                 luxName="message-box_text"
                 luxLabel="text"
