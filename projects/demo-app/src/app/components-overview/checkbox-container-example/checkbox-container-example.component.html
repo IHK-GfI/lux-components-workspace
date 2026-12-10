@@ -12,7 +12,7 @@
       <lux-checkbox luxLabel="adipisiQuo, necessitatibus earum dolorcing" />
     </lux-checkbox-container>
 
-    <div class="checkbox-grid lux-mt-5" [ngClass]="{ isSmall: isSmall() }">
+    <div class="checkbox-grid lux-mt-space-8" [ngClass]="{ isSmall: isSmall() }">
       <h2 class="lux-mb-space-6">Beispiel für eine responsive Gestaltung</h2>
       <lux-checkbox-container luxLabel="Stufe" [luxVertical]="!isSmall()">
         <lux-checkbox luxLabel="Stufe 1" />
@@ -48,7 +48,7 @@
           </lux-checkbox-container>
         </div>
         @if (validatorDemoForm.get('options')?.hasError('luxAtLeastOneCheckboxChecked') && validatorDemoForm.get('options')?.touched) {
-          <div class="lux-pl-3 lux-form-error-container">
+          <div class="lux-pl-space-2 lux-form-error-container">
             <lux-icon
               class="lux-form-error-icon"
               luxIconName="lux-interface-alert-warning-triangle"
@@ -73,7 +73,7 @@
         <lux-checkbox luxLabel="Option C" [(checked)]="standalone3" />
       </lux-checkbox-container>
       @if (standaloneSubmitted() && !luxAtLeastOneChecked([standalone1(), standalone2(), standalone3()])) {
-        <div class="lux-pl-3 lux-form-error-container">
+        <div class="lux-pl-space-2 lux-form-error-container">
           <lux-icon
             class="lux-form-error-icon"
             luxIconName="lux-interface-alert-warning-triangle"
@@ -85,7 +85,7 @@
         </div>
       }
     </div>
-    <div class="lux-pb-2">
+    <div class="lux-pb-space-1">
       <lux-button luxLabel="Absenden" (luxClicked)="submitStandaloneDemo()" />
     </div>
   </example-base-content>

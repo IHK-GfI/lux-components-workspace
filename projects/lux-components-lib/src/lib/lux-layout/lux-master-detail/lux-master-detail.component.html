@@ -75,7 +75,7 @@
           @if (luxMasterIsLoading()) {
             <br />
           }
-          <mat-progress-spinner class="lux-m-3" color="primary" mode="indeterminate" diameter="48"> </mat-progress-spinner>
+          <mat-progress-spinner class="lux-m-space-2" color="primary" mode="indeterminate" diameter="48"> </mat-progress-spinner>
           @if (luxMasterIsLoading()) {
             <br />
           }
@@ -103,7 +103,7 @@
   >
     <!-- Button für die Mobile Ansicht -->
     @if (!luxOpen() && isMobile) {
-      <div class="back-to-master-button-container lux-mb-3">
+      <div class="back-to-master-button-container lux-mb-space-2">
         <lux-button
           [luxRounded]="true"
           class="back-to-master-button"
@@ -123,7 +123,7 @@
           luxSubTitle="{{ luxMasterList()[selectedPosition] | luxPropertyFromObject: masterSimple?.luxSubTitleProp() ?? '' }}"
           luxSubTitleTooltip="{{ luxMasterList()[selectedPosition] | luxPropertyFromObject: masterSimple?.luxSubTitleTooltipProp() ?? '' }}"
           [luxTitleLineBreak]="luxTitleLineBreak()"
-          class="lux-detail-header-ac lux-mb-4"
+          class="lux-detail-header-ac lux-mb-space-4"
           luxTagId="defaultDetailHeader"
         >
           @if (luxMasterList()[selectedPosition] && masterSimple?.customHeaderTempRef()) {
@@ -151,7 +151,7 @@
     </div>
     <!-- Das Empty-Icon und Empty-Label, wenn kein Detail gegeben ist -->
     <div
-      class="lux-detail-empty-container lux-mt-4"
+      class="lux-detail-empty-container lux-mt-space-4"
       [ngClass]="{ 'lux-display-none': (isMobile && luxOpen()) || selectedPosition > -1 }"
       #detailEmpty
     >

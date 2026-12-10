@@ -35,8 +35,8 @@
         [luxTagId]="luxTab.luxTagIdContent()"
         [luxCustomTagId]="luxTab.luxTagIdContent()"
         [class.lux-display-none]="i !== luxActiveTab()"
-        class="lux-mt-3 lux-tab-content"
-        [ngClass]="{ 'lux-pl-4': luxShowBorder(), 'lux-pr-4': luxShowBorder() }"
+        class="lux-mt-space-2 lux-tab-content"
+        [ngClass]="{ 'lux-pl-space-4': luxShowBorder(), 'lux-pr-space-4': luxShowBorder() }"
       >
         <ng-container *ngTemplateOutlet="luxTab.getContentTemplate()" />
         <span>&nbsp;</span>
@@ -47,8 +47,8 @@
         luxTagIdHandler
         [luxTagId]="luxTab.luxTagIdContent()"
         [luxCustomTagId]="luxTab.luxTagIdContent()"
-        class="lux-mt-3 lux-tab-content"
-        [ngClass]="{ 'lux-pl-4': luxShowBorder(), 'lux-pr-4': luxShowBorder() }"
+        class="lux-mt-space-2 lux-tab-content"
+        [ngClass]="{ 'lux-pl-space-4': luxShowBorder(), 'lux-pr-space-4': luxShowBorder() }"
       >
         <ng-container *ngTemplateOutlet="luxTab.getContentTemplate()" />
         <span>&nbsp;</span>
@@ -57,7 +57,12 @@
   }
 </div>
 <ng-template #tabLabelTemplate let-luxTab>
-  <div luxTagIdHandler [luxTagId]="luxTab.luxTagIdHeader()" [luxCustomTagId]="luxTab.luxTagIdHeader()" class="lux-mt-3 lux-mb-3">
+  <div
+    luxTagIdHandler
+    [luxTagId]="luxTab.luxTagIdHeader()"
+    [luxCustomTagId]="luxTab.luxTagIdHeader()"
+    class="lux-mt-space-2 lux-mb-space-2"
+  >
     <div class="lux-flex lux-flex-grow-1 lux-flex-shrink-1 lux-flex-basis-auto gt-sm:lux-flex-col xs:lux-flex-row">
       <div class="lux-flex lux-place-content-center lux-items-center lux-flex-grow-0 lux-flex-shrink-0">
         @if (luxTab.luxImageSrc() && !luxTab.luxIconName()) {

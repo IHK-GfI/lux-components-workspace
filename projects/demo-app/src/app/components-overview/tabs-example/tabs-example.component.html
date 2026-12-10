@@ -140,7 +140,7 @@
       @for (tab of tabs; track tab; let i = $index) {
         <lux-panel>
           <lux-panel-header-title> Tab #{{ i + 1 }} </lux-panel-header-title>
-          <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-m-3">
+          <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-m-space-2">
             <lux-input luxLabel="luxTitle" luxHint="Diese Property ermöglicht es, den Titel des Tabs festzulegen." [(value)]="tab.title">
             </lux-input>
             <lux-input luxLabel="luxIconName" luxHint="Diese Property legt das Icon für den Tab fest." [(value)]="tab.iconName">

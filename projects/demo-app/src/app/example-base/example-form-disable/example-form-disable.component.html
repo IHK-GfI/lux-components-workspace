@@ -1,7 +1,7 @@
 <lux-toggle [(checked)]="disabled" luxLabel="luxDisabled" luxHint="Erlaubt es, die Component zu deaktivieren." [luxNoTopLabel]="true">
 </lux-toggle>
 <div class="column">
-  <div class="lux-flex lux-row-wrap lux-mt-4">
+  <div class="lux-flex lux-row-wrap lux-mt-space-4">
     <lux-button
       luxLabel="Enable"
       (luxClicked)="form().get(controlBinding())!.enable()"
@@ -15,5 +15,5 @@
       luxColor="primary"
     ></lux-button>
   </div>
-  <div class="lux-hint lux-p-2">Erlaubt es, die Component über das Formular zu deaktivieren.</div>
+  <div class="lux-hint lux-p-space-1">Erlaubt es, die Component über das Formular zu deaktivieren.</div>
 </div>

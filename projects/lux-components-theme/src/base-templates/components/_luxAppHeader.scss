@@ -50,8 +50,9 @@ lux-app-header {
     box-sizing: border-box;
     border-bottom: 1px solid rgba(0, 51, 102, 0.2);
 
+    // Trennlinie vor dem User-Menü in der Farbe der Divider (bisher Primärfarbe, zu dunkel)
     .lux-show-border {
-      border-left: 1px solid var(--lux-base-primary-color);
+      border-left: var(--lux-primitive-border-width-0-25) solid var(--lux-component-divider-color);
     }
     .lux-header-title {
       color: var(--lux-primitive-palette-primary-20);
@@ -175,8 +176,15 @@ lux-app-header {
         margin-right: 3px;
       }
 
+      // Mobil: Kürzel und Pfeil nebeneinander und mittig im Button. Bisher stand das Kürzel (Block in einem
+      // Inline-Element) über dem Pfeil, ragte über den Button hinaus und saß wegen margin-right links von der Mitte.
+      .lux-header-menu-mobile .lux-right-nav-trigger .mdc-button__label {
+        display: flex;
+        align-items: center;
+        gap: var(--lux-primitive-spacing-1);
+      }
+
       .lux-header-user-short {
-        margin-right: 5px;
         // Kürzel im runden Kreis in der Primärfarbe. Bisher ein Oval mit Rahmen ohne Füllung:
         // Die Farben kamen aus --mdc-theme-*, die es seit Material 3 nicht mehr gibt.
         > span {

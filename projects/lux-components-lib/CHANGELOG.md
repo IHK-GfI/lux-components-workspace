@@ -94,6 +94,9 @@
 - Issue #407: Component Tokens der Welle 6 (App-Footer, App-Header, Datei-Upload, Stepper-Large, Paginator) nach neuer Namenskonvention (Theme 22.0.0, siehe Theme-Changelog)
   - `lux-app-footer`: Das Template setzt die Klassen `lux-p-3` und `lt-md:lux-p-2` nicht mehr, das Padding kommt aus dem Theme (8 px oben und unten, 24 px seitlich, mobil 4 px).
   - **Breaking Change:** `lux-paginator` (auch in `lux-table`, `lux-list-select` und `lux-message-box`) zeigt das Select für die Seitengröße als Box (`formFieldAppearance: 'outline'` statt `'fill'`).
+- Abstandsklassen auf der Spacing-Skala (Theme 22.0.0, siehe Theme-Changelog)
+  - **Deprecated:** Die Klassen `lux-m*-0` bis `-6` und `lux-p*-0` bis `-6` entfallen mit Version 23. Nachfolger sind `lux-m*-space-N` und `lux-p*-space-N` mit demselben Wert (z. B. `lux-mb-3` → `lux-mb-space-2`). Die Templates der Komponenten verwenden nur noch die neuen Klassen, das Aussehen ändert sich nicht. Das Update-Schematic stellt die Klassen in der Anwendung um und meldet Zeilen, in denen Kurzform und Seitenklasse gemischt sind (z. B. `lux-p-3 lux-pt-0`).
+  - Für Specs und eigene Styles, die eine Klasse einer LUX-Komponente abfragen: z. B. trägt `lux-radio` jetzt `lux-pb-space-2` statt `lux-pb-3`.
 
 ## Version 21.11.0
 

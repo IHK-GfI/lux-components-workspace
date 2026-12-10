@@ -87,7 +87,7 @@
           (click)="menuItemClicked(menuItem, $event)"
         >
           @if (menuItem.luxLoading() && !menuItem.luxDisabled()) {
-            <lux-progress inert luxType="Spinner" luxSize="small" class="lux-menu-item-icon lux-mr-4"></lux-progress>
+            <lux-progress inert luxType="Spinner" luxSize="small" class="lux-menu-item-icon lux-mr-space-4"></lux-progress>
           } @else if (menuItem.luxIconName()) {
             <lux-icon
               [luxIconName]="menuItem.luxIconName()"
@@ -104,7 +104,7 @@
             <span class="lux-button-badge-container">
               @if (menuItem.luxButtonBadge() && !menuItem.luxDisabled()) {
                 <span
-                  class="lux-button-badge lux-bg-color-primary-20 lux-m-2"
+                  class="lux-button-badge lux-bg-color-primary-20 lux-m-space-1"
                   [ngClass]="{
                     'lux-bg-color-primary-20': menuItem.luxButtonBadgeColor() === 'primary',
                     'lux-bg-color-warn-50': menuItem.luxButtonBadgeColor() === 'warn',
@@ -160,7 +160,7 @@
           >
             <span class="lux-menu-item-content">
               @if (menuItem.luxLoading() && !menuItem.luxDisabled()) {
-                <lux-progress inert luxType="Spinner" luxSize="small" class="lux-menu-item-icon lux-mr-4"></lux-progress>
+                <lux-progress inert luxType="Spinner" luxSize="small" class="lux-menu-item-icon lux-mr-space-4"></lux-progress>
               } @else if (menuItem.luxIconName()) {
                 <lux-icon
                   [luxIconName]="menuItem.luxIconName()"
@@ -188,7 +188,7 @@
                 <span class="lux-button-badge-container lux-menu-item-badge-right">
                   @if (menuItem.luxButtonBadge() && !menuItem.luxDisabled()) {
                     <span
-                      class="lux-button-badge lux-bg-color-primary-20 lux-m-2"
+                      class="lux-button-badge lux-bg-color-primary-20 lux-m-space-1"
                       [ngClass]="{
                         'lux-bg-color-primary-20': menuItem.luxButtonBadgeColor() === 'primary',
                         'lux-bg-color-warn-50': menuItem.luxButtonBadgeColor() === 'warn',
@@ -229,7 +229,7 @@
             (click)="menuItemClicked(menuItem, $event)"
           >
             @if (menuItem.luxLoading() && !menuItem.luxDisabled()) {
-              <lux-progress inert luxType="Spinner" luxSize="small" class="lux-menu-item-icon lux-mr-4"></lux-progress>
+              <lux-progress inert luxType="Spinner" luxSize="small" class="lux-menu-item-icon lux-mr-space-4"></lux-progress>
             } @else if (menuItem.luxIconName()) {
               <lux-icon
                 [luxIconName]="menuItem.luxIconName()"
@@ -249,7 +249,7 @@
               <span class="lux-button-badge-container lux-menu-item-badge-right">
                 @if (menuItem.luxButtonBadge() && !menuItem.luxDisabled()) {
                   <span
-                    class="lux-button-badge lux-bg-color-primary-20 lux-m-2"
+                    class="lux-button-badge lux-bg-color-primary-20 lux-m-space-1"
                     [ngClass]="{
                       'lux-bg-color-primary-20': menuItem.luxButtonBadgeColor() === 'primary',
                       'lux-bg-color-warn-50': menuItem.luxButtonBadgeColor() === 'warn',

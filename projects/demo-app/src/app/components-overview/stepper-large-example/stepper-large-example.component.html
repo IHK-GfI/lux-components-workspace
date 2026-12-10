@@ -23,7 +23,7 @@
           </p>
           <lux-toggle luxLabel="Validierung der Schritte aktivieren" [(checked)]="stepValidationActive"></lux-toggle>
           <lux-toggle luxLabel="luxA11YMode aktivieren" [(checked)]="luxA11YMode" [luxDisabled]="!stepValidationActive()"></lux-toggle>
-          <p class="lux-mb-0">
+          <p class="lux-mb-space-0">
             Um die Barrierefreiheit zu verbessern kann anstatt den Weiter Button zu deaktivieren, das Attribut
             <code>aria-disabled</code> verwendet werden. Der Button bleibt immer aktiv, es wird jedoch bei einem Fehler im Schritt nicht
             weiter navigiert und ein Output-Event wird geworfen.
@@ -32,7 +32,7 @@
 
         <section>
           <h3 class="lux-mb-space-6">Füllschritte 1 bis 5</h3>
-          <p class="lux-mb-0">
+          <p class="lux-mb-space-0">
             Die Füllschritte 1 bis 5 gibt es nur, damit ein großer Stepper mit zweistelliger Schrittanzahl manuell getestet werden kann. Um
             den Stepper zu Testzwecken schneller durchklicken zu können, kann das folgende Toggle aktiviert werden. Wenn das Toggle aktiv
             ist, reicht es bei den Füllschritten 1 bis 5 aus, auf den Weiter-Button zu klicken. Wenn das Toggle deaktiviert ist, muss
@@ -67,7 +67,7 @@
         </section>
       </div>
 
-      <lux-stepper-large-example-error-message-box class="lux-mt-5" luxTitle="Allgemein" [luxCompleted]="allowed()">
+      <lux-stepper-large-example-error-message-box class="lux-mt-space-8" luxTitle="Allgemein" [luxCompleted]="allowed()">
       </lux-stepper-large-example-error-message-box>
     </lux-stepper-large-step>
 
@@ -105,7 +105,7 @@
             feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut
             laoreet dolore magna aliquam erat volutpat.
           </p>
-          <pre class="lux-mb-0">{{ dataService.prevButtonConfig() | json }}</pre>
+          <pre class="lux-mb-space-0">{{ dataService.prevButtonConfig() | json }}</pre>
         </section>
 
         <section>
@@ -116,7 +116,7 @@
             facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te
             feugait nulla facilisi.
           </p>
-          <pre class="lux-mb-0">{{ dataService.nextButtonConfig() | json }}</pre>
+          <pre class="lux-mb-space-0">{{ dataService.nextButtonConfig() | json }}</pre>
         </section>
 
         <section>
@@ -127,7 +127,7 @@
             volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo
             consequat.
           </p>
-          <pre class="lux-mb-0">{{ dataService.finButtonConfig() | json }}</pre>
+          <pre class="lux-mb-space-0">{{ dataService.finButtonConfig() | json }}</pre>
         </section>
       </div>
     </lux-stepper-large-step>

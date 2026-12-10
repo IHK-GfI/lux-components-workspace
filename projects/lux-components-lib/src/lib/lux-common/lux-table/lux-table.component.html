@@ -3,7 +3,7 @@
   @if (luxShowProgress()) {
     <div class="lux-table-progress-container">
       @if (isLoading()) {
-        <lux-progress luxTagId="tableProgress" luxColor="blue" luxType="Progressbar" class="lux-mb-3" />
+        <lux-progress luxTagId="tableProgress" luxColor="blue" luxType="Progressbar" class="lux-mb-space-2" />
       }
     </div>
   }
@@ -164,7 +164,7 @@
                 }
                 <ng-container *ngTemplateOutlet="tableColumn.content()?.tempRef() ?? null; context: { $implicit: element, index: i }" />
                 @if (hasMovedColumnsMap.has(tableColumn.luxColumnDef())) {
-                  <div class="lux-mb-3"></div>
+                  <div class="lux-mb-space-2"></div>
                 }
                 <!-- Hier werden die aufgrund von Responsive-Verhalten verschobenen Spalten innerhalb dieser Spalte dargestellt -->
                 @for (movedTableColumn of movedTableColumns; track movedTableColumn) {
@@ -180,7 +180,7 @@
                         *ngTemplateOutlet="movedTableColumn.content()?.tempRef() ?? null; context: { $implicit: element, index: i }"
                       />
                     </div>
-                    <div class="lux-mb-3"></div>
+                    <div class="lux-mb-space-2"></div>
                   }
                 }
               </td>

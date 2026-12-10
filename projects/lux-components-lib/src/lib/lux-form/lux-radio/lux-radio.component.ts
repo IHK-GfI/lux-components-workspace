@@ -19,7 +19,7 @@ import { LuxFormLegacySelectableBase } from '../lux-form-model/lux-form-legacy/l
   templateUrl: './lux-radio.component.html',
   styleUrls: ['./lux-radio.component.scss'],
   host: {
-    class: 'lux-pb-3'
+    class: 'lux-pb-space-2'
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideLuxFormControl(() => LuxRadioComponent)],

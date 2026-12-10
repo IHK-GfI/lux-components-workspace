@@ -78,9 +78,14 @@ lux-file-upload {
         background-color: var(--lux-base-surface-container-lowest-color);
         border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-text-disabled-color);
 
+        // Green rendert den Link als einfaches <a> ohne Disabled-Zustand: ohne die folgenden Regeln behielt er
+        // Linkfarbe und Hover-Fläche der globalen a-Regel (_luxstyles.scss).
         .lux-file-upload-link {
+          color: var(--lux-base-text-disabled-color);
+          background-color: transparent;
           cursor: default;
           text-decoration: none;
+          pointer-events: none;
         }
       }
 

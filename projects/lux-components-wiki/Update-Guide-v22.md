@@ -421,9 +421,15 @@ Die irrtümlich erzeugte Klasse `lux-flex-col-revers` entfällt, auch mit Breakp
 
 **Überschriften ohne Margins:** `h1` bis `h6` haben keine eigenen Außenabstände mehr, der Abstand gehört zum Layout. Das betrifft alle Seiten der Anwendung und auch Überschriften in LUX-Komponenten. Außerdem haben `h1` bis `h6` und `.lux-h1` bis `.lux-h6` die Zeilenhöhe 1.5 (150 %) und bis Breakpoint `sm` (959 px) kleinere Größen für h1 bis h3 (28, 22 und 18 px statt 32, 24 und 20 px).
 
-- Empfehlung: 24 px unter einer Überschrift, kein Abstand nach oben. Im Flex- oder Grid-Container als Gap (`lux-row-gap-6` bzw. `lux-gap-6`), sonst an der Überschrift mit der neuen Klasse `lux-mb-space-6` (siehe [Layout-Klassen](NewLayoutClasses-v22), Abschnitt „Margin über die Spacing-Skala“). Die bisherigen Klassen `lux-mb-0` bis `lux-mb-6` sind Zweierpotenzen (2 bis 64 px), keine davon ergibt 24 px.
+- Empfehlung: 24 px unter einer Überschrift, kein Abstand nach oben. Im Flex- oder Grid-Container als Gap (`lux-row-gap-6` bzw. `lux-gap-6`), sonst an der Überschrift mit der neuen Klasse `lux-mb-space-6` (siehe [Layout-Klassen](NewLayoutClasses-v22), Abschnitt „Margin und Padding über die Spacing-Skala“). Die bisherigen Klassen `lux-mb-0` bis `lux-mb-6` sind Zweierpotenzen (0 bis 64 px), keine davon ergibt 24 px.
 - Abstand zwischen Abschnitten (bisher durch den oberen Margin der Überschrift) ebenfalls über den Container setzen, z. B. `lux-row-gap-8` (32 px).
 - Bisherige Werte zur Orientierung: oben 1,2 em bei `h1` bis `h4` (38,4 px bei h1, 28,8 px bei h2, 24 px bei h3, 19,2 px bei h4) und 2 em bei `h5` (28 px) und `h6` (24 px), unten 0,8 rem (12,8 px). Wer das alte Aussehen braucht, setzt diese Werte im eigenen Style.
+
+**Abstandsklassen auf der Spacing-Skala:** Die Margin- und Padding-Klassen `lux-m-N`, `lux-m[t,b,l,r]-N`, `lux-p-N` und `lux-p[t,b,l,r]-N` (Stufen 0 bis 6, Zweierpotenzen von 0 bis 64 px), auch mit Breakpoint-Präfix, sind **deprecated** und entfallen mit Version 23. Sie wirken in Version 22 unverändert. Nachfolger sind die Klassen `lux-m*-space-N` und `lux-p*-space-N` der Spacing-Skala (Faktor × 4 px, siehe [Layout-Klassen](NewLayoutClasses-v22), Abschnitt „Margin und Padding über die Spacing-Skala“) mit demselben Wert: 0 → `space-0`, 1 → `space-0-5`, 2 → `space-1`, 3 → `space-2`, 4 → `space-4`, 5 → `space-8`, 6 → `space-16` (z. B. `lux-mb-3` → `lux-mb-space-2`, `lt-md:lux-p-2` → `lt-md:lux-p-space-1`).
+
+- Der Updater ersetzt die Klassen in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien automatisch.
+- Ausnahme: Zeilen, in denen Kurzform und Seitenklasse derselben Eigenschaft mit demselben Präfix zusammen stehen (z. B. `lux-p-3 lux-pt-0`). Bei den alten Klassen gewann wegen der Reihenfolge im CSS meist die Kurzform, bei den space-Klassen gewinnt die Seitenklasse. Diese Zeilen bleiben unverändert und stehen im Bericht. Beim Umstellen das gewünschte Ergebnis direkt schreiben, z. B. `lux-p-space-2` statt `lux-p-3 lux-pt-0`, wenn oben bisher 8 px Abstand zu sehen waren.
+- Zusammengesetzte Klassennamen (z. B. `'lux-mt-' + stufe`) erkennt der Updater nicht, sie müssen von Hand umgestellt werden.
 
 ##### Design-Tokens
 

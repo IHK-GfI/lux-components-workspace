@@ -4,7 +4,7 @@
 >
   <example-base-content class="lux-flex lux-flex-col lux-gap-3">
     <div class="container">
-      <lux-textbox [luxTitle]="title()" [luxIcon]="icon()" [luxColor]="color()" [luxHeading]="heading()" class="lux-pt-5">
+      <lux-textbox [luxTitle]="title()" [luxIcon]="icon()" [luxColor]="color()" [luxHeading]="heading()" class="lux-pt-space-8">
         @if (content()) {
           <p>
             {{ content() }}
@@ -98,7 +98,12 @@
     </lux-textbox>
   </example-base-content>
   <example-base-simple-options class="lux-flex lux-flex-col lux-gap-4">
-    <lux-input class="lux-pt-4" luxLabel="luxTitle" [(value)]="title" luxHint="Property um den Titel einer Textbox zu setzen."></lux-input>
+    <lux-input
+      class="lux-pt-space-4"
+      luxLabel="luxTitle"
+      [(value)]="title"
+      luxHint="Property um den Titel einer Textbox zu setzen."
+    ></lux-input>
     <lux-textarea luxLabel="Inhalt" [(value)]="content"></lux-textarea>
     <lux-input luxLabel="luxIcon" [(value)]="icon" luxHint="Property um das Icon einer Textbox zu setzen."></lux-input>
     <lux-select

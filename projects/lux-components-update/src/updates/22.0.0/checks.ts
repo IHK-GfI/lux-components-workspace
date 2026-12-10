@@ -204,6 +204,24 @@ export const PATTERNS: LuxV22Pattern[] = [
     hint: 'Eigenes !important gegen LUX-Styles ist ggf. nicht mehr nötig, weil das Theme kaum noch !important verwendet.'
   },
   {
+    category: 'styling',
+    // Der Updater ersetzt die alten Abstandsklassen. Übrig bleiben nur Zeilen mit gemischter Kurzform und Seitenklasse.
+    regexp: /(?<![\w-])lux-[mp][tblr]?-[0-6](?![\w-])/,
+    fileEndings: ['.html', '.ts', '.scss', '.css'],
+    hint:
+      'Abstandsklasse (deprecated bis Version 23), nicht automatisch ersetzt, weil Kurzform und Seitenklasse gemischt sind (z.B. lux-p-3 lux-pt-0). ' +
+      'Bisher gewann meist die Kurzform, mit den space-Klassen gewinnt die Seitenklasse. Das sichtbare Ergebnis direkt mit space-Klassen schreiben ' +
+      '(0 -> space-0, 1 -> space-0-5, 2 -> space-1, 3 -> space-2, 4 -> space-4, 5 -> space-8, 6 -> space-16).'
+  },
+  {
+    category: 'styling',
+    regexp: /(?<![\w-])lux-[mp][tblr]?-(?=['"`]|\$\{|\{\{)/,
+    fileEndings: ['.html', '.ts'],
+    hint:
+      'Zusammengesetzte Abstandsklasse (z.B. "lux-mt-" + stufe), der Updater kann sie nicht ersetzen. Auf lux-m*-space-N bzw. lux-p*-space-N umstellen ' +
+      '(0 -> space-0, 1 -> space-0-5, 2 -> space-1, 3 -> space-2, 4 -> space-4, 5 -> space-8, 6 -> space-16).'
+  },
+  {
     category: 'tokens',
     // Auch Komponenten-Styles in .ts (styles: [...]) und style-Attribute bzw. [style.--…]-Bindungen in .html
     regexp: /--lux-(theme|z)-[\w-]+/,
