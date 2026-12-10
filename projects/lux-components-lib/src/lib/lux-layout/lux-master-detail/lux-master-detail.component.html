@@ -36,6 +36,7 @@
         [luxScrollPercent]="85"
         [luxImmediateCallback]="true"
         [luxIsLoading]="luxMasterIsLoading()"
+        [luxLoading]="luxMasterIsLoading() && luxMasterList().length === 0"
         [luxEmptyIconSize]="luxEmptyIconMasterSize()"
         luxEmptyLabel="{{ luxEmptyLabelMaster() || ('luxc.master-detail.master.empty_label' | transloco) }}"
         [luxEmptyIconName]="luxEmptyIconMaster()"
