@@ -237,5 +237,28 @@ describe('LuxPaginatorComponent', () => {
       const paginatorElement = fixture.nativeElement.querySelector('mat-paginator');
       expect(paginatorElement.classList).not.toContain('lux-no-wrap');
     });
+
+    it('should replace the paginator by a skeleton while luxLoading is true and keep mat-paginator in the DOM', () => {
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
+
+      fixture.componentRef.setInput('luxLoading', true);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelectorAll('.lux-paginator-skeleton lux-skeleton').length).toBe(7);
+      expect(fixture.nativeElement.querySelector('mat-paginator').style.display).toBe('none');
+      expect(fixture.componentInstance.getMatPaginator()).toBeDefined();
+
+      fixture.componentRef.setInput('luxShowFirstLastButtons', false);
+      fixture.componentRef.setInput('luxHidePageSize', true);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelectorAll('.lux-paginator-skeleton lux-skeleton').length).toBe(3);
+
+      fixture.componentRef.setInput('luxLoading', false);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
+      expect(fixture.nativeElement.querySelector('mat-paginator').style.display).not.toBe('none');
+    });
   });
 });

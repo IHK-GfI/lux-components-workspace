@@ -2,6 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   effect,
   inject,
@@ -21,6 +22,7 @@ import {
   MatPaginatorModule,
   PageEvent
 } from '@angular/material/paginator';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { LuxPaginatorIntl } from './lux-paginator-intl';
 import { LuxPageEvent, LuxRangeLabelFn } from './lux-paginator-model/lux-page-event';
 
@@ -32,7 +34,7 @@ const customPaginatorOptions: MatPaginatorDefaultOptions = {
   selector: 'lux-paginator',
   templateUrl: './lux-paginator.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatPaginatorModule],
+  imports: [MatPaginatorModule, LuxSkeletonComponent],
   providers: [
     { provide: MatPaginatorIntl, useClass: LuxPaginatorIntl },
     { provide: MAT_PAGINATOR_DEFAULT_OPTIONS, useValue: customPaginatorOptions }
@@ -51,6 +53,8 @@ export class LuxPaginatorComponent {
   readonly luxDisabled = input(false);
   readonly luxNoWrap = input(false);
   readonly luxDense = input(true);
+  /** Ersetzt den Paginator durch ein Skeleton, z. B. solange die Daten geladen werden. Der Paginator bleibt dabei im DOM. */
+  readonly luxLoading = input(false);
   readonly luxItemsPerPageLabel = input<string | undefined>(undefined);
   readonly luxNextPageLabel = input<string | undefined>(undefined);
   readonly luxPreviousPageLabel = input<string | undefined>(undefined);
@@ -63,6 +67,8 @@ export class LuxPaginatorComponent {
   private readonly matPaginator = viewChild(MatPaginator);
 
   readonly luxInitialized: Signal<boolean>;
+
+  protected readonly skeletonButtons = computed(() => Array.from({ length: this.luxShowFirstLastButtons() ? 4 : 2 }, (_, i) => i));
 
   private readonly intlLabelKeys = ['itemsPerPageLabel', 'nextPageLabel', 'previousPageLabel', 'firstPageLabel', 'lastPageLabel'] as const;
 

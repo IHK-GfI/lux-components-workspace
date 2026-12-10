@@ -954,6 +954,31 @@ describe('LuxTableComponent', () => {
       expect(component).toBeTruthy();
     });
 
+    it('Sollte das Layout der Tabelle (Kopf, Seitengröße als Zeilenanzahl, Multiselect, Fuß) im Skeleton andeuten', async () => {
+      component.httpDao().loadData = () =>
+        of({ items: component.httpDao().dataSourceFix, totalCount: component.httpDao().dataSourceFix.length }).pipe(delay(1000));
+
+      await detectChangesAndFlush(fixture);
+
+      const skeleton: HTMLElement = fixture.nativeElement.querySelector('.lux-table-skeleton');
+      expect(skeleton.querySelectorAll('thead th').length).toBe(3);
+      expect(skeleton.querySelectorAll('thead th lux-skeleton').length).toBe(3);
+      expect(skeleton.querySelector('th.lux-multiselect-th')).not.toBeNull();
+      expect(skeleton.querySelectorAll('tbody tr').length).toBe(5);
+      expect(skeleton.querySelectorAll('tbody td.lux-multiselect-td lux-skeleton').length).toBe(5);
+      expect(skeleton.querySelectorAll('tfoot td').length).toBe(3);
+      expect(skeleton.querySelectorAll('tfoot td lux-skeleton').length).toBe(3);
+
+      const pagerSkeleton: HTMLElement = fixture.nativeElement.querySelector('lux-paginator .lux-paginator-skeleton');
+      expect(pagerSkeleton.querySelectorAll('lux-skeleton').length).toBe(7);
+
+      await LuxTestHelper.wait(fixture, 1000);
+
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
+
+      await vi.runAllTimersAsync();
+    });
+
     it('Sollte während des Ladens ein Skeleton anstelle der Tabelle anzeigen und aria-busy setzen', async () => {
       component.httpDao().loadData = () =>
         of({ items: component.httpDao().dataSourceFix, totalCount: component.httpDao().dataSourceFix.length }).pipe(delay(1000));

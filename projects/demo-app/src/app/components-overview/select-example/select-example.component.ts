@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormField, disabled, form, readonly, required, validate } from '@angular/forms/signals';
 import {
@@ -169,8 +169,11 @@ export class SelectExampleComponent {
   readonly compareWithFnString: string;
   readonly errorCallbackString: string;
   readonly defaultCompareWith = (o1: any, o2: any) => o1 === o2;
+  private loadingTimeoutId?: ReturnType<typeof setTimeout>;
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.loadingTimeoutId));
+
     this.form = new FormGroup<SelectDummyForm>({
       selectExample: new FormControl<any>(null)
     });
@@ -178,6 +181,15 @@ export class SelectExampleComponent {
     this.pickValueFnString = '' + this.pickValueFn;
     this.compareWithFnString = '' + this.compareWithFn;
     this.errorCallbackString = '' + this.errorCallback;
+  }
+
+  setLoading(loading: boolean) {
+    clearTimeout(this.loadingTimeoutId);
+    this.loading.set(loading);
+
+    if (loading) {
+      this.loadingTimeoutId = setTimeout(() => this.loading.set(false), 5000);
+    }
   }
 
   showErrors(...comps: LuxFormLegacySelectableBase[]) {

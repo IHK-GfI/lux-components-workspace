@@ -19,6 +19,8 @@ import {
 import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LuxIconComponent } from '../../lux-icon/lux-icon/lux-icon.component';
+import { LuxCardCustomHeaderComponent } from '../lux-card/lux-card-subcomponents/lux-card-custom-header.component';
+import { LuxCardComponent } from '../lux-card/lux-card.component';
 import { luxTranslateSignal } from '../../lux-util/lux-translate-signal';
 import { LuxUtil } from '../../lux-util/lux-util';
 import { LuxListItemComponent } from './lux-list-subcomponents/lux-list-item.component';
@@ -56,7 +58,7 @@ const KEY_F2 = 'F2';
     '(keydown)': 'onKeydown($event)',
     '(focusout)': 'onFocusOut($event)'
   },
-  imports: [LuxIconComponent, LuxSkeletonComponent, TranslocoPipe]
+  imports: [LuxIconComponent, LuxSkeletonComponent, LuxCardComponent, LuxCardCustomHeaderComponent, TranslocoPipe]
 })
 export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   readonly luxEmptyIconName = input('lux-interface-alert-information-circle');

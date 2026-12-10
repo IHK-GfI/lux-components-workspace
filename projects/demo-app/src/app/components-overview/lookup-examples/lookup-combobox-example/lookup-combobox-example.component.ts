@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { disabled, FormField, form, readonly, required } from '@angular/forms/signals';
 import {
@@ -74,9 +74,24 @@ export class LookupComboboxExampleComponent extends LookupExampleComponent imple
   readonly denseFormat = signal(false);
   readonly loading = signal(false);
   readonly markerTypeNew = DemoMarkerType.New;
+  private loadingTimeoutId?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    super();
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.loadingTimeoutId));
+  }
 
   override ngOnInit() {
     super.ngOnInit();
+  }
+
+  setLoading(loading: boolean) {
+    clearTimeout(this.loadingTimeoutId);
+    this.loading.set(loading);
+
+    if (loading) {
+      this.loadingTimeoutId = setTimeout(() => this.loading.set(false), 5000);
+    }
   }
 
   reloadDataIntern() {

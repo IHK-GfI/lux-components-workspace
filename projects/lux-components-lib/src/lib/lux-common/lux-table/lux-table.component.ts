@@ -652,6 +652,36 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
   }
 
   /**
+   * Beschreibt die aktuell sichtbaren Spalten für das Skeleton, das beim Laden das Tabellen-Layout andeutet.
+   */
+  protected skeletonColumns(): { def: string; width: string | null; isMultiSelect: boolean; hasHeader: boolean; hasFooter: boolean }[] {
+    const columns = this.tableColumns;
+    const widths = this.luxColWidthsPercent();
+    return this.dataColumnDefs.map((def) => {
+      if (def === 'multiSelect') {
+        // Die Breite der Multiselect-Spalte kommt aus dem CSS (128px).
+        return { def, width: null, isMultiSelect: true, hasHeader: true, hasFooter: true };
+      }
+      const index = columns.findIndex((column) => column.luxColumnDef() === def);
+      return {
+        def,
+        width: widths && widths[index] ? widths[index] + '%' : 'unset',
+        isMultiSelect: false,
+        hasHeader: !!columns[index]?.header(),
+        hasFooter: !!columns[index]?.footer()
+      };
+    });
+  }
+
+  /**
+   * Anzahl der Skeleton-Zeilen: die Seitengröße bei aktivem Paginator, sonst 5.
+   */
+  protected skeletonRows(): number[] {
+    const rowCount = this.luxShowPagination() ? this.getPaginatorPageSize() : 5;
+    return Array.from({ length: Math.max(1, rowCount) }, (_, i) => i);
+  }
+
+  /**
    * Gibt über den liveAnnouncer eine Nachricht aus, dass sich die Sortierung einer Spalte geändert hat.
    * @param sort
    */

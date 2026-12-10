@@ -140,7 +140,7 @@
           @if (luxLoading()) {
             <!-- während des Ladens Skeleton-Platzhalter anstelle der Optionen anzeigen -->
             <mat-option class="lux-skeleton-option" [disabled]="true" [attr.aria-label]="'luxc.loading.options' | transloco">
-              <lux-skeleton luxVariant="rect" luxHeight="1.5rem" [luxCount]="3" />
+              <lux-skeleton luxVariant="rect" luxHeight="calc(var(--lux-component-option-min-height) - 8px)" [luxCount]="3" />
             </mat-option>
           } @else {
             @for (option of displayedOptions(); track option) {

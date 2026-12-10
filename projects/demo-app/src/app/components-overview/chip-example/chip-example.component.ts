@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { disabled, form, FormField, readonly, required, validate } from '@angular/forms/signals';
 import {
@@ -106,6 +106,21 @@ export class ChipExampleComponent {
   readonly noTopLabel = signal(false);
   readonly noBottomLabel = signal(false);
   readonly noLabels = signal(false);
+  private readonly destroyRef = inject(DestroyRef);
+  private loadingTimeoutId?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => clearTimeout(this.loadingTimeoutId));
+  }
+
+  setLoading(loading: boolean) {
+    clearTimeout(this.loadingTimeoutId);
+    this.loading.set(loading);
+
+    if (loading) {
+      this.loadingTimeoutId = setTimeout(() => this.loading.set(false), 5000);
+    }
+  }
 
   chipAdded(newChip: string) {
     const add = !this.strict() || this.shouldAddChip(newChip);

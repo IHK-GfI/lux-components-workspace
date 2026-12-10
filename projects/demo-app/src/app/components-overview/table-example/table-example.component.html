@@ -3,11 +3,20 @@
   exampleDocumentationHref="https://github.com/IHK-GfI/lux-components-workspace/wiki/lux%E2%80%90table-v22"
 >
   <example-base-content class="example-base-content">
-    <div [ngStyle]="{ height: calculateProportions() ? tableHeightPx() + 'px' : 'unset' }" class="lux-table-example">
+    <!-- Ohne interne Progressbar entfällt deren Platz; das Padding hält den Abstand zum Titel konstant -->
+    <div
+      [ngStyle]="{
+        height: calculateProportions() ? tableHeightPx() + 'px' : 'unset',
+        'padding-top': simulatedHttpDao() ? '15px' : null,
+        'box-sizing': 'border-box'
+      }"
+      class="lux-table-example"
+    >
       <lux-table
         [luxMinWidthPx]="minWidthPx()"
         [luxData]="dataSource()"
         [luxHttpDAO]="simulatedHttpDao()"
+        [luxShowProgress]="!simulatedHttpDao()"
         [luxShowPagination]="pagination()"
         [luxColWidthsPercent]="columnWidthOption()"
         [luxShowFilter]="filter()"
@@ -153,6 +162,14 @@
     </lux-table>
   </example-base-content>
   <example-base-simple-options>
+    <lux-toggle
+      luxLabel="Ladezustand simulieren (Skeleton)"
+      luxTagId="toggle-simulate-loading"
+      [(checked)]="simulateLoading"
+      [luxNoLabels]="true"
+    >
+      <lux-form-hint>Die Tabelle zeigt dauerhaft den Ladezustand mit Skeleton, solange dieser Schalter aktiv ist.</lux-form-hint>
+    </lux-toggle>
     <lux-toggle luxLabel="luxShowColumnSelector" [(checked)]="showColumnSelector" [luxNoLabels]="true">
       <lux-form-hint>Dieses Flag steuert, ob oberhalb der Tabelle ein Select zur Spaltenein-/ausblendung angezeigt wird.</lux-form-hint>
     </lux-toggle>
@@ -200,15 +217,6 @@
         (luxClicked)="loadData(false)"
         [luxRaised]="true"
         luxTagId="menu-fill-30"
-      >
-      </lux-menu-item>
-      <lux-menu-item
-        luxLabel="Ladezustand simulieren (Skeleton)"
-        luxColor="accent"
-        [luxDisabled]="dataSource().length === 0 || !!simulatedHttpDao()"
-        (luxClicked)="simulateLoading()"
-        [luxRaised]="true"
-        luxTagId="menu-simulate-loading"
       >
       </lux-menu-item>
     </lux-menu>

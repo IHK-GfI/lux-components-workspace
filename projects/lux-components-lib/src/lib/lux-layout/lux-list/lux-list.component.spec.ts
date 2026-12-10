@@ -480,7 +480,7 @@ describe('LuxListComponent', () => {
       fixture.detectChanges();
 
       const element: HTMLElement = fixture.nativeElement;
-      expect(element.querySelectorAll('lux-skeleton .lux-skeleton__item').length).toBe(5);
+      expect(element.querySelectorAll('lux-skeleton .lux-skeleton__item').length).toBe(10);
       expect(element.querySelector('[role="status"].lux-sr-only')?.textContent?.trim()).toBe('Verarbeitung läuft.');
       expect(element.querySelector('.lux-card-title')).toBeNull();
       expect(element.querySelector('span.lux-list-empty-icon-text')).toBeNull();

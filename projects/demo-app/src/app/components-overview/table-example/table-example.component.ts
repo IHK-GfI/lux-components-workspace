@@ -1,7 +1,15 @@
 import { DatePipe, LowerCasePipe, NgStyle } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OutputRefSubscription, signal, viewChild } from '@angular/core';
-import { of } from 'rxjs';
-import { delay, finalize } from 'rxjs/operators';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  OutputRefSubscription,
+  computed,
+  signal,
+  viewChild
+} from '@angular/core';
+import { NEVER } from 'rxjs';
 import {
   ILuxTableHttpDao,
   LuxFormHintComponent,
@@ -57,8 +65,11 @@ export class TableExampleComponent extends TableExampleBaseClass implements Afte
 
   readonly dataSource = signal<any[]>([]);
   readonly showColumnSelector = signal(true);
-  // Nur gesetzt, während ein simulierter Ladevorgang läuft (siehe simulateLoading)
-  readonly simulatedHttpDao = signal<ILuxTableHttpDao | undefined>(undefined);
+  readonly simulateLoading = signal(false);
+  // Nur gesetzt, solange der Ladezustand simuliert wird: Das DAO liefert nie ein Ergebnis, die Tabelle zeigt dauerhaft das Skeleton.
+  readonly simulatedHttpDao = computed<ILuxTableHttpDao | undefined>(() =>
+    this.simulateLoading() ? { loadData: () => NEVER } : undefined
+  );
 
   fontExample: { example1: string; example2: string; example3: string; example4: string; content: string }[] = [
     { example1: 'unformated', example2: 'span', example3: 'div', example4: 'p', content: 'Lorem ipsum' }
@@ -140,21 +151,6 @@ export class TableExampleComponent extends TableExampleBaseClass implements Afte
 
   clearData() {
     this.dataSource.set([]);
-  }
-
-  /**
-   * Simuliert einen Ladevorgang: Die Tabelle erhält für 2 Sekunden ein DAO, zeigt das Skeleton
-   * und übernimmt danach die aktuellen Daten. Anschließend wird das DAO wieder entfernt.
-   */
-  simulateLoading() {
-    const items = this.dataSource();
-    this.simulatedHttpDao.set({
-      loadData: () =>
-        of({ items, totalCount: items.length }).pipe(
-          delay(2000),
-          finalize(() => this.simulatedHttpDao.set(undefined))
-        )
-    });
   }
 
   loadData(simulateLargeSource: boolean) {

@@ -38,6 +38,7 @@
 | luxDisabled             | boolean                      | false             | Deaktiviere den Paginator                                                          |
 | luxDense                | boolean                      | true              | Reduziert die Höhe der Komponente (kompakter Modus)                                |
 | luxNoWrap               | boolean                      | false             | Verhindert einen Umbruch innerhalb des Paginators                                  |
+| luxLoading              | boolean                      | false             | Ersetzt den Paginator durch ein Skeleton (z. B. während Daten laden). Der Paginator bleibt dabei im DOM |
 | luxItemsPerPageLabel    | string \| undefined          | undefined         | Optionales Override für das Label der Seitengrößen-Auswahl                         |
 | luxNextPageLabel        | string \| undefined          | undefined         | Optionales Override für das Label des Nächste-Seite-Buttons                        |
 | luxPreviousPageLabel    | string \| undefined          | undefined         | Optionales Override für das Label des Vorherige-Seite-Buttons                      |
