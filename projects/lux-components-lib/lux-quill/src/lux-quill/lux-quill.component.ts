@@ -182,7 +182,7 @@ export class LuxQuillComponent implements ControlValueAccessor, AfterContentInit
   protected readonly hintId = computed(() =>
     !this.luxNoBottomLabel() && !this.showError() && this.luxHint() ? this.uid() + '-hint' : null
   );
-  protected readonly errorId = computed(() => (!this.luxNoBottomLabel() && this.showError() ? this.uid() + '-error' : null));
+  protected readonly errorId = computed(() => (this.showError() ? this.uid() + '-error' : null));
   protected readonly keyboardHintId = computed(() => (this.indentEnabled() && !this.isReadonly() ? this.uid() + '-keyboard-hint' : null));
   protected readonly labelledBy = computed(() => {
     if (this.luxAriaLabelledby()) {

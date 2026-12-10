@@ -3,12 +3,16 @@
 @let downloadConfig = luxDownloadActionConfig();
 @let deleteConfig = luxDeleteActionConfig();
 @let uploadConfig = luxUploadActionConfig();
+@let showFileHint = (!selectedFiles || selectedFiles.length === 0) && (formHintComponent() || luxHint());
+@let showFileError = showError() && !forceProgressIndeterminate();
+@let miscId = uid() + '-misc';
 
 <lux-card
   class="lux-file-list"
-  [ngClass]="{ 'lux-file-list-disabled': isDisabled(), 'lux-file-list-error': errorMessage() && isTouched() && !isReadonly() }"
+  [ngClass]="{ 'lux-file-list-disabled': isDisabled(), 'lux-file-list-error': showError() }"
   [luxTitle]="(luxLabel() ? luxLabel() : '') + (isRequired() ? '&nbsp;*' : '')"
   [luxAriaInvalid]="'' + isInvalid()"
+  [attr.aria-describedby]="showFileError || showFileHint ? miscId : null"
   tabindex="0"
   [luxHeading]="luxHeading()"
   (focusout)="onFocusOut($event)"
@@ -69,8 +73,8 @@
               [luxMargin]="'0'"
             />
           }
-          @if (formHintComponent() || luxHint()) {
-            <mat-hint [id]="uid() + '-misc'" class="lux-file-hint lux-flex lux-mt-3">
+          @if (showFileHint) {
+            <mat-hint [id]="showFileError ? uid() + '-hint' : miscId" class="lux-file-hint lux-flex lux-mt-3">
               @if (luxHint()) {
                 {{ luxHint() }}
               } @else {
@@ -97,10 +101,10 @@
       }
     </div>
   </lux-card-content>
-  @if (errorMessage() && isTouched() && !isReadonly() && !forceProgressIndeterminate()) {
+  @if (showFileError) {
     <lux-card-actions class="lux-file-actions lux-error">
       <lux-icon class="lux-alert-icon" luxIconName="lux-interface-alert-warning-triangle" luxIconSize="0.75rem" />
-      <mat-error [id]="uid() + '-misc'" class="lux-file-list-error-message">
+      <mat-error [id]="miscId" class="lux-file-list-error-message">
         {{ errorMessage() }}
       </mat-error>
       @if (displayClearErrorButton()) {

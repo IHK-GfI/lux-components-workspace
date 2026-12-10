@@ -2,12 +2,17 @@
 @let deleteConfig = luxDeleteActionConfig();
 @let disabled = isDisabled();
 @let readonly = isReadonly();
+@let showFileHint = !luxListOnly() && !showError() && (formHintComponent() || luxHint());
+@let showFileError = !luxListOnly() && showError() && !forceProgressIndeterminate();
+@let miscId = uid() + '-misc';
+@let miscDescribedBy = showFileHint || showFileError ? miscId : undefined;
 
 <div class="lux-file-upload-container" [ngClass]="{ 'lux-file-upload-container-disabled': disabled }" (focusout)="onFocusOut($event)">
   @if (!luxListOnly()) {
     <div
       class="lux-file-upload-drop-container"
       [tabindex]="disabled || readonly ? '-1' : '0'"
+      [attr.aria-describedby]="miscDescribedBy"
       (click)="onUpload()"
       (keydown.enter)="onUpload()"
       [ngClass]="{
@@ -41,8 +46,8 @@
       }
     </div>
   }
-  @if ((formHintComponent() || luxHint()) && !(errorMessage() && isTouched() && !readonly) && !luxListOnly()) {
-    <mat-hint class="lux-hint lux-file-upload-hint-container" [id]="uid() + '-misc'">
+  @if (showFileHint) {
+    <mat-hint class="lux-hint lux-file-upload-hint-container" [id]="miscId">
       @if (luxHint()) {
         {{ luxHint() }}
       } @else {
@@ -52,7 +57,7 @@
   } @else if (!errorMessage()) {
     <div class="lux-hint lux-file-upload-no-hint-container"></div>
   }
-  @if (!displayClearErrorButton() && errorMessage() && !forceProgressIndeterminate() && isTouched() && !readonly && !luxListOnly()) {
+  @if (showFileError && !displayClearErrorButton()) {
     <div class="lux-file-upload-error-container-no-button">
       <lux-icon
         class="lux-color-red lux-alert-icon"
@@ -60,12 +65,12 @@
         luxIconSize="0.75rem"
         luxPadding="1px"
       />
-      <mat-error [id]="uid() + '-misc'">
+      <mat-error [id]="miscId">
         {{ errorMessage() }}
       </mat-error>
     </div>
   }
-  @if (displayClearErrorButton() && errorMessage() && !forceProgressIndeterminate() && isTouched() && !readonly && !luxListOnly()) {
+  @if (showFileError && displayClearErrorButton()) {
     <div class="lux-file-upload-error-container">
       <lux-icon
         class="lux-file-upload-error-icon"
@@ -74,7 +79,7 @@
         luxPadding="0"
         luxMargin="0"
       />
-      <mat-error [id]="uid() + '-misc'" class="lux-file-upload-error-message">
+      <mat-error [id]="miscId" class="lux-file-upload-error-message">
         {{ errorMessage() }}
       </mat-error>
       <lux-button
@@ -173,17 +178,20 @@
 
 <ng-template #desktopLabelTemplate>
   @if (theme() === 'green') {
-    <span class="lux-file-upload-label-text">{{ luxLabel() || ('luxc.file.upload.label' | transloco) }}</span
-    ><a class="lux-file-upload-link">{{ luxLabelLink() || ('luxc.file.upload.label.link' | transloco) }}</a>
+    <span class="lux-file-upload-label-text">{{ luxLabel() || ('luxc.file.upload.label' | transloco) }}</span><a
+      class="lux-file-upload-link"
+      >{{ luxLabelLink() || ('luxc.file.upload.label.link' | transloco) }}</a
+    >
     @if (isRequired()) {
       <span>&nbsp;*</span>
     }
   } @else {
-    <span class="lux-file-upload-label-text">{{ luxLabel() || ('luxc.file.upload.label' | transloco) }}</span
-    ><lux-link-plain
+    <span class="lux-file-upload-label-text">{{ luxLabel() || ('luxc.file.upload.label' | transloco) }}</span><lux-link-plain
       class="lux-file-upload-link"
       [luxLabel]="(luxLabelLink() || ('luxc.file.upload.label.link' | transloco)) + (isRequired() ? '&nbsp;*' : '')"
       [luxDisabled]="isDisabled()"
+      [luxAriaDescribedby]="miscDescribedBy"
+      luxAriaDescribedbySelector="a"
     />
   }
 </ng-template>
@@ -199,6 +207,8 @@
       class="lux-file-upload-link"
       [luxLabel]="(luxLabelLink() || ('luxc.file.upload.label.link' | transloco)) + (isRequired() ? '&nbsp;*' : '')"
       [luxDisabled]="isDisabled()"
+      [luxAriaDescribedby]="miscDescribedBy"
+      luxAriaDescribedbySelector="a"
     />
   }
 </ng-template>

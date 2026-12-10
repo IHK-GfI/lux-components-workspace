@@ -32,7 +32,7 @@
       (focusin)="onFocusIn($event)"
       (focusout)="onFocusOut($event)"
       [id]="uid()"
-      [luxAriaDescribedby]="uid() + '-error ' + uid() + '-hint'"
+      [luxAriaDescribedby]="describedBy()"
       [luxAriaLabel]="luxAriaLabel()"
       [luxAriaLabelledby]="luxAriaLabelledby()"
       #autoCompleteInput

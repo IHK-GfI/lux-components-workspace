@@ -11,11 +11,7 @@ import { provideLuxTranslocoTesting } from '../../../src/testing/transloco-test.
 import { LuxMinMaxInputComponent } from './lux-min-max-input.component';
 import { LuxMinMaxBounds, LuxMinMaxType, LuxMinMaxValue } from './lux-min-max-input-types';
 
-const PROVIDERS = [
-  provideHttpClient(withInterceptorsFromDi()),
-  provideHttpClientTesting(),
-  provideLuxTranslocoTesting()
-];
+const PROVIDERS = [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideLuxTranslocoTesting()];
 
 const settleFixture = async (fixture: ComponentFixture<unknown>): Promise<void> => {
   fixture.detectChanges();
@@ -583,6 +579,18 @@ describe('LuxMinMaxInputComponent', () => {
       await setup({ luxId: 'bereich' });
 
       expect(messageElement().id).toBe('bereich-message');
+      expect(inputs().map((el) => el.getAttribute('aria-describedby'))).toEqual(['bereich-message', 'bereich-message']);
+    });
+
+    it('Sollte ein markiertes Feld nur mit der gemeinsamen Meldung verknüpfen, damit sie nicht doppelt vorgelesen wird', async () => {
+      await setup({ luxId: 'bereich' });
+      await typeInto(0, '200');
+      await blur(0);
+      await typeInto(1, '100');
+      await blur(1);
+
+      expect(invalidStates()).toEqual(['false', 'true']);
+      expect(fieldErrorLines()).toBe(0);
       expect(inputs().map((el) => el.getAttribute('aria-describedby'))).toEqual(['bereich-message', 'bereich-message']);
     });
 

@@ -1385,7 +1385,7 @@ describe('LuxInputComponent', () => {
       expect(input.getAttribute('aria-describedby')).toEqual('externe-meldung');
     });
 
-    it('Sollte bei luxNoBottomLabel nicht auf die ausgeblendete Fehlerzeile verweisen', async () => {
+    it('Sollte bei luxNoBottomLabel auf den nur für Screenreader sichtbaren Fehler verweisen, außer eine externe Id ersetzt ihn', async () => {
       testComponent.required.set(true);
       await LuxTestHelper.wait(fixture);
       luxInput.formControl.markAsTouched();
@@ -1397,13 +1397,76 @@ describe('LuxInputComponent', () => {
       testComponent.noBottomLabel.set(true);
       await LuxTestHelper.wait(fixture);
 
-      expect(fixture.debugElement.query(By.css('mat-error'))).toBeNull();
-      expect(input.getAttribute('aria-describedby')).toBeNull();
+      const error: HTMLElement = fixture.debugElement.query(By.css('mat-error.lux-sr-only')).nativeElement;
+      expect(error.textContent?.trim()).toBe(luxInput.errorMessage());
+      expect(fixture.debugElement.query(By.css('.lux-form-control-misc-authentic'))).toBeNull();
+      expect(input.getAttribute('aria-describedby')).toBe(error.id);
 
       testComponent.describedby.set('externe-meldung');
       await LuxTestHelper.wait(fixture);
 
+      expect(fixture.debugElement.query(By.css('mat-error'))).toBeNull();
       expect(input.getAttribute('aria-describedby')).toEqual('externe-meldung');
+
+      testComponent.noBottomLabel.set(false);
+      await LuxTestHelper.wait(fixture);
+
+      const visibleError: HTMLElement = fixture.debugElement.query(By.css('mat-error')).nativeElement;
+      expect(visibleError.classList).not.toContain('lux-sr-only');
+      expect(input.getAttribute('aria-describedby')).toEqual('externe-meldung ' + visibleError.id);
+    });
+
+    it('Sollte bei luxNoLabels auf den nur für Screenreader sichtbaren Fehler und nicht auf den Hinweis verweisen', async () => {
+      testComponent.hint.set('Ein Hinweis');
+      testComponent.noLabels.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(fixture.debugElement.query(By.css('mat-hint'))).toBeNull();
+      expect(input.hasAttribute('aria-describedby')).toBe(false);
+
+      testComponent.required.set(true);
+      await LuxTestHelper.wait(fixture);
+      luxInput.formControl.markAsTouched();
+      luxInput.formControl.updateValueAndValidity();
+      await LuxTestHelper.wait(fixture);
+
+      const error: HTMLElement = fixture.debugElement.query(By.css('mat-error.lux-sr-only')).nativeElement;
+      expect(error.textContent?.trim()).toBe(luxInput.errorMessage());
+      expect(input.getAttribute('aria-describedby')).toBe(error.id);
+    });
+
+    it('Sollte bei luxReadonly nicht auf die ausgeblendete Fehlerzeile verweisen', async () => {
+      testComponent.required.set(true);
+      testComponent.hint.set('Ein Hinweis');
+      await LuxTestHelper.wait(fixture);
+      luxInput.formControl.markAsTouched();
+      luxInput.formControl.updateValueAndValidity();
+      await LuxTestHelper.wait(fixture);
+      expect(input.getAttribute('aria-describedby')).toEqual(luxInput.uid() + '-error');
+
+      testComponent.readonly.set(true);
+      await LuxTestHelper.wait(fixture);
+
+      expect(fixture.debugElement.query(By.css('mat-error'))).toBeNull();
+      expect(input.getAttribute('aria-describedby')).toEqual(luxInput.uid() + '-hint');
+    });
+
+    it('Sollte nach reset() eines fehlerhaften Feldes wieder auf den Hinweis verweisen', async () => {
+      const resetFixture = TestBed.createComponent(LuxInputDescribedbyResetComponent);
+      await LuxTestHelper.wait(resetFixture);
+      const resetInput: HTMLInputElement = resetFixture.debugElement.query(By.css('input')).nativeElement;
+      const resetLuxInput: LuxInputComponent = resetFixture.debugElement.query(By.directive(LuxInputComponent)).componentInstance;
+
+      resetFixture.componentInstance.form.controls.name.markAsTouched();
+      resetFixture.componentInstance.form.controls.name.updateValueAndValidity();
+      await LuxTestHelper.wait(resetFixture);
+      expect(resetInput.getAttribute('aria-describedby')).toEqual(resetLuxInput.uid() + '-error');
+      expect(resetFixture.debugElement.query(By.css('mat-error'))).not.toBeNull();
+
+      resetFixture.componentInstance.form.reset();
+      await LuxTestHelper.wait(resetFixture);
+
+      expect(resetFixture.debugElement.query(By.css('mat-error'))).toBeNull();
+      expect(resetInput.getAttribute('aria-describedby')).toEqual(resetLuxInput.uid() + '-hint');
     });
   });
 
@@ -1953,6 +2016,8 @@ class LuxInputNumberLimitsComponent {
       [luxHint]="hint()"
       [luxRequired]="required()"
       [luxNoBottomLabel]="noBottomLabel()"
+      [luxNoLabels]="noLabels()"
+      [luxReadonly]="readonly()"
       [luxAriaDescribedby]="describedby()"
     />
   `,
@@ -1962,6 +2027,21 @@ class LuxInputNumberLimitsComponent {
 class LuxInputDescribedbyComponent {
   hint = signal('');
   required = signal(false);
+  readonly = signal(false);
   noBottomLabel = signal(false);
+  noLabels = signal(false);
   describedby = signal<string | undefined>(undefined);
+}
+
+@Component({
+  template: `
+    <form [formGroup]="form">
+      <lux-input luxLabel="Name" luxHint="Ein Hinweis" luxControlBinding="name" />
+    </form>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxInputComponent, ReactiveFormsModule]
+})
+class LuxInputDescribedbyResetComponent {
+  form = new FormGroup({ name: new FormControl<string | null>(null, Validators.required) });
 }
