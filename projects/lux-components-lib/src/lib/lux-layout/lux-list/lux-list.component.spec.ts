@@ -491,6 +491,19 @@ describe('LuxListComponent', () => {
       expect(element.querySelector('span.lux-list-empty-icon-text')).toBeNull();
     });
 
+    it('Sollte bei leerer Liste erst nach dem Laden genau einen Leer-Hinweis anzeigen', async () => {
+      const element: HTMLElement = fixture.nativeElement;
+      testComponent.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+
+      expect(element.querySelectorAll('.lux-list-empty-container')).toHaveLength(0);
+
+      testComponent.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+
+      expect(element.querySelectorAll('.lux-list-empty-container')).toHaveLength(1);
+    });
+
     it('Sollte nach dem Ladevorgang die Einträge anzeigen', () => {
       testComponent.addListItems(3);
       testComponent.loading.set(true);

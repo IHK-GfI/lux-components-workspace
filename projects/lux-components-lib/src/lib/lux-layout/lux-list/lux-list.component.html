@@ -1,23 +1,3 @@
-<!-- die tatsächlichen LuxListItems via Content-Projection einbinden -->
-@if (!isEmpty()) {
-  <ng-content />
-}
-<!-- wenn keine gefunden werden konnten, Empty-Icon und Empty-Label anzeigen -->
-@if (isEmpty()) {
-  <div role="row">
-    <div class="lux-list-empty-container lux-flex lux-flex-col lux-place-content-center lux-items-center lux-p-space-1" role="gridcell">
-      <lux-icon
-        class="lux-list-empty-icon lux-color-gray"
-        [luxIconName]="luxEmptyIconName()"
-        [luxIconSize]="luxEmptyIconSize()"
-        luxMargin="0 0 8 0"
-      />
-      <span class="lux-list-empty-icon-text">
-        {{ luxEmptyLabel() || ('luxc.list.empty_label' | transloco) }}
-      </span>
-    </div>
-  </div>
-}
 <!-- während des Ladens Skeleton-Platzhalter anzeigen (ersetzt die Einträge und den Leer-Hinweis) -->
 @if (luxLoading()) {
   <div role="row">
@@ -35,25 +15,20 @@
       }
     </div>
   </div>
+} @else if (!isEmpty()) {
+  <ng-content />
 } @else {
-  <!-- die tatsächlichen LuxListItems via Content-Projection einbinden -->
-  @if (!isEmpty()) {
-    <ng-content />
-  }
-  <!-- wenn keine gefunden werden konnten, Empty-Icon und Empty-Label anzeigen -->
-  @if (isEmpty()) {
-    <div role="row">
-      <div class="lux-list-empty-container lux-flex lux-flex-col lux-place-content-center lux-items-center lux-p-2" role="gridcell">
-        <lux-icon
-          class="lux-list-empty-icon lux-color-gray"
-          [luxIconName]="luxEmptyIconName()"
-          [luxIconSize]="luxEmptyIconSize()"
-          luxMargin="0 0 8 0"
-        />
-        <span class="lux-list-empty-icon-text">
-          {{ luxEmptyLabel() || ('luxc.list.empty_label' | transloco) }}
-        </span>
-      </div>
+  <div role="row">
+    <div class="lux-list-empty-container lux-flex lux-flex-col lux-place-content-center lux-items-center lux-p-space-1" role="gridcell">
+      <lux-icon
+        class="lux-list-empty-icon lux-color-gray"
+        [luxIconName]="luxEmptyIconName()"
+        [luxIconSize]="luxEmptyIconSize()"
+        luxMargin="0 0 8 0"
+      />
+      <span class="lux-list-empty-icon-text">
+        {{ luxEmptyLabel() || ('luxc.list.empty_label' | transloco) }}
+      </span>
     </div>
-  }
+  </div>
 }

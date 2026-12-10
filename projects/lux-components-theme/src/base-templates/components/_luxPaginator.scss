@@ -68,7 +68,7 @@ lux-paginator {
     }
 
     &.lux-dense {
-      --lux-component-paginator-skeleton-select-height: var(--lux-component-paginator-skeleton-dense-select-height);
+      --lux-component-paginator-skeleton-select-height: var(--lux-component-paginator-skeleton-dense-select-height, 34px);
     }
 
     .lux-paginator-skeleton-page-size {
@@ -76,7 +76,7 @@ lux-paginator {
     }
 
     .lux-paginator-skeleton-page-size-label {
-      width: var(--lux-component-paginator-skeleton-page-size-label-width);
+      width: var(--lux-component-paginator-skeleton-page-size-label-width, 102px);
       margin-inline: var(--lux-component-paginator-skeleton-gap);
     }
 
@@ -92,7 +92,7 @@ lux-paginator {
     }
 
     .lux-paginator-skeleton-range-label {
-      width: var(--lux-component-paginator-skeleton-range-label-width);
+      width: var(--lux-component-paginator-skeleton-range-label-width, 61px);
       margin-inline: var(--lux-component-paginator-skeleton-gap);
     }
 
