@@ -1,6 +1,6 @@
 import { expect, Locator, test } from '@playwright/test';
 import { ExampleOptions, FormExamplePage } from '../form/support/form-example';
-import { openExample, screenshotSoft } from './vrt-helper';
+import { openExample, prepareScreenshot, screenshotSoft } from './vrt-helper';
 
 /**
  * Zustände der konfigurierbaren Testkarte auf der Card-Beispielseite.
@@ -40,6 +40,23 @@ for (const [state, apply] of Object.entries(STATES)) {
     await screenshotSoft(page, firstCard(example), `card-${state}.png`);
   });
 }
+
+// Klickbare Card (ohne Actions) aufgeklappt im Hover: Die Zustandsfläche liegt einmal über der ganzen Card,
+// auch über dem aufgeklappten Bereich (Issue #406).
+test('card-states/hover-erweitert', async ({ page }) => {
+  await openExample(page, 'card');
+  const example = FormExamplePage.forPage(page);
+  await example.options.setSwitch('luxCardActions anzeigen', false);
+  await example.options.setSwitch('luxCardContentExpanded aktivieren');
+  const card = firstCard(example);
+
+  await card.getByRole('button', { name: 'Mehr Inhalt Anzeigen' }).click();
+  await expect(card.getByRole('heading', { name: 'H6 - Lorem ipsum' })).toBeVisible();
+  // prepareScreenshot nimmt die Maus weg, deshalb erst danach in den Hover-Zustand bringen
+  await prepareScreenshot(page);
+  await card.getByRole('heading', { name: 'H6 - Lorem ipsum' }).hover();
+  await expect.soft(card).toHaveScreenshot('card-hover-erweitert.png');
+});
 
 test('card-states/erweiterbar', async ({ page }) => {
   await openExample(page, 'card');

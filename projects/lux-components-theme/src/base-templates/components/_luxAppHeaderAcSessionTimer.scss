@@ -25,8 +25,7 @@
   @include luxbreakpoints.lt-md {
     @include mat.dialog-overrides(
       (
-        container-max-width: "300px",
-        actions-padding: 16px 0px
+        container-max-width: "300px"
       )
     );
 

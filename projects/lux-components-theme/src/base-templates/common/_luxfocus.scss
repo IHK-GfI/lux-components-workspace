@@ -42,21 +42,24 @@
   }
 }
 
+// Auswahl eines Elements mit Card-Optik (z. B. Listeneintrag): Rahmen 1 px in der Auswahlfarbe, kein Verlauf
+// und kein Inset-Schatten mehr (Issue #406, Figma führt).
 @mixin lux-selected-mixin-ac {
-  background: var(--lux-theme-app-gradient);
-  background-color: #fff;
-  border: 1px solid var(--lux-theme-primary-20);
-  box-shadow: 0 0 0 1px var(--lux-theme-primary-500) inset;
+  background-color: var(--lux-component-card-background-color);
+  border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-selected-border-color);
   position: relative;
-  border-radius: 4px;
+  border-radius: var(--lux-component-card-border-radius);
 }
+
+// @deprecated (#406): Der Verlauf entfällt, damit ist das Mixin gleich lux-selected-mixin-ac. Entfällt mit Version 23.
 @mixin lux-selected-mixin-reverse-ac {
-  background: var(--lux-theme-app-gradient-reverse);
-  background-color: #fff;
-  border: 1px solid var(--lux-theme-primary-20);
-  box-shadow: 0 0 0 1px var(--lux-theme-primary-500) inset;
-  position: relative;
-  border-radius: 4px;
+  @include lux-selected-mixin-ac;
+}
+
+// Zustandsfläche (Hover, Fokus) über der Füllung eines Elements, ohne die Füllfarbe zu ersetzen (Issue #406).
+// $color ist eine halbtransparente Farbe, z. B. var(--lux-base-hover-state-layer-color).
+@mixin lux-state-layer($color) {
+  background-image: linear-gradient(#{$color}, #{$color});
 }
 
 @mixin lux-selected-bottom-mixin {

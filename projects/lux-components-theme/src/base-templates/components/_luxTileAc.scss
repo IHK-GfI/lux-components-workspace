@@ -1,24 +1,29 @@
 @use "@angular/material" as mat;
+@use "../common/luxfocus";
 
-$tileBoxShadow:
-  0px 3px 1px -2px rgba(0, 0, 0, 0.2),
-  0px 2px 2px 0px rgba(0, 0, 0, 0.14),
-  0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+// Kachel nach Figma (Issue #406): flacher Ton statt Verlauf, Rahmen 1 px und Schatten level-1,
+// im Hover Zustandsfläche und Schatten level-2, im Fokus Ring und Zustandsfläche.
+$tileBorder: 0 0 0 var(--lux-primitive-border-width-0-25) var(--lux-base-border-color);
+$tileFocusRing: 0 0 0 var(--lux-base-focus-outline-width) var(--lux-base-focus-outline-color);
 
 lux-tile-ac {
   @include mat.card-overrides(
     (
-      title-text-size: 1.25rem,
-      title-text-weight: 500,
-      subtitle-text-size: 0.9375rem,
-      subtitle-text-color: var(--lux-theme-dark-secondary-text),
-      elevated-container-shape: var(--lux-theme-app-border-radius),
-      elevated-container-elevation: #{"0 0 0 1px rgba(0, 0, 0, .12), #{$tileBoxShadow}"}
+      title-text-font: var(--lux-base-text-headline-font-family),
+      title-text-size: var(--lux-base-text-headline-3-font-size),
+      title-text-weight: var(--lux-base-text-headline-3-font-weight),
+      subtitle-text-font: var(--lux-base-text-body-font-family),
+      subtitle-text-size: var(--lux-base-text-body-small-font-size),
+      subtitle-text-weight: var(--lux-primitive-font-weight-400),
+      subtitle-text-color: var(--lux-base-text-secondary-color),
+      elevated-container-color: var(--lux-component-tile-ac-background-color),
+      elevated-container-shape: var(--lux-base-border-radius),
+      elevated-container-elevation: #{"#{$tileBorder}, var(--lux-base-elevation-level-1)"}
     )
   );
 
   .mat-mdc-card-header {
-    padding: 16px;
+    padding: var(--lux-primitive-spacing-5);
   }
 
   .lux-tile-ac {
@@ -26,7 +31,6 @@ lux-tile-ac {
     flex: 1 1 auto;
     height: 100%;
     min-width: 150px;
-    background-image: var(--lux-theme-app-gradient);
   }
 
   .mat-mdc-card-header-text {
@@ -36,7 +40,7 @@ lux-tile-ac {
   }
 
   .lux-tile-title {
-    padding-bottom: 12px;
+    padding-bottom: var(--lux-primitive-spacing-1);
   }
 
   .lux-tile-header {
@@ -46,8 +50,8 @@ lux-tile-ac {
 
   .lux-tile-icon-container {
     .lux-icon {
-      color: var(--lux-theme-tile-ac-icon-color);
-      padding: 0px;
+      color: var(--lux-component-tile-ac-icon-color);
+      padding: 0;
       height: 32px;
       width: 32px;
     }
@@ -56,9 +60,10 @@ lux-tile-ac {
   // Fokus
   .lux-tile-ac:focus-visible {
     outline: none;
+    @include luxfocus.lux-state-layer(var(--lux-base-focus-state-layer-color));
     @include mat.card-overrides(
       (
-        elevated-container-elevation: #{"0 0 0 var(--lux-theme-outline-width) var(--lux-theme-outline-color-dark), #{$tileBoxShadow}"}
+        elevated-container-elevation: #{"#{$tileFocusRing}, var(--lux-base-elevation-level-1)"}
       )
     );
   }
@@ -66,12 +71,12 @@ lux-tile-ac {
   // Hover
   &:hover {
     .lux-tile-ac {
-      background-image: var(--lux-theme-tile-ac-hover-bg-color);
+      @include luxfocus.lux-state-layer(var(--lux-base-hover-state-layer-color));
     }
 
     @include mat.card-overrides(
       (
-        elevated-container-elevation: #{"0 0 0 1px var(--lux-theme-tile-ac-hover-border-color), #{$tileBoxShadow}"}
+        elevated-container-elevation: #{"#{$tileBorder}, var(--lux-base-elevation-level-2)"}
       )
     );
   }

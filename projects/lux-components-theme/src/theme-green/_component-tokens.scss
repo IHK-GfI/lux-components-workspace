@@ -1,7 +1,7 @@
 // GENERIERT von scripts/generate-tokens.mjs aus tokens/Uebergabe-Component-Tokens.csv – nicht von Hand ändern.
 // Neu erzeugen: npm run generate:tokens (im Theme-Paket). Korrekturen zur Übergabe: tokens/token-config.mjs.
 //
-// Component Tokens der Wellen 1–4 (Issues #395 und #404), Theme green. Das Mixin wird in :root von _variables.scss
+// Component Tokens der Wellen 1–5 (Issues #395, #404 und #406), Theme green. Das Mixin wird in :root von _variables.scss
 // eingebunden, damit _variablesPreferContrast.scss die Werte in der Media Query überschreiben kann.
 
 @mixin lux-component-tokens() {
@@ -333,7 +333,7 @@
   --lux-component-snackbar-yellow-high-contrast-content-color: #fbd12c;
 
   // tabs (Welle 4)
-  --lux-component-tabs-border-radius: var(--lux-primitive-radius-4);
+  --lux-component-tabs-border-radius: var(--lux-component-card-border-radius);
   --lux-component-tabs-font-family: var(--lux-base-text-headline-font-family);
   --lux-component-tabs-label-font-size: var(--lux-base-text-body-small-font-size);
   --lux-component-tabs-label-font-weight: var(--lux-primitive-font-weight-500);
@@ -358,4 +358,94 @@
   --lux-component-menu-panel-header-font-size: var(--lux-primitive-font-size-4-5);
   --lux-component-menu-panel-header-font-weight: var(--lux-primitive-font-weight-600);
   --lux-component-menu-panel-header-text-color: var(--lux-base-text-secondary-color);
+
+  // card (Welle 5)
+  --lux-component-card-background-color: var(--lux-base-surface-container-lowest-color);
+  --lux-component-card-border-radius: 16px;
+  --lux-component-card-icon-color: var(--lux-base-primary-container-content-color);
+  --lux-component-card-outline-color: var(--lux-base-border-color);
+  --lux-component-card-padding: 20px;
+  --lux-component-card-subtitle-font-size: 1rem;
+  --lux-component-card-subtitle-font-weight: 500;
+  --lux-component-card-subtitle-text-color: var(--lux-base-text-secondary-color);
+  --lux-component-card-title-font-size: 1.5rem;
+  --lux-component-card-title-font-weight: 500;
+  --lux-component-card-title-line-height: 32px;
+
+  // tile-ac (Welle 5)
+  --lux-component-tile-ac-background-color: var(--lux-base-surface-container-medium-color);
+  --lux-component-tile-ac-icon-color: var(--lux-base-primary-color);
+
+  // tile (Welle 5)
+  --lux-component-tile-background-color: var(--lux-base-surface-container-low-color);
+  --lux-component-tile-border-radius: var(--lux-base-border-radius);
+  --lux-component-tile-bottom-line-color: var(--lux-primitive-brand-secondary-500);
+  --lux-component-tile-hover-text-color: var(--lux-base-tertiary-container-content-color);
+  --lux-component-tile-icon-color: var(--lux-primitive-brand-secondary-500);
+
+  // accordion (Welle 5)
+  --lux-component-accordion-header-accent-background-color: var(--lux-primitive-brand-secondary-200);
+  --lux-component-accordion-header-accent-focus-state-layer-color: color-mix(
+    in srgb,
+    var(--lux-primitive-palette-tertiary-70) 10%,
+    transparent
+  );
+  --lux-component-accordion-header-accent-hover-state-layer-color: color-mix(
+    in srgb,
+    var(--lux-primitive-palette-tertiary-70) 8%,
+    transparent
+  );
+  --lux-component-accordion-header-accent-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-header-neutral-background-color: var(--lux-base-surface-color);
+  --lux-component-accordion-header-neutral-focus-state-layer-color: var(--lux-base-focus-state-layer-color);
+  --lux-component-accordion-header-neutral-hover-state-layer-color: var(--lux-base-hover-state-layer-color);
+  --lux-component-accordion-header-neutral-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-header-primary-background-color: var(--lux-base-surface-container-high-color);
+  --lux-component-accordion-header-primary-focus-state-layer-color: var(--lux-base-focus-state-layer-color);
+  --lux-component-accordion-header-primary-hover-state-layer-color: var(--lux-base-hover-state-layer-color);
+  --lux-component-accordion-header-primary-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-header-warn-background-color: var(--lux-component-form-error-message-background-color);
+  --lux-component-accordion-header-warn-focus-state-layer-color: color-mix(in srgb, var(--lux-primitive-palette-error-40) 10%, transparent);
+  --lux-component-accordion-header-warn-hover-state-layer-color: color-mix(in srgb, var(--lux-primitive-palette-error-40) 8%, transparent);
+  --lux-component-accordion-header-warn-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-panel-container-elevation-shadow-width: 1px;
+
+  // accordion-aria (Welle 5)
+  --lux-component-accordion-aria-header-accent-description-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-aria-header-accent-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-aria-header-neutral-description-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-aria-header-neutral-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-aria-header-primary-description-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-aria-header-primary-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-aria-header-warn-description-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-aria-header-warn-text-color: var(--lux-base-text-primary-color);
+  --lux-component-accordion-aria-panel-border-bottom-color: var(--lux-base-border-outline-variant-color);
+  --lux-component-accordion-aria-panel-border-bottom-width: 1px;
+  --lux-component-accordion-aria-panel-border-radius: var(--lux-primitive-radius-0);
+  --lux-component-accordion-aria-panel-box-shadow: 0 0 0 var(--lux-component-accordion-aria-panel-outline-width)
+    var(--lux-base-border-outline-variant-color);
+  --lux-component-accordion-aria-panel-first-border-top-color: var(--lux-base-border-outline-variant-color);
+  --lux-component-accordion-aria-panel-first-border-top-width: 1px;
+  --lux-component-accordion-aria-panel-outline-width: var(--lux-primitive-border-width-0);
+
+  // dialog (Welle 5)
+  --lux-component-dialog-close-button-hover-background-color: var(--lux-base-hover-state-layer-color);
+  --lux-component-dialog-close-button-hover-text-color: var(--lux-base-hover-content-color);
+
+  // popup (Welle 5)
+  --lux-component-popup-background-color: var(--lux-primitive-brand-primary-100);
+  --lux-component-popup-fade-in-duration: 125ms;
+  --lux-component-popup-font-size: var(--lux-primitive-font-size-4);
+  --lux-component-popup-font-weight: var(--lux-primitive-font-weight-400);
+  --lux-component-popup-line-height: normal;
+  --lux-component-popup-panel-padding: var(--lux-primitive-spacing-4);
+  --lux-component-popup-title-font-size: var(--lux-primitive-font-size-4-5);
+  --lux-component-popup-title-font-weight: var(--lux-primitive-font-weight-500);
+  --lux-component-popup-title-line-height: normal;
+
+  // tooltip (Welle 5)
+  --lux-component-tooltip-border-radius: var(--lux-primitive-radius-2);
+
+  // table (Welle 5)
+  --lux-component-table-alternate-row-background-color: var(--lux-primitive-brand-primary-100);
 }

@@ -1,3 +1,5 @@
+@use "../common/luxfocus";
+
 $lux-list-select-scrollbar-track: #fbfafa;
 $lux-list-select-scrollbar-thumb: #8b8b8b;
 
@@ -21,7 +23,7 @@ lux-list-select {
 
     &::-webkit-scrollbar-thumb {
       background-color: $lux-list-select-scrollbar-thumb;
-      border-radius: var(--lux-theme-radius-xxl);
+      border-radius: var(--lux-primitive-radius-full);
       border: 2px solid $lux-list-select-scrollbar-track;
     }
 
@@ -53,74 +55,78 @@ lux-list-select {
     display: block;
   }
 
+  // Listenelement nach Figma (lux-list-select-item, Issue #406): Card-Optik mit Rahmen und Radius der Card,
+  // Hover und Fokus als Zustandsfläche über der Kartenfarbe, Fokus mit Rahmen 4 px innen.
   .lux-list-select-card {
-    padding: var(--lux-theme-card-padding);
-    background-color: var(--lux-theme-card-background-color);
-    border: 1px solid var(--lux-theme-app-border-color);
-    border-radius: var(--lux-theme-radius-sm);
+    padding: var(--lux-component-card-padding);
+    background-color: var(--lux-component-card-background-color);
+    border: var(--lux-primitive-border-width-0-25) solid var(--lux-component-card-outline-color);
+    border-radius: var(--lux-component-card-border-radius);
     cursor: pointer;
 
     &:hover:not(.lux-disabled) {
-      background-color: var(--lux-theme-hover-color);
-      border-color: var(--lux-theme-primary-color);
+      @include luxfocus.lux-state-layer(var(--lux-base-hover-state-layer-color));
     }
 
     // :focus-visible statt :focus-within: die Karte ist selbst fokussierbar (tabindex -1, Grid-Pattern),
     // :focus-within würde sonst bei jedem Mausklick feuern; :focus-visible zeigt den Ring nur bei Tastaturfokus
     &:focus-visible {
-      outline: var(--lux-theme-outline-dark);
-      outline-offset: -2px;
-      background-color: var(--lux-theme-focus-color);
+      outline: var(--lux-base-focus-outline-width) var(--lux-base-focus-outline-style) var(--lux-base-focus-outline-color);
+      outline-offset: calc(var(--lux-base-focus-outline-width) * -1);
+      @include luxfocus.lux-state-layer(var(--lux-base-focus-state-layer-color));
     }
 
     &.lux-selected {
-      border-color: var(--lux-theme-selected-border-color);
+      border-color: var(--lux-base-selected-border-color);
     }
 
     &.lux-disabled {
       cursor: default;
+      border-color: var(--lux-component-button-disabled-border-color);
 
       .lux-list-select-title,
       .lux-list-select-subtitle {
-        color: var(--lux-theme-dark-disabled-text);
+        color: var(--lux-base-text-disabled-color);
       }
     }
 
-    // Größenvarianten (Figma "Header size"): small verkleinert das Padding, xsmall zusätzlich Titel und Abstand
-    &.lux-list-select-size-small,
-    &.lux-list-select-size-xsmall {
-      padding: var(--lux-theme-spacing-md);
+    // Größenvarianten (Figma "Size"): small verkleinert das Padding, xsmall zusätzlich Titel, Abstand
+    // und Padding oben und unten (12 px)
+    &.lux-list-select-size-small {
+      padding: var(--lux-primitive-spacing-4);
     }
 
     &.lux-list-select-size-xsmall {
+      padding: var(--lux-primitive-spacing-3) var(--lux-primitive-spacing-4);
+
       .lux-list-select-title {
-        font-size: var(--lux-theme-font-size-lg);
+        font-size: var(--lux-primitive-font-size-4-5);
       }
 
       .lux-list-select-headlines {
-        gap: var(--lux-theme-spacing-xs);
+        gap: var(--lux-primitive-spacing-1);
       }
     }
   }
 
   .lux-list-select-headlines {
     min-width: 0;
-    gap: var(--lux-theme-spacing-sm);
+    gap: var(--lux-primitive-spacing-2);
   }
 
   .lux-list-select-title {
-    font-family: var(--lux-theme-app-headline-font);
-    font-size: var(--lux-theme-font-size-xl);
+    font-family: var(--lux-base-text-headline-font-family);
+    font-size: var(--lux-primitive-font-size-5);
     line-height: 1.1; // Figma: 22px bei 20px Schrift; "normal" ergibt mit Blogger Sans im Browser 24px
-    color: var(--lux-theme-dark-primary-text);
+    color: var(--lux-base-text-primary-color);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .lux-list-select-subtitle {
-    font-size: var(--lux-theme-font-size-md);
-    color: var(--lux-theme-dark-secondary-text);
+    font-size: var(--lux-primitive-font-size-4);
+    color: var(--lux-base-text-secondary-color);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

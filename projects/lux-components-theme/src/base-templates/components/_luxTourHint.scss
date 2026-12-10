@@ -161,10 +161,10 @@ lux-tour-hint-preset {
       min-height: 24px;
 
       &:hover {
-        background-color: var(--lux-theme-dialog-close-button-hover-background-color);
+        background-color: var(--lux-component-dialog-close-button-hover-background-color);
 
         mat-icon.mat-icon-no-color {
-          color: var(--lux-theme-dialog-close-button-hover-color);
+          color: var(--lux-component-dialog-close-button-hover-text-color);
         }
 
         cursor: pointer;
