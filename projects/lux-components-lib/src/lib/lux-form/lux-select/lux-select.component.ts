@@ -18,6 +18,8 @@ import {
 } from '@angular/core';
 import { MatOption } from '@angular/material/core';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LuxAriaDescribedbyDirective } from '../../lux-directives/lux-aria/lux-aria-describedby.directive';
 import { LuxAriaLabelDirective } from '../../lux-directives/lux-aria/lux-aria-label.directive';
 import { LuxAriaLabelledbyDirective } from '../../lux-directives/lux-aria/lux-aria-labelledby.directive';
@@ -54,7 +56,9 @@ import { LuxSelectVisibleOptionCountDirective } from '../lux-select-filter/lux-s
     LuxRenderPropertyPipe,
     LuxSelectPanelFilterComponent,
     LuxSelectFilterDirective,
-    LuxSelectVisibleOptionCountDirective
+    LuxSelectVisibleOptionCountDirective,
+    LuxSkeletonComponent,
+    TranslocoPipe
   ]
 })
 export class LuxSelectComponent<O = any, V = any, P = any> extends LuxFormLegacySelectableBase<O, V, P> {
@@ -99,6 +103,11 @@ export class LuxSelectComponent<O = any, V = any, P = any> extends LuxFormLegacy
    * werden selektierte Optionen nicht mehr an den Anfang der Liste sortiert.
    */
   readonly luxKeepOptionOrder = input(false);
+
+  /**
+   * Zeigt während des Ladens Skeleton-Platzhalter anstelle der Optionen im aufklappbaren Optionspanel an.
+   */
+  readonly luxLoading = input(false);
 
   // Potenziell eingebettetes Template für Darstellung der Labels
   readonly tempRef = contentChild(TemplateRef);

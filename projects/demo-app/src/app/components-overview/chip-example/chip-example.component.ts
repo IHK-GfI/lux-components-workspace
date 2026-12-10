@@ -24,6 +24,8 @@ import { ExampleBaseSimpleOptionsComponent } from '../../example-base/example-ba
 import { ExampleBaseStructureComponent } from '../../example-base/example-base-root/example-base-subcomponents/example-base-structure/example-base-structure.component';
 import { logResult, setRequiredValidatorForFormControl } from '../../example-base/example-base-util/example-base-helper';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 @Component({
   selector: 'lux-chip-example',
@@ -48,7 +50,8 @@ import { ExampleSignalFormValueComponent } from '../../example-base/example-sign
     ExampleBaseSimpleOptionsComponent,
     ExampleBaseAdvancedOptionsComponent,
     ExampleSignalFormValueComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class ChipExampleComponent {
@@ -98,6 +101,8 @@ export class ChipExampleComponent {
   readonly denseFormat = signal(false);
   readonly hideBorder = signal(false);
   readonly inputLabelAlwaysVisible = signal(false);
+  readonly loading = signal(false);
+  readonly markerTypeNew = DemoMarkerType.New;
   readonly noTopLabel = signal(false);
   readonly noBottomLabel = signal(false);
   readonly noLabels = signal(false);

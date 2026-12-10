@@ -309,7 +309,9 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
   private columnSubscriptions: Subscription[] = [];
   private lastEmittedLoading = false;
   private loadingChangeScheduled = false;
-  private filterPending = false;
+  private readonly filterPending = signal(false);
+  // Das Skeleton ersetzt die Tabelle nur beim Laden von Daten, nicht während des Filter-Debounce (sonst flackert die Tabelle bei jeder Eingabe).
+  protected readonly showSkeleton = computed(() => this._isLoading() && !this.filterPending());
   private tableColumnsChangedSubscription?: Subscription;
   private sortChangedSubscription?: Subscription;
   private selectedSubscription?: Subscription;
@@ -954,8 +956,8 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
       this.filterChangedSubscription.unsubscribe();
 
       // Ein abgebrochener Filter-Debounce darf den Ladezustand nicht blockieren
-      if (this.filterPending) {
-        this.filterPending = false;
+      if (this.filterPending()) {
+        this.filterPending.set(false);
         if (!this.isHttpRequestPending()) {
           this.setLoading(false);
         }
@@ -966,13 +968,13 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
         .asObservable()
         .pipe(
           tap(() => {
-            this.filterPending = true;
+            this.filterPending.set(true);
             this.setLoading(true);
           }),
           debounceTime(500),
           distinctUntilChanged((x: string, y: string) => {
             if (x === y) {
-              this.filterPending = false;
+              this.filterPending.set(false);
               // Ein noch laufender Request für denselben Filter bestimmt weiterhin den Ladezustand
               if (!this.isHttpRequestPending()) {
                 this.setLoading(false);
@@ -983,7 +985,7 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
           })
         )
         .subscribe((filterValue: string) => {
-          this.filterPending = false;
+          this.filterPending.set(false);
           filterValue = filterValue.trim();
           filterValue = filterValue.toLocaleLowerCase();
           this.resetPaginatorToFirstPage();
@@ -1056,7 +1058,7 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
    * Beendet den Ladezustand eines DAO-Requests, sofern kein Filter-Debounce mehr aussteht.
    */
   private finishHttpLoading() {
-    if (!this.filterPending) {
+    if (!this.filterPending()) {
       this.setLoading(false);
     }
   }

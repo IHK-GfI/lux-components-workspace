@@ -8,6 +8,20 @@
       container-elevation-shadow: 0 0 0 1px var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant))
     )
   );
+
+  // Platzhalter-Option für den Ladezustand (Autocomplete, Chips):
+  // deaktiviert, aber nicht ausgegraut und über die volle Panel-Breite
+  .mat-mdc-option.mdc-list-item.mdc-list-item--disabled.lux-skeleton-option {
+    display: block;
+    cursor: default;
+    background-color: transparent;
+
+    .mdc-list-item__primary-text {
+      display: block;
+      width: 100%;
+      opacity: 1;
+    }
+  }
 }
 
 // Präfix und Suffix: siehe .lux-input-row-authentic in _luxFormControlWrapper.scss

@@ -22,6 +22,7 @@ import {
 import { MatAutocomplete, MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import { MatChip, MatChipGrid, MatChipInput, MatChipRemove, MatChipRow } from '@angular/material/chips';
 import { MatOption } from '@angular/material/core';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Subject, Subscription } from 'rxjs';
 import { distinctUntilChanged, map, startWith } from 'rxjs/operators';
@@ -56,7 +57,8 @@ let luxChipControlUID = 0;
     MatAutocomplete,
     MatOption,
     TranslocoPipe,
-    LuxTooltipDirective
+    LuxTooltipDirective,
+    LuxSkeletonComponent
   ]
 })
 export class LuxChipsComponent extends LuxFormLegacyValueBase<string[] | null> implements AfterContentInit, AfterViewInit, OnDestroy {
@@ -68,6 +70,8 @@ export class LuxChipsComponent extends LuxFormLegacyValueBase<string[] | null> i
   readonly luxOptionBlockSize = input(50);
   readonly luxHideBorder = input(false);
   readonly luxInputLabelAlwaysVisible = input(false);
+  /** Zeigt während des Ladens der Autocomplete-Optionen Skeleton-Platzhalter im aufklappbaren Optionspanel an. */
+  readonly luxLoading = input(false);
 
   /**
    * Alias für luxLabel. Das Label wird bei den Chips am Eingabefeld dargestellt.

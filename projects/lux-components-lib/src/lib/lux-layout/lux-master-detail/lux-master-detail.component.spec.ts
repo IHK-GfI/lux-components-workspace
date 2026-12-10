@@ -57,6 +57,7 @@ describe('LuxMasterDetailComponent', () => {
 
       expect(fixture.nativeElement.querySelectorAll('.lux-skeleton__item').length).toBe(5);
       expect(fixture.nativeElement.querySelector('.lux-list-empty-container')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.lux-master-progress-container')).toBeNull();
     });
 
     it('Sollte bei gefüllter Liste während des Ladens den Spinner statt Skeleton anzeigen', async () => {

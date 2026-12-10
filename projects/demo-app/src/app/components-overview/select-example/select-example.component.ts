@@ -30,6 +30,8 @@ import { ExampleFormDisableComponent } from '../../example-base/example-form-dis
 import { ExampleFormValueComponent } from '../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 interface SelectDummyForm {
   selectExample: FormControl<any>;
@@ -58,6 +60,7 @@ interface SelectDummyForm {
     ExampleBaseOptionsActionsComponent,
     LuxTooltipDirective,
     JsonPipe,
+    StatusMarkerComponent,
     FormField
   ]
 })
@@ -91,6 +94,8 @@ export class SelectExampleComponent {
   readonly filterClearAriaLabel = signal('Clear filter');
   readonly visibleOptionCount = signal(0);
   readonly keepOptionOrder = signal(false);
+  readonly loading = signal(false);
+  readonly markerTypeNew = DemoMarkerType.New;
   // prettier-ignore
   readonly options: { label: string; value: number }[] = [
     { label: 'Argentinien, Bolivien, Chile, Costa Rica, Dominikanische Republik, Ecuador, El Salvador, Guatemala, Honduras, Kolumbien, Kuba, Mexiko', value: 0 },

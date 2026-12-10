@@ -15,6 +15,7 @@ import { MatAutocomplete, MatAutocompleteSelectedEvent, MatAutocompleteTrigger }
 import { MatOption } from '@angular/material/core';
 import { MatPrefix, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { debounceTime, distinctUntilChanged, map, startWith } from 'rxjs/operators';
 import { LuxButtonComponent } from '../../lux-action/lux-button/lux-button.component';
@@ -52,6 +53,7 @@ import { LuxLookupTableEntry } from '../lux-lookup-model/lux-lookup-table-entry'
     MatPrefix,
     MatSuffix,
     LuxButtonComponent,
+    LuxSkeletonComponent,
     TranslocoPipe
   ]
 })
@@ -60,6 +62,8 @@ export class LuxLookupAutocompleteComponent<T = LuxLookupTableEntry | null> exte
   readonly luxMaximumDisplayed = input(50);
   readonly luxClearable = input(false);
   readonly luxClearAriaLabel = input('');
+  /** Zeigt während des Ladens Skeleton-Platzhalter anstelle der Optionen im aufklappbaren Optionspanel an. */
+  readonly luxLoading = input(false);
 
   readonly inputPrefix = contentChild(LuxInputPrefixComponent);
   readonly inputSuffix = contentChild(LuxInputSuffixComponent);

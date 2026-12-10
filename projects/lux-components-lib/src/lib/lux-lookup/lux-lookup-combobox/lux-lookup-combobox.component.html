@@ -7,6 +7,7 @@
   [luxLabelLongFormat]="luxLabelLongFormat()"
   [ngClass]="matSelect() && matSelect()!.panelOpen ? 'lux-panel-opened' : ''"
   luxTagId="luxLookupComboboxWrapper"
+  [attr.aria-busy]="luxLoading() ? 'true' : null"
 >
   <mat-select
     luxSelectOptionHeight
@@ -40,29 +41,36 @@
     [attr.aria-readonly]="isReadonly()"
     #selectFilter="luxSelectFilter"
   >
-    @if (luxEnableFilter()) {
-      <lux-select-panel-filter
-        [placeholder]="luxFilterPlaceholder()"
-        [filterValue]="luxFilterValue()"
-        [clearAriaLabel]="luxFilterClearAriaLabel()"
-        [filterDirective]="selectFilter"
-      />
-    }
-    @if (luxWithEmptyEntry() && !luxMultiple()) {
-      <mat-option [value]="undefined" class="option-height" />
-    }
-    @for (entry of renderedEntries(); track entry) {
-      @if (!entry.isUngueltig || (entry.isUngueltig && showUngueltige())) {
-        <mat-option
-          class="option-height"
-          [value]="entry"
-          [ngClass]="{ invalid: entry.isUngueltig }"
-          [ngStyle]="getStyles(entry.isUngueltig)"
-          [disabled]="entry.isUngueltig && disableUngueltige()"
-          [style.display]="!luxEnableFilter() || selectFilter.isItemVisible(entry) ? '' : 'none'"
-        >
-          <span>{{ getLabel(entry) }}</span>
-        </mat-option>
+    @if (luxLoading()) {
+      <!-- während des Ladens Skeleton-Platzhalter anstelle der Optionen anzeigen -->
+      <mat-option class="lux-skeleton-option" [disabled]="true" [attr.aria-label]="'luxc.loading.options' | transloco">
+        <lux-skeleton luxVariant="rect" luxHeight="1.5rem" [luxCount]="3" />
+      </mat-option>
+    } @else {
+      @if (luxEnableFilter()) {
+        <lux-select-panel-filter
+          [placeholder]="luxFilterPlaceholder()"
+          [filterValue]="luxFilterValue()"
+          [clearAriaLabel]="luxFilterClearAriaLabel()"
+          [filterDirective]="selectFilter"
+        />
+      }
+      @if (luxWithEmptyEntry() && !luxMultiple()) {
+        <mat-option [value]="undefined" class="option-height" />
+      }
+      @for (entry of renderedEntries(); track entry) {
+        @if (!entry.isUngueltig || (entry.isUngueltig && showUngueltige())) {
+          <mat-option
+            class="option-height"
+            [value]="entry"
+            [ngClass]="{ invalid: entry.isUngueltig }"
+            [ngStyle]="getStyles(entry.isUngueltig)"
+            [disabled]="entry.isUngueltig && disableUngueltige()"
+            [style.display]="!luxEnableFilter() || selectFilter.isItemVisible(entry) ? '' : 'none'"
+          >
+            <span>{{ getLabel(entry) }}</span>
+          </mat-option>
+        }
       }
     }
   </mat-select>

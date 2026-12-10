@@ -7,6 +7,7 @@
   [luxLabelLongFormat]="luxLabelLongFormat()"
   [ngClass]="matSelect()?.panelOpen ? 'lux-panel-opened' : ''"
   luxTagId="luxSelectWrapper"
+  [attr.aria-busy]="luxLoading() ? 'true' : null"
 >
   <!--
   Material-Workaround: Incorrect use of <label for=FORM_ELEMENT> (Browser-Fehler in der Debug-Console)
@@ -49,22 +50,29 @@
     #selectFilter="luxSelectFilter"
     #select
   >
-    @if (luxEnableFilter()) {
-      <lux-select-panel-filter
-        [placeholder]="luxFilterPlaceholder()"
-        [filterValue]="luxFilterValue()"
-        [clearAriaLabel]="luxFilterClearAriaLabel()"
-        [filterDirective]="selectFilter"
-      />
-    }
-    @for (i of renderOptionIndexes(); track i) {
-      <mat-option
-        [value]="luxPickValue() ? luxOptionsPickValue()[i] : luxOptions()[i]"
-        class="option-height"
-        [style.display]="!luxEnableFilter() || selectFilter.isIndexVisible(i) ? '' : 'none'"
-      >
-        <ng-container *ngTemplateOutlet="tempRef() ? tempRef()! : noTemplateRefTemplate; context: { $implicit: luxOptions()[i] }" />
+    @if (luxLoading()) {
+      <!-- während des Ladens Skeleton-Platzhalter anstelle der Optionen anzeigen -->
+      <mat-option class="lux-skeleton-option" [disabled]="true" [attr.aria-label]="'luxc.loading.options' | transloco">
+        <lux-skeleton luxVariant="rect" luxHeight="1.5rem" [luxCount]="3" />
       </mat-option>
+    } @else {
+      @if (luxEnableFilter()) {
+        <lux-select-panel-filter
+          [placeholder]="luxFilterPlaceholder()"
+          [filterValue]="luxFilterValue()"
+          [clearAriaLabel]="luxFilterClearAriaLabel()"
+          [filterDirective]="selectFilter"
+        />
+      }
+      @for (i of renderOptionIndexes(); track i) {
+        <mat-option
+          [value]="luxPickValue() ? luxOptionsPickValue()[i] : luxOptions()[i]"
+          class="option-height"
+          [style.display]="!luxEnableFilter() || selectFilter.isIndexVisible(i) ? '' : 'none'"
+        >
+          <ng-container *ngTemplateOutlet="tempRef() ? tempRef()! : noTemplateRefTemplate; context: { $implicit: luxOptions()[i] }" />
+        </mat-option>
+      }
     }
   </mat-select>
 </lux-form-control-wrapper>

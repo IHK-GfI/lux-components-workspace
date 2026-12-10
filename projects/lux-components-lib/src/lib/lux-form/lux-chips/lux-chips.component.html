@@ -1,4 +1,4 @@
-<div class="lux-chips" #chipsContainerDiv>
+<div class="lux-chips" #chipsContainerDiv [attr.aria-busy]="luxLoading() ? 'true' : null">
   <lux-form-control-wrapper
     [luxFormComponent]="this"
     [luxIgnoreDefaultLabel]="!luxInputAllowed() && !luxInputLabelAlwaysVisible()"
@@ -117,7 +117,7 @@
           class="lux-chips-autocomplete-input lux-flex lux-flex-grow-1 lux-flex-shrink-1 lux-flex-basis-auto"
           #input
         />
-        @if (displayedOptions().length > 0) {
+        @if (displayedOptions().length > 0 || luxLoading()) {
           <svg
             class="lux-select-arrow"
             [class.lux-rotate]="matAutocompleteTrigger()?.panelOpen"
@@ -137,10 +137,17 @@
           (opened)="onAutoCompleteOpened()"
           #auto="matAutocomplete"
         >
-          @for (option of displayedOptions(); track option) {
-            <mat-option [value]="option">
-              {{ option }}
+          @if (luxLoading()) {
+            <!-- während des Ladens Skeleton-Platzhalter anstelle der Optionen anzeigen -->
+            <mat-option class="lux-skeleton-option" [disabled]="true" [attr.aria-label]="'luxc.loading.options' | transloco">
+              <lux-skeleton luxVariant="rect" luxHeight="1.5rem" [luxCount]="3" />
             </mat-option>
+          } @else {
+            @for (option of displayedOptions(); track option) {
+              <mat-option [value]="option">
+                {{ option }}
+              </mat-option>
+            }
           }
         </mat-autocomplete>
       } @else {

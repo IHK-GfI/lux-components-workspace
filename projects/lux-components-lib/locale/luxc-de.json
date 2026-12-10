@@ -256,7 +256,8 @@
     },
     "loading": {
       "busy": "Verarbeitung läuft.",
-      "done": "Verarbeitung abgeschlossen."
+      "done": "Verarbeitung abgeschlossen.",
+      "options": "Optionen werden geladen."
     },
     "lookup": {
       "error_message.invalid": "Der ausgewählte Wert ist ungültig."

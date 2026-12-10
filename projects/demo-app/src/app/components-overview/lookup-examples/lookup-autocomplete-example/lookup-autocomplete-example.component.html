@@ -27,6 +27,7 @@
         [luxDebounceTime]="debounceTime()"
         [luxMaximumDisplayed]="maximumDisplayed()"
         [luxClearable]="clearable()"
+        [luxLoading]="loading()"
         [luxLabelLongFormat]="labelLongFormat()"
         [luxDense]="denseFormat()"
         (valueChange)="log(showOutputEvents(), 'luxValueChange', $event)"
@@ -207,6 +208,14 @@
       luxHint="Zeigt einen optionalen Button zum Zurücksetzen des Suchtextes bzw. Werts an."
       [luxNoTopLabel]="true"
     />
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-toggle class="lux-flex-auto" [(checked)]="loading" luxLabel="luxLoading" [luxNoTopLabel]="true">
+        <lux-form-hint
+          >Zeigt während des Ladens der Optionen drei Skeleton-Platzhalter in der Breite des aufgeklappten Optionspanels an.</lux-form-hint
+        >
+      </lux-toggle>
+      <app-status-marker [markerType]="markerTypeNew" />
+    </div>
     <lux-toggle luxLabel="luxRequired" (checkedChange)="changeRequired($event)" [luxNoTopLabel]="true">
       <lux-form-hint>
         Markiert diese Component als Pflichtfeld. Dies funktioniert direkt nur in Components, die nicht in einer Reactive-Form sind.<br />

@@ -2,6 +2,8 @@ import { NgClass, NgStyle } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, input, signal, viewChild } from '@angular/core';
 import { MatOption } from '@angular/material/core';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Subscription } from 'rxjs';
 import { LuxAriaDescribedbyDirective } from '../../lux-directives/lux-aria/lux-aria-describedby.directive';
 import { LuxAriaLabelDirective } from '../../lux-directives/lux-aria/lux-aria-label.directive';
@@ -33,7 +35,9 @@ import { LuxLookupTableEntry } from '../lux-lookup-model/lux-lookup-table-entry'
     NgStyle,
     LuxSelectPanelFilterComponent,
     LuxSelectFilterDirective,
-    LuxSelectVisibleOptionCountDirective
+    LuxSelectVisibleOptionCountDirective,
+    LuxSkeletonComponent,
+    TranslocoPipe
   ]
 })
 export class LuxLookupComboboxComponent<T = LuxLookupTableEntry> extends LuxLookupComponent<T> implements AfterViewInit, OnDestroy {
@@ -89,6 +93,11 @@ export class LuxLookupComboboxComponent<T = LuxLookupTableEntry> extends LuxLook
    * ARIA-Label für die Schaltfläche zum Löschen des Filterwertes.
    */
   readonly luxFilterClearAriaLabel = input('Clear filter');
+
+  /**
+   * Zeigt während des Ladens Skeleton-Platzhalter anstelle der Optionen im aufklappbaren Optionspanel an.
+   */
+  readonly luxLoading = input(false);
 
   readonly matSelect = viewChild(MatSelect);
   readonly filterDirective = viewChild(LuxSelectFilterDirective);

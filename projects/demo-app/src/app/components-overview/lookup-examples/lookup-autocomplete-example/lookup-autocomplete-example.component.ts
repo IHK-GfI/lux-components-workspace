@@ -21,6 +21,8 @@ import { ExampleFormDisableComponent } from '../../../example-base/example-form-
 import { ExampleFormValueComponent } from '../../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../../example-base/example-value/example-value.component';
+import { DemoMarkerType } from '../../../base/status-marker/status-marker.model';
+import { StatusMarkerComponent } from '../../../base/status-marker/status-marker.component';
 import { LookupExampleComponent } from '../lookup-example.component';
 
 @Component({
@@ -47,7 +49,8 @@ import { LookupExampleComponent } from '../lookup-example.component';
     ExampleFormDisableComponent,
     ExampleBaseAdvancedOptionsComponent,
     JsonPipe,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class LookupAutocompleteExampleComponent extends LookupExampleComponent implements OnInit {
@@ -65,6 +68,8 @@ export class LookupAutocompleteExampleComponent extends LookupExampleComponent i
   readonly clearable = signal(false);
   readonly showPrefix = signal(false);
   readonly showSuffix = signal(false);
+  readonly loading = signal(false);
+  readonly markerTypeNew = DemoMarkerType.New;
 
   override ngOnInit() {
     super.ngOnInit();

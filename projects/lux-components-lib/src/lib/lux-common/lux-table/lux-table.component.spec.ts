@@ -73,7 +73,7 @@ describe('LuxTableComponent', () => {
       await LuxTestHelper.wait(fixture);
     });
 
-    it('Sollte während des Ladens ein Skeleton anstelle der Tabelle anzeigen', async () => {
+    it('Sollte während des Filterns (Debounce) kein Skeleton anzeigen', async () => {
       component.dataSource.set([
         { c1: 1, c2: 'Hydrogen' },
         { c1: 2, c2: 'Helium' }
@@ -82,19 +82,15 @@ describe('LuxTableComponent', () => {
       await detectChangesAndFlush(fixture);
 
       const content: HTMLElement = fixture.nativeElement.querySelector('.lux-table-content');
-      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
-      expect(content.classList).not.toContain('lux-hide');
 
       luxTableComponent.filtered$.next('Hel');
       fixture.detectChanges();
 
-      expect(fixture.nativeElement.querySelector('.lux-table-skeleton lux-skeleton')).not.toBeNull();
-      expect(content.classList).toContain('lux-hide');
-
-      await LuxTestHelper.wait(fixture, 500);
-
+      expect(luxTableComponent.isLoading()).toBe(true);
       expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
       expect(content.classList).not.toContain('lux-hide');
+
+      await LuxTestHelper.wait(fixture, 500);
     });
 
     it('Sollte die Progressbar standardmäßig während des Filterns anzeigen', async () => {
@@ -956,6 +952,26 @@ describe('LuxTableComponent', () => {
 
     it('Sollte erstellt werden', () => {
       expect(component).toBeTruthy();
+    });
+
+    it('Sollte während des Ladens ein Skeleton anstelle der Tabelle anzeigen und aria-busy setzen', async () => {
+      component.httpDao().loadData = () =>
+        of({ items: component.httpDao().dataSourceFix, totalCount: component.httpDao().dataSourceFix.length }).pipe(delay(1000));
+
+      await detectChangesAndFlush(fixture);
+
+      const content: HTMLElement = fixture.nativeElement.querySelector('.lux-table-content');
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton lux-skeleton')).not.toBeNull();
+      expect(content.classList).toContain('lux-hide');
+      expect(content.parentElement?.getAttribute('aria-busy')).toBe('true');
+
+      await LuxTestHelper.wait(fixture, 1000);
+
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(content.classList).not.toContain('lux-hide');
+      expect(content.parentElement?.getAttribute('aria-busy')).toBeNull();
+
+      await vi.runAllTimersAsync();
     });
 
     it('Sollte die Progressbar ausblenden, den Platz freigeben und die Tabelle sperren, wenn luxShowProgress false ist', async () => {
