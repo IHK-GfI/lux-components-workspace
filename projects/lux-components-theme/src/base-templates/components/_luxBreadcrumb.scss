@@ -2,11 +2,15 @@
 @use "../common/luxbreakpoints";
 
 lux-breadcrumb {
-  margin: 20px 0 36px 0; //Stylevorgaben
+  // Figma lux-breadcrumb: oben 20 px, unten Authentic 0 und Green 40 px (Desktop), mobil 14 px oben und unten (#404)
+  margin: var(--lux-primitive-spacing-5) 0 0 0;
+  padding-bottom: var(--lux-component-breadcrumb-padding-bottom);
   display: block;
+  font-size: var(--lux-base-text-body-font-size);
 
   @include luxbreakpoints.lt-md {
-    margin: 14px 0;
+    margin: var(--lux-primitive-spacing-3-5) 0;
+    padding-bottom: 0;
   }
 
   .lux-breadcrumb {
@@ -18,7 +22,7 @@ lux-breadcrumb {
     padding: 0;
 
     display: flex;
-    gap: 9px;
+    gap: var(--lux-primitive-spacing-2);
     align-items: center;
     width: auto;
     max-width: 100%;
@@ -39,7 +43,7 @@ lux-breadcrumb {
 
     list-style-type: none;
     box-sizing: border-box;
-    color: var(--lux-theme-primary-color);
+    color: var(--lux-base-primary-color);
   }
 
   .lux-breadcrumb-item-title {
@@ -47,25 +51,30 @@ lux-breadcrumb {
     text-overflow: ellipsis;
     white-space: nowrap;
     min-width: 0;
-    color: var(--lux-theme-primary-color);
-    padding: 2px 4px;
+    color: var(--lux-base-primary-color);
+    padding: var(--lux-primitive-spacing-0-5) var(--lux-primitive-spacing-1);
+  }
+
+  // Mobil: Schrift über body-small (Authentic 14 px, Green 16 px), auch für den aktuellen Eintrag
+  .lux-breadcrumb-item-mobile,
+  .lux-breadcrumb-current-item-mobile {
+    font-size: var(--lux-base-text-body-small-font-size);
   }
 
   .lux-breadcrumb-item {
     flex: 0 1 auto;
 
     &.lux-breadcrumb-item-mobile {
-      font-size: 1rem;
-      gap: 6px;
+      gap: var(--lux-primitive-spacing-1-5);
     }
 
     :focus-visible {
       @include luxfocus.focus-dark-mixin;
-      border-radius: 2px;
+      border-radius: var(--lux-primitive-radius-1);
     }
 
     :hover {
-      color: var(--lux-theme-breadcrumb-hover-color);
+      color: var(--lux-component-link-plain-hover-text-color);
       text-decoration: underline;
       cursor: pointer;
     }
@@ -74,7 +83,7 @@ lux-breadcrumb {
       cursor: default;
       flex: 0 0 auto;
       :hover {
-        color: var(--lux-theme-primary-color);
+        color: var(--lux-base-primary-color);
         cursor: default;
       }
     }
@@ -107,7 +116,7 @@ lux-breadcrumb {
     }
 
     .lux-breadcrumb-item {
-      margin-right: 9px;
+      margin-right: var(--lux-primitive-spacing-2);
     }
 
     .lux-breadcrumb-item-title {

@@ -73,6 +73,7 @@
   --lux-theme-badge-orange: var(--lux-component-badge-orange-background-color);
   --lux-theme-badge-pink: var(--lux-component-badge-pink-background-color);
   --lux-theme-badge-purple: var(--lux-component-badge-purple-background-color);
+  --lux-theme-breadcrumb-hover-color: var(--lux-component-link-plain-hover-text-color);
   --lux-theme-breakpoint-lg: var(--lux-primitive-breakpoint-lg);
   --lux-theme-breakpoint-md: var(--lux-primitive-breakpoint-md);
   --lux-theme-breakpoint-sm: var(--lux-primitive-breakpoint-sm);
@@ -306,6 +307,11 @@
   --lux-theme-link-plain-hover-color: var(--lux-component-link-plain-hover-text-color);
   --lux-theme-link-plain-icon-color: var(--lux-component-link-plain-icon-color);
   --lux-theme-lookup-invalid-option-font-weight: var(--lux-component-lookup-invalid-option-font-weight);
+  --lux-theme-menu-item-font-color: var(--lux-component-menu-item-text-color);
+  --lux-theme-menu-item-icon-size: var(--lux-component-menu-item-icon-size);
+  --lux-theme-menu-item-icon-size-large: var(--lux-component-menu-item-icon-large-size);
+  --lux-theme-menu-panel-header-font-color: var(--lux-component-menu-panel-header-text-color);
+  --lux-theme-menu-panel-header-font-weight: var(--lux-component-menu-panel-header-font-weight);
   --lux-theme-messagebox-blue: var(--lux-component-message-box-blue-background-color);
   --lux-theme-messagebox-gray: var(--lux-component-message-box-gray-background-color);
   --lux-theme-messagebox-green: var(--lux-component-message-box-green-background-color);
@@ -421,7 +427,8 @@
   --lux-theme-spacing-xxl: var(--lux-primitive-spacing-12);
   --lux-theme-spacing-xxs: var(--lux-primitive-spacing-0-5);
   --lux-theme-spacing-xxxl: var(--lux-primitive-spacing-16);
-  --lux-theme-state-layer-color: var(--lux-component-button-icon-state-layer-color);
+  --lux-theme-tabs-border-radius: var(--lux-component-tabs-border-radius);
+  --lux-theme-tabs-label-text-size: var(--lux-component-tabs-label-font-size);
   --lux-theme-textbox-blue-icon-color: var(--lux-component-textbox-blue-icon-color);
   --lux-theme-textbox-blue-on-color: var(--lux-component-textbox-blue-text-color);
   --lux-theme-textbox-default-border-color: var(--lux-component-textbox-default-border-color);

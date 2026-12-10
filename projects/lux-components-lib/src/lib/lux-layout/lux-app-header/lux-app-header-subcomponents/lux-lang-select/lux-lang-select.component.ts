@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component, inject, input, OnInit } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CookieService } from 'ngx-cookie-service';
+import { LuxButtonComponent } from '../../../../lux-action/lux-button/lux-button.component';
 import { LuxMenuItemComponent } from '../../../../lux-action/lux-menu/lux-menu-subcomponents/lux-menu-item.component';
+import { LuxMenuTriggerComponent } from '../../../../lux-action/lux-menu/lux-menu-subcomponents/lux-menu-trigger.component';
 import { LuxMenuComponent } from '../../../../lux-action/lux-menu/lux-menu.component';
+import { LuxAriaLabelDirective } from '../../../../lux-directives/lux-aria/lux-aria-label.directive';
 import { LuxLocale } from './lux-locale';
 
 @Component({
   selector: 'lux-lang-select',
   templateUrl: './lux-lang-select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LuxMenuComponent, LuxMenuItemComponent, TranslocoPipe]
+  imports: [LuxMenuComponent, LuxMenuItemComponent, LuxMenuTriggerComponent, LuxButtonComponent, LuxAriaLabelDirective, TranslocoPipe]
 })
 export class LuxLangSelectComponent implements OnInit {
   readonly luxLocaleSupported = input(['de']);

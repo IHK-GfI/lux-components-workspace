@@ -67,8 +67,17 @@ import { LuxMenuTriggerComponent } from './lux-menu-subcomponents/lux-menu-trigg
   providers: [{ provide: LUX_TOOLTIP_HOST, useExisting: forwardRef(() => LuxMenuComponent) }]
 })
 export class LuxMenuComponent implements AfterViewInit, AfterContentInit, OnDestroy, OnInit, LuxTooltipHost {
+  /**
+   * Beschriftung des Default-Triggers für Screenreader (aria-label), wenn luxAriaMenuTriggerLabel nicht gesetzt ist.
+   * Seit 22.0.0 (#404) ist der Default-Trigger ein runder Icon-Button, das Label ist nicht mehr sichtbar.
+   * Trigger mit sichtbarem Text über <lux-menu-trigger> umsetzen.
+   */
   readonly luxMenuLabel = input<string>('');
   readonly luxMenuIconName = input<string>('lux-interface-setting-menu-1');
+  /**
+   * @deprecated Seit 22.0.0 ohne Wirkung: Der Default-Trigger ist ein Icon-Button ohne sichtbares Label (#404).
+   * Für einen Trigger mit Text und Icon rechts <lux-menu-trigger> mit lux-button und luxIconShowRight verwenden.
+   */
   readonly luxMenuTriggerIconShowRight = input<boolean>(false);
   readonly luxMenuItemFixWidth = input<number>(0);
   readonly luxClassName = input<string>('');
@@ -231,7 +240,7 @@ export class LuxMenuComponent implements AfterViewInit, AfterContentInit, OnDest
         this.PADDING_PX = 32;
         this.MARGIN_PX = 8;
         this.ICON_PX = 30; // 22px Breite plus 8px Gap zwischen Icon - Label
-        this.FONT_SIZE = 14; //im Theming wird die Fontsize der Buttons auf 14px gesetzt
+        this.FONT_SIZE = 16; // --lux-component-menu-button-item-font-size (Green 16 px seit #404)
         this.FONT_WEIGHT = 400;
         this.FONT_FAMILY = '"Blogger Sans", "Source Sans Pro","Helvetica","Arial","sans-serif"';
         this.BADGE_SIZE = 48; //max-width der Button-Badge
@@ -241,7 +250,7 @@ export class LuxMenuComponent implements AfterViewInit, AfterContentInit, OnDest
         this.PADDING_PX = 16;
         this.MARGIN_PX = 8;
         this.ICON_PX = 30; // 22px Breite plus 8px Gap zwischen Icon - Label
-        this.FONT_SIZE = 14;
+        this.FONT_SIZE = 14; // --lux-component-menu-button-item-font-size
         this.FONT_WEIGHT = 400;
         this.FONT_FAMILY = '"Source Sans Pro","Helvetica","Arial","sans-serif"';
         this.BADGE_SIZE = 38;

@@ -113,6 +113,12 @@ lux-app-header {
         }
       }
 
+      // Menüs im Header (lux-lang-select, eigener Trigger wie "IHK wechseln") ohne den Innenabstand des Menübereichs.
+      // Ihre Trigger sind in Green 45 px hoch wie die Action-Buttons und würden den Header sonst überragen (#404).
+      lux-menu .lux-menu-extended {
+        padding-block: 0;
+      }
+
       lux-button {
         button {
           padding-top: 0;

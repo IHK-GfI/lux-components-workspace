@@ -17,6 +17,7 @@ export const CATEGORIES = {
   dates: { title: 'Datums- und Zeitwerte ohne Zeitzone', anchor: 'datums--und-zeitwerte-ohne-zeitzone' },
   animations: { title: 'Animationen', anchor: 'animationen' },
   options: { title: 'Entfernte Optionen', anchor: 'entfernte-optionen' },
+  menu: { title: 'Default-Trigger von lux-menu', anchor: 'default-trigger-von-lux-menu' },
   styling: { title: 'Styling', anchor: 'styling' },
   tokens: { title: 'Design-Tokens', anchor: 'design-tokens' },
   tests: { title: 'Test-Utilities', anchor: 'test-utilities' },
@@ -180,6 +181,15 @@ export const PATTERNS: LuxV22Pattern[] = [
     hint: 'Die Felder luxButton, luxLink, luxLinkPlain, luxMenu, luxActionNav und luxActionNavAc der LuxTooltipDirective entfallen.'
   },
   {
+    category: 'menu',
+    // Nur melden (#404): Ob der Text sichtbar bleiben soll (dann <lux-menu-trigger>), entscheidet die Anwendung.
+    regexp: /\b(luxMenuLabel|luxMenuTriggerIconShowRight)\b/,
+    fileEndings: ['.html', '.ts'],
+    hint:
+      'Der Default-Trigger von lux-menu ist ein runder Icon-Button, luxMenuLabel ist nur noch für Screenreader (nicht sichtbar), ' +
+      'luxMenuTriggerIconShowRight ist ohne Wirkung. Soll der Text sichtbar bleiben, einen <lux-menu-trigger> mit lux-button verwenden.'
+  },
+  {
     category: 'styling',
     regexp: /\b(lux-bold|lux-uppercase|lux-lowercase|lux-vertical-align-baseline)\b/,
     fileEndings: ['.html', '.ts', '.scss', '.css'],
@@ -200,7 +210,8 @@ export const PATTERNS: LuxV22Pattern[] = [
     fileEndings: ['.scss', '.css', '.ts', '.html'],
     hint:
       'Alter Token-Name (deprecated bis Version 23). Überschreibungen auf den neuen Namen umstellen (Tabelle Token-Umbenennung.csv, siehe Update-Guide). ' +
-      'Bei Button, Button-Toggle, Link, Divider, Formularen, Messagebox, Textbox, Badge, Progress, Snackbar und Chips wirkt der alte Name nicht mehr.'
+      'Bei Button, Button-Toggle, Link, Divider, Formularen, Messagebox, Textbox, Badge, Progress, Snackbar, Chips, Tabs, Breadcrumb, Menü und ' +
+      'Navigationsmenü (lux-app-header-ac) wirkt der alte Name nicht mehr.'
   },
   {
     category: 'tests',
