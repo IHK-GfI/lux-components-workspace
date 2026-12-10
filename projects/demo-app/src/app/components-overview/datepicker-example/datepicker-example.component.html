@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3>Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
       <lux-datepicker
         luxAutofocus
         [luxShowToggle]="showToggle()"
@@ -35,7 +35,7 @@
       <example-signal-form-value [field]="signalForm.datepickerValue" />
     </div>
     <div class="lux-flex lux-flex-col" [formGroup]="form">
-      <h3 class="deprecated">Reactive-Form &mdash; <code>luxControlBinding</code></h3>
+      <h3 class="deprecated lux-mb-space-6">Reactive-Form &mdash; <code>luxControlBinding</code></h3>
       <lux-datepicker
         [luxShowToggle]="showToggle()"
         [luxOpened]="opened()"
@@ -67,7 +67,7 @@
       <example-form-value [form]="form" [controlBinding]="controlBinding" suffix="(ISO-Datum)" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3>Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code></h3>
       <lux-datepicker
         [luxShowToggle]="showToggle()"
         [luxOpened]="opened()"
@@ -100,7 +100,7 @@
       <example-value [value]="plainValue()" suffix="(ISO-Datum)" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="deprecated">Freistehend &mdash; <code>[(luxValue)] @deprecated</code></h3>
+      <h3 class="deprecated lux-mb-space-6">Freistehend &mdash; <code>[(luxValue)] @deprecated</code></h3>
       <lux-datepicker
         [luxShowToggle]="showToggle()"
         [luxOpened]="opened()"

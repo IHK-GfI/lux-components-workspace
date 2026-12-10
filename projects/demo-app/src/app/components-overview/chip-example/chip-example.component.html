@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3>Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
       <lux-chips
         luxAutofocus
         [luxAutofocusComponent]="signalChipsComp"
@@ -40,7 +40,7 @@
       <example-signal-form-value [field]="signalForm.chipsValue" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="deprecated">Reactive-Form &mdash; <code>luxControlBinding</code></h3>
+      <h3 class="deprecated lux-mb-space-6">Reactive-Form &mdash; <code>luxControlBinding</code></h3>
       <ng-container [formGroup]="form">
         <lux-chips
           [luxControlBinding]="controlBinding"
@@ -77,8 +77,8 @@
       </ng-container>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3>Freistehend &mdash; <code>(luxChipAdded)</code></h3>
-      <h4>Chips (mit Group)</h4>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>(luxChipAdded)</code></h3>
+      <h4 class="lux-mb-space-6">Chips (mit Group)</h4>
       <lux-chips
         [luxRequired]="required()"
         [luxControlValidators]="requiredValidatorFn"
@@ -114,7 +114,7 @@
         />
       </lux-chips>
 
-      <h4>Chips (ohne Group)</h4>
+      <h4 class="lux-mb-space-6">Chips (ohne Group)</h4>
       <lux-chips
         [luxRequired]="required()"
         [luxStrict]="strict()"

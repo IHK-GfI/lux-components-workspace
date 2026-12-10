@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3>Zahl ohne Reactive-Form</h3>
+      <h3 class="lux-mb-space-6">Zahl ohne Reactive-Form</h3>
       <lux-min-max-input
         luxTagId="minmax_number"
         [luxLabel]="label()"
@@ -21,7 +21,7 @@
     </div>
 
     <div class="lux-flex lux-flex-col">
-      <h3>Zeitraum (luxType="date")</h3>
+      <h3 class="lux-mb-space-6">Zeitraum (luxType="date")</h3>
       <p class="lux-hint">
         Ist "Bis höchstens 7 Tage nach Von" eingeschaltet (Optionen, Erweitert), rechnet die Beispielseite aus dem Von-Datum die Grenzen des
         Bis-Felds (luxMaxFieldBounds) und übergibt sie der Komponente.
@@ -39,7 +39,7 @@
     </div>
 
     <div class="lux-flex lux-flex-col" [formGroup]="form">
-      <h3>Beispiel in Reactive-Form</h3>
+      <h3 class="lux-mb-space-6">Beispiel in Reactive-Form</h3>
       <lux-min-max-input
         luxTagId="minmax_form"
         [formControlName]="controlBinding"

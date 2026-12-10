@@ -1,5 +1,6 @@
 @use "sass:list";
 @use "luxbreakpoints" as luxbp;
+@use "../tokens/primitives";
 
 // display flex,....
 $display-values: block, flex, grid, inline-flex, inline-block, inline-grid, none;
@@ -73,6 +74,25 @@ $steps: 0, 1, 2, 3, 4, 5, 6;
     }
   }
 }
+
+// Margin über die Spacing-Skala (Faktor x 4 px, --lux-primitive-spacing-*):
+// lux-m-space-xx und lux-m[t,b,l,r]-space-xx, z.B. lux-mb-space-6 = 24px.
+// Die Stufen mit Komma heißen wie die Primitives (lux-mb-space-1-5 = 6px).
+@mixin margin-space($prefix: "") {
+  @each $step in primitives.$spacing-steps {
+    $name: primitives.step-name($step);
+    .#{$prefix}lux-m-space-#{$name} {
+      margin: var(--lux-primitive-spacing-#{$name});
+    }
+    @for $i from 1 through list.length($directions) {
+      .#{$prefix}lux-m#{list.nth($directions, $i)}-space-#{$name} {
+        margin-#{list.nth($directionsLong, $i)}: var(--lux-primitive-spacing-#{$name});
+      }
+    }
+  }
+}
+
+@include margin-space();
 
 // Flex - Basis
 // die Zahl geteilt durch 4 ergibt den rem-Wert also lux-flex-basis-4 entspricht 1rem
@@ -518,6 +538,7 @@ $row-steps: 1, 2, 3, 4, 5, 6;
       }
     }
   }
+  @include margin-space("#{$bp}\\:");
 
   // Display
   @each $val in $display-values {

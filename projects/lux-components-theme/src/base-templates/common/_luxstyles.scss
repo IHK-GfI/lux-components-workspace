@@ -8,94 +8,27 @@ body {
   font-family: var(--lux-theme-app-font-family);
 }
 
-h1 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 2rem;
-  font-weight: 500;
-  margin-block-start: 1.2em;
-  margin-block-end: 0.8rem;
-}
+// Überschriften folgen den Textstilen Heading/h1 bis h6 (Zeilenhöhe 150 %), bis
+// Breakpoint sm den Stilen Heading-Mobile/*. Eigene Außenabstände haben sie nicht,
+// der Abstand gehört zum Layout (z.B. lux-row-gap-6 oder lux-mb-space-6).
+@each $level in 1, 2, 3, 4, 5, 6 {
+  h#{$level},
+  .lux-h#{$level},
+  h#{$level}.lux-h#{$level} {
+    font-family: var(--lux-base-text-headline-font-family);
+    font-size: var(--lux-base-text-headline-#{$level}-font-size);
+    font-weight: var(--lux-base-text-headline-#{$level}-font-weight);
+    line-height: 1.5;
 
-h2 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 1.5rem;
-  font-weight: 500;
-  margin-block-start: 1.2em;
-  margin-block-end: 0.8rem;
-}
+    @include luxbreakpoints.lt-md {
+      font-size: var(--lux-base-text-mobile-headline-#{$level}-font-size);
+    }
+  }
 
-h3 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin-block-start: 1.2em;
-  margin-block-end: 0.8rem;
-}
-
-h4 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 1rem;
-  font-weight: 500;
-  margin-block-start: 1.2em;
-  margin-block-end: 0.8rem;
-}
-
-h5 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 0.875rem;
-  font-weight: 700;
-  margin-block-start: 2em;
-  margin-block-end: 0.8rem;
-}
-
-h6 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 0.75rem;
-  font-weight: 700;
-  margin-block-start: 2em;
-  margin-block-end: 0.8rem;
-}
-
-.lux-h1,
-h1.lux-h1 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 2rem;
-  font-weight: 500;
-}
-
-.lux-h2,
-h2.lux-h2 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 1.5rem;
-  font-weight: 500;
-}
-
-.lux-h3,
-h3.lux-h3 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-
-.lux-h4,
-h4.lux-h4 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.lux-h5,
-h5.lux-h5 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.lux-h6,
-h6.lux-h6 {
-  font-family: var(--lux-theme-app-headline-font);
-  font-size: 0.75rem;
-  font-weight: 700;
+  // Nur am Element (Spezifität 0,0,1), damit Margin-Klassen wie lux-mb-space-6 greifen.
+  h#{$level} {
+    margin: 0;
+  }
 }
 
 a:not(.lux-link) {

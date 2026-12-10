@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3>Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
       <lux-timepicker
         luxAutofocus
         [luxShowToggle]="showToggle()"
@@ -31,7 +31,7 @@
       <example-signal-form-value [field]="signalForm.timepickerValue"></example-signal-form-value>
     </div>
     <div class="lux-flex lux-flex-col" [formGroup]="form">
-      <h3 class="deprecated">Reactive-Form &mdash; <code>luxControlBinding</code></h3>
+      <h3 class="deprecated lux-mb-space-6">Reactive-Form &mdash; <code>luxControlBinding</code></h3>
       <lux-timepicker
         [luxShowToggle]="showToggle()"
         [luxOpened]="opened()"
@@ -60,7 +60,7 @@
       <example-form-value [form]="form" [controlBinding]="controlBinding"></example-form-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3>Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code></h3>
       <lux-timepicker
         [luxShowToggle]="showToggle()"
         [luxOpened]="opened()"
@@ -89,7 +89,7 @@
       <example-value [value]="plainValue()"></example-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="deprecated">Freistehend &mdash; <code>[(luxValue)] @deprecated</code></h3>
+      <h3 class="deprecated lux-mb-space-6">Freistehend &mdash; <code>[(luxValue)] @deprecated</code></h3>
       <lux-timepicker
         [luxShowToggle]="showToggle()"
         [luxOpened]="opened()"
@@ -119,7 +119,7 @@
       <example-value [value]="value()"></example-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3>Datum und Uhrzeit, getrennte Werte: Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Datum und Uhrzeit, getrennte Werte: Signal Form &mdash; <code>[formField]</code></h3>
       <div class="lux-flex lux-gap-4 lt-sm:lux-flex-col lt-sm:lux-gap-0">
         <lux-datepicker
           class="lux-flex-1"
@@ -151,7 +151,7 @@
       <example-value [value]="separateCombined()" suffix="(LuxUtil.combineDateTime)"></example-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3>Datum und Uhrzeit, gemeinsamer Wert: Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Datum und Uhrzeit, gemeinsamer Wert: Signal Form &mdash; <code>[formField]</code></h3>
       <div class="lux-flex lux-gap-4 lt-sm:lux-flex-col lt-sm:lux-gap-0">
         <lux-datepicker
           class="lux-flex-1"
@@ -196,7 +196,7 @@
       <example-signal-form-value [field]="combinedSignalForm.combinedValue"></example-signal-form-value>
     </div>
     <div class="lux-flex lux-flex-col" [formGroup]="form">
-      <h3 class="deprecated">Datum und Uhrzeit, gemeinsamer Wert: Reactive-Form &mdash; <code>luxControlBinding</code></h3>
+      <h3 class="deprecated lux-mb-space-6">Datum und Uhrzeit, gemeinsamer Wert: Reactive-Form &mdash; <code>luxControlBinding</code></h3>
       <div class="lux-flex lux-gap-4 lt-sm:lux-flex-col lt-sm:lux-gap-0">
         <lux-datepicker
           class="lux-flex-1"
@@ -245,7 +245,7 @@
       <example-form-value [form]="form" [controlBinding]="controlBindingCombined"></example-form-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3>Datum und Uhrzeit, gemeinsamer Wert: Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Datum und Uhrzeit, gemeinsamer Wert: Freistehend &mdash; <code>[(value)]</code></h3>
       <div class="lux-flex lux-gap-4 lt-sm:lux-flex-col lt-sm:lux-gap-0">
         <lux-datepicker
           class="lux-flex-1"
@@ -296,7 +296,9 @@
       <example-value [value]="combinedPlainValue()"></example-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="deprecated">Datum und Uhrzeit, gemeinsamer Wert: Freistehend &mdash; <code>[(luxValue)] @deprecated</code></h3>
+      <h3 class="deprecated lux-mb-space-6">
+        Datum und Uhrzeit, gemeinsamer Wert: Freistehend &mdash; <code>[(luxValue)] @deprecated</code>
+      </h3>
       <div class="lux-flex lux-gap-4 lt-sm:lux-flex-col lt-sm:lux-gap-0">
         <lux-datepicker
           class="lux-flex-1"

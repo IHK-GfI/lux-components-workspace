@@ -24,6 +24,7 @@
   - [21. Grid Auto Flow](#21-grid-auto-flow)
   - [22. Grid Auto Columns](#22-grid-auto-columns)
   - [23. Grid Auto Rows](#23-grid-auto-rows)
+  - [24. Margin über die Spacing-Skala](#24-margin-über-die-spacing-skala)
 
 Als Ersatz für das nicht mehr unterstützte Modul `flex-layout` bieten die LUX-Components eigene Layout-Klassen an. Wir haben uns dabei an dem Framework TailwindCSS orientiert und die CSS-Klassen für Layout, Flexbox und Grid übernommen, sowohl bei der Namensgebung als auch bei den zugehörigen CSS-Regeln.
 
@@ -347,3 +348,43 @@ Klassen um implizit erzeugte Reihen im Grid zu steuern.
 | lux-auto-rows-min  | grid-auto-rows: min-content;    |              |
 | lux-auto-rows-max  | grid-auto-rows: max-content;    |              |
 | lux-auto-rows-fr   | grid-auto-rows: minmax(0, 1fr); |              |
+
+## 24. Margin über die Spacing-Skala
+
+Seit Version 22 gibt es Margin-Klassen, deren Werte der Spacing-Skala der Design-Tokens folgen (Faktor × 4 px, `--lux-primitive-spacing-*`). Die Klassen gibt es für alle Seiten (`lux-m-space-N`) und je Seite (`lux-mt-space-N`, `lux-mb-space-N`, `lux-ml-space-N`, `lux-mr-space-N`), auch mit Breakpoint-Präfix (z. B. `lt-md:lux-mb-space-4`). Stufen mit Komma schreiben den Punkt als Bindestrich (`lux-mb-space-1-5` = 6 px).
+
+Die älteren Klassen `lux-m-0` bis `lux-m-6` (und `lux-mt-*`, `lux-mb-*` usw.) bleiben unverändert. Sie folgen Zweierpotenzen (0, 2, 4, 8, 16, 32 und 64 px), deshalb ergibt keine von ihnen 24 px.
+
+| Klasse              | CSS-Regel                                           | Wert  |
+| :------------------ | :-------------------------------------------------- | :---- |
+| lux-mb-space-0      | margin-bottom: var(--lux-primitive-spacing-0);      | 0     |
+| lux-mb-space-0-5    | margin-bottom: var(--lux-primitive-spacing-0-5);    | 2 px  |
+| lux-mb-space-1      | margin-bottom: var(--lux-primitive-spacing-1);      | 4 px  |
+| lux-mb-space-1-5    | margin-bottom: var(--lux-primitive-spacing-1-5);    | 6 px  |
+| lux-mb-space-2      | margin-bottom: var(--lux-primitive-spacing-2);      | 8 px  |
+| lux-mb-space-2-5    | margin-bottom: var(--lux-primitive-spacing-2-5);    | 10 px |
+| lux-mb-space-3      | margin-bottom: var(--lux-primitive-spacing-3);      | 12 px |
+| lux-mb-space-3-5    | margin-bottom: var(--lux-primitive-spacing-3-5);    | 14 px |
+| lux-mb-space-4      | margin-bottom: var(--lux-primitive-spacing-4);      | 16 px |
+| lux-mb-space-5      | margin-bottom: var(--lux-primitive-spacing-5);      | 20 px |
+| lux-mb-space-6      | margin-bottom: var(--lux-primitive-spacing-6);      | 24 px |
+| lux-mb-space-8      | margin-bottom: var(--lux-primitive-spacing-8);      | 32 px |
+| lux-mb-space-10     | margin-bottom: var(--lux-primitive-spacing-10);     | 40 px |
+| lux-mb-space-12     | margin-bottom: var(--lux-primitive-spacing-12);     | 48 px |
+| lux-mb-space-16     | margin-bottom: var(--lux-primitive-spacing-16);     | 64 px |
+| lux-mb-space-20     | margin-bottom: var(--lux-primitive-spacing-20);     | 80 px |
+| lux-mb-space-24     | margin-bottom: var(--lux-primitive-spacing-24);     | 96 px |
+
+Für `lux-m-space-N`, `lux-mt-space-N`, `lux-ml-space-N` und `lux-mr-space-N` gelten dieselben Stufen.
+
+**Abstand unter Überschriften:** Überschriften (`h1` bis `h6`) haben seit Version 22 keine eigenen Margins mehr. Empfohlen sind 24 px unter der Überschrift: im Flex- oder Grid-Container als Gap (`lux-row-gap-6` bzw. `lux-gap-6`), sonst mit `lux-mb-space-6` an der Überschrift.
+
+```html
+<div class="lux-flex lux-flex-col lux-row-gap-6">
+  <h2>Adresse</h2>
+  <lux-input luxLabel="Straße" />
+</div>
+
+<h2 class="lux-mb-space-6">Adresse</h2>
+<p>…</p>
+```

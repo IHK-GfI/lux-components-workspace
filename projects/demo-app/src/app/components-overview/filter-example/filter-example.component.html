@@ -173,7 +173,7 @@
         <h2 class="lux-highlight-section-label">Filter</h2>
         <pre tabindex="0">{{ currentFilter() | json }}</pre>
       </div>
-      <h2>Signal Form <app-status-marker [markerType]="markerTypeNew" /></h2>
+      <h2 class="lux-mb-space-6">Signal Form <app-status-marker [markerType]="markerTypeNew" /></h2>
       <lux-filter-form
         [luxSignalForm]="signalFilterForm"
         (luxOnFilter)="signalFilterResult.set($event)"
@@ -200,7 +200,7 @@
         <pre tabindex="0">{{ signalFilterResult() | json }}</pre>
       </div>
       <!-- Beispiel als Card -->
-      <h2>Lux-Filter-Form in einer Card</h2>
+      <h2 class="lux-mb-space-6">Lux-Filter-Form in einer Card</h2>
       <lux-filter-form
         [luxTitle]="title()"
         [luxHideMenu]="hideMenu()"
