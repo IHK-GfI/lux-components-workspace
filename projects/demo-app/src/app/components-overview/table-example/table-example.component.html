@@ -7,6 +7,7 @@
       <lux-table
         [luxMinWidthPx]="minWidthPx()"
         [luxData]="dataSource()"
+        [luxHttpDAO]="simulatedHttpDao()"
         [luxShowPagination]="pagination()"
         [luxColWidthsPercent]="columnWidthOption()"
         [luxShowFilter]="filter()"
@@ -199,6 +200,15 @@
         (luxClicked)="loadData(false)"
         [luxRaised]="true"
         luxTagId="menu-fill-30"
+      >
+      </lux-menu-item>
+      <lux-menu-item
+        luxLabel="Ladezustand simulieren (Skeleton)"
+        luxColor="accent"
+        [luxDisabled]="dataSource().length === 0 || !!simulatedHttpDao()"
+        (luxClicked)="simulateLoading()"
+        [luxRaised]="true"
+        luxTagId="menu-simulate-loading"
       >
       </lux-menu-item>
     </lux-menu>

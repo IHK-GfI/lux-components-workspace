@@ -73,6 +73,30 @@ describe('LuxTableComponent', () => {
       await LuxTestHelper.wait(fixture);
     });
 
+    it('Sollte während des Ladens ein Skeleton anstelle der Tabelle anzeigen', async () => {
+      component.dataSource.set([
+        { c1: 1, c2: 'Hydrogen' },
+        { c1: 2, c2: 'Helium' }
+      ]);
+      component.showFilter.set(true);
+      await detectChangesAndFlush(fixture);
+
+      const content: HTMLElement = fixture.nativeElement.querySelector('.lux-table-content');
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(content.classList).not.toContain('lux-hide');
+
+      luxTableComponent.filtered$.next('Hel');
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton lux-skeleton')).not.toBeNull();
+      expect(content.classList).toContain('lux-hide');
+
+      await LuxTestHelper.wait(fixture, 500);
+
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(content.classList).not.toContain('lux-hide');
+    });
+
     it('Sollte die Progressbar standardmäßig während des Filterns anzeigen', async () => {
       component.dataSource.set([
         { c1: 1, c2: 'Hydrogen' },
