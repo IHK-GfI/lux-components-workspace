@@ -10,6 +10,7 @@ import {
   renameChipColorDefault,
   renameFlexColReverse,
   renameMaxSize,
+  renameSpacingClasses,
   updatePackageJson,
   updateTranslations
 } from '.';
@@ -148,6 +149,62 @@ describe('update220000', () => {
         'lux-chips .lux-chip-color-neutral, .lux-chip-color-defaults { color: red; }'
       );
       expect(tree.readText(file('chips.component.ts'))).toEqual("const selector = 'mat-chip-row.lux-chip-color-neutral';");
+    });
+  });
+
+  describe('[Rule] renameSpacingClasses', () => {
+    it('Sollte die alten Abstandsklassen wertgleich auf die Spacing-Skala umstellen', async () => {
+      appTree.create(
+        file('abstand.component.html'),
+        [
+          '<div class="lux-m-0 lux-pt-1 lux-pb-2 lux-pl-3 lux-pr-4">',
+          '  <span class="lt-md:lux-mb-3 gt-sm:lux-ml-1 lux-p-5 lux-mt-6"></span>',
+          '  <i class="lux-p-30 lux-mb-space-6 my-lux-m-2 lux-m-2-x lux-gap-3"></i>',
+          '</div>'
+        ].join('\r\n')
+      );
+      appTree.create(file('abstand.component.ts'), "@Component({ host: { class: 'lux-pb-3' } })");
+      appTree.create(file('abstand.component.scss'), '.box { @extend .lux-p-4; }\n.lt-md\\:lux-mt-2 { color: red; }');
+
+      const tree = await run(renameSpacingClasses);
+
+      expect(tree.readText(file('abstand.component.html'))).toEqual(
+        [
+          '<div class="lux-m-space-0 lux-pt-space-0-5 lux-pb-space-1 lux-pl-space-2 lux-pr-space-4">',
+          '  <span class="lt-md:lux-mb-space-2 gt-sm:lux-ml-space-0-5 lux-p-space-8 lux-mt-space-16"></span>',
+          '  <i class="lux-p-30 lux-mb-space-6 my-lux-m-2 lux-m-2-x lux-gap-3"></i>',
+          '</div>'
+        ].join('\r\n')
+      );
+      expect(tree.readText(file('abstand.component.ts'))).toEqual("@Component({ host: { class: 'lux-pb-space-2' } })");
+      expect(tree.readText(file('abstand.component.scss'))).toEqual(
+        '.box { @extend .lux-p-space-4; }\n.lt-md\\:lux-mt-space-1 { color: red; }'
+      );
+    });
+
+    it('Sollte Zeilen mit gemischter Kurzform und Seitenklasse nicht ersetzen und im Bericht melden', async () => {
+      appTree.create(
+        file('mix.component.html'),
+        [
+          '<div class="lux-p-3 lux-pt-0"></div>',
+          '<div class="lux-p-3 lt-md:lux-pt-0 lux-m-2"></div>',
+          '<div class="lux-m-space-4 lux-mb-2"></div>',
+          '<div [class]="\'lux-mt-\' + stufe"></div>'
+        ].join('\n')
+      );
+
+      const tree = await run(renameSpacingClasses);
+
+      expect(tree.readText(file('mix.component.html')).split('\n')).toEqual([
+        '<div class="lux-p-3 lux-pt-0"></div>',
+        '<div class="lux-p-space-2 lt-md:lux-pt-space-0 lux-m-space-1"></div>',
+        '<div class="lux-m-space-4 lux-mb-2"></div>',
+        '<div [class]="\'lux-mt-\' + stufe"></div>'
+      ]);
+      const findings = findV22Findings(tree, testOptions.path).filter((finding) => finding.category === 'styling');
+      expect(findings.map((finding) => finding.line)).toEqual([1, 3, 4]);
+      expect(findings[0].hint).toContain('Kurzform und Seitenklasse gemischt');
+      expect(findings[2].hint).toContain('Zusammengesetzte Abstandsklasse');
     });
   });
 

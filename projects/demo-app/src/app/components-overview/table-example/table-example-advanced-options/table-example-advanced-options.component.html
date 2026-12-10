@@ -12,7 +12,7 @@
   [luxStroked]="true"
   (luxClicked)="tableExample().cssClass.set([])"
   luxTagId="table-advanced-options-clear-css-class"
-  class="lux-mb-3"
+  class="lux-mb-space-2"
 >
 </lux-button>
 <lux-input luxLabel="luxMinWidthPx" luxType="number" [luxNumberAlignLeft]="true" [(value)]="tableExample().minWidthPx">
@@ -46,7 +46,7 @@
 </lux-select>
 <div class="lux-simple-form column">
   <h3>Optionen der Spalten</h3>
-  <lux-accordion class="lux-mt-3" luxMode="flat">
+  <lux-accordion class="lux-mt-space-2" luxMode="flat">
     @for (config of tableExample().columnConfigs; track config) {
       <lux-panel>
         <lux-panel-header-title> Spalte "{{ config.label }}" </lux-panel-header-title>

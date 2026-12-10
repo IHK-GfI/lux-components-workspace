@@ -12,6 +12,7 @@ import { addImport, removeImport } from '../../utility/typescript';
 import { finish, messageInfoRule, messageSuccessRule } from '../../utility/util';
 import { validateAngularVersion, validateLuxComponentsVersion, validateNodeVersionRange } from '../../utility/validation';
 import { checkBreakingChanges } from './checks';
+import { replaceSpacingClasses } from './spacing-classes';
 
 export const updateMajorVersion = '22';
 export const updateLuxVersionRange = '^21.11.0 || ^22.0.0';
@@ -36,6 +37,7 @@ export function updateProject(options: Options): Rule {
       renameMaxSize(options),
       renameFlexColReverse(options),
       renameChipColorDefault(options),
+      renameSpacingClasses(options),
       updateTranslations(options),
       migrateConfigProvider(options),
       removeCardIconName(options),
@@ -149,6 +151,35 @@ export function renameChipColorDefault(options: Options): Rule {
       )
     )
   );
+}
+
+/**
+ * Ersetzt die deprecated Abstandsklassen lux-m*-N und lux-p*-N durch die Klassen der Spacing-Skala mit demselben Wert
+ * (z.B. lux-mb-3 -> lux-mb-space-2). Zeilen mit gemischter Kurzform und Seitenklasse bleiben unverändert und stehen im Bericht.
+ */
+export function renameSpacingClasses(options: Options): Rule {
+  return chain([
+    messageInfoRule(`Abstandsklassen lux-m*-N und lux-p*-N werden auf die Spacing-Skala (lux-m*-space-N, lux-p*-space-N) umgestellt...`),
+    (tree: Tree, _context: SchematicContext) => {
+      iterateFilesAndModifyContent(
+        tree,
+        options.path,
+        !!options.verbose,
+        (filePath: string, content: string) => {
+          const result = replaceSpacingClasses(content);
+          if (result !== content) {
+            tree.overwrite(filePath, result);
+            logInfo(`${filePath} wurde angepasst.`);
+          }
+        },
+        '.html',
+        '.ts',
+        '.scss',
+        '.css'
+      );
+    },
+    messageSuccessRule(`Abstandsklassen wurden umgestellt.`)
+  ]);
 }
 
 export function updateTranslations(options: Options): Rule {

@@ -44,7 +44,7 @@
               reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat non proident,
               sunt in culpa qui officia deserunt mollit anim id est laborum.
             } @else {
-              <div class="lux-flex lux-flex-col lux-gap-2 lux-mt-2">
+              <div class="lux-flex lux-flex-col lux-gap-2 lux-mt-space-1">
                 @if (showRow1()) {
                   <div class="lux-flex lux-gap-2 lux-flex-wrap lux-items-center">
                     <lux-chips [luxHideBorder]="true" [luxNoLabels]="true" [luxInputAllowed]="false" [luxNewChipGroup]="group">
@@ -195,7 +195,7 @@
             <lux-panel-header-title>
               {{ item.title }}
             </lux-panel-header-title>
-            <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 column lux-mt-4">
+            <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 column lux-mt-space-4">
               <lux-input
                 [(value)]="item.title"
                 luxName="list_luxTitle"

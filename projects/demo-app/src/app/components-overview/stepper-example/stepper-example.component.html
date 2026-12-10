@@ -120,7 +120,7 @@
         </lux-step-content>
       </lux-step>
     </lux-stepper>
-    <div class="lux-m-2">
+    <div class="lux-m-space-1">
       <lux-button
         luxLabel="Stepper im Dialog öffnen"
         luxColor="primary"
@@ -128,7 +128,7 @@
         (luxClicked)="openStepperDialog()"
         luxTagId="stepper.openDialog"
       />
-      <section class="lux-mt-6">
+      <section class="lux-mt-space-16">
         <h3 class="lux-mb-space-6">Stepper mit ausgelagertem Step</h3>
         <p>
           Dieses Beispiel zeigt den unterstützten Fall, in dem ein Step von <code>LuxStepComponent</code> erbt und Header sowie Content per
@@ -232,12 +232,12 @@
     <!-- Mögliche Input-Properties für die einzelnen Steps -->
     <div class="lux-flex lux-flex-col">
       <h3 class="lux-mb-space-6">LuxStepComponents</h3>
-      <lux-accordion class="lux-mb-5" luxMode="flat" [luxMulti]="false">
+      <lux-accordion class="lux-mb-space-8" luxMode="flat" [luxMulti]="false">
         @for (step of steps; track step; let i = $index) {
           <lux-panel>
             <lux-panel-header-title> Step #{{ i }} </lux-panel-header-title>
             <lux-panel-content>
-              <div class="lux-simple-form column lux-mt-3">
+              <div class="lux-simple-form column lux-mt-space-2">
                 <lux-input luxLabel="luxIconName" [(value)]="step.iconName">
                   <lux-form-hint>
                     Diese Property bestimmt das (custom) Icon des Steps.<br />
@@ -300,7 +300,7 @@
         [(checked)]="useCustomButtonConfig"
         [luxNoTopLabel]="true"
       />
-      <lux-accordion class="lux-mt-5 lux-mb-5" luxMode="flat" [luxMulti]="false" [luxDisabled]="!useCustomButtonConfig()">
+      <lux-accordion class="lux-mt-space-8 lux-mb-space-8" luxMode="flat" [luxMulti]="false" [luxDisabled]="!useCustomButtonConfig()">
         <lux-panel>
           <lux-panel-header-title> previousButtonConfig </lux-panel-header-title>
           <lux-panel-content>
@@ -326,7 +326,7 @@
 
 <!-- Template für die Wiederverwendung in der Navigation-Button Konfiguration -->
 <ng-template let-configurationObject #buttonConfigTemplate>
-  <div class="lux-simple-form column lux-mt-3">
+  <div class="lux-simple-form column lux-mt-space-2">
     <lux-input luxLabel="label" luxHint="Die Property definiert das Label des Navigations-Buttons." [(value)]="configurationObject.label" />
     <lux-input luxLabel="iconName" luxHint="Diese Property bestimmt das Icon in dem Button." [(value)]="configurationObject.iconName" />
     <lux-select

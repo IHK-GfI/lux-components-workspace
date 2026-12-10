@@ -87,7 +87,7 @@
   @if (rightNav(); as rightNavRef) {
     <div
       luxAriaLabel="{{ luxAriaUserMenuButtonLabel() || ('luxc.app-header.aria.usermenu.btn' | transloco) }}"
-      class="lux-header-user lux-pr-2 lux-pl-2"
+      class="lux-header-user lux-pr-space-1 lux-pl-space-1"
       [ngClass]="{ 'lux-show-border': !!actionNav() }"
     >
       <lux-menu

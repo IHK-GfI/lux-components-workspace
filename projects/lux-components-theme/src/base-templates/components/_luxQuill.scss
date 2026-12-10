@@ -245,8 +245,8 @@ $lux-quill-list-styles: (decimal, lower-alpha, lower-roman);
       position: absolute;
       left: var(--lux-primitive-spacing-4);
       right: var(--lux-primitive-spacing-4);
-      color: var(--lux-theme-dark-secondary-text);
-      font-style: italic;
+      // Platzhalter wie in den Formularfeldern, nicht kursiv (Figma, Issue #407)
+      color: var(--lux-component-form-placeholder-text-color);
       content: attr(data-placeholder);
       pointer-events: none;
     }
@@ -292,6 +292,11 @@ $lux-quill-list-styles: (decimal, lower-alpha, lower-roman);
 
     &.lux-form-control-disabled-authentic .lux-quill-content {
       color: var(--lux-theme-dark-disabled-text);
+    }
+
+    // Platzhalter deaktiviert wie in den übrigen Formularfeldern (#407)
+    &.lux-form-control-disabled-authentic .ql-editor.ql-blank::before {
+      color: var(--lux-component-form-disabled-text-color);
     }
   }
 

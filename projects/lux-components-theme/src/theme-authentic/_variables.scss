@@ -190,7 +190,7 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
     0px 7px 8px -4px rgba(0, 0, 0, 0.2), 0px 12px 17px 2px rgba(0, 0, 0, 0.14), 0px 5px 22px 4px rgba(0, 0, 0, 0.12);
 
   // ===========================================================================
-  // Component Tokens der Wellen 1-5 (generiert aus tokens/Uebergabe-Component-Tokens.csv, Issues #395, #404 und #406)
+  // Component Tokens der Wellen 1-6 (generiert aus tokens/Uebergabe-Component-Tokens.csv, Issues #395, #404, #406 und #407)
   // ===========================================================================
   @include component-tokens.lux-component-tokens();
 
@@ -203,9 +203,9 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   --lux-theme-selected-bg-color: var(--mat-option-selected-state-layer-color);
 
   // ===========================================================================
-  // Component Tokens mit bisherigen Namen (Welle 6). Wellen 1-5: nur noch alte Namen mit geändertem Wert (@deprecated)
+  // Alte Namen mit bisherigem Wert (@deprecated, Wertänderung, Abgleich, Ersatz oder Entfällt) und Tokens ohne neuen Namen
   // ===========================================================================
-  // stylelint-disable custom-property-pattern -- Legacy-Namen bis zur Umstellung der Welle 6
+  // stylelint-disable custom-property-pattern -- alte Namen und Komponenten ohne Component Tokens
 
   // Trennlinien
   // @deprecated (#395): Wertänderung, neuer Name --lux-component-divider-color
@@ -226,10 +226,6 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   }
 
   // App
-  --lux-theme-app-header-item-border-radius: 4px;
-  --lux-theme-app-header-bg: var(--mat-sys-surface-container-highest);
-  --lux-theme-app-footer-bg: var(--mat-sys-surface-container-highest);
-  --lux-theme-app-footer-border-color: var(--mat-sys-primary);
   --lux-theme-app-state-layer-color: #{map.get(palettes.$lux-palette_primary, 40)}; // @deprecated (#394): entfällt ohne Nachfolger
 
   // Form
@@ -404,19 +400,34 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   --lux-theme-dialog-close-button-hover-background-color: var(--lux-theme-hover-color);
 
   // LUX-File-Upload
-  --lux-theme-file-upload-padding: 16px 48px 12px 48px;
+  // Aufgeteilte Kurzschreibweisen mit gleichem Wert sind Aliase auf die Einzelwerte, die übrigen behalten ihren Wert.
+  // @deprecated (#407): aufgeteilt in --lux-component-file-upload-padding-top und -bottom (seitlich --lux-primitive-spacing-12)
+  --lux-theme-file-upload-padding: var(--lux-component-file-upload-padding-top) var(--lux-primitive-spacing-12)
+    var(--lux-component-file-upload-padding-bottom) var(--lux-primitive-spacing-12);
+  // @deprecated (#407): Ersatz (Vollton statt Verlauf), neuer Name --lux-component-file-upload-drop-zone-background-color
   --lux-theme-file-upload-background-image: var(--lux-theme-app-gradient);
+  // @deprecated (#407): Ersatz, neue Namen --lux-component-file-upload-item-container-border-width und -color
   --lux-theme-file-upload-item-container-border: 1px solid var(--lux-theme-app-border-color);
+  // @deprecated (#407): Ersatz, neue Namen --lux-component-file-upload-item-container-disabled-border-width und -color
   --lux-theme-file-upload-item-disabled-container-border: 1px solid rgba(0, 0, 0, 0.12);
-  --lux-theme-file-upload-item-background-color: var(--lux-theme-app-data-bg);
-  --lux-theme-file-upload-item-margin: 0;
+  // @deprecated (#407): aufgeteilt, neuer Name --lux-component-file-upload-item-margin-bottom
+  --lux-theme-file-upload-item-margin: 0 0 var(--lux-component-file-upload-item-margin-bottom) 0;
+  // @deprecated (#407): Wertänderung, neue Namen --lux-component-file-upload-item-padding-top, -right, -bottom und -left
   --lux-theme-file-upload-item-padding: 11px 15px 11px 26px;
+  // @deprecated (#407): Ersatz, neue Namen --lux-component-file-upload-item-border-width und -color
   --lux-theme-file-upload-item-border: none;
-  --lux-theme-file-upload-item-border-bottom: 1px solid var(--lux-theme-app-border-color);
+  // @deprecated (#407): aufgeteilt in --lux-component-file-upload-item-border-bottom-width und -color
+  --lux-theme-file-upload-item-border-bottom: var(--lux-component-file-upload-item-border-bottom-width) solid
+    var(--lux-component-file-upload-item-border-bottom-color);
+  // @deprecated (#407): entfällt, ersetzt durch --lux-component-file-upload-item-border-radius (alle vier Ecken)
   --lux-theme-file-upload-item-border-bottom-left-radius: 0;
+  // @deprecated (#407): entfällt, ersetzt durch --lux-component-file-upload-item-border-radius (alle vier Ecken)
   --lux-theme-file-upload-item-border-bottom-right-radius: 0;
+  // @deprecated (#407): Ersatz, neue Namen --lux-component-file-upload-item-disabled-border-width und -color
   --lux-theme-file-upload-item-disabled-border: none;
-  --lux-theme-file-upload-item-disabled-border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  // @deprecated (#407): aufgeteilt in --lux-component-file-upload-item-disabled-border-bottom-width und -color
+  --lux-theme-file-upload-item-disabled-border-bottom: var(--lux-component-file-upload-item-disabled-border-bottom-width) solid
+    var(--lux-component-file-upload-item-disabled-border-bottom-color);
 
   // LUX-Icon
   --lux-theme-icon-red: var(--lux-theme-custom-red);
@@ -495,30 +506,30 @@ $componentColorNames: ("red", "green", "purple", "blue", "gray", "orange", "blac
   --lux-theme-progress-muted-track-green: var(--lux-theme-accent-95);
 
   // LUX-Stepper-Large
+  // @deprecated (#407): Abgleich, neuer Name --lux-component-stepper-large-nav-item-font-size
   --lux-theme-stepper-large-nav-item-font-size: 1rem;
-  --lux-theme-stepper-large-nav-item-font-weight: 600;
+  // @deprecated (#407): Wertänderung, neuer Name --lux-component-stepper-large-nav-item-line-height
   --lux-theme-stepper-large-nav-item-line-height: 1.5;
+  // @deprecated (#407): Abgleich, neuer Name --lux-component-stepper-large-nav-item-completed-font-size
   --lux-theme-stepper-large-nav-item-completed-font-size: 1rem;
+  // @deprecated (#407): Abgleich, neuer Name --lux-component-stepper-large-nav-item-completed-font-weight
   --lux-theme-stepper-large-nav-item-completed-font-weight: 400;
+  // @deprecated (#407): Wertänderung, neuer Name --lux-component-stepper-large-nav-item-completed-line-height
   --lux-theme-stepper-large-nav-item-completed-line-height: 1.5;
-  --lux-theme-stepper-large-nav-item-number-container-background-color: var(--lux-theme-app-content-bg);
+  // @deprecated (#407): Abgleich, neuer Name --lux-component-stepper-large-nav-item-number-width
   --lux-theme-stepper-large-nav-item-number-container-width: 2.25rem;
+  // @deprecated (#407): Abgleich, neuer Name --lux-component-stepper-large-nav-item-number-height
   --lux-theme-stepper-large-nav-item-number-container-height: 2.25rem;
-  --lux-theme-stepper-large-nav-item-number-container-padding: 6px 9px;
+  // @deprecated (#407): Abgleich, neuer Name --lux-component-stepper-large-nav-item-border-radius
   --lux-theme-stepper-large-nav-item-number-container-radius: 50%;
+  // @deprecated (#407): Wertänderung, neuer Name --lux-component-stepper-large-nav-item-icon-width
   --lux-theme-stepper-large-nav-item-completed-icon-width: 1rem;
+  // @deprecated (#407): Wertänderung, neuer Name --lux-component-stepper-large-nav-item-icon-height
   --lux-theme-stepper-large-nav-item-completed-icon-height: 1rem;
+  // @deprecated (#407): entfällt, Abstand Label zu Häkchen jetzt --lux-primitive-spacing-4
   --lux-theme-stepper-large-nav-item-completed-icon-margin: 2px 10px 0px;
-  --lux-theme-stepper-large-backdrop-bg: #636d76;
+  // @deprecated (#407): Abgleich, neuer Name --lux-component-stepper-large-completed-text-color
   --lux-theme-stepper-large-completed-fc: #2e8533;
-  --lux-theme-stepper-large-nav-item-active-fc: #ffffff;
-  --lux-theme-stepper-large-nav-item-active-bg: #003366;
-  --lux-theme-stepper-large-nav-item-disabled-fg: var(--lux-theme-dark-disabled-text);
-  --lux-theme-stepper-large-nav-item-disabled-bg: #ffffff;
-  --lux-theme-stepper-large-nav-item-completed-fg: #2e8533;
-  --lux-theme-stepper-large-nav-item-completed-bg: #ffffff;
-  --lux-theme-stepper-large-nav-item-not-touched-fg: #003366;
-  --lux-theme-stepper-large-nav-item-not-touched-bg: #ffffff;
 
   // LUX-Side-Nav
   --lux-theme-side-nav-button-color: var(--lux-theme-dark-primary-text);

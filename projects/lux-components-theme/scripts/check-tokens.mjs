@@ -3,7 +3,8 @@
 //
 // Kompiliert beide Themes mit Sass, liest die Deklarationen der obersten :root-Blöcke, löst var()-Ketten auf und prüft:
 //  1. Jeder Name aus tokens/code-tokens-vorher.json hat in beiden Themes denselben aufgelösten Wert wie vorher
-//     (alte Namen über ihre Aliase, alle übrigen Tokens unverändert). rem und px gelten als gleich.
+//     (alte Namen über ihre Aliase, alle übrigen Tokens unverändert). rem und px gelten als gleich, Kurzschreibweisen
+//     werden Teil für Teil verglichen (alte Namen, die aus den Einzelwerten zusammengesetzt sind, z. B. im Datei-Upload).
 //  2. Jeder neue primitive/base-Name aus der Token-Tabelle existiert in beiden Themes (Ausnahmen: token-config.mjs).
 //  3. Kein Lux-Token verweist auf eine unbekannte Variable oder enthält einen Zyklus.
 //  4. Jeder Bestandsname (--lux-theme-*, --lux-z-*) steht in der Token-Tabelle (Ausnahmen: token-config.mjs).
@@ -33,7 +34,7 @@ import {
   themeDir,
   themes
 } from './token-table.mjs';
-import { canonical, sameValue } from './token-values.mjs';
+import { canonical, sameParts, sameValue } from './token-values.mjs';
 
 const root = path.resolve(themeDir, '../..');
 const sass = path.join(root, 'node_modules', 'sass', 'sass.js');
@@ -176,7 +177,7 @@ for (const [name, before] of Object.entries(baseline)) {
     const actual = norm(resolved[theme][name]);
     if (actual === undefined) {
       if (!config.removed[name]) errors.push(`[${theme}] ${name} fehlt (vorher: ${expected})`);
-    } else if (actual !== expected && canonical(actual) !== canonical(expected))
+    } else if (actual !== expected && canonical(actual) !== canonical(expected) && !sameParts(actual, expected))
       errors.push(`[${theme}] ${name}: Wert geändert, vorher ${expected}, jetzt ${actual}`);
   }
 }

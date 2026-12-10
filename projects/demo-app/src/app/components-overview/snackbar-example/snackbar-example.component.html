@@ -95,7 +95,7 @@
   <example-base-options-actions>
     <div class="lux-flex lux-flex-wrap">
       <lux-button
-        class="lux-mr-4 lux-mb-3"
+        class="lux-mr-space-4 lux-mb-space-2"
         luxLabel="Component-Snackbar"
         luxTooltip="Dieser Button öffnet eine Snackbar über die Methode open(). Es werden die Eingaben aller Felder von oben verwendet."
         [luxTooltipShowDelay]="1000"
@@ -104,7 +104,7 @@
         (luxClicked)="openSnackbar()"
       />
       <lux-button
-        class="lux-mr-4 lux-mb-3"
+        class="lux-mr-space-4 lux-mb-space-2"
         luxLabel="Farbshow-Snackbar"
         luxTooltip="Dieser Button öffnet pro Farbe eine Snackbar im Abstand von 5 Sekunden."
         [luxTooltipShowDelay]="1000"
@@ -113,7 +113,7 @@
         (luxClicked)="openSnackbarShow()"
       />
       <lux-button
-        class="lux-mr-4 lux-mb-3"
+        class="lux-mr-space-4 lux-mb-space-2"
         luxLabel="Text-Snackbar"
         luxTooltip="Dieser Button öffnet eine einfache Snackbar über die Methode openText(). Es werden nur die beiden Felder 'text' und 'action' verwendet."
         [luxTooltipShowDelay]="1000"
@@ -122,7 +122,7 @@
         (luxClicked)="openSnackbarText()"
       />
       <lux-button
-        class="lux-mr-4 lux-mb-3"
+        class="lux-mr-space-4 lux-mb-space-2"
         luxLabel="Mehrere Nachrichten"
         luxTooltip="Dieser Button öffnet sechs Nachrichten unterschiedlichen Typs. Wie viele sichtbar sind, bestimmen die Limits."
         [luxTooltipShowDelay]="1000"
@@ -130,7 +130,13 @@
         [luxStroked]="true"
         (luxClicked)="openSnackbarMultiple()"
       />
-      <lux-button class="lux-mr-4 lux-mb-3" luxLabel="Ausblenden" luxColor="primary" [luxStroked]="true" (luxClicked)="dismissSnackbar()" />
+      <lux-button
+        class="lux-mr-space-4 lux-mb-space-2"
+        luxLabel="Ausblenden"
+        luxColor="primary"
+        [luxStroked]="true"
+        (luxClicked)="dismissSnackbar()"
+      />
     </div>
   </example-base-options-actions>
 </example-base-structure>

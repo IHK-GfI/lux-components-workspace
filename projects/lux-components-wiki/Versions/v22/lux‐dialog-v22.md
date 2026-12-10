@@ -78,7 +78,7 @@ Diese Component soll die Aktionsschaltflächen des Dialogs darstellen.
 | -------- | ------------------ |
 | selector | lux-dialog-actions |
 
-Die Aktionen werden zentriert nebeneinander angezeigt und brechen bei Platzmangel um. Den Abstand zwischen den Schaltflächen (16px, auch nach einem Umbruch) setzt das Theme, die Schaltflächen benötigen daher keine eigenen Margins (z.B. `lux-mr-4`). Auf kleinen Bildschirmen (kleiner als `md`) stehen die Schaltflächen untereinander und nutzen die volle Breite, runde und reine Icon-Buttons behalten ihre Größe.
+Die Aktionen werden zentriert nebeneinander angezeigt und brechen bei Platzmangel um. Den Abstand zwischen den Schaltflächen (16px, auch nach einem Umbruch) setzt das Theme, die Schaltflächen benötigen daher keine eigenen Margins (z.B. `lux-mr-space-4`). Auf kleinen Bildschirmen (kleiner als `md`) stehen die Schaltflächen untereinander und nutzen die volle Breite, runde und reine Icon-Buttons behalten ihre Größe.
 
 ```html
 <lux-dialog-actions>

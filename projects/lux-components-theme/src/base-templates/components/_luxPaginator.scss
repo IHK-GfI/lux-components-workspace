@@ -1,16 +1,27 @@
 @use "@angular/material" as mat;
 
 lux-paginator {
+  // Material-Paginator über die Component Tokens (Figma component/paginator/*, Issue #407)
   @include mat.paginator-overrides(
     (
-      container-background-color: transparent
+      container-background-color: transparent,
+      container-size: var(--lux-component-paginator-container-height),
+      container-text-color: var(--lux-component-paginator-text-color),
+      container-text-size: var(--lux-component-paginator-text-font-size),
+      select-trigger-text-size: var(--lux-component-paginator-text-font-size),
+      page-size-select-width: var(--lux-component-paginator-page-size-select-width),
+      form-field-container-height: var(--lux-component-paginator-page-size-select-height),
+      enabled-icon-color: var(--lux-component-paginator-icon-color),
+      disabled-icon-color: var(--lux-component-paginator-icon-disabled-color)
     )
   );
 
-  // Override the form field styles for the paginator's page size select
+  // Select für die Seitengröße als Box (formFieldAppearance 'outline') mit dem Rahmen der Formularfelder
   @include mat.form-field-overrides(
     (
-      filled-container-color: transparent
+      outlined-outline-color: var(--lux-component-form-border-color),
+      outlined-outline-width: var(--lux-component-form-border-width),
+      outlined-container-shape: var(--lux-component-form-border-radius)
     )
   );
 
@@ -20,8 +31,8 @@ lux-paginator {
 
   mat-paginator {
     .mat-mdc-paginator-range-label {
-      margin-left: 0.25rem;
-      margin-right: 0.25rem;
+      margin-left: var(--lux-primitive-spacing-1);
+      margin-right: var(--lux-primitive-spacing-1);
     }
 
     &.lux-dense {
@@ -31,7 +42,7 @@ lux-paginator {
 
       @include mat.form-field-overrides(
         (
-          container-vertical-padding: 4px
+          container-vertical-padding: var(--lux-primitive-spacing-1)
         )
       );
     }

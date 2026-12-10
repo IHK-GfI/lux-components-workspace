@@ -47,11 +47,11 @@ $display-values: block, flex, grid, inline-flex, inline-block, inline-grid, none
 }
 
 /*
-  Zum Anpassen der Schritte einfach pxStep erhoehen oder fuer Weitere CSS-Klassen
-  steps um zusaetzliche Eintraege ergaenzen (z.B. 1,2,4, etc.).
-
-  Generiert fuer Padding: lux-p[t,b,l,r]-xx
-  Generiert fuer Margin: lux-m[t,b,l,r]-xx
+  @deprecated Die Klassen lux-m-N, lux-m[t,b,l,r]-N, lux-p-N und lux-p[t,b,l,r]-N (2^N px, Stufe 0 = 0 px)
+  entfallen mit Version 23. Stattdessen die Klassen der Spacing-Skala verwenden (siehe unten):
+  0 -> space-0, 1 -> space-0-5, 2 -> space-1, 3 -> space-2, 4 -> space-4, 5 -> space-8, 6 -> space-16,
+  z.B. lux-mb-3 -> lux-mb-space-2 (8 px). Die Regeln bleiben bis dahin unverändert, auch in der Reihenfolge,
+  damit Kombinationen aus Kurzform und Seitenklasse (lux-p-3 lux-pt-0) weiter wie bisher wirken.
  */
 $directions: "t", "b", "l", "r";
 $directionsLong: "top", "bottom", "left", "right";
@@ -75,24 +75,34 @@ $steps: 0, 1, 2, 3, 4, 5, 6;
   }
 }
 
-// Margin über die Spacing-Skala (Faktor x 4 px, --lux-primitive-spacing-*):
-// lux-m-space-xx und lux-m[t,b,l,r]-space-xx, z.B. lux-mb-space-6 = 24px.
-// Die Stufen mit Komma heißen wie die Primitives (lux-mb-space-1-5 = 6px).
-@mixin margin-space($prefix: "") {
+// Margin und Padding über die Spacing-Skala (Faktor x 4 px, --lux-primitive-spacing-*):
+// lux-m-space-xx, lux-m[t,b,l,r]-space-xx, lux-p-space-xx und lux-p[t,b,l,r]-space-xx,
+// z.B. lux-mb-space-6 = 24px. Die Stufen mit Komma heißen wie die Primitives (lux-mb-space-1-5 = 6px).
+// Pro Eigenschaft steht die Kurzform vor allen Seitenklassen, damit lux-p-space-4 lux-pt-space-0
+// unabhängig von der Stufe oben 0 ergibt.
+@mixin space-property($prefix, $short, $property) {
   @each $step in primitives.$spacing-steps {
     $name: primitives.step-name($step);
-    .#{$prefix}lux-m-space-#{$name} {
-      margin: var(--lux-primitive-spacing-#{$name});
+    .#{$prefix}lux-#{$short}-space-#{$name} {
+      #{$property}: var(--lux-primitive-spacing-#{$name});
     }
+  }
+  @each $step in primitives.$spacing-steps {
+    $name: primitives.step-name($step);
     @for $i from 1 through list.length($directions) {
-      .#{$prefix}lux-m#{list.nth($directions, $i)}-space-#{$name} {
-        margin-#{list.nth($directionsLong, $i)}: var(--lux-primitive-spacing-#{$name});
+      .#{$prefix}lux-#{$short}#{list.nth($directions, $i)}-space-#{$name} {
+        #{$property}-#{list.nth($directionsLong, $i)}: var(--lux-primitive-spacing-#{$name});
       }
     }
   }
 }
 
-@include margin-space();
+@mixin spacing-space($prefix: "") {
+  @include space-property($prefix, "m", margin);
+  @include space-property($prefix, "p", padding);
+}
+
+@include spacing-space();
 
 // Flex - Basis
 // die Zahl geteilt durch 4 ergibt den rem-Wert also lux-flex-basis-4 entspricht 1rem
@@ -538,7 +548,7 @@ $row-steps: 1, 2, 3, 4, 5, 6;
       }
     }
   }
-  @include margin-space("#{$bp}\\:");
+  @include spacing-space("#{$bp}\\:");
 
   // Display
   @each $val in $display-values {

@@ -428,7 +428,7 @@ Scss: ExampleComponent
 }
 
 lux-stepper-large {
-  background-color: var(--lux-theme-app-data-bg);
+  background-color: var(--lux-base-surface-container-lowest-color);
 }
 ```
 

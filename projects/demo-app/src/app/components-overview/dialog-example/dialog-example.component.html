@@ -92,13 +92,13 @@
     <lux-accordion luxMode="flat" [luxMulti]="true">
       <lux-panel>
         <lux-panel-header-title> confirmAction - Optionen </lux-panel-header-title>
-        <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-mt-3">
+        <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-mt-space-2">
           <ng-container *ngTemplateOutlet="dialogActionTemplate; context: { $implicit: dialogConfig.confirmAction }" />
         </lux-panel-content>
       </lux-panel>
       <lux-panel>
         <lux-panel-header-title> declineAction - Optionen </lux-panel-header-title>
-        <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-mt-3">
+        <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-mt-space-2">
           <ng-container *ngTemplateOutlet="dialogActionTemplate; context: { $implicit: dialogConfig.declineAction }" />
         </lux-panel-content>
       </lux-panel>

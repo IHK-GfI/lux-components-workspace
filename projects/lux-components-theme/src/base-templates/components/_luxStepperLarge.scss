@@ -1,5 +1,25 @@
 @use "../common/luxSvgIcons" as luxicons;
 
+// Häkchen bzw. Warndreieck hinter dem Label: 16 px Abstand, mittig zur letzten Zeile (Figma, #407; bisher Rand 10 px).
+// Absolut wie bisher: Das Icon nimmt keinen Platz im Textfluss ein und rutscht bei langen Labels nicht allein in eine neue Zeile.
+@mixin nav-item-icon($icon, $color) {
+  content: "";
+  position: absolute;
+  display: inline-block;
+  width: var(--lux-component-stepper-large-nav-item-icon-width);
+  height: var(--lux-component-stepper-large-nav-item-icon-height);
+  margin: calc((1lh - var(--lux-component-stepper-large-nav-item-icon-height)) / 2) 0 0 var(--lux-primitive-spacing-4);
+  background-color: $color;
+  -webkit-mask: url($icon);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: cover;
+  mask: url($icon);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: cover;
+}
+
 lux-stepper-large {
   display: flex;
   flex-direction: row;
@@ -10,9 +30,9 @@ lux-stepper-large {
 
   .lux-stepper-large-nav-container,
   .lux-stepper-large-content-container {
-    border: 1px solid var(--lux-theme-app-border-color);
-    border-radius: 4px;
-    background-color: var(--lux-theme-app-content-bg);
+    border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
+    border-radius: var(--lux-primitive-radius-1);
+    background-color: var(--lux-base-surface-color);
   }
 }
 
@@ -20,27 +40,28 @@ lux-stepper-large {
   display: flex;
   flex: 1 1 auto;
   flex-direction: row;
-  gap: 30px;
+  gap: var(--lux-primitive-spacing-8);
 
   .lux-stepper-large-button-container {
     display: flex;
     flex-flow: row wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 30px;
+    gap: var(--lux-primitive-spacing-8);
   }
 }
 
 .lux-stepper-large-button-container {
-  margin-top: 30px;
+  margin-top: var(--lux-primitive-spacing-8);
 }
 
 .lux-stepper-large-nav-container {
   display: flex;
   flex-direction: column;
   flex: 0 1 30%;
-  gap: 12px;
-  padding: 12px 33px 12px 12px;
+  gap: var(--lux-primitive-spacing-3);
+  // Rechts 33 px: Platz für die Scrollleiste (Figma 12 px rundum)
+  padding: var(--lux-primitive-spacing-3) 33px var(--lux-primitive-spacing-3) var(--lux-primitive-spacing-3);
 
   overflow-y: auto;
   min-width: 400px;
@@ -52,135 +73,108 @@ lux-stepper-large {
   justify-content: flex-start;
   align-items: center;
 
-  font-size: var(--lux-theme-stepper-large-nav-item-font-size);
-  font-weight: var(--lux-theme-stepper-large-nav-item-font-weight);
-  line-height: var(--lux-theme-stepper-large-nav-item-line-height);
+  font-size: var(--lux-component-stepper-large-nav-item-font-size);
+  font-weight: var(--lux-component-stepper-large-nav-item-font-weight);
+  line-height: var(--lux-component-stepper-large-nav-item-line-height);
 
   &.lux-active:not(.lux-disabled) {
     a {
       cursor: text;
-      font-weight: var(--lux-theme-stepper-large-nav-item-font-weight);
+      font-weight: var(--lux-component-stepper-large-nav-item-font-weight);
       text-decoration: underline;
-      text-decoration-thickness: 2px;
+      text-decoration-thickness: var(--lux-primitive-border-width-0-5);
     }
 
     .lux-stepper-large-nav-item-number-container {
-      color: var(--lux-theme-stepper-large-nav-item-active-fc);
-      background-color: var(--lux-theme-stepper-large-nav-item-active-bg);
-      border: 1px solid var(--lux-theme-stepper-large-nav-item-active-bg);
+      color: var(--lux-component-stepper-large-nav-item-active-text-color);
+      background-color: var(--lux-component-stepper-large-nav-item-active-background-color);
+      border: var(--lux-primitive-border-width-0-25) solid var(--lux-component-stepper-large-nav-item-active-background-color);
     }
 
     .lux-stepper-large-nav-item-label {
-      color: #003366;
+      color: var(--lux-base-primary-color);
     }
   }
 
   &.lux-touched:not(.lux-disabled, .lux-active) {
     a {
       text-decoration: underline;
-      font-weight: var(--lux-theme-stepper-large-nav-item-font-weight);
+      font-weight: var(--lux-component-stepper-large-nav-item-font-weight);
     }
 
     &.lux-completed:not(.lux-active) {
       .lux-stepper-large-nav-item-number-container {
-        color: var(--lux-theme-stepper-large-nav-item-completed-fg);
-        background-color: var(--lux-theme-stepper-large-nav-item-completed-bg);
-        border: 1px solid var(--lux-theme-app-border-color);
+        color: var(--lux-component-stepper-large-nav-item-completed-text-color);
+        background-color: var(--lux-component-stepper-large-nav-item-completed-background-color);
+        border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
       }
 
       a {
-        font-weight: var(--lux-theme-stepper-large-nav-item-font-weight);
-        color: #2e8533;
-        position: relative;
+        font-weight: var(--lux-component-stepper-large-nav-item-font-weight);
+        color: var(--lux-component-stepper-large-completed-text-color);
       }
 
       a::after {
-        content: "";
-        position: absolute;
-        display: inline-block;
-        width: var(--lux-theme-stepper-large-nav-item-completed-icon-width);
-        height: var(--lux-theme-stepper-large-nav-item-completed-icon-height);
-        margin: var(--lux-theme-stepper-large-nav-item-completed-icon-margin);
-        background-color: #2e8533;
-        -webkit-mask: url(luxicons.$checkmark);
-        -webkit-mask-repeat: no-repeat;
-        -webkit-mask-position: center;
-        -webkit-mask-size: cover;
-        mask: url(luxicons.$checkmark);
-        mask-repeat: no-repeat;
-        mask-position: center;
-        mask-size: cover;
+        @include nav-item-icon(luxicons.$checkmark, var(--lux-component-stepper-large-completed-text-color));
       }
     }
 
+    // Zustand Touched (berührt, nicht erledigt): Zahl in Green weiß (#407)
     &:not(.lux-completed):not(.lux-active) {
       .lux-stepper-large-nav-item-number-container {
-        color: var(--lux-theme-primary-color);
-        background-color: var(--lux-theme-stepper-large-nav-item-completed-bg);
-        border: 1px solid var(--lux-theme-app-border-color);
+        color: var(--lux-component-stepper-large-nav-item-touched-text-color);
+        background-color: var(--lux-component-stepper-large-nav-item-completed-background-color);
+        border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
       }
 
       a::after {
-        content: "";
-        position: absolute;
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        margin: 3px 10px 0px;
-        background-color: var(--lux-theme-stepper-large-nav-item-active-bg);
-        -webkit-mask: url(luxicons.$warn-triangle);
-        -webkit-mask-repeat: no-repeat;
-        -webkit-mask-position: center;
-        -webkit-mask-size: cover;
-        mask: url(luxicons.$warn-triangle);
-        mask-repeat: no-repeat;
-        mask-position: center;
-        mask-size: cover;
+        @include nav-item-icon(luxicons.$warn-triangle, var(--lux-component-stepper-large-nav-item-active-background-color));
       }
     }
   }
 
   &:not(.lux-touched) {
     opacity: 1;
-    color: #003366;
+    color: var(--lux-base-primary-color);
 
-    font-size: var(--lux-theme-stepper-large-nav-item-completed-font-size);
-    font-weight: var(--lux-theme-stepper-large-nav-item-completed-font-weight);
-    line-height: var(--lux-theme-stepper-large-nav-item-completed-line-height);
+    font-size: var(--lux-component-stepper-large-nav-item-completed-font-size);
+    font-weight: var(--lux-component-stepper-large-nav-item-completed-font-weight);
+    line-height: var(--lux-component-stepper-large-nav-item-completed-line-height);
 
     .lux-stepper-large-nav-item-number-container {
-      color: var(--lux-theme-stepper-large-nav-item-not-touched-fg);
-      background-color: var(--lux-theme-stepper-large-nav-item-not-touched-bg);
-      border: 1px solid var(--lux-theme-app-border-color);
+      color: var(--lux-component-stepper-large-nav-item-not-touched-text-color);
+      background-color: var(--lux-component-stepper-large-nav-item-not-touched-background-color);
+      border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
     }
   }
 
   &.lux-disabled {
+    // Deckkraft 0,6 wie in Figma (keine Stufe der Skala opacity)
     opacity: 0.6;
 
     .lux-stepper-large-nav-item-number-container {
-      color: var(--lux-theme-stepper-large-nav-item-disabled-fg);
-      background-color: var(--lux-theme-stepper-large-nav-item-disabled-bg);
-      border: 1px solid var(--lux-theme-app-border-color);
+      color: var(--lux-component-stepper-large-nav-item-disabled-text-color);
+      background-color: var(--lux-component-stepper-large-nav-item-disabled-background-color);
+      border: var(--lux-primitive-border-width-0-25) solid var(--lux-base-border-color);
     }
 
     .lux-stepper-large-nav-item-label {
-      color: var(--lux-theme-stepper-large-nav-item-disabled-fg);
+      color: var(--lux-component-stepper-large-nav-item-disabled-text-color);
     }
   }
 
   .lux-stepper-large-nav-item-number-container {
     box-sizing: border-box;
-    min-width: var(--lux-theme-stepper-large-nav-item-number-container-width);
-    min-height: var(--lux-theme-stepper-large-nav-item-number-container-height);
-    max-width: var(--lux-theme-stepper-large-nav-item-number-container-width);
-    max-height: var(--lux-theme-stepper-large-nav-item-number-container-height);
-    margin: 0 15px 0 0;
-    padding: var(--lux-theme-stepper-large-nav-item-number-container-padding);
-    border-radius: var(--lux-theme-stepper-large-nav-item-number-container-radius);
-    font-size: var(--lux-theme-stepper-large-nav-item-font-size);
-    font-weight: var(--lux-theme-stepper-large-nav-item-font-weight);
-    background-color: var(--lux-theme-app-content-bg);
+    min-width: var(--lux-component-stepper-large-nav-item-number-width);
+    min-height: var(--lux-component-stepper-large-nav-item-number-height);
+    max-width: var(--lux-component-stepper-large-nav-item-number-width);
+    max-height: var(--lux-component-stepper-large-nav-item-number-height);
+    margin: 0 var(--lux-primitive-spacing-4) 0 0;
+    padding: var(--lux-component-stepper-large-nav-item-number-padding);
+    border-radius: var(--lux-component-stepper-large-nav-item-border-radius);
+    font-size: var(--lux-component-stepper-large-nav-item-font-size);
+    font-weight: var(--lux-component-stepper-large-nav-item-font-weight);
+    background-color: var(--lux-component-stepper-large-nav-item-number-background-color);
 
     .lux-stepper-large-nav-item-number {
       text-align: center;
@@ -195,17 +189,7 @@ lux-stepper-large {
 
     .lux-stepper-large-nav-item-label-link {
       cursor: pointer;
-      color: var(--lux-theme-primary-color);
-    }
-
-    .lux-stepper-large-nav-item-label {
-    }
-
-    .lux-stepper-large-nav-item-complete {
-      color: var(--lux-theme-stepper-large-completed-fc);
-      font-size: 1.4375rem;
-      height: 1.4375em;
-      width: 1.4375em;
+      color: var(--lux-base-primary-color);
     }
   }
 }
@@ -238,7 +222,7 @@ lux-stepper-large {
   flex: 1 1 70%;
 
   overflow-y: auto;
-  padding: 12px;
+  padding: var(--lux-primitive-spacing-3);
 }
 
 .lux-stepper-large-mobile-container {
@@ -247,7 +231,7 @@ lux-stepper-large {
   flex: 1 1 auto;
 
   overflow-y: auto;
-  padding: 12px;
+  padding: var(--lux-primitive-spacing-3);
 
   lux-button {
     display: flex;
@@ -265,7 +249,7 @@ lux-stepper-large {
     flex-direction: column;
     justify-content: center;
     align-items: stretch;
-    gap: 30px;
+    gap: var(--lux-primitive-spacing-8);
   }
 }
 
@@ -274,15 +258,16 @@ lux-stepper-large {
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  margin-top: 2px;
+  margin-top: var(--lux-primitive-spacing-0-5);
 
-  font-size: 0.75rem;
+  font-size: var(--lux-component-stepper-large-mobile-header-font-size);
 
   .lux-stepper-large-mobile-header-label {
     display: flex;
     flex: 0 1 auto;
   }
 
+  // 45 px bis es kleinere Icon-Buttons gibt (Figma: Rückfrage Welle 6, Button Welle 1)
   .lux-stepper-large-mobile-header-button {
     display: flex;
     flex: 0 0 auto;
@@ -302,8 +287,9 @@ lux-stepper-large {
 // Lux-Stepper-Large - Overlay
 .cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
   &.lux-stepper-large-mobile-overlay-backdrop {
+    // Deckkraft 0,6 wie in Figma (keine Stufe der Skala opacity)
     opacity: 0.6;
-    background-color: var(--lux-theme-stepper-large-backdrop-bg);
+    background-color: var(--lux-component-stepper-large-backdrop-background-color);
   }
 }
 
@@ -311,11 +297,11 @@ lux-stepper-large {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: calc(100% - 0px);
-  max-height: calc(100% - 0px);
+  min-height: 100%;
+  max-height: 100%;
 
   padding: 0;
-  background: var(--lux-theme-app-data-bg);
+  background: var(--lux-base-surface-container-lowest-color);
 }
 
 .lux-stepper-large-mobile-nav-close-button-container {
@@ -323,27 +309,27 @@ lux-stepper-large {
   flex-direction: row;
   justify-content: flex-end;
   align-items: center;
-  margin-top: 13px;
+  margin-top: var(--lux-primitive-spacing-3);
 }
 
 .lux-stepper-large-mobile-nav-header {
   display: flex;
   flex-direction: row;
 
-  padding: 0 30px 24px 30px;
+  padding: 0 var(--lux-primitive-spacing-8) var(--lux-primitive-spacing-6) var(--lux-primitive-spacing-8);
 
   div {
-    font-family: var(--lux-theme-app-headline-font), var(--lux-theme-app-font-family);
-    font-size: 1.75rem;
+    font-family: var(--lux-base-text-headline-font-family), var(--lux-base-text-body-font-family);
+    font-size: var(--lux-component-stepper-large-mobile-nav-header-font-size);
   }
 }
 
 .lux-stepper-large-mobile-nav-item-container {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--lux-primitive-spacing-3);
   overflow: auto;
-  padding: 0 30px 30px 30px;
+  padding: 0 var(--lux-primitive-spacing-8) var(--lux-primitive-spacing-8) var(--lux-primitive-spacing-8);
 }
 
 .lux-stepper-large-mobile-nav-item.lux-stepper-large-nav-item {
@@ -352,32 +338,14 @@ lux-stepper-large {
   justify-content: flex-start;
   align-items: center;
 
-  font-weight: 400;
-  font-size: 1.125rem;
+  font-weight: var(--lux-primitive-font-weight-400);
+  font-size: var(--lux-component-stepper-large-nav-item-mobile-font-size);
   line-height: unset;
 
+  // Radius wie Desktop (nav-item-border-radius, Green 18 px statt rund, #407)
   .lux-stepper-large-mobile-nav-item-number-container {
-  }
-
-  &.lux-completed .lux-stepper-large-mobile-nav-item-number-container {
-  }
-
-  &.lux-active .lux-stepper-large-mobile-nav-item-number-container {
-  }
-
-  &.lux-touched .lux-stepper-large-mobile-nav-item-number-container {
-  }
-
-  &.lux-disabled .lux-stepper-large-mobile-nav-item-number-container {
-  }
-
-  .lux-stepper-large-mobile-nav-item-number-container {
-    margin: 0 10px 0 0;
-    border-radius: 50%;
-    font-weight: 400;
-
-    .lux-stepper-large-mobile-nav-item-number {
-    }
+    margin: 0 var(--lux-primitive-spacing-2-5) 0 0;
+    font-weight: var(--lux-primitive-font-weight-400);
   }
 
   .lux-stepper-large-mobile-nav-item-label-container {
@@ -391,10 +359,11 @@ lux-stepper-large {
     }
   }
 
-  &.lux-stepper-large-nav-item.lux-touched:not(.lux-disabled).lux-completed:not(.lux-active) a::after {
-    width: 18px;
-    height: 18px;
-    margin-top: 4px;
+  // Häkchen und Warndreieck mobil 18 px
+  &.lux-stepper-large-nav-item.lux-touched:not(.lux-disabled, .lux-active) a::after {
+    width: var(--lux-component-stepper-large-nav-item-mobile-icon-width);
+    height: var(--lux-component-stepper-large-nav-item-mobile-icon-height);
+    margin-top: calc((1lh - var(--lux-component-stepper-large-nav-item-mobile-icon-height)) / 2);
   }
 
   // Links allgemein
@@ -404,32 +373,32 @@ lux-stepper-large {
     }
 
     &.lux-focused {
-      outline: var(--lux-theme-outline-dark);
+      outline: var(--lux-base-focus-outline-width) var(--lux-base-focus-outline-style) var(--lux-base-focus-outline-color);
     }
   }
 
   &.lux-active:not(.lux-disabled) {
     a {
-      font-weight: 400;
-      text-decoration-thickness: 1px;
+      font-weight: var(--lux-primitive-font-weight-400);
+      text-decoration-thickness: var(--lux-primitive-border-width-0-25);
     }
   }
 
   &.lux-touched:not(.lux-disabled, .lux-active) {
     a {
-      font-weight: 400;
+      font-weight: var(--lux-primitive-font-weight-400);
     }
 
     &.lux-completed:not(.lux-active) {
       a {
-        font-weight: 400;
+        font-weight: var(--lux-primitive-font-weight-400);
       }
     }
   }
 
   &.lux-completed:not(.lux-active) {
     a {
-      font-weight: 400;
+      font-weight: var(--lux-primitive-font-weight-400);
     }
   }
 }

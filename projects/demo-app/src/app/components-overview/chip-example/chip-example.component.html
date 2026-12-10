@@ -265,7 +265,7 @@
           <lux-panel (luxOpened)="openedPanel.set(i)">
             <lux-panel-header-title> Chip #{{ i + 1 }} </lux-panel-header-title>
             @if (openedPanel() === i) {
-              <lux-panel-content class="lux-flex lux-flex-col lux-mt-4">
+              <lux-panel-content class="lux-flex lux-flex-col lux-mt-space-4">
                 <lux-input
                   luxLabel="luxLabel"
                   luxHint="Bestimmt das Label des einzelnen Chips"

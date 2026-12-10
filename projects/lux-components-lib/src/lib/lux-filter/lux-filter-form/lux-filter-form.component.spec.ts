@@ -522,7 +522,7 @@ class TestFilterFormWithoutSaveLoadComponent {
       (luxOnDelete)="onDelete()"
       [luxShowChips]="showFilterChips()"
       [luxStoredFilters]="storedFilters"
-      class="lux-ml-1 lux-mr-1 lux-mb-3"
+      class="lux-ml-space-0-5 lux-mr-space-0-5 lux-mb-space-2"
     >
       <lux-input
         luxLabel="Input"

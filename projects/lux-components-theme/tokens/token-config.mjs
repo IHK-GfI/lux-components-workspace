@@ -58,9 +58,9 @@ export default {
   // Seit design-system a6440de führt die Tabelle primitive/font/style-* ohne CSS-Namen, die Ausnahme ist entfallen.
   notInCode: {},
 
-  // Letzte umgesetzte Welle der Übergabe. Seit v1.9 führt die Übergabe auch Welle 6; deren Zeilen bleiben bis zu
-  // ihrem eigenen Issue (#407) unberücksichtigt (kein Token, kein Alias, keine Prüfung).
-  maxWelle: 5,
+  // Letzte umgesetzte Welle der Übergabe. Zeilen späterer Wellen bleiben unberücksichtigt (kein Token, kein Alias, keine Prüfung).
+  // Welle 6 seit Issue #407.
+  maxWelle: 6,
 
   // Component Tokens (Issue #395): Korrekturen zur Übergabe-Tabelle (Uebergabe-Component-Tokens.csv).
   // ref: Verweis in beiden Themes, css: CSS-Wert je Theme, value: erwarteter Wert je Theme, art: ersetzt die Art aus der Tabelle.
@@ -111,6 +111,15 @@ export default {
       value: { authentic: '#e5e2e1', green: '#e5e2e1' },
       reason:
         'Green: outline-variant liefert bis zum Ticket "Brücke" den Material-Wert #e5e2e1 (Figma #eff3f6), bekannte Abweichung, bestätigt vom Design am 04.12.2026'
+    },
+    // Issue #407 (Welle 6)
+    '--lux-component-stepper-large-nav-item-number-background-color': {
+      css: {
+        authentic: 'var(--lux-base-surface-container-lowest-color)',
+        green: 'var(--lux-primitive-brand-gray-light)'
+      },
+      reason:
+        'Übergabe ohne Verweis (Code bisher); gleiche Werte und Verweise wie nav-item-not-touched-background-color (der Zahlenkreis liegt auf dieser Fläche)'
     }
   },
 

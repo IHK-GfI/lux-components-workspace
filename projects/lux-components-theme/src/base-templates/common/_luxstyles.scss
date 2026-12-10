@@ -52,7 +52,7 @@ a:not(.lux-link) {
 
 // @deprecated Verwende stattdessen .lux-bg-header aus _luxutilities.scss.
 .lux-app-header-bg {
-  background-color: var(--lux-theme-app-header-bg);
+  background-color: var(--lux-component-app-header-background-color);
 }
 
 // @deprecated Verwende stattdessen .lux-bg-content aus _luxutilities.scss.
@@ -62,7 +62,7 @@ a:not(.lux-link) {
 
 // @deprecated Verwende stattdessen .lux-bg-footer aus _luxutilities.scss.
 .lux-app-footer-bg {
-  background-color: var(--lux-theme-app-footer-bg);
+  background-color: var(--lux-component-app-footer-background-color);
 }
 
 .lux-app-data-bg {

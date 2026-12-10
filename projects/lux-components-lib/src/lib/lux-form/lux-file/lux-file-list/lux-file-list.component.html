@@ -74,7 +74,7 @@
             />
           }
           @if (showFileHint) {
-            <mat-hint [id]="showFileError ? uid() + '-hint' : miscId" class="lux-file-hint lux-flex lux-mt-3">
+            <mat-hint [id]="showFileError ? uid() + '-hint' : miscId" class="lux-file-hint lux-flex lux-mt-space-2">
               @if (luxHint()) {
                 {{ luxHint() }}
               } @else {
@@ -124,7 +124,7 @@
 </lux-card>
 <!-- Template für eine File-Entry -->
 <ng-template let-selectedFile="selectedFile" let-index="index" #fileListEntryTemplate>
-  <div class="lux-file-list-entry lux-mt-2 lux-mb-2" tabindex="0" [attr.aria-label]="'Datei ' + selectedFile.name" #fileEntry>
+  <div class="lux-file-list-entry lux-mt-space-1 lux-mb-space-1" tabindex="0" [attr.aria-label]="'Datei ' + selectedFile.name" #fileEntry>
     <div class="lux-file-list-entry-content">
       <!-- Icon bzw. Img der Datei -->
       @switch (shouldDisplayPreviewImg(index)) {
@@ -143,7 +143,10 @@
         }
       }
       <!-- Der Name der Datei -->
-      <span class="lux-file-list-entry-label lux-mr-3 lux-ml-3" [ngClass]="{ 'lux-file-list-entry-label-disabled': isDisabled() }">
+      <span
+        class="lux-file-list-entry-label lux-mr-space-2 lux-ml-space-2"
+        [ngClass]="{ 'lux-file-list-entry-label-disabled': isDisabled() }"
+      >
         @if (selectedFile.namePrefix) {
           <span [ngStyle]="{ color: !isDisabled() ? selectedFile.namePrefixColor : '', fontSize: '0.8em', fontStyle: 'italic' }">{{
             selectedFile.namePrefix

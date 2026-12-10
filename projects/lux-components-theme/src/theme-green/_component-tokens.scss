@@ -1,7 +1,7 @@
 // GENERIERT von scripts/generate-tokens.mjs aus tokens/Uebergabe-Component-Tokens.csv – nicht von Hand ändern.
 // Neu erzeugen: npm run generate:tokens (im Theme-Paket). Korrekturen zur Übergabe: tokens/token-config.mjs.
 //
-// Component Tokens der Wellen 1–5 (Issues #395, #404 und #406), Theme green. Das Mixin wird in :root von _variables.scss
+// Component Tokens der Wellen 1–6 (Issues #395, #404, #406 und #407), Theme green. Das Mixin wird in :root von _variables.scss
 // eingebunden, damit _variablesPreferContrast.scss die Werte in der Media Query überschreiben kann.
 
 @mixin lux-component-tokens() {
@@ -448,4 +448,86 @@
 
   // table (Welle 5)
   --lux-component-table-alternate-row-background-color: var(--lux-primitive-brand-primary-100);
+
+  // app-footer (Welle 6)
+  --lux-component-app-footer-background-color: var(--lux-primitive-brand-primary-100);
+  --lux-component-app-footer-border-color: var(--lux-base-primary-color);
+
+  // app-header (Welle 6)
+  --lux-component-app-header-background-color: var(--lux-base-surface-container-lowest-color);
+  --lux-component-app-header-item-border-radius: var(--lux-primitive-radius-4-5);
+
+  // app-header-ac (Welle 6)
+  --lux-component-app-header-ac-background-color: var(--lux-primitive-brand-primary-100);
+
+  // file-upload (Welle 6)
+  --lux-component-file-upload-drop-zone-background-color: var(--lux-base-surface-container-lowest-color);
+  --lux-component-file-upload-drop-zone-focus-state-layer-color: color-mix(in srgb, #ffffff 0%, transparent);
+  --lux-component-file-upload-error-border-radius: var(--lux-primitive-radius-1);
+  --lux-component-file-upload-error-padding-bottom: var(--lux-primitive-spacing-4);
+  --lux-component-file-upload-error-padding-left: var(--lux-component-file-upload-item-padding-left);
+  --lux-component-file-upload-error-padding-right: var(--lux-primitive-spacing-4);
+  --lux-component-file-upload-error-padding-top: var(--lux-primitive-spacing-4);
+  --lux-component-file-upload-item-background-color: var(--lux-primitive-brand-primary-100);
+  --lux-component-file-upload-item-border-bottom-color: var(--lux-base-extended-green-color);
+  --lux-component-file-upload-item-border-bottom-width: var(--lux-primitive-border-width-0-25);
+  --lux-component-file-upload-item-border-color: var(--lux-base-extended-green-color);
+  --lux-component-file-upload-item-border-radius: var(--lux-primitive-radius-1);
+  --lux-component-file-upload-item-border-width: var(--lux-primitive-border-width-0-25);
+  --lux-component-file-upload-item-container-border-color: var(--lux-base-border-color);
+  --lux-component-file-upload-item-container-border-radius: var(--lux-primitive-radius-0);
+  --lux-component-file-upload-item-container-border-width: var(--lux-primitive-border-width-0);
+  --lux-component-file-upload-item-container-disabled-border-color: color-mix(in srgb, #000000 12%, transparent);
+  --lux-component-file-upload-item-container-disabled-border-width: var(--lux-primitive-border-width-0);
+  --lux-component-file-upload-item-disabled-border-bottom-color: var(--lux-base-text-disabled-color);
+  --lux-component-file-upload-item-disabled-border-bottom-width: var(--lux-primitive-border-width-0-25);
+  --lux-component-file-upload-item-disabled-border-color: var(--lux-base-text-disabled-color);
+  --lux-component-file-upload-item-disabled-border-width: var(--lux-primitive-border-width-0-25);
+  --lux-component-file-upload-item-margin-bottom: var(--lux-primitive-spacing-3);
+  --lux-component-file-upload-item-padding-bottom: 18px;
+  --lux-component-file-upload-item-padding-left: var(--lux-primitive-spacing-6);
+  --lux-component-file-upload-item-padding-right: var(--lux-primitive-spacing-4);
+  --lux-component-file-upload-item-padding-top: 18px;
+  --lux-component-file-upload-padding-bottom: var(--lux-primitive-spacing-6);
+  --lux-component-file-upload-padding-top: var(--lux-primitive-spacing-6);
+
+  // stepper-large (Welle 6)
+  --lux-component-stepper-large-backdrop-background-color: #636d76;
+  --lux-component-stepper-large-completed-text-color: #2e8533;
+  --lux-component-stepper-large-mobile-header-font-size: var(--lux-primitive-font-size-3);
+  --lux-component-stepper-large-mobile-nav-header-font-size: var(--lux-primitive-font-size-7);
+  --lux-component-stepper-large-nav-item-active-background-color: var(--lux-base-primary-color);
+  --lux-component-stepper-large-nav-item-active-text-color: var(--lux-base-primary-content-color);
+  --lux-component-stepper-large-nav-item-border-radius: var(--lux-primitive-radius-4-5);
+  --lux-component-stepper-large-nav-item-completed-background-color: var(--lux-primitive-brand-secondary-700);
+  --lux-component-stepper-large-nav-item-completed-font-size: var(--lux-primitive-font-size-5-5);
+  --lux-component-stepper-large-nav-item-completed-font-weight: var(--lux-primitive-font-weight-400);
+  --lux-component-stepper-large-nav-item-completed-line-height: 1.5;
+  --lux-component-stepper-large-nav-item-completed-text-color: var(--lux-base-primary-content-color);
+  --lux-component-stepper-large-nav-item-disabled-background-color: var(--lux-primitive-brand-gray-light);
+  --lux-component-stepper-large-nav-item-disabled-text-color: var(--lux-base-primary-color);
+  --lux-component-stepper-large-nav-item-font-size: var(--lux-primitive-font-size-5-5);
+  --lux-component-stepper-large-nav-item-font-weight: var(--lux-primitive-font-weight-400);
+  --lux-component-stepper-large-nav-item-icon-height: var(--lux-primitive-sizing-6);
+  --lux-component-stepper-large-nav-item-icon-width: var(--lux-primitive-sizing-6);
+  --lux-component-stepper-large-nav-item-line-height: 1.5;
+  --lux-component-stepper-large-nav-item-mobile-font-size: var(--lux-primitive-font-size-4-5);
+  --lux-component-stepper-large-nav-item-mobile-icon-height: 18px;
+  --lux-component-stepper-large-nav-item-mobile-icon-width: 18px;
+  --lux-component-stepper-large-nav-item-not-touched-background-color: var(--lux-primitive-brand-gray-light);
+  --lux-component-stepper-large-nav-item-not-touched-text-color: var(--lux-base-primary-color);
+  --lux-component-stepper-large-nav-item-number-background-color: var(--lux-primitive-brand-gray-light);
+  --lux-component-stepper-large-nav-item-number-height: 45px;
+  --lux-component-stepper-large-nav-item-number-padding: 6px 11px;
+  --lux-component-stepper-large-nav-item-number-width: 45px;
+  --lux-component-stepper-large-nav-item-touched-text-color: var(--lux-base-primary-content-color);
+
+  // paginator (Welle 6)
+  --lux-component-paginator-container-height: var(--lux-primitive-sizing-14);
+  --lux-component-paginator-icon-color: var(--lux-base-primary-color);
+  --lux-component-paginator-icon-disabled-color: var(--lux-base-text-disabled-color);
+  --lux-component-paginator-page-size-select-height: var(--lux-primitive-sizing-10);
+  --lux-component-paginator-page-size-select-width: 84px;
+  --lux-component-paginator-text-color: var(--lux-base-primary-color);
+  --lux-component-paginator-text-font-size: var(--lux-primitive-font-size-3);
 }

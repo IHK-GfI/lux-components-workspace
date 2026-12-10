@@ -5,11 +5,11 @@
   <example-base-simple-options>
     <!-- Optionen für LuxAppFooterButtons -->
     <div class="lux-flex lux-flex-col">
-      <div class="lux-mr-3 lux-ml-3 lux-flex xs:lux-flex-col lux-gap-3 lux-place-content-between">
+      <div class="lux-mr-space-2 lux-ml-space-2 lux-flex xs:lux-flex-col lux-gap-3 lux-place-content-between">
         <h3>lux-app-footer-buttons</h3>
         <div class="lux-flex lux-gap-3">
           <lux-button
-            class="lux-mt-2 lux-mb-2"
+            class="lux-mt-space-1 lux-mb-space-1"
             luxIconName="lux-interface-add-1"
             luxLabel="Button hinzufügen"
             luxColor="primary"
@@ -19,7 +19,7 @@
             luxTagId="btn-add"
           />
           <lux-button
-            class="lux-mt-2 lux-mb-2"
+            class="lux-mt-space-1 lux-mb-space-1"
             luxIconName="lux-interface-delete-1"
             luxLabel="Button entfernen"
             luxColor="warn"
@@ -31,11 +31,11 @@
           />
         </div>
       </div>
-      <lux-accordion class="lux-mr-3 lux-ml-3 lux-mb-3" [luxMulti]="false" luxMode="flat">
+      <lux-accordion class="lux-mr-space-2 lux-ml-space-2 lux-mb-space-2" [luxMulti]="false" luxMode="flat">
         @for (buttonInfo of buttonInfos(); track buttonInfo.label) {
           <lux-panel>
             <lux-panel-header-title> Button "{{ buttonInfo.label }}" </lux-panel-header-title>
-            <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-mt-3">
+            <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-mt-space-2">
               <lux-input
                 luxName="app-footer_cmd"
                 luxLabel="cmd"
@@ -137,12 +137,12 @@
       </lux-accordion>
     </div>
     <!-- Optionen für LuxAppFooterLinks -->
-    <div class="lux-flex lux-flex-col lux-mt-6">
-      <div class="lux-mr-3 lux-ml-3 lux-flex xs:lux-flex-col lux-gap-3 lux-place-content-between">
+    <div class="lux-flex lux-flex-col lux-mt-space-16">
+      <div class="lux-mr-space-2 lux-ml-space-2 lux-flex xs:lux-flex-col lux-gap-3 lux-place-content-between">
         <h3>lux-app-footer-links</h3>
         <div class="lux-flex lux-gap-3">
           <lux-button
-            class="lux-mt-2 lux-mb-2"
+            class="lux-mt-space-1 lux-mb-space-1"
             luxIconName="lux-interface-add-1"
             luxLabel="Link hinzufügen"
             luxColor="primary"
@@ -152,7 +152,7 @@
             (luxClicked)="addFooterLink()"
           />
           <lux-button
-            class="lux-mt-2 lux-mb-2"
+            class="lux-mt-space-1 lux-mb-space-1"
             luxIconName="lux-interface-delete-1"
             luxLabel="Link entfernen"
             luxColor="warn"
@@ -164,11 +164,11 @@
           />
         </div>
       </div>
-      <lux-accordion class="lux-mr-3 lux-ml-3 lux-mb-3" [luxMulti]="false" luxMode="flat">
+      <lux-accordion class="lux-mr-space-2 lux-ml-space-2 lux-mb-space-2" [luxMulti]="false" luxMode="flat">
         @for (linkInfo of linkInfos(); track linkInfo.label) {
           <lux-panel>
             <lux-panel-header-title> Link "{{ linkInfo.label }}" </lux-panel-header-title>
-            <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-mt-3">
+            <lux-panel-content class="lux-flex lux-flex-col lux-gap-4 lux-mt-space-2">
               <lux-input
                 luxName="app-footer_label"
                 luxLabel="label"
