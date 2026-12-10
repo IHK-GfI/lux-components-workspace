@@ -1,7 +1,8 @@
 import { expect, Locator, Page, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { FIXED_TIME, fitViewportToContent, openStable, screenshotSoft } from './vrt-helper';
+import { FormExamplePage } from '../form/support/form-example';
+import { FIXED_TIME, fitViewportToContent, openExample, openStable, pauseClock, screenshotSoft } from './vrt-helper';
 
 /**
  * Screenshot-Test für jede Beispielseite unter /components-overview/example/*.
@@ -124,6 +125,44 @@ test('example/breadcrumb-wrap', async ({ page }) => {
   expect(secondBox!.x).toBeGreaterThan(iconBox!.x + iconBox!.width);
 
   await screenshotSoft(page, breadcrumb, 'breadcrumb-wrap.png');
+});
+
+test('example/paginator-loading', async ({ page }) => {
+  await openExample(page, 'paginator');
+  const options = FormExamplePage.forPage(page).options;
+  const paginator = page.locator('example-base-content lux-paginator');
+  const controls = paginator.locator('mat-paginator');
+  const skeleton = paginator.locator('.lux-paginator-skeleton');
+  const range = controls.locator('.mat-mdc-paginator-range-label');
+
+  await options.setText('luxPageIndex', '2');
+  await expect(range).toContainText('11');
+  const previousRange = await range.innerText();
+
+  await pauseClock(page);
+  const loading = options.switch('luxLoading');
+  await loading.click();
+  await page.clock.runFor(100);
+  await expect(loading).toBeChecked();
+  await expect(skeleton).toBeVisible();
+  await expect(controls).toBeHidden();
+  await expect(skeleton.locator('.lux-paginator-skeleton-page-size')).toBeVisible();
+  await expect(skeleton.locator('.lux-paginator-skeleton-button')).toHaveCount(4);
+  await screenshotSoft(page, paginator.locator('..'), 'paginator-loading.png');
+
+  await options.switch('luxHidePageSize').click();
+  await options.switch('luxShowFirstLastButtons').click();
+  await page.clock.runFor(100);
+  await expect(skeleton.locator('.lux-paginator-skeleton-page-size')).toHaveCount(0);
+  await expect(skeleton.locator('.lux-paginator-skeleton-button')).toHaveCount(2);
+
+  await page.clock.runFor(4750);
+  await expect(skeleton).toBeVisible();
+  await page.clock.runFor(175);
+  await expect(loading).not.toBeChecked();
+  await expect(skeleton).toHaveCount(0);
+  await expect(controls).toBeVisible();
+  await expect(range).toHaveText(previousRange);
 });
 
 test('example/table-server-loading', async ({ page }) => {

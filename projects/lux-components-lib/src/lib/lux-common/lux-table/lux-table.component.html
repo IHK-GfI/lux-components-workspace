@@ -298,7 +298,12 @@
                         [ngStyle]="{ width: col.width }"
                       >
                         @if (col.isMultiSelect) {
-                          <lux-skeleton class="lux-table-skeleton-checkbox" luxVariant="rect" />
+                          <lux-skeleton
+                            class="lux-table-skeleton-checkbox"
+                            luxVariant="rect"
+                            luxWidth="var(--lux-component-table-skeleton-checkbox-size, 18px)"
+                            luxHeight="var(--lux-component-table-skeleton-checkbox-size, 18px)"
+                          />
                         } @else {
                           <lux-skeleton luxVariant="text" luxWidth="var(--lux-component-table-skeleton-cell-width, 80%)" />
                         }
@@ -317,7 +322,12 @@
                         [ngStyle]="{ width: col.width }"
                       >
                         @if (col.isMultiSelect) {
-                          <lux-skeleton class="lux-table-skeleton-checkbox" luxVariant="rect" />
+                          <lux-skeleton
+                            class="lux-table-skeleton-checkbox"
+                            luxVariant="rect"
+                            luxWidth="var(--lux-component-table-skeleton-checkbox-size, 18px)"
+                            luxHeight="var(--lux-component-table-skeleton-checkbox-size, 18px)"
+                          />
                         } @else if (col.hasFooter) {
                           <lux-skeleton luxVariant="text" luxWidth="var(--lux-component-table-skeleton-footer-width, 50%)" />
                         }

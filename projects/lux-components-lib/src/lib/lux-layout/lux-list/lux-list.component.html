@@ -9,7 +9,12 @@
             <div class="lux-list-skeleton-title">
               <lux-skeleton luxVariant="text" />
             </div>
-            <lux-skeleton class="lux-list-skeleton-text" luxVariant="text" [luxCount]="2" />
+            <lux-skeleton
+              class="lux-list-skeleton-text"
+              luxVariant="text"
+              luxWidth="var(--lux-component-list-skeleton-text-width, 85%)"
+              [luxCount]="2"
+            />
           </lux-card-custom-header>
         </lux-card>
       }

@@ -95,7 +95,7 @@ export class ComponentsOverviewNavigationService {
     this.create('action', 'Menu'),
     this.create('common', 'Badge'),
     this.create('common', 'Message-Box'),
-    this.create('common', 'Paginator'),
+    this.create('common', 'Paginator', DemoMarkerType.Updated),
     this.create('common', 'Progress'),
     this.create('common', 'Skeleton'),
     this.create('common', 'Spinner'),

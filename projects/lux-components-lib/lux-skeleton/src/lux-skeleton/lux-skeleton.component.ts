@@ -20,8 +20,8 @@ export type LuxSkeletonVariant = 'text' | 'rect' | 'circle';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'aria-hidden': 'true',
-    '[style.--lux-component-skeleton-width]': 'luxWidth() ?? null',
-    '[style.--lux-component-skeleton-height]': 'luxHeight() ?? null',
+    '[style.--lux-skeleton-width]': 'luxWidth() ?? null',
+    '[style.--lux-skeleton-height]': 'luxHeight() ?? null',
     '[class.lux-skeleton--static]': '!luxAnimated()'
   }
 })

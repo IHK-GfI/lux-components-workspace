@@ -81,8 +81,6 @@ lux-paginator {
     }
 
     .lux-paginator-skeleton-page-size-select {
-      --lux-component-skeleton-height: var(--lux-component-paginator-skeleton-select-height);
-
       width: var(--mat-paginator-page-size-select-width);
       margin-inline: var(--lux-component-paginator-skeleton-gap);
     }
@@ -97,8 +95,6 @@ lux-paginator {
     }
 
     .lux-paginator-skeleton-button {
-      --lux-component-skeleton-width: var(--lux-component-paginator-skeleton-button-icon-size);
-
       width: var(--lux-component-paginator-skeleton-button-size);
       height: var(--lux-component-paginator-skeleton-button-size);
     }

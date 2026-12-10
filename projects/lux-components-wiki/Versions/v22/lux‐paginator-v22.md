@@ -86,6 +86,8 @@ Die Beschriftungen des Paginators (Seitengröße, Vor/Zurück, Erste/Letzte Seit
 
 ### Skeleton-Maße (Theme)
 
+In der Paginator-Demo lässt sich der Ladezustand mit `luxLoading` einschalten. Er endet nach fünf Sekunden automatisch und kann auch vorher ausgeschaltet werden. Mit `luxHidePageSize`, `luxShowFirstLastButtons`, `luxDense` und `luxNoWrap` lässt sich das Layout der Platzhalter vergleichen.
+
 Das Skeleton (`luxLoading`) verwendet Material-Tokens für die Höhe des Paginators (`--mat-paginator-container-size`), die Breite und Höhe der Seitengrößenauswahl (`--mat-paginator-page-size-select-width` und `--mat-paginator-form-field-container-height`) sowie die Größe der Buttons und ihrer Icons (`--mat-icon-button-state-layer-size` und `--mat-icon-button-icon-size`).
 
 Bei `luxDense` bestimmt `--lux-component-paginator-skeleton-dense-select-height` die Höhe der Auswahl. Die Breiten der Textplatzhalter lassen sich für einzelne Paginatoren über `--lux-component-paginator-skeleton-page-size-label-width` und `--lux-component-paginator-skeleton-range-label-width` überschreiben.

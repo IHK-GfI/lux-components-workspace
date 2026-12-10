@@ -25,7 +25,7 @@
           <lux-skeleton luxVariant="text" />
         </div>
         <div class="lux-paginator-skeleton-page-size-select">
-          <lux-skeleton luxVariant="rect" />
+          <lux-skeleton luxVariant="rect" luxHeight="var(--lux-component-paginator-skeleton-select-height)" />
         </div>
       </div>
     }
@@ -35,7 +35,7 @@
       </div>
       @for (button of skeletonButtons(); track $index) {
         <div class="lux-paginator-skeleton-button lux-flex lux-items-center lux-justify-center">
-          <lux-skeleton luxVariant="circle" />
+          <lux-skeleton luxVariant="circle" luxWidth="var(--lux-component-paginator-skeleton-button-icon-size)" />
         </div>
       }
     </div>

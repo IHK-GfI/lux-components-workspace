@@ -58,30 +58,30 @@ describe('LuxSkeletonComponent', () => {
     it('sollte die letzte Textzeile relativ zu luxWidth kürzen', () => {
       // jsdom hat keine Layout-Engine (getBoundingClientRect() liefert immer 0), die tatsächlichen Breiten
       // lassen sich hier daher nicht messen. Die Kürzung auf 60 % von luxWidth erfolgt per CSS über die
-      // Klasse lux-skeleton__item--trailing und die Custom Property --lux-component-skeleton-width (siehe SCSS).
+      // Klasse lux-skeleton__item--trailing und die Custom Property --lux-skeleton-width (siehe SCSS).
       const host = fixture.nativeElement as HTMLElement;
       fixture.componentRef.setInput('luxCount', 3);
       fixture.detectChanges();
 
       expect(items()[2].classList.contains('lux-skeleton__item--trailing')).toBe(true);
-      expect(host.style.getPropertyValue('--lux-component-skeleton-width')).toBe('');
+      expect(host.style.getPropertyValue('--lux-skeleton-width')).toBe('');
 
       fixture.componentRef.setInput('luxWidth', '40%');
       fixture.detectChanges();
 
       expect(items()[2].classList.contains('lux-skeleton__item--trailing')).toBe(true);
-      expect(host.style.getPropertyValue('--lux-component-skeleton-width')).toBe('40%');
+      expect(host.style.getPropertyValue('--lux-skeleton-width')).toBe('40%');
 
       fixture.componentRef.setInput('luxWidth', '100px');
       fixture.detectChanges();
 
       expect(items()[2].classList.contains('lux-skeleton__item--trailing')).toBe(true);
-      expect(host.style.getPropertyValue('--lux-component-skeleton-width')).toBe('100px');
+      expect(host.style.getPropertyValue('--lux-skeleton-width')).toBe('100px');
     });
 
     it('sollte Kreise über luxWidth dimensionieren, auch bei Prozentangaben', () => {
       // jsdom hat keine Layout-Engine (getBoundingClientRect() liefert immer 0), Breite und Höhe lassen sich
-      // hier daher nicht messen. Kreise erhalten ihre Höhe per CSS über aspect-ratio aus --lux-component-skeleton-width,
+      // hier daher nicht messen. Kreise erhalten ihre Höhe per CSS über aspect-ratio aus --lux-skeleton-width,
       // luxHeight wird dafür nicht verwendet (siehe SCSS).
       const host = fixture.nativeElement as HTMLElement;
       fixture.componentRef.setInput('luxVariant', 'circle');
@@ -91,11 +91,11 @@ describe('LuxSkeletonComponent', () => {
 
       expect(items()[0].classList.contains('lux-skeleton__item--circle')).toBe(true);
       expect(items()[0].classList.contains('lux-rounded-full')).toBe(true);
-      expect(host.style.getPropertyValue('--lux-component-skeleton-width')).toBe('20%');
+      expect(host.style.getPropertyValue('--lux-skeleton-width')).toBe('20%');
 
       fixture.componentRef.setInput('luxWidth', '48px');
       fixture.detectChanges();
-      expect(host.style.getPropertyValue('--lux-component-skeleton-width')).toBe('48px');
+      expect(host.style.getPropertyValue('--lux-skeleton-width')).toBe('48px');
     });
 
     it('sollte die letzte Zeile bei rect-Platzhaltern nicht kürzen', () => {
@@ -112,8 +112,8 @@ describe('LuxSkeletonComponent', () => {
       fixture.detectChanges();
 
       const host = fixture.nativeElement as HTMLElement;
-      expect(host.style.getPropertyValue('--lux-component-skeleton-width')).toBe('120px');
-      expect(host.style.getPropertyValue('--lux-component-skeleton-height')).toBe('2em');
+      expect(host.style.getPropertyValue('--lux-skeleton-width')).toBe('120px');
+      expect(host.style.getPropertyValue('--lux-skeleton-height')).toBe('2em');
     });
 
     it('sollte den Host als statisch markieren, wenn die Animation abgeschaltet ist', () => {
@@ -156,7 +156,7 @@ describe('LuxSkeletonComponent', () => {
       fixture.detectChanges();
 
       expect(skeleton.querySelectorAll('.lux-skeleton__item--rect').length).toBe(2);
-      expect(skeleton.style.getPropertyValue('--lux-component-skeleton-width')).toBe('50%');
+      expect(skeleton.style.getPropertyValue('--lux-skeleton-width')).toBe('50%');
     });
 
     it('sollte die Custom Properties wieder entfernen, wenn luxWidth und luxHeight zurückgesetzt werden', () => {
@@ -165,13 +165,13 @@ describe('LuxSkeletonComponent', () => {
       testComponent.width.set('50%');
       testComponent.height.set('3em');
       fixture.detectChanges();
-      expect(skeleton.style.getPropertyValue('--lux-component-skeleton-width')).toBe('50%');
+      expect(skeleton.style.getPropertyValue('--lux-skeleton-width')).toBe('50%');
 
       testComponent.width.set(undefined);
       testComponent.height.set(undefined);
       fixture.detectChanges();
-      expect(skeleton.style.getPropertyValue('--lux-component-skeleton-width')).toBe('');
-      expect(skeleton.style.getPropertyValue('--lux-component-skeleton-height')).toBe('');
+      expect(skeleton.style.getPropertyValue('--lux-skeleton-width')).toBe('');
+      expect(skeleton.style.getPropertyValue('--lux-skeleton-height')).toBe('');
     });
 
     it('sollte keine A11y-Verletzungen aufweisen (Listenzeile mit aria-busy)', async () => {

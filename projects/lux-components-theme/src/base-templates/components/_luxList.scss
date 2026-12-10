@@ -49,8 +49,6 @@ lux-list {
   }
 
   .lux-list-skeleton-text {
-    --lux-component-skeleton-width: var(--lux-component-list-skeleton-text-width, 85%);
-
     font-size: var(--mat-card-subtitle-text-size, var(--mat-sys-title-medium-size));
   }
 
