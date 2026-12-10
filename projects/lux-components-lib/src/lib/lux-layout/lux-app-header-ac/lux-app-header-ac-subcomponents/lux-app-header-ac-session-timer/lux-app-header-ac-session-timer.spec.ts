@@ -254,7 +254,7 @@ describe('LuxAppHeaderAcSessionTimerComponent', () => {
     timerService.luxTimeoutEvent.subscribe(() => timeoutCount++);
 
     timerService.resetTimer(300);
-    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(100);
     expect(timerService.showSessionTimer()).toBe(true);
 
     // Simuliert Standby/Hintergrund-Tab: Die Uhr springt über das Ende hinaus
