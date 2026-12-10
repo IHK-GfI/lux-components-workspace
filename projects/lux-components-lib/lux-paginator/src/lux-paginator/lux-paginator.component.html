@@ -16,26 +16,25 @@
   <div
     class="lux-paginator-skeleton lux-flex lux-flex-auto lux-justify-end lux-items-center"
     aria-hidden="true"
-    [style.height.px]="56"
-    [style.padding-inline.px]="8"
+    [class.lux-dense]="luxDense()"
   >
     @if (!luxHidePageSize()) {
-      <div class="lux-flex lux-items-center" [style.margin-right.px]="8">
-        <div [style.width.px]="102" [style.margin-inline.px]="4">
+      <div class="lux-paginator-skeleton-page-size lux-flex lux-items-center">
+        <div class="lux-paginator-skeleton-page-size-label">
           <lux-skeleton luxVariant="text" />
         </div>
-        <div [style.width.px]="84" [style.margin-inline.px]="4">
-          <lux-skeleton luxVariant="rect" luxHeight="34px" />
+        <div class="lux-paginator-skeleton-page-size-select">
+          <lux-skeleton luxVariant="rect" />
         </div>
       </div>
     }
-    <div class="lux-flex lux-items-center" [style.height.px]="40">
-      <div [style.width.px]="61" [style.margin-inline.px]="4">
+    <div class="lux-paginator-skeleton-actions lux-flex lux-items-center">
+      <div class="lux-paginator-skeleton-range-label">
         <lux-skeleton luxVariant="text" />
       </div>
       @for (button of skeletonButtons(); track $index) {
-        <div class="lux-flex lux-items-center lux-justify-center" [style.width.px]="40" [style.height.px]="40">
-          <lux-skeleton luxVariant="circle" luxWidth="24px" />
+        <div class="lux-paginator-skeleton-button lux-flex lux-items-center lux-justify-center">
+          <lux-skeleton luxVariant="circle" />
         </div>
       }
     </div>

@@ -1,4 +1,4 @@
-<div class="lux-chips" #chipsContainerDiv [attr.aria-busy]="luxLoading() ? 'true' : null">
+<div class="lux-chips" #chipsContainerDiv>
   <lux-form-control-wrapper
     [luxFormComponent]="this"
     [luxIgnoreDefaultLabel]="!luxInputAllowed() && !luxInputLabelAlwaysVisible()"
@@ -108,6 +108,7 @@
           [matAutocomplete]="auto"
           [attr.aria-labelledby]="labelledBy() ?? null"
           [attr.aria-label]="luxAriaLabel() ?? null"
+          [attr.aria-busy]="luxLoading() ? 'true' : null"
           [disabled]="isDisabled() || isReadonly()"
           (matChipInputTokenEnd)="inputAdd(input)"
           (focusout)="onFocusOut()"

@@ -371,6 +371,14 @@
   --lux-component-card-title-font-weight: 500;
   --lux-component-card-title-line-height: 32px;
 
+  // list
+  --lux-component-list-skeleton-text-width: 85%;
+
+  // paginator
+  --lux-component-paginator-skeleton-dense-select-height: 34px;
+  --lux-component-paginator-skeleton-page-size-label-width: 102px;
+  --lux-component-paginator-skeleton-range-label-width: 61px;
+
   // tile-ac (Welle 5)
   --lux-component-tile-ac-background-color: var(--lux-base-surface-container-medium-color);
   --lux-component-tile-ac-icon-color: var(--lux-base-primary-color);
@@ -529,4 +537,10 @@
   --lux-component-paginator-page-size-select-width: 84px;
   --lux-component-paginator-text-color: var(--lux-base-text-primary-color);
   --lux-component-paginator-text-font-size: var(--lux-primitive-font-size-3);
+  // Table Skeleton
+  --lux-component-table-skeleton-header-width: 60%;
+  --lux-component-table-skeleton-cell-width: 80%;
+  --lux-component-table-skeleton-footer-width: 50%;
+  --lux-component-table-skeleton-checkbox-size: 18px;
+  --lux-component-table-skeleton-checkbox-offset: 11px;
 }

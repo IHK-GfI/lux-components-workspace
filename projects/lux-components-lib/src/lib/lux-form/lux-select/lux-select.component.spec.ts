@@ -57,10 +57,10 @@ describe('LuxSelectComponent', () => {
       openPanel();
       await LuxTestHelper.wait(fixture);
 
-      const wrapper = fixture.debugElement.query(By.css('lux-form-control-wrapper'));
+      const select = fixture.debugElement.query(By.css('mat-select'));
       expect(document.querySelectorAll('.lux-skeleton-option .lux-skeleton__item').length).toBe(3);
       expect(document.querySelectorAll('mat-option:not(.lux-skeleton-option)').length).toBe(0);
-      expect(wrapper.nativeElement.getAttribute('aria-busy')).toBe('true');
+      expect(select.nativeElement.getAttribute('aria-busy')).toBe('true');
     });
 
     it('Sollte während des Ladens im geöffneten Panel einen zugänglichen Ladetext haben und keine A11y-Verstöße melden', async () => {
@@ -81,10 +81,10 @@ describe('LuxSelectComponent', () => {
       openPanel();
       await LuxTestHelper.wait(fixture);
 
-      const wrapper = fixture.debugElement.query(By.css('lux-form-control-wrapper'));
+      const select = fixture.debugElement.query(By.css('mat-select'));
       expect(document.querySelector('.lux-skeleton-option')).toBeNull();
       expect(document.querySelectorAll('mat-option').length).toBe(2);
-      expect(wrapper.nativeElement.getAttribute('aria-busy')).toBeNull();
+      expect(select.nativeElement.getAttribute('aria-busy')).toBeNull();
     });
   });
 

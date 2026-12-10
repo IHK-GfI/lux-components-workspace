@@ -480,7 +480,12 @@ describe('LuxListComponent', () => {
       fixture.detectChanges();
 
       const element: HTMLElement = fixture.nativeElement;
-      expect(element.querySelectorAll('lux-skeleton .lux-skeleton__item').length).toBe(10);
+      const placeholders = element.querySelectorAll('.lux-list-skeleton');
+      expect(placeholders).toHaveLength(5);
+      for (const placeholder of placeholders) {
+        expect(placeholder.querySelectorAll('.lux-list-skeleton-title .lux-skeleton__item')).toHaveLength(1);
+        expect(placeholder.querySelectorAll('.lux-list-skeleton-text .lux-skeleton__item')).toHaveLength(2);
+      }
       expect(element.querySelector('[role="status"].lux-sr-only')?.textContent?.trim()).toBe('Verarbeitung läuft.');
       expect(element.querySelector('.lux-card-title')).toBeNull();
       expect(element.querySelector('span.lux-list-empty-icon-text')).toBeNull();

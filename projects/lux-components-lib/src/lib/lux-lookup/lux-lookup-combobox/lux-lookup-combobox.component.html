@@ -7,7 +7,6 @@
   [luxLabelLongFormat]="luxLabelLongFormat()"
   [ngClass]="matSelect() && matSelect()!.panelOpen ? 'lux-panel-opened' : ''"
   luxTagId="luxLookupComboboxWrapper"
-  [attr.aria-busy]="luxLoading() ? 'true' : null"
 >
   <mat-select
     luxSelectOptionHeight
@@ -39,6 +38,7 @@
     [attr.aria-invalid]="isInvalid()"
     [attr.aria-required]="isRequired()"
     [attr.aria-readonly]="isReadonly()"
+    [attr.aria-busy]="luxLoading() ? 'true' : null"
     #selectFilter="luxSelectFilter"
   >
     @if (luxLoading()) {

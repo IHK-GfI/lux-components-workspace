@@ -6,7 +6,6 @@
   [luxNoTopLabel]="luxNoTopLabel()"
   [luxLabelLongFormat]="luxLabelLongFormat()"
   luxTagId="luxLookupAutocompleteWrapper"
-  [attr.aria-busy]="luxLoading() ? 'true' : null"
 >
   <div class="lux-input-row-authentic">
     @if (inputPrefix()) {
@@ -36,6 +35,7 @@
       [luxAriaDescribedby]="describedBy()"
       [luxAriaLabel]="luxAriaLabel()"
       [luxAriaLabelledby]="luxAriaLabelledby()"
+      [attr.aria-busy]="luxLoading() ? 'true' : null"
       #autoCompleteInput
     />
     @if (inputSuffix()) {

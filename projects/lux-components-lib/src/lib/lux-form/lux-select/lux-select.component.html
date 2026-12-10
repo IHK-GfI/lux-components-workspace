@@ -7,7 +7,6 @@
   [luxLabelLongFormat]="luxLabelLongFormat()"
   [ngClass]="matSelect()?.panelOpen ? 'lux-panel-opened' : ''"
   luxTagId="luxSelectWrapper"
-  [attr.aria-busy]="luxLoading() ? 'true' : null"
 >
   <!--
   Material-Workaround: Incorrect use of <label for=FORM_ELEMENT> (Browser-Fehler in der Debug-Console)
@@ -35,6 +34,7 @@
     [attr.aria-invalid]="isInvalid()"
     [attr.aria-required]="isRequired()"
     [attr.aria-readonly]="isReadonly()"
+    [attr.aria-busy]="luxLoading() ? 'true' : null"
     [luxSelectVisibleOptionCount]="luxVisibleOptionCount()"
     [panelClass]="[
       luxMultiple() ? 'lux-select-panel-ac-multiple' : 'lux-select-panel-ac',

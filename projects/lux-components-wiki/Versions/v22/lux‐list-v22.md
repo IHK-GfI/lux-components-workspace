@@ -41,7 +41,7 @@
 | luxEmptyIconSize    | string  | Bestimmt die Größe des Icons (reicht von 1x bis 5x). Default: '5x'.                                                                                  |
 | luxEmptyLabel       | string  | Bestimmt das Label, welches angezeigt werden soll wenn keine Einträge in der Liste vorhanden sind.                                                   |
 | luxLabel            | string  | Bestimmt das Aria-Label, welches für die Barrierefreiheit verwendet wird.                                                                            |
-| luxLoading          | boolean | Zeigt während des Ladens Skeleton-Platzhalter anstelle der Einträge und des Leer-Hinweises an. Default: false.                                       |
+| luxLoading          | boolean | Zeigt während des Ladens Skeleton-Platzhalter anstelle der Einträge und des Leer-Hinweises an. Die Breite der Textzeilen lässt sich über `--lux-component-list-skeleton-text-width` anpassen. Default: false. |
 | luxSelectedPosition | number  | Diese Property bestimmt das selektierte ListItem dieser Liste. Default: 0.                                                                           |
 
 ### @Output

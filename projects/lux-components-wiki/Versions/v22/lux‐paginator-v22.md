@@ -84,6 +84,12 @@
 
 Die Beschriftungen des Paginators (Seitengröße, Vor/Zurück, Erste/Letzte Seite und das Bereichslabel "x - y von z") stammen aus der exportierten Klasse `LuxPaginatorIntl`. Sie erweitert `MatPaginatorIntl`, verwendet die LUX-Übersetzungen (Transloco) und aktualisiert die Texte beim Sprachwechsel. Die Komponente stellt sie selbst bereit; einzelne Texte lassen sich über die Label-Inputs (z.B. `luxItemsPerPageLabel`, `luxGetRangeLabel`) überschreiben.
 
+### Skeleton-Maße (Theme)
+
+Das Skeleton (`luxLoading`) verwendet Material-Tokens für die Höhe des Paginators (`--mat-paginator-container-size`), die Breite und Höhe der Seitengrößenauswahl (`--mat-paginator-page-size-select-width` und `--mat-paginator-form-field-container-height`) sowie die Größe der Buttons und ihrer Icons (`--mat-icon-button-state-layer-size` und `--mat-icon-button-icon-size`).
+
+Bei `luxDense` bestimmt `--lux-component-paginator-skeleton-dense-select-height` die Höhe der Auswahl. Die Standardbreiten der Textplatzhalter kommen aus `--lux-component-paginator-skeleton-page-size-label-width` und `--lux-component-paginator-skeleton-range-label-width`. Für einzelne Paginatoren lassen sich diese Breiten weiterhin über `--lux-paginator-skeleton-page-size-label-width` und `--lux-paginator-skeleton-range-label-width` überschreiben.
+
 ## Beispiele
 
 ### Einfacher Paginator

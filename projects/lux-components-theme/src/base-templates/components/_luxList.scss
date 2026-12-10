@@ -41,34 +41,22 @@ lux-list {
     display: block;
   }
 
-  // Skeleton-Zeilen wie der Header einer lux-card: gleiche Schrift und Zeilenhöhe wie mat-card-title bzw. mat-card-subtitle,
-  // damit der Platzhalter dieselbe Höhe wie ein geladener Listeneintrag hat.
-  .lux-list-skeleton-title,
-  .lux-list-skeleton-subtitle {
-    display: flex;
-    align-items: center;
-
-    // Prozentuale Breiten des Skeletons brauchen eine feste Breite des Hosts
-    > lux-skeleton {
-      flex: 1 1 0;
-    }
-  }
-
   .lux-list-skeleton-title {
-    font-family: var(--mat-card-title-text-font, var(--mat-sys-title-large-font));
+    display: grid;
+    align-items: center;
     font-size: var(--mat-card-title-text-size, var(--mat-sys-title-large-size));
-    // Der echte Titel ist ein h2 und erbt die globale Zeilenhöhe von 1,5 (nicht den Card-Token), siehe .lux-card-heading-h2.
-    height: 1.5em;
+    height: var(--lux-component-card-title-line-height);
   }
 
-  .lux-list-skeleton-subtitle {
-    font-family: var(--mat-card-subtitle-text-font, var(--mat-sys-title-medium-font));
+  .lux-list-skeleton-text {
+    --lux-skeleton-width: var(--lux-component-list-skeleton-text-width);
+
     font-size: var(--mat-card-subtitle-text-size, var(--mat-sys-title-medium-size));
-    height: var(--mat-card-subtitle-text-line-height, var(--mat-sys-title-medium-line-height));
   }
 
   .lux-list-skeleton lux-card-custom-header {
     flex: 1 1 auto;
+    gap: var(--lux-primitive-spacing-2);
   }
 
   .lux-item-aria-description,

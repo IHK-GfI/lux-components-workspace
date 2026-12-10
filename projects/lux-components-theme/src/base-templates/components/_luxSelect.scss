@@ -57,14 +57,14 @@
   // Das Select-Panel hat oben kein Padding (Autocomplete-Panel: 8px), daher hier der zusätzliche Abstand.
   .mat-mdc-option.mdc-list-item.mdc-list-item--disabled.lux-skeleton-option {
     display: block;
-    padding-top: 8px;
+    padding-top: var(--lux-primitive-spacing-2);
     cursor: default;
     background-color: transparent;
 
     .mdc-list-item__primary-text {
       display: block;
       width: 100%;
-      opacity: 1;
+      opacity: initial;
     }
   }
 }

@@ -78,9 +78,9 @@ describe('LuxLookupAutocompleteComponent', () => {
       openPanel();
       await LuxTestHelper.wait(fixture);
 
-      const wrapper = fixture.debugElement.query(By.css('lux-form-control-wrapper'));
+      const input = fixture.debugElement.query(By.css('input'));
       expect(document.querySelectorAll('.lux-skeleton-option .lux-skeleton__item').length).toBe(3);
-      expect(wrapper.nativeElement.getAttribute('aria-busy')).toBe('true');
+      expect(input.nativeElement.getAttribute('aria-busy')).toBe('true');
     });
 
     it('Sollte während des Ladens im geöffneten Panel einen zugänglichen Ladetext haben und keine A11y-Verstöße melden', async () => {
@@ -101,9 +101,9 @@ describe('LuxLookupAutocompleteComponent', () => {
       openPanel();
       await LuxTestHelper.wait(fixture);
 
-      const wrapper = fixture.debugElement.query(By.css('lux-form-control-wrapper'));
+      const input = fixture.debugElement.query(By.css('input'));
       expect(document.querySelector('.lux-skeleton-option')).toBeNull();
-      expect(wrapper.nativeElement.getAttribute('aria-busy')).toBeNull();
+      expect(input.nativeElement.getAttribute('aria-busy')).toBeNull();
     });
   });
 

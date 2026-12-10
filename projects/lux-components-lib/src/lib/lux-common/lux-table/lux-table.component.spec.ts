@@ -999,6 +999,49 @@ describe('LuxTableComponent', () => {
       await vi.runAllTimersAsync();
     });
 
+    it('Sollte nach dem ersten Laden kein Skeleton mehr anzeigen, damit der Fokus beim Blättern erhalten bleibt', async () => {
+      component.httpDao().loadData = () => of({ items: component.httpDao().dataSourceFix, totalCount: 50 }).pipe(delay(1000));
+      await detectChangesAndFlush(fixture);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
+      await LuxTestHelper.wait(fixture, 1000);
+
+      const nextButton: HTMLButtonElement = fixture.nativeElement.querySelector('.mat-mdc-paginator-navigation-next');
+      const content: HTMLElement = fixture.nativeElement.querySelector('.lux-table-content');
+      nextButton.focus();
+      nextButton.click();
+      fixture.detectChanges();
+
+      expect(luxTableComponent.isLoading()).toBe(true);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
+      expect(content.classList).not.toContain('lux-hide');
+      expect(nextButton.closest('mat-paginator')?.getAttribute('style') ?? '').not.toContain('display: none');
+      expect(document.activeElement).toBe(nextButton);
+
+      await LuxTestHelper.wait(fixture, 1000);
+      expect(document.activeElement).toBe(nextButton);
+
+      await vi.runAllTimersAsync();
+    });
+
+    it('Sollte beim Wechsel des DAOs wieder ein Skeleton anzeigen', async () => {
+      await detectChangesAndFlush(fixture);
+      await LuxTestHelper.wait(fixture, 1000);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+
+      const newHttpDao = new TestHttpDao();
+      newHttpDao.loadData = () => of({ items: newHttpDao.dataSourceFix, totalCount: newHttpDao.dataSourceFix.length }).pipe(delay(1000));
+      component.httpDao.set(newHttpDao);
+      await detectChangesAndFlush(fixture);
+
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
+
+      await LuxTestHelper.wait(fixture, 1000);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+
+      await vi.runAllTimersAsync();
+    });
+
     it('Sollte die Progressbar ausblenden, den Platz freigeben und die Tabelle sperren, wenn luxShowProgress false ist', async () => {
       component.showProgress.set(false);
       component.httpDao().loadData = () =>

@@ -23,16 +23,13 @@
   <div role="row">
     <div role="gridcell">
       <span class="lux-sr-only" role="status">{{ 'luxc.loading.busy' | transloco }}</span>
-      <!-- Silhouette eines Listeneintrags: Titel und Untertitel werden durch Skeleton-Zeilen ersetzt, die Höhe entspricht der echten Card -->
       @for (item of [1, 2, 3, 4, 5]; track $index; let last = $last) {
         <lux-card class="lux-item lux-list-skeleton" [class.lux-mb-space-1]="!last">
           <lux-card-custom-header class="lux-flex lux-flex-col">
             <div class="lux-list-skeleton-title">
-              <lux-skeleton luxVariant="text" luxWidth="75%" />
+              <lux-skeleton luxVariant="text" />
             </div>
-            <div class="lux-list-skeleton-subtitle">
-              <lux-skeleton luxVariant="text" luxWidth="50%" />
-            </div>
+            <lux-skeleton class="lux-list-skeleton-text" luxVariant="text" luxWidth="85%" [luxCount]="2" />
           </lux-card-custom-header>
         </lux-card>
       }

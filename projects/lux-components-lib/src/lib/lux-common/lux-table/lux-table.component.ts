@@ -262,6 +262,7 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
   @Input()
   set luxData(data: any[]) {
     data = data ? data : [];
+    this.dataReceived.set(true);
     this.dataSource.data = data;
     if (this.dataSource) {
       // Sofort setzen, damit die noData-Zeile bereits im ersten CD-Zyklus korrekt
@@ -310,8 +311,10 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
   private lastEmittedLoading = false;
   private loadingChangeScheduled = false;
   private readonly filterPending = signal(false);
-  // Das Skeleton ersetzt die Tabelle nur beim Laden von Daten, nicht während des Filter-Debounce (sonst flackert die Tabelle bei jeder Eingabe).
-  protected readonly showSkeleton = computed(() => this._isLoading() && !this.filterPending());
+  private readonly dataReceived = signal(false);
+  // Das Skeleton ersetzt die Tabelle nur, solange noch keine Daten vorliegen (erstes Laden bzw. neues DAO) und nicht während des Filter-Debounce.
+  // Beim Blättern, Sortieren und Filtern bleibt die Tabelle sichtbar, damit der Tastaturfokus (Paginator, Sort-Header) nicht verloren geht.
+  protected readonly showSkeleton = computed(() => this._isLoading() && !this.filterPending() && !this.dataReceived());
   private tableColumnsChangedSubscription?: Subscription;
   private sortChangedSubscription?: Subscription;
   private selectedSubscription?: Subscription;
@@ -382,6 +385,8 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
       // untracked(), da loadHttpDAOData() u.a. den Ladezustand (Signal _isLoading) liest und setzt.
       // Ohne untracked() würde jeder Wechsel des Ladezustands die Daten erneut laden.
       untracked(() => {
+        // Ein neues DAO liefert neue Daten: Beim Laden wieder das Skeleton anzeigen.
+        this.dataReceived.set(false);
         if (!this.init) {
           this.resetPaginatorToFirstPage();
           this.httpRequestConf.page = 0;

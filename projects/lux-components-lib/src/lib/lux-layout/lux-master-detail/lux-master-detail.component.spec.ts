@@ -57,7 +57,7 @@ describe('LuxMasterDetailComponent', () => {
 
       await setLoading(true);
 
-      expect(fixture.nativeElement.querySelectorAll('.lux-skeleton__item').length).toBe(10);
+      expect(fixture.nativeElement.querySelectorAll('lux-list .lux-list-skeleton')).toHaveLength(5);
       expect(fixture.nativeElement.querySelector('.lux-list-empty-container')).toBeNull();
       expect(fixture.nativeElement.querySelector('.lux-master-progress-container')).toBeNull();
     });
