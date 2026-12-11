@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, afterEach, expect, vi } from 'vitest';
+import { describe, it, beforeAll, beforeEach, afterEach, expect, vi } from 'vitest';
 // noinspection DuplicatedCode
 
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
@@ -8,7 +8,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { Observable, of } from 'rxjs';
-import { LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
+import { LuxA11yTestHelper, LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
 import { ValidatorFnType } from '../../lux-form/lux-form-model/lux-form-component-base.class';
 import { LuxInputPrefixComponent } from '../../lux-form/lux-input/lux-input-subcomponents/lux-input-prefix.component';
@@ -41,6 +41,70 @@ describe('LuxLookupAutocompleteComponent', () => {
       await vi.runAllTimersAsync();
     }
     vi.useRealTimers();
+  });
+
+  describe('Loading-State', () => {
+    let fixture: ComponentFixture<LuxLoadingLookupAutocompleteComponent>;
+
+    const openPanel = () => {
+      const autocomplete = fixture.debugElement.query(By.directive(LuxLookupAutocompleteComponent))
+        .componentInstance as LuxLookupAutocompleteComponent;
+      autocomplete.matAutocompleteTrigger()?.openPanel();
+    };
+
+    afterEach(() => {
+      fixture.destroy();
+    });
+
+    beforeAll(() => {
+      LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    beforeEach(async () => {
+      fixture = TestBed.createComponent(LuxLoadingLookupAutocompleteComponent);
+      await LuxTestHelper.wait(fixture);
+    });
+
+    it('Sollte während des Ladens keine A11y-Verstöße haben', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
+    });
+
+    it('Sollte während des Ladens im geöffneten Panel drei Skeletons anzeigen und aria-busy setzen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const input = fixture.debugElement.query(By.css('input'));
+      expect(document.querySelectorAll('.lux-skeleton-option .lux-skeleton__item').length).toBe(3);
+      expect(input.nativeElement.getAttribute('aria-busy')).toBe('true');
+    });
+
+    it('Sollte während des Ladens im geöffneten Panel einen zugänglichen Ladetext haben und keine A11y-Verstöße melden', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      expect(document.querySelector('.lux-skeleton-option')?.getAttribute('aria-label')).toBe('Optionen werden geladen.');
+      await LuxA11yTestHelper.expectNoA11yViolations(document.querySelector('.cdk-overlay-container') as HTMLElement);
+    });
+
+    it('Sollte nach dem Laden die Skeletons entfernen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const input = fixture.debugElement.query(By.css('input'));
+      expect(document.querySelector('.lux-skeleton-option')).toBeNull();
+      expect(input.nativeElement.getAttribute('aria-busy')).toBeNull();
+    });
   });
 
   describe('Außerhalb einer Form', () => {
@@ -241,6 +305,25 @@ describe('LuxLookupAutocompleteComponent', () => {
 })
 class LuxPrefixSuffixComponent {
   params = new LuxLookupParameters({ knr: 101, fields: [LuxFieldValues.kurz] });
+}
+
+@Component({
+  template: `
+    <lux-lookup-autocomplete
+      luxTableNo="1004"
+      [luxParameters]="params"
+      luxRenderProp="kurzText"
+      luxLookupId="loading"
+      [luxLabel]="'Label'"
+      [luxLoading]="loading()"
+    />
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxLookupAutocompleteComponent]
+})
+class LuxLoadingLookupAutocompleteComponent {
+  params = new LuxLookupParameters({ knr: 101, fields: [LuxFieldValues.kurz] });
+  loading = signal(false);
 }
 
 @Component({

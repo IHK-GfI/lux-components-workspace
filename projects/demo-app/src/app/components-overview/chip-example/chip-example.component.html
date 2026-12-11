@@ -21,6 +21,7 @@
         [luxLabelLongFormat]="labelLongFormat()"
         [luxDense]="denseFormat()"
         [luxHideBorder]="hideBorder()"
+        [luxLoading]="loading()"
         [luxNoTopLabel]="noTopLabel()"
         [luxNoBottomLabel]="noBottomLabel()"
         [luxNoLabels]="noLabels()"
@@ -147,6 +148,21 @@
     </div>
   </example-base-content>
   <example-base-simple-options class="lux-flex lux-flex-col lux-gap-4">
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-toggle
+        class="lux-flex-auto"
+        [checked]="loading()"
+        (checkedChange)="setLoading($event)"
+        luxLabel="luxLoading"
+        [luxNoTopLabel]="true"
+      >
+        <lux-form-hint
+          >Zeigt während des Ladens der Autocomplete-Optionen drei Skeleton-Platzhalter in der Breite des aufgeklappten Optionspanels an.
+          Der Zustand wird nach fünf Sekunden automatisch zurückgesetzt.</lux-form-hint
+        >
+      </lux-toggle>
+      <app-status-marker [markerType]="markerTypeNew" />
+    </div>
     <lux-toggle luxLabel="luxInputAllowed" [(checked)]="inputAllowed" [luxNoTopLabel]="true">
       <lux-form-hint>
         Aktiviert das Eingabefeld für die Chips, darüber lassen sich dann neue Chips hinzufügen.<br />

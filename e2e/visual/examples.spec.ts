@@ -1,7 +1,8 @@
 import { expect, Locator, Page, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { fitViewportToContent, openStable, screenshotSoft } from './vrt-helper';
+import { FormExamplePage } from '../form/support/form-example';
+import { FIXED_TIME, fitViewportToContent, openExample, openStable, pauseClock, screenshotSoft } from './vrt-helper';
 
 /**
  * Screenshot-Test für jede Beispielseite unter /components-overview/example/*.
@@ -39,7 +40,7 @@ const STYLES: Record<string, string> = {
  * Beispielkomponente selbst; Seiten, die ihre Daten verzögert laden, warten auf den geladenen Inhalt.
  */
 const READY: Record<string, (exampleArea: Locator) => Locator> = {
-  // Die Liste wird per setTimeout (2 s) gefüllt, vorher steht dort "Lade Daten...".
+  // Die Liste zeigt bis zum Ende der simulierten Ladezeit Skeletons.
   list: (exampleArea) => exampleArea.locator('lux-list-item').first(),
   'table-server': (exampleArea) => exampleArea.locator('lux-table .lux-row').first(),
   // Der Quill-Editor entsteht erst nach dem ersten Rendern (afterNextRender).
@@ -124,4 +125,59 @@ test('example/breadcrumb-wrap', async ({ page }) => {
   expect(secondBox!.x).toBeGreaterThan(iconBox!.x + iconBox!.width);
 
   await screenshotSoft(page, breadcrumb, 'breadcrumb-wrap.png');
+});
+
+test('example/paginator-loading', async ({ page }) => {
+  await openExample(page, 'paginator');
+  const options = FormExamplePage.forPage(page).options;
+  const paginator = page.locator('example-base-content lux-paginator');
+  const controls = paginator.locator('mat-paginator');
+  const skeleton = paginator.locator('.lux-paginator-skeleton');
+  const range = controls.locator('.mat-mdc-paginator-range-label');
+
+  await options.setText('luxPageIndex', '2');
+  await expect(range).toContainText('11');
+  const previousRange = await range.innerText();
+
+  await pauseClock(page);
+  const loading = options.switch('luxLoading');
+  await loading.click();
+  await page.clock.runFor(100);
+  await expect(loading).toBeChecked();
+  await expect(skeleton).toBeVisible();
+  await expect(controls).toBeHidden();
+  await expect(skeleton.locator('.lux-paginator-skeleton-page-size')).toBeVisible();
+  await expect(skeleton.locator('.lux-paginator-skeleton-button')).toHaveCount(4);
+  await screenshotSoft(page, paginator.locator('..'), 'paginator-loading.png');
+
+  await options.switch('luxHidePageSize').click();
+  await options.switch('luxShowFirstLastButtons').click();
+  await page.clock.runFor(100);
+  await expect(skeleton.locator('.lux-paginator-skeleton-page-size')).toHaveCount(0);
+  await expect(skeleton.locator('.lux-paginator-skeleton-button')).toHaveCount(2);
+
+  await page.clock.runFor(4750);
+  await expect(skeleton).toBeVisible();
+  await page.clock.runFor(175);
+  await expect(loading).not.toBeChecked();
+  await expect(skeleton).toHaveCount(0);
+  await expect(controls).toBeVisible();
+  await expect(range).toHaveText(previousRange);
+});
+
+test('example/table-server-loading', async ({ page }) => {
+  // Die Server-Demo lädt ihre Daten per Timer (1 s). Der Skeleton ist nur in diesem Zeitfenster sichtbar.
+  await page.clock.install({ time: FIXED_TIME });
+  await page.goto('/components-overview/example/table-server');
+  const table = page.locator('.example-base-content lux-table').first();
+  const skeleton = table.locator('.lux-table-skeleton');
+  await expect(skeleton).toBeVisible({ timeout: 15_000 });
+
+  // Uhr kurz nach dem Skeleton anhalten, damit der Timer der Datenladung nicht mehr feuert.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 200));
+  await page.evaluate(() => document.fonts.ready);
+  await fitViewportToContent(page);
+  await expect(skeleton).toBeVisible();
+
+  await expect(table).toHaveScreenshot('table-server-loading.png', { animations: 'disabled' });
 });

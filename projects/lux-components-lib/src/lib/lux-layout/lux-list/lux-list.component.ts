@@ -1,4 +1,4 @@
-import { FocusableOption, FocusKeyManager } from '@angular/cdk/a11y';
+import { FocusableOption, FocusKeyManager, LiveAnnouncer } from '@angular/cdk/a11y';
 import { isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
@@ -14,10 +14,14 @@ import {
   OnDestroy,
   OnInit,
   output,
-  PLATFORM_ID
+  PLATFORM_ID,
+  untracked
 } from '@angular/core';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LuxIconComponent } from '../../lux-icon/lux-icon/lux-icon.component';
+import { LuxCardCustomHeaderComponent } from '../lux-card/lux-card-subcomponents/lux-card-custom-header.component';
+import { LuxCardComponent } from '../lux-card/lux-card.component';
 import { luxTranslateSignal } from '../../lux-util/lux-translate-signal';
 import { LuxUtil } from '../../lux-util/lux-util';
 import { LuxListItemComponent } from './lux-list-subcomponents/lux-list-item.component';
@@ -48,19 +52,22 @@ const KEY_F2 = 'F2';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[attr.role]': 'role',
-    '[attr.tabindex]': 'tabindex',
+    '[attr.tabindex]': 'luxLoading() ? -1 : tabindex',
+    '[attr.aria-busy]': 'luxLoading() ? true : null',
     '[attr.aria-label]': 'label',
     '(focus)': 'onFocus($event)',
     '(keydown)': 'onKeydown($event)',
     '(focusout)': 'onFocusOut($event)'
   },
-  imports: [LuxIconComponent, TranslocoPipe]
+  imports: [LuxIconComponent, LuxSkeletonComponent, LuxCardComponent, LuxCardCustomHeaderComponent, TranslocoPipe]
 })
 export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   readonly luxEmptyIconName = input('lux-interface-alert-information-circle');
   readonly luxEmptyIconSize = input('5x');
   readonly luxEmptyLabel = input('');
   readonly luxLabel = input<string | undefined>();
+  /** Zeigt während des Ladens Skeleton-Platzhalter anstelle der Einträge und des Leer-Hinweises an. */
+  readonly luxLoading = input(false);
   readonly luxSelectedPosition = input<number | undefined>(0);
 
   readonly luxFocusedItemChange = output<LuxListItemComponent>();
@@ -77,6 +84,8 @@ export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   private defaultLabel = luxTranslateSignal('luxc.list.arialabel');
+  private loadingBusyText = luxTranslateSignal('luxc.loading.busy');
+  private liveAnnouncer = inject(LiveAnnouncer);
   private elementRef = inject(ElementRef);
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
@@ -148,8 +157,32 @@ export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
     });
 
     effect(() => {
+      // Beim Wechsel in den Ladezustand werden die Einträge aus dem DOM entfernt, luxItems() und
+      // der KeyManager halten sie aber weiter. Liegt der Fokus in einem Eintrag, wird er auf die
+      // Liste selbst verschoben, statt mit dem Eintrag verloren zu gehen.
+      if (!this.luxLoading() || !isPlatformBrowser(this.platformId)) {
+        return;
+      }
+      untracked(() => {
+        // Die Live-Region des LiveAnnouncers liegt außerhalb des aria-busy-Hosts und existiert bereits
+        // vor der Ansage, Screenreader lesen sie daher zuverlässig vor.
+        this.liveAnnouncer.announce(this.loadingBusyText(), 'polite');
+        if (this.editMode) {
+          this.exitEditMode(false);
+        }
+        const host: HTMLElement = this.elementRef.nativeElement;
+        const activeElement = host.ownerDocument.activeElement;
+        if (activeElement !== host && host.contains(activeElement)) {
+          host.focus();
+        }
+      });
+    });
+
+    effect(() => {
       const requested = this.luxSelectedPosition();
-      if (requested === this._selectedPosition) {
+      // Während des Ladens sind die Einträge nicht im DOM: Die Position wird erst danach übernommen
+      // (der Effect läuft durch die Abhängigkeit von luxLoading() dann erneut).
+      if (requested === this._selectedPosition || this.luxLoading()) {
         return;
       }
 
@@ -211,6 +244,11 @@ export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   onFocus(event: FocusEvent) {
+    // Während des Ladens sind die Einträge nicht im DOM und dürfen nicht fokussiert werden.
+    if (this.luxLoading()) {
+      return;
+    }
+
     const relatedTarget = event.relatedTarget as HTMLElement | null;
     const activeItem = this.keyManager.activeItem;
 
@@ -234,6 +272,9 @@ export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   onKeydown(keyboardEvent: KeyboardEvent) {
+    if (this.luxLoading()) {
+      return;
+    }
     this.keydown(keyboardEvent);
   }
 

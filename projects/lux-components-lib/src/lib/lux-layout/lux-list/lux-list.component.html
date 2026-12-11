@@ -1,9 +1,30 @@
-<!-- die tatsächlichen LuxListItems via Content-Projection einbinden -->
-@if (!isEmpty()) {
+<!-- während des Ladens Skeleton-Platzhalter anzeigen (ersetzt die Einträge und den Leer-Hinweis) -->
+@if (luxLoading()) {
+  <div role="row">
+    <div role="gridcell">
+      <!-- Kein role="status": Eine bereits befüllt eingefügte Live-Region im aria-busy-Host wird nicht angesagt.
+           Die Ansage übernimmt der LiveAnnouncer (siehe lux-list.component.ts), der Text bleibt für den Lesemodus. -->
+      <span class="lux-sr-only">{{ 'luxc.loading.busy' | transloco }}</span>
+      @for (item of [1, 2, 3, 4, 5]; track $index; let last = $last) {
+        <lux-card class="lux-item lux-list-skeleton" [class.lux-mb-space-1]="!last">
+          <lux-card-custom-header class="lux-flex lux-flex-col">
+            <div class="lux-list-skeleton-title">
+              <lux-skeleton luxVariant="text" />
+            </div>
+            <lux-skeleton
+              class="lux-list-skeleton-text"
+              luxVariant="text"
+              luxWidth="var(--lux-component-list-skeleton-text-width, 85%)"
+              [luxCount]="2"
+            />
+          </lux-card-custom-header>
+        </lux-card>
+      }
+    </div>
+  </div>
+} @else if (!isEmpty()) {
   <ng-content />
-}
-<!-- wenn keine gefunden werden konnten, Empty-Icon und Empty-Label anzeigen -->
-@if (isEmpty()) {
+} @else {
   <div role="row">
     <div class="lux-list-empty-container lux-flex lux-flex-col lux-place-content-center lux-items-center lux-p-space-1" role="gridcell">
       <lux-icon

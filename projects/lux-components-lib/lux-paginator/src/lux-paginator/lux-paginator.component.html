@@ -1,4 +1,5 @@
 <mat-paginator
+  [style.display]="luxLoading() ? 'none' : null"
   [length]="luxLength()"
   [pageSize]="luxPageSize()"
   [pageSizeOptions]="luxPageSizeOptions()"
@@ -10,3 +11,33 @@
   [class.lux-dense]="luxDense()"
   (page)="onPageChange($event)"
 />
+@if (luxLoading()) {
+  <!-- Skeleton bildet das Layout des Paginators nach: Seitengröße, Bereichsanzeige und Navigationsbuttons -->
+  <div
+    class="lux-paginator-skeleton lux-flex lux-flex-auto lux-justify-end lux-items-center"
+    aria-hidden="true"
+    [class.lux-dense]="luxDense()"
+    [class.lux-no-wrap]="luxNoWrap()"
+  >
+    @if (!luxHidePageSize()) {
+      <div class="lux-paginator-skeleton-page-size lux-flex lux-items-center">
+        <div class="lux-paginator-skeleton-page-size-label">
+          <lux-skeleton luxVariant="text" />
+        </div>
+        <div class="lux-paginator-skeleton-page-size-select">
+          <lux-skeleton luxVariant="rect" luxHeight="var(--lux-component-paginator-skeleton-select-height)" />
+        </div>
+      </div>
+    }
+    <div class="lux-paginator-skeleton-actions lux-flex lux-items-center">
+      <div class="lux-paginator-skeleton-range-label">
+        <lux-skeleton luxVariant="text" />
+      </div>
+      @for (button of skeletonButtons(); track $index) {
+        <div class="lux-paginator-skeleton-button lux-flex lux-items-center lux-justify-center">
+          <lux-skeleton luxVariant="circle" luxWidth="var(--lux-component-paginator-skeleton-button-icon-size)" />
+        </div>
+      }
+    </div>
+  </div>
+}

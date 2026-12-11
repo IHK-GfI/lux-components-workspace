@@ -41,6 +41,22 @@ lux-list {
     display: block;
   }
 
+  .lux-list-skeleton-title {
+    display: grid;
+    align-items: center;
+    font-size: var(--mat-card-title-text-size, var(--mat-sys-title-large-size));
+    height: var(--lux-component-card-title-line-height);
+  }
+
+  .lux-list-skeleton-text {
+    font-size: var(--mat-card-subtitle-text-size, var(--mat-sys-title-medium-size));
+  }
+
+  .lux-list-skeleton lux-card-custom-header {
+    flex: 1 1 auto;
+    gap: var(--lux-primitive-spacing-2);
+  }
+
   .lux-item-aria-description,
   .lux-item-aria-label {
     position: absolute;

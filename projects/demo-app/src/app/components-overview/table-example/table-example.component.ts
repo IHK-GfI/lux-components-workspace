@@ -1,6 +1,17 @@
 import { DatePipe, LowerCasePipe, NgStyle } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OutputRefSubscription, signal, viewChild } from '@angular/core';
 import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  OutputRefSubscription,
+  computed,
+  signal,
+  viewChild
+} from '@angular/core';
+import { NEVER } from 'rxjs';
+import {
+  ILuxTableHttpDao,
   LuxFormHintComponent,
   LuxMenuComponent,
   LuxMenuItemComponent,
@@ -54,6 +65,11 @@ export class TableExampleComponent extends TableExampleBaseClass implements Afte
 
   readonly dataSource = signal<any[]>([]);
   readonly showColumnSelector = signal(true);
+  readonly simulateLoading = signal(false);
+  // Nur gesetzt, solange der Ladezustand simuliert wird: Das DAO liefert nie ein Ergebnis, die Tabelle zeigt dauerhaft das Skeleton.
+  readonly simulatedHttpDao = computed<ILuxTableHttpDao | undefined>(() =>
+    this.simulateLoading() ? { loadData: () => NEVER } : undefined
+  );
 
   fontExample: { example1: string; example2: string; example3: string; example4: string; content: string }[] = [
     { example1: 'unformated', example2: 'span', example3: 'div', example4: 'p', content: 'Lorem ipsum' }

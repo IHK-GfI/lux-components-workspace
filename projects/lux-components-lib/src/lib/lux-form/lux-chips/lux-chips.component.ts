@@ -22,6 +22,7 @@ import {
 import { MatAutocomplete, MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import { MatChip, MatChipGrid, MatChipInput, MatChipRemove, MatChipRow } from '@angular/material/chips';
 import { MatOption } from '@angular/material/core';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Subject, Subscription } from 'rxjs';
 import { distinctUntilChanged, map, startWith } from 'rxjs/operators';
@@ -56,7 +57,8 @@ let luxChipControlUID = 0;
     MatAutocomplete,
     MatOption,
     TranslocoPipe,
-    LuxTooltipDirective
+    LuxTooltipDirective,
+    LuxSkeletonComponent
   ]
 })
 export class LuxChipsComponent extends LuxFormLegacyValueBase<string[] | null> implements AfterContentInit, AfterViewInit, OnDestroy {
@@ -68,6 +70,8 @@ export class LuxChipsComponent extends LuxFormLegacyValueBase<string[] | null> i
   readonly luxOptionBlockSize = input(50);
   readonly luxHideBorder = input(false);
   readonly luxInputLabelAlwaysVisible = input(false);
+  /** Zeigt während des Ladens der Autocomplete-Optionen Skeleton-Platzhalter im aufklappbaren Optionspanel an. */
+  readonly luxLoading = input(false);
 
   /**
    * Alias für luxLabel. Das Label wird bei den Chips am Eingabefeld dargestellt.
@@ -491,10 +495,12 @@ export class LuxChipsComponent extends LuxFormLegacyValueBase<string[] | null> i
   /**
    * Wird beim Input-Event des Eingabefelds ausgeführt, fragt aber vorher ab, ob das Autocomplete offen ist.
    * Wenn ja, wird kein neuer Chip erzeugt, da das Autocomplete dies übernimmt.
+   * Während des Ladens enthält das offene Panel nur den deaktivierten Skeleton-Platzhalter;
+   * dann übernimmt das Autocomplete nichts und der eingegebene Text wird als Chip übernommen.
    * @param input
    */
   inputAdd(input: HTMLInputElement) {
-    if (!this.matAutocomplete()?.isOpen) {
+    if (!this.matAutocomplete()?.isOpen || this.luxLoading()) {
       const options = this.luxAutocompleteOptions();
       const displayedOptions = this.displayedOptions();
 

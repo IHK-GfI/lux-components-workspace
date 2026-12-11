@@ -9,6 +9,7 @@
       [luxEmptyLabel]="emptyLabel()"
       [luxEmptyIconName]="emptyIconName()"
       [luxEmptyIconSize]="emptyIconSize()"
+      [luxLoading]="loading()"
       [(luxSelectedPosition)]="selectedPosition"
       (luxFocusedItemChange)="log(showOutputEvents(), 'luxFocusedItemChange', $event)"
       (luxFocusedPositionChange)="log(showOutputEvents(), 'luxFocusedPositionChange', $event)"
@@ -161,6 +162,15 @@
       [luxDisabled]="!showInteractiveContent()"
     />
     <lux-toggle luxLabel="luxListItemCustomHeader anzeigen" [(checked)]="showCustomHeader" [luxNoLabels]="true" />
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-toggle
+        class="lux-flex-auto"
+        luxLabel="luxLoading (Ladestatus mit Skeleton anzeigen)"
+        [(checked)]="loading"
+        [luxNoLabels]="true"
+      />
+      <app-status-marker [markerType]="markerTypeNew" />
+    </div>
     <lux-input
       [(value)]="emptyLabel"
       luxName="list_luxEmptyLabel"

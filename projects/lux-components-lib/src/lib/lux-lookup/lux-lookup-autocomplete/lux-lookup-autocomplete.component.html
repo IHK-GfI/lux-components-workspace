@@ -35,6 +35,7 @@
       [luxAriaDescribedby]="describedBy()"
       [luxAriaLabel]="luxAriaLabel()"
       [luxAriaLabelledby]="luxAriaLabelledby()"
+      [attr.aria-busy]="luxLoading() ? 'true' : null"
       #autoCompleteInput
     />
     @if (inputSuffix()) {
@@ -66,23 +67,30 @@
       [disableRipple]="true"
       (optionSelected)="selected($event)"
     >
-      @if (entriesCount() !== 1 && entriesCount() > luxMaximumDisplayed() && latestSearchValue()) {
-        <mat-option [disabled]="true" class="information-option">
-          <div class="lux-flex">
-            <div>{{ entriesCount() - luxMaximumDisplayed() }} Treffer werden nicht angezeigt. <br />Bitte verfeinern Sie Ihre Suche.</div>
-          </div>
+      @if (luxLoading()) {
+        <!-- während des Ladens Skeleton-Platzhalter anstelle der Optionen anzeigen -->
+        <mat-option class="lux-skeleton-option" [disabled]="true" [attr.aria-label]="'luxc.loading.options' | transloco">
+          <lux-skeleton luxVariant="rect" luxHeight="calc(var(--lux-component-option-min-height) - 8px)" [luxCount]="3" />
         </mat-option>
-      }
-      @for (entry of filtered(); track entry) {
-        @if (!entry.isUngueltig || (entry.isUngueltig && showUngueltige())) {
-          <mat-option
-            [value]="entry"
-            [ngClass]="{ invalid: entry.isUngueltig }"
-            [ngStyle]="getStyles(entry.isUngueltig)"
-            [disabled]="entry.isUngueltig && disableUngueltige()"
-          >
-            <span>{{ getLabel(entry) }}</span>
+      } @else {
+        @if (entriesCount() !== 1 && entriesCount() > luxMaximumDisplayed() && latestSearchValue()) {
+          <mat-option [disabled]="true" class="information-option">
+            <div class="lux-flex">
+              <div>{{ entriesCount() - luxMaximumDisplayed() }} Treffer werden nicht angezeigt. <br />Bitte verfeinern Sie Ihre Suche.</div>
+            </div>
           </mat-option>
+        }
+        @for (entry of filtered(); track entry) {
+          @if (!entry.isUngueltig || (entry.isUngueltig && showUngueltige())) {
+            <mat-option
+              [value]="entry"
+              [ngClass]="{ invalid: entry.isUngueltig }"
+              [ngStyle]="getStyles(entry.isUngueltig)"
+              [disabled]="entry.isUngueltig && disableUngueltige()"
+            >
+              <span>{{ getLabel(entry) }}</span>
+            </mat-option>
+          }
         }
       }
     </mat-autocomplete>

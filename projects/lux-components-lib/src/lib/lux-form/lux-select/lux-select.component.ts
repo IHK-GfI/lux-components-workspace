@@ -18,6 +18,8 @@ import {
 } from '@angular/core';
 import { MatOption } from '@angular/material/core';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LuxAriaDescribedbyDirective } from '../../lux-directives/lux-aria/lux-aria-describedby.directive';
 import { LuxAriaLabelDirective } from '../../lux-directives/lux-aria/lux-aria-label.directive';
 import { LuxAriaLabelledbyDirective } from '../../lux-directives/lux-aria/lux-aria-labelledby.directive';
@@ -54,7 +56,9 @@ import { LuxSelectVisibleOptionCountDirective } from '../lux-select-filter/lux-s
     LuxRenderPropertyPipe,
     LuxSelectPanelFilterComponent,
     LuxSelectFilterDirective,
-    LuxSelectVisibleOptionCountDirective
+    LuxSelectVisibleOptionCountDirective,
+    LuxSkeletonComponent,
+    TranslocoPipe
   ]
 })
 export class LuxSelectComponent<O = any, V = any, P = any> extends LuxFormLegacySelectableBase<O, V, P> {
@@ -100,6 +104,11 @@ export class LuxSelectComponent<O = any, V = any, P = any> extends LuxFormLegacy
    */
   readonly luxKeepOptionOrder = input(false);
 
+  /**
+   * Zeigt während des Ladens Skeleton-Platzhalter anstelle der Optionen im aufklappbaren Optionspanel an.
+   */
+  readonly luxLoading = input(false);
+
   // Potenziell eingebettetes Template für Darstellung der Labels
   readonly tempRef = contentChild(TemplateRef);
   readonly matOptions = viewChildren(MatOption);
@@ -114,6 +123,15 @@ export class LuxSelectComponent<O = any, V = any, P = any> extends LuxFormLegacy
    * während der Auswahl nicht springt.
    */
   readonly renderOptionIndexes = signal<number[]>([]);
+
+  /**
+   * Indizes der ausgewählten Optionen. Sie bleiben während des Ladens versteckt gerendert,
+   * damit MatSelect den aktuellen Wert weiterhin im Trigger anzeigt.
+   */
+  protected readonly selectedOptionIndexes = computed(() => {
+    const selected = this.value();
+    return (this.luxOptions() ?? []).flatMap((option, i) => (this.isOptionSelected(option, i, selected) ? [i] : []));
+  });
 
   /**
    * Label-Extractor für Filter-Directive.
@@ -273,9 +291,8 @@ export class LuxSelectComponent<O = any, V = any, P = any> extends LuxFormLegacy
   /**
    * Prüft, ob eine Option selektiert ist.
    */
-  private isOptionSelected(option: O, index: number): boolean {
+  private isOptionSelected(option: O, index: number, selected: V = this.getValue()): boolean {
     const value = this.luxPickValue() ? this.luxOptionsPickValue()[index] : option;
-    const selected = this.getValue();
 
     if (selected === null || selected === undefined) {
       return false;

@@ -52,6 +52,21 @@
     // stylelint-disable-next-line custom-property-pattern -- interne Laufzeitvariable, kein Token
     scroll-margin-top: var(--lux-select-filter-offset, 0px);
   }
+
+  // Platzhalter-Option für den Ladezustand: deaktiviert, aber nicht ausgegraut und über die volle Panel-Breite.
+  // Das Select-Panel hat oben kein Padding (Autocomplete-Panel: 8px), daher hier der zusätzliche Abstand.
+  .mat-mdc-option.mdc-list-item.mdc-list-item--disabled.lux-skeleton-option {
+    display: block;
+    padding-top: var(--lux-primitive-spacing-2);
+    cursor: default;
+    background-color: transparent;
+
+    .mdc-list-item__primary-text {
+      display: block;
+      width: 100%;
+      opacity: initial;
+    }
+  }
 }
 
 lux-select-ac,

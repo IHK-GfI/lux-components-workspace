@@ -43,7 +43,7 @@
 | luxMasterListLabel | string | Bestimmt das Aria-Label der Liste, welches für die Barrierefreiheit verwendet wird. Default: ''. |
 | luxMasterList | any[] | Enthält die aktuelle Master-Liste. Default: []. |
 | luxMasterSpinnerDelay | number | Die Zeitverzögerung in ms bis der Spinner angezeigt wird. Default: 1000. |
-| luxMasterIsLoading | boolean | Boolean-Flag der bestimmt, ob der Spinner angezeigt wird. Beim Setzen auf "true" wird die Verzögerung durch luxMasterSpinnerDelay berücksichtigt. Default: false. |
+| luxMasterIsLoading | boolean | Boolean-Flag der bestimmt, ob der Ladezustand angezeigt wird. Ist die Master-Liste noch leer, werden Skeleton-Platzhalter angezeigt. Sind bereits Einträge vorhanden (z. B. beim Nachladen), wird der Spinner angezeigt. Beim Setzen auf "true" wird die Verzögerung durch luxMasterSpinnerDelay berücksichtigt. Default: false. |
 | luxTagIdMaster         | string       | [LUX-Tag-Id](luxTagId-v22#direkte-konfiguration) für die automatischen Tests.                                                                                                       |
 | luxTagIdDetail         | string       | [LUX-Tag-Id](luxTagId-v22#direkte-konfiguration) für die automatischen Tests.                                                                                                       |
 | luxTitleLineBreak | boolean | Boolean-Flag, das bestimmt, ob die Titel und Untertitel in der Masteransicht beim Überschreiten der Breite mit "..." verkürzt oder mit Umbrüchen angezeigt werden. Default: false. |

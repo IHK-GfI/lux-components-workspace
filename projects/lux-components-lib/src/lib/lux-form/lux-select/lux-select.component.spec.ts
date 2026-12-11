@@ -16,7 +16,136 @@ import { LuxMediaQueryObserverService } from '../../lux-util/lux-media-query-obs
 import { LuxPickValueFnType } from '../lux-form-model/lux-form-selectable-base.class';
 import { LuxSelectComponent } from './lux-select.component';
 
+@Component({
+  template: `
+    <lux-select
+      luxLabel="Hobbys"
+      luxOptionLabelProp="label"
+      [luxOptions]="options"
+      [luxLoading]="loading()"
+      [luxEnableFilter]="enableFilter()"
+    />
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxSelectComponent]
+})
+class LuxLoadingSelectComponent {
+  loading = signal(false);
+  enableFilter = signal(false);
+  options = [
+    { label: 'Reiten', value: 'r' },
+    { label: 'Fußball', value: 'f' }
+  ];
+}
+
 describe('LuxSelectComponent', () => {
+  describe('Loading-State', () => {
+    let fixture: ComponentFixture<LuxLoadingSelectComponent>;
+
+    const openPanel = () => {
+      const select = fixture.debugElement.query(By.directive(LuxSelectComponent)).componentInstance as LuxSelectComponent;
+      select.matSelect()?.open();
+    };
+
+    afterEach(() => {
+      fixture.destroy();
+    });
+
+    beforeAll(() => {
+      LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    beforeEach(async () => {
+      // whenStable() wartet auf geplante Render-Callbacks, bevor LuxTestHelper Fake-Timer vorspult.
+      vi.useRealTimers();
+      fixture = TestBed.createComponent(LuxLoadingSelectComponent);
+      await LuxTestHelper.wait(fixture);
+    });
+
+    it('Sollte während des Ladens im geöffneten Panel drei Skeletons anstelle der Optionen anzeigen und aria-busy setzen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const select = fixture.debugElement.query(By.css('mat-select'));
+      expect(document.querySelectorAll('.lux-skeleton-option .lux-skeleton__item').length).toBe(3);
+      expect(document.querySelectorAll('mat-option:not(.lux-skeleton-option)').length).toBe(0);
+      expect(select.nativeElement.getAttribute('aria-busy')).toBe('true');
+    });
+
+    it('Sollte während des Ladens im geöffneten Panel einen zugänglichen Ladetext haben und keine A11y-Verstöße melden', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      expect(document.querySelector('.lux-skeleton-option')?.getAttribute('aria-label')).toBe('Optionen werden geladen.');
+      await LuxA11yTestHelper.expectNoA11yViolations(document.querySelector('.cdk-overlay-container') as HTMLElement);
+    });
+
+    it('Sollte nach dem Laden die Skeletons entfernen und die Optionen anzeigen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      expect(document.querySelector('.lux-skeleton-option')).not.toBeNull();
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+
+      const select = fixture.debugElement.query(By.css('mat-select'));
+      expect(document.querySelector('.lux-skeleton-option')).toBeNull();
+      expect(document.querySelectorAll('mat-option').length).toBe(2);
+      expect(select.nativeElement.getAttribute('aria-busy')).toBeNull();
+    });
+
+    it('Sollte den ausgewählten Wert während des Ladens weiterhin anzeigen', async () => {
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      (document.querySelectorAll('.mat-mdc-select-panel mat-option')[1] as HTMLElement).click();
+      await LuxTestHelper.wait(fixture);
+
+      const valueText = () => fixture.debugElement.query(By.css('.mat-mdc-select-value-text'))?.nativeElement.textContent.trim() ?? '';
+      expect(valueText()).toBe('Fußball');
+
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(valueText()).toBe('Fußball');
+
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      const visibleOptions = Array.from(document.querySelectorAll<HTMLElement>('mat-option')).filter((o) => o.style.display !== 'none');
+      expect(visibleOptions.length).toBe(1);
+      expect(visibleOptions[0].classList).toContain('lux-skeleton-option');
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      expect(valueText()).toBe('Fußball');
+    });
+
+    it('Sollte Fokus und Eingabe des offenen Filters beim Wechsel des Ladezustands beibehalten', async () => {
+      fixture.componentInstance.enableFilter.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const filter = document.querySelector<HTMLInputElement>('input.lux-select-panel-filter-input')!;
+      expect(document.activeElement).toBe(filter);
+      filter.value = 'Rei';
+      LuxTestHelper.dispatchFakeEvent(filter, 'input');
+
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(document.activeElement).toBe(filter);
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      expect(document.activeElement).toBe(filter);
+      expect(filter.value).toBe('Rei');
+    });
+  });
+
   let dir: any;
 
   beforeEach(async () => {

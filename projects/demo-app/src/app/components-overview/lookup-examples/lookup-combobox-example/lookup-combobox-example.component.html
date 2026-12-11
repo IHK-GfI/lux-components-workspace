@@ -7,6 +7,7 @@
       <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
       <lux-lookup-combobox
         luxAutofocus
+        [luxLoading]="loading()"
         [luxPlaceholder]="placeholder()"
         [luxLabel]="label()"
         [luxHint]="hint()"
@@ -258,6 +259,21 @@
       luxHint="Diese Property veringert das Padding innerhalb des Controls."
       [luxNoTopLabel]="true"
     />
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-toggle
+        class="lux-flex-auto"
+        [checked]="loading()"
+        (checkedChange)="setLoading($event)"
+        luxLabel="luxLoading"
+        [luxNoTopLabel]="true"
+      >
+        <lux-form-hint
+          >Zeigt während des Ladens der Optionen drei Skeleton-Platzhalter in der Breite des aufgeklappten Optionspanels an. Der Zustand
+          wird nach fünf Sekunden automatisch zurückgesetzt.</lux-form-hint
+        >
+      </lux-toggle>
+      <app-status-marker [markerType]="markerTypeNew" />
+    </div>
   </example-base-simple-options>
   <example-base-advanced-options class="lux-flex lux-flex-col lux-gap-4">
     <lux-input
