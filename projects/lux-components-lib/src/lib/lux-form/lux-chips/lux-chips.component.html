@@ -108,6 +108,7 @@
           [matAutocomplete]="auto"
           [attr.aria-labelledby]="labelledBy() ?? null"
           [attr.aria-label]="luxAriaLabel() ?? null"
+          [attr.aria-busy]="luxLoading() ? 'true' : null"
           [disabled]="isDisabled() || isReadonly()"
           (matChipInputTokenEnd)="inputAdd(input)"
           (focusout)="onFocusOut()"
@@ -117,7 +118,7 @@
           class="lux-chips-autocomplete-input lux-flex lux-flex-grow-1 lux-flex-shrink-1 lux-flex-basis-auto"
           #input
         />
-        @if (displayedOptions().length > 0) {
+        @if (displayedOptions().length > 0 || luxLoading()) {
           <svg
             class="lux-select-arrow"
             [class.lux-rotate]="matAutocompleteTrigger()?.panelOpen"
@@ -137,10 +138,17 @@
           (opened)="onAutoCompleteOpened()"
           #auto="matAutocomplete"
         >
-          @for (option of displayedOptions(); track option) {
-            <mat-option [value]="option">
-              {{ option }}
+          @if (luxLoading()) {
+            <!-- während des Ladens Skeleton-Platzhalter anstelle der Optionen anzeigen -->
+            <mat-option class="lux-skeleton-option" [disabled]="true" [attr.aria-label]="'luxc.loading.options' | transloco">
+              <lux-skeleton luxVariant="rect" luxHeight="calc(var(--lux-component-option-min-height) - 8px)" [luxCount]="3" />
             </mat-option>
+          } @else {
+            @for (option of displayedOptions(); track option) {
+              <mat-option [value]="option">
+                {{ option }}
+              </mat-option>
+            }
           }
         </mat-autocomplete>
       } @else {

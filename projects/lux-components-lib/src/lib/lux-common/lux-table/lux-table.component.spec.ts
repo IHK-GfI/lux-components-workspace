@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, afterEach, expect, vi } from 'vitest';
+import { describe, it, beforeAll, beforeEach, afterEach, expect, vi } from 'vitest';
 // noinspection DuplicatedCode
 import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, inject, TestBed } from '@angular/core/testing';
@@ -9,8 +9,8 @@ import { NgStyle } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { By } from '@angular/platform-browser';
-import { LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
-import { Observable, of, throwError, timer } from 'rxjs';
+import { LuxA11yTestHelper, LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
+import { NEVER, Observable, of, throwError, timer } from 'rxjs';
 import { delay, ignoreElements, switchMap, tap } from 'rxjs/operators';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
 import { LuxConsoleService } from '../../lux-util/lux-console.service';
@@ -71,6 +71,47 @@ describe('LuxTableComponent', () => {
       component = fixture.componentInstance;
       luxTableComponent = fixture.debugElement.query(By.directive(LuxTableComponent)).componentInstance;
       await LuxTestHelper.wait(fixture);
+    });
+
+    it('Sollte während des Filterns (Debounce) kein Skeleton anzeigen', async () => {
+      component.dataSource.set([
+        { c1: 1, c2: 'Hydrogen' },
+        { c1: 2, c2: 'Helium' }
+      ]);
+      component.showFilter.set(true);
+      await detectChangesAndFlush(fixture);
+
+      const content: HTMLElement = fixture.nativeElement.querySelector('.lux-table-content');
+
+      luxTableComponent.filtered$.next('Hel');
+      fixture.detectChanges();
+
+      expect(luxTableComponent.isLoading()).toBe(true);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(content.classList).not.toContain('lux-hide');
+
+      await LuxTestHelper.wait(fixture, 500);
+    });
+
+    it('Sollte bei statischen Daten über isLoadingResults kein Skeleton anstelle der Zeilen anzeigen', async () => {
+      // Daten vor der ersten Change Detection setzen: Der luxData-Setter läuft dann vor dem ersten Lauf des DAO-Effects.
+      const staticFixture = TestBed.createComponent(TableComponent);
+      staticFixture.componentInstance.dataSource.set([
+        { c1: 1, c2: 'Hydrogen' },
+        { c1: 2, c2: 'Helium' }
+      ]);
+      const staticTable: LuxTableComponent = staticFixture.debugElement.query(By.directive(LuxTableComponent)).componentInstance;
+      await LuxTestHelper.wait(staticFixture);
+
+      staticTable.isLoadingResults = true;
+      await detectChangesAndFlush(staticFixture);
+
+      expect(staticTable.isLoading()).toBe(true);
+      expect(staticFixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(staticFixture.nativeElement.querySelector('.lux-table-content').classList).not.toContain('lux-hide');
+
+      staticTable.isLoadingResults = false;
+      await detectChangesAndFlush(staticFixture);
     });
 
     it('Sollte die Progressbar standardmäßig während des Filterns anzeigen', async () => {
@@ -934,6 +975,102 @@ describe('LuxTableComponent', () => {
       expect(component).toBeTruthy();
     });
 
+    it('Sollte das Layout der Tabelle (Kopf, Seitengröße als Zeilenanzahl, Multiselect, Fuß) im Skeleton andeuten', async () => {
+      component.httpDao().loadData = () =>
+        of({ items: component.httpDao().dataSourceFix, totalCount: component.httpDao().dataSourceFix.length }).pipe(delay(1000));
+
+      await detectChangesAndFlush(fixture);
+
+      const skeleton: HTMLElement = fixture.nativeElement.querySelector('.lux-table-skeleton');
+      expect(skeleton.querySelectorAll('thead th').length).toBe(3);
+      expect(skeleton.querySelectorAll('thead th lux-skeleton').length).toBe(3);
+      expect(skeleton.querySelector('th.lux-multiselect-th')).not.toBeNull();
+      expect(skeleton.querySelectorAll('tbody tr').length).toBe(5);
+      expect(skeleton.querySelectorAll('tbody td.lux-multiselect-td lux-skeleton').length).toBe(5);
+      expect(skeleton.querySelectorAll('tfoot td').length).toBe(3);
+      expect(skeleton.querySelectorAll('tfoot td lux-skeleton').length).toBe(3);
+
+      const pagerSkeleton: HTMLElement = fixture.nativeElement.querySelector('lux-paginator .lux-paginator-skeleton');
+      expect(pagerSkeleton.querySelectorAll('lux-skeleton').length).toBe(7);
+
+      await LuxTestHelper.wait(fixture, 1000);
+
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
+
+      await vi.runAllTimersAsync();
+    });
+
+    it('Sollte bei einer großen Seitengröße höchstens zehn Skeleton-Zeilen anzeigen', async () => {
+      component.pageSize.set(1000);
+      component.httpDao().loadData = () => NEVER;
+      await detectChangesAndFlush(fixture);
+
+      expect(fixture.nativeElement.querySelectorAll('.lux-table-skeleton tbody tr')).toHaveLength(10);
+    });
+
+    it('Sollte während des Ladens ein Skeleton anstelle der Tabelle anzeigen und aria-busy setzen', async () => {
+      component.httpDao().loadData = () =>
+        of({ items: component.httpDao().dataSourceFix, totalCount: component.httpDao().dataSourceFix.length }).pipe(delay(1000));
+
+      await detectChangesAndFlush(fixture);
+
+      const content: HTMLElement = fixture.nativeElement.querySelector('.lux-table-content');
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton lux-skeleton')).not.toBeNull();
+      expect(content.classList).toContain('lux-hide');
+      expect(content.parentElement?.getAttribute('aria-busy')).toBe('true');
+
+      await LuxTestHelper.wait(fixture, 1000);
+
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(content.classList).not.toContain('lux-hide');
+      expect(content.parentElement?.getAttribute('aria-busy')).toBeNull();
+
+      await vi.runAllTimersAsync();
+    });
+
+    it('Sollte nach dem ersten Laden kein Skeleton mehr anzeigen, damit der Fokus beim Blättern erhalten bleibt', async () => {
+      component.httpDao().loadData = () => of({ items: component.httpDao().dataSourceFix, totalCount: 50 }).pipe(delay(1000));
+      await detectChangesAndFlush(fixture);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
+      await LuxTestHelper.wait(fixture, 1000);
+
+      const nextButton: HTMLButtonElement = fixture.nativeElement.querySelector('.mat-mdc-paginator-navigation-next');
+      const content: HTMLElement = fixture.nativeElement.querySelector('.lux-table-content');
+      nextButton.focus();
+      nextButton.click();
+      fixture.detectChanges();
+
+      expect(luxTableComponent.isLoading()).toBe(true);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
+      expect(content.classList).not.toContain('lux-hide');
+      expect(nextButton.closest('mat-paginator')?.getAttribute('style') ?? '').not.toContain('display: none');
+      expect(document.activeElement).toBe(nextButton);
+
+      await LuxTestHelper.wait(fixture, 1000);
+      expect(document.activeElement).toBe(nextButton);
+
+      await vi.runAllTimersAsync();
+    });
+
+    it('Sollte beim Wechsel des DAOs wieder ein Skeleton anzeigen', async () => {
+      await detectChangesAndFlush(fixture);
+      await LuxTestHelper.wait(fixture, 1000);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+
+      const newHttpDao = new TestHttpDao();
+      newHttpDao.loadData = () => of({ items: newHttpDao.dataSourceFix, totalCount: newHttpDao.dataSourceFix.length }).pipe(delay(1000));
+      component.httpDao.set(newHttpDao);
+      await detectChangesAndFlush(fixture);
+
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
+
+      await LuxTestHelper.wait(fixture, 1000);
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+
+      await vi.runAllTimersAsync();
+    });
+
     it('Sollte die Progressbar ausblenden, den Platz freigeben und die Tabelle sperren, wenn luxShowProgress false ist', async () => {
       component.showProgress.set(false);
       component.httpDao().loadData = () =>
@@ -1174,6 +1311,21 @@ describe('LuxTableComponent', () => {
         expect(component.loadingChanges).toEqual([true, false]);
         expect(fixture.nativeElement.querySelector('.lux-table-overlay').classList.contains('lux-table-overlay-active')).toBe(false);
         expect(luxTableComponent.dataSource.data.length).toEqual(0);
+      });
+
+      it('Sollte nach einem fehlgeschlagenen ersten Request beim Sortieren kein Skeleton mehr anzeigen', async () => {
+        component.httpDao().loadData = () => timer(1000).pipe(switchMap(() => throwError(() => new Error('Serverfehler'))));
+        await detectChangesAndFlush(fixture);
+        expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
+        await LuxTestHelper.wait(fixture, 1000);
+
+        component.httpDao().loadData = () => NEVER;
+        luxTableComponent.loadHttpDAOData();
+        fixture.detectChanges();
+
+        expect(luxTableComponent.isLoading()).toBe(true);
+        expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+        expect(fixture.nativeElement.querySelector('.lux-table-content').classList).not.toContain('lux-hide');
       });
 
       it('Sollte beim Blättern einen laufenden Request abbrechen', async () => {
@@ -1420,6 +1572,52 @@ describe('LuxTableComponent', () => {
       expect(luxTableComponent['loadHttpDAOData']).toHaveBeenCalled();
 
       await LuxTestHelper.wait(fixture);
+    });
+  });
+
+  describe('A11y (Ladezustand)', () => {
+    beforeAll(() => {
+      LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    it('Sollte während des Filterns (Debounce) keine A11y-Verstöße haben', async () => {
+      const fixture = TestBed.createComponent(TableComponent);
+      const component = fixture.componentInstance;
+      const luxTableComponent: LuxTableComponent = fixture.debugElement.query(By.directive(LuxTableComponent)).componentInstance;
+      component.dataSource.set([
+        { c1: 1, c2: 'Hydrogen' },
+        { c1: 2, c2: 'Helium' }
+      ]);
+      component.showFilter.set(true);
+      await detectChangesAndFlush(fixture);
+
+      luxTableComponent.filtered$.next('Hel');
+      fixture.detectChanges();
+
+      expect(luxTableComponent.isLoading()).toBe(true);
+      expect(fixture.nativeElement.querySelector('lux-progress')).not.toBeNull();
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
+
+      await vi.runAllTimersAsync();
+    });
+
+    it('Sollte während des Ladens über HTTP-DAO (Skeleton, aria-busy, Progressbar) keine A11y-Verstöße haben', async () => {
+      const fixture = TestBed.createComponent(HttpDaoTableComponent);
+      const component = fixture.componentInstance;
+      component.httpDao().loadData = () =>
+        of({ items: component.httpDao().dataSourceFix, totalCount: component.httpDao().dataSourceFix.length }).pipe(delay(1000));
+      await detectChangesAndFlush(fixture);
+
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('.lux-table[aria-busy="true"]')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton .lux-sr-only').textContent.trim()).toBe('Verarbeitung läuft.');
+      // Der LiveAnnouncer setzt den Text verzögert (100 ms).
+      await vi.advanceTimersByTimeAsync(100);
+      expect(document.querySelector('.cdk-live-announcer-element')?.textContent?.trim()).toBe('Verarbeitung läuft.');
+      expect(fixture.nativeElement.querySelector('lux-progress')).not.toBeNull();
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
+
+      await vi.runAllTimersAsync();
     });
   });
 
@@ -2063,7 +2261,7 @@ class TableCursorBoundComponent {
       luxColumnStorageKey="test-table"
       [luxShowPagination]="true"
       [luxShowFilter]="true"
-      [luxPageSize]="5"
+      [luxPageSize]="pageSize()"
       [(luxSelected)]="selected"
       [luxMultiSelect]="true"
     >
@@ -2106,6 +2304,7 @@ class TableCursorBoundComponent {
 })
 class HttpDaoTableComponent {
   httpDao = signal<TestHttpDao>(new TestHttpDao());
+  pageSize = signal(5);
   showProgress = signal(true);
   loadingChanges: boolean[] = [];
   tableLoading = false;

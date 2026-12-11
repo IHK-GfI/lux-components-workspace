@@ -37,7 +37,8 @@
 | luxHidePageSize         | boolean                      | false             | Verstecke die Seitengrößen-Auswahl                                                 |
 | luxDisabled             | boolean                      | false             | Deaktiviere den Paginator                                                          |
 | luxDense                | boolean                      | true              | Reduziert die Höhe der Komponente (kompakter Modus)                                |
-| luxNoWrap               | boolean                      | false             | Verhindert einen Umbruch innerhalb des Paginators                                  |
+| luxNoWrap               | boolean                      | false             | Verhindert einen Umbruch innerhalb des Paginators und seines Skeletons             |
+| luxLoading              | boolean                      | false             | Ersetzt den Paginator durch ein Skeleton (z. B. während Daten laden). Der Paginator bleibt dabei im DOM |
 | luxItemsPerPageLabel    | string \| undefined          | undefined         | Optionales Override für das Label der Seitengrößen-Auswahl                         |
 | luxNextPageLabel        | string \| undefined          | undefined         | Optionales Override für das Label des Nächste-Seite-Buttons                        |
 | luxPreviousPageLabel    | string \| undefined          | undefined         | Optionales Override für das Label des Vorherige-Seite-Buttons                      |
@@ -82,6 +83,14 @@
 ### LuxPaginatorIntl
 
 Die Beschriftungen des Paginators (Seitengröße, Vor/Zurück, Erste/Letzte Seite und das Bereichslabel "x - y von z") stammen aus der exportierten Klasse `LuxPaginatorIntl`. Sie erweitert `MatPaginatorIntl`, verwendet die LUX-Übersetzungen (Transloco) und aktualisiert die Texte beim Sprachwechsel. Die Komponente stellt sie selbst bereit; einzelne Texte lassen sich über die Label-Inputs (z.B. `luxItemsPerPageLabel`, `luxGetRangeLabel`) überschreiben.
+
+### Skeleton-Maße (Theme)
+
+In der Paginator-Demo lässt sich der Ladezustand mit `luxLoading` einschalten. Er endet nach fünf Sekunden automatisch und kann auch vorher ausgeschaltet werden. Mit `luxHidePageSize`, `luxShowFirstLastButtons`, `luxDense` und `luxNoWrap` lässt sich das Layout der Platzhalter vergleichen.
+
+Das Skeleton (`luxLoading`) verwendet Material-Tokens für die Höhe des Paginators (`--mat-paginator-container-size`), die Breite und Höhe der Seitengrößenauswahl (`--mat-paginator-page-size-select-width` und `--mat-paginator-form-field-container-height`) sowie die Größe der Buttons und ihrer Icons (`--mat-icon-button-state-layer-size` und `--mat-icon-button-icon-size`).
+
+Bei `luxDense` bestimmt `--lux-component-paginator-skeleton-dense-select-height` die Höhe der Auswahl. Die Breiten der Textplatzhalter lassen sich für einzelne Paginatoren über `--lux-component-paginator-skeleton-page-size-label-width` und `--lux-component-paginator-skeleton-range-label-width` überschreiben.
 
 ## Beispiele
 

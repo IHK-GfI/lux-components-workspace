@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { disabled, FormField, form, readonly, required } from '@angular/forms/signals';
 import {
@@ -19,6 +19,8 @@ import { ExampleFormDisableComponent } from '../../../example-base/example-form-
 import { ExampleFormValueComponent } from '../../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../../base/status-marker/status-marker.model';
 import { LookupExampleComponent } from '../lookup-example.component';
 
 @Component({
@@ -42,7 +44,8 @@ import { LookupExampleComponent } from '../lookup-example.component';
     ExampleFormDisableComponent,
     ExampleBaseAdvancedOptionsComponent,
     JsonPipe,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class LookupComboboxExampleComponent extends LookupExampleComponent implements OnInit {
@@ -69,9 +72,26 @@ export class LookupComboboxExampleComponent extends LookupExampleComponent imple
   readonly visibleOptionCount = signal(0);
   readonly labelLongFormat = signal(false);
   readonly denseFormat = signal(false);
+  readonly loading = signal(false);
+  readonly markerTypeNew = DemoMarkerType.New;
+  private loadingTimeoutId?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    super();
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.loadingTimeoutId));
+  }
 
   override ngOnInit() {
     super.ngOnInit();
+  }
+
+  setLoading(loading: boolean) {
+    clearTimeout(this.loadingTimeoutId);
+    this.loading.set(loading);
+
+    if (loading) {
+      this.loadingTimeoutId = setTimeout(() => this.loading.set(false), 5000);
+    }
   }
 
   reloadDataIntern() {

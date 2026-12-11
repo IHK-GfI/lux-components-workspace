@@ -41,6 +41,7 @@ import {
   MatTable
 } from '@angular/material/table';
 import { LuxPageEvent, LuxPaginatorComponent } from '@ihk-gfi/lux-components/lux-paginator';
+import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { of, Subject, Subscription } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, finalize, tap } from 'rxjs/operators';
@@ -76,6 +77,7 @@ export interface LuxTableDoubleClickEventType<T> {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     LuxProgressComponent,
+    LuxSkeletonComponent,
     NgClass,
     LuxInputComponent,
     LuxInputPrefixComponent,
@@ -260,6 +262,7 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
   @Input()
   set luxData(data: any[]) {
     data = data ? data : [];
+    this.dataReceived.set(true);
     this.dataSource.data = data;
     if (this.dataSource) {
       // Sofort setzen, damit die noData-Zeile bereits im ersten CD-Zyklus korrekt
@@ -307,7 +310,11 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
   private columnSubscriptions: Subscription[] = [];
   private lastEmittedLoading = false;
   private loadingChangeScheduled = false;
-  private filterPending = false;
+  private readonly filterPending = signal(false);
+  private readonly dataReceived = signal(false);
+  // Das Skeleton ersetzt die Tabelle nur, solange noch keine Daten vorliegen (erstes Laden bzw. neues DAO) und nicht während des Filter-Debounce.
+  // Beim Blättern, Sortieren und Filtern bleibt die Tabelle sichtbar, damit der Tastaturfokus (Paginator, Sort-Header) nicht verloren geht.
+  protected readonly showSkeleton = computed(() => this._isLoading() && !this.filterPending() && !this.dataReceived());
   private tableColumnsChangedSubscription?: Subscription;
   private sortChangedSubscription?: Subscription;
   private selectedSubscription?: Subscription;
@@ -374,10 +381,16 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
     });
 
     effect(() => {
-      this.luxHttpDAO();
+      const luxHttpDAO = this.luxHttpDAO();
       // untracked(), da loadHttpDAOData() u.a. den Ladezustand (Signal _isLoading) liest und setzt.
       // Ohne untracked() würde jeder Wechsel des Ladezustands die Daten erneut laden.
       untracked(() => {
+        // Ein neues DAO liefert neue Daten: Beim Laden wieder das Skeleton anzeigen.
+        // Ohne DAO (statische Daten über luxData) bleibt der Stand erhalten, sonst würde z. B.
+        // isLoadingResults = true bereits angezeigte Zeilen durch das Skeleton ersetzen.
+        if (luxHttpDAO) {
+          this.dataReceived.set(false);
+        }
         if (!this.init) {
           this.resetPaginatorToFirstPage();
           this.httpRequestConf.page = 0;
@@ -386,6 +399,14 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
           this.loadHttpDAOData();
         }
       });
+    });
+
+    effect(() => {
+      // Den Ladezustand über den LiveAnnouncer ansagen: Dessen Live-Region liegt außerhalb des
+      // aria-busy-Containers und existiert bereits vor der Ansage, Screenreader lesen sie daher zuverlässig vor.
+      if (this.showSkeleton()) {
+        untracked(() => this.liveAnnouncer.announce(this.tService.translate('luxc.loading.busy'), 'polite'));
+      }
     });
 
     effect(() => {
@@ -648,6 +669,36 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
   }
 
   /**
+   * Beschreibt die aktuell sichtbaren Spalten für das Skeleton, das beim Laden das Tabellen-Layout andeutet.
+   */
+  protected skeletonColumns(): { def: string; width: string | null; isMultiSelect: boolean; hasHeader: boolean; hasFooter: boolean }[] {
+    const columns = this.tableColumns;
+    const widths = this.luxColWidthsPercent();
+    return this.dataColumnDefs.map((def) => {
+      if (def === 'multiSelect') {
+        // Die Breite der Multiselect-Spalte kommt aus dem CSS (128px).
+        return { def, width: null, isMultiSelect: true, hasHeader: true, hasFooter: true };
+      }
+      const index = columns.findIndex((column) => column.luxColumnDef() === def);
+      return {
+        def,
+        width: widths && widths[index] ? widths[index] + '%' : 'unset',
+        isMultiSelect: false,
+        hasHeader: !!columns[index]?.header(),
+        hasFooter: !!columns[index]?.footer()
+      };
+    });
+  }
+
+  /**
+   * Anzahl der Skeleton-Zeilen: bis zu 10 entsprechend der Seitengröße, ohne Paginator 5.
+   */
+  protected skeletonRows(): number[] {
+    const rowCount = this.luxShowPagination() ? this.getPaginatorPageSize() : 5;
+    return Array.from({ length: Math.min(10, Math.max(1, rowCount)) }, (_, i) => i);
+  }
+
+  /**
    * Gibt über den liveAnnouncer eine Nachricht aus, dass sich die Sortierung einer Spalte geändert hat.
    * @param sort
    */
@@ -720,6 +771,10 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
             this.finishHttpLoading();
             return of(error);
           }),
+          // Jeder abgeschlossene Request (Daten, Fehler oder leer) beendet das erste Laden, sonst würde
+          // nach einem Fehler jedes Blättern/Sortieren die Tabelle samt Fokus hinter dem Skeleton verbergen.
+          // Ein abgebrochener Request (unsubscribe) schließt nicht ab und ändert daher nichts.
+          tap({ complete: () => this.dataReceived.set(true) }),
           // Auch ohne emittierten Wert (z. B. EMPTY oder Abbruch) darf der Ladezustand nicht hängen bleiben
           finalize(() => this.finishHttpLoading())
         )
@@ -952,8 +1007,8 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
       this.filterChangedSubscription.unsubscribe();
 
       // Ein abgebrochener Filter-Debounce darf den Ladezustand nicht blockieren
-      if (this.filterPending) {
-        this.filterPending = false;
+      if (this.filterPending()) {
+        this.filterPending.set(false);
         if (!this.isHttpRequestPending()) {
           this.setLoading(false);
         }
@@ -964,13 +1019,13 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
         .asObservable()
         .pipe(
           tap(() => {
-            this.filterPending = true;
+            this.filterPending.set(true);
             this.setLoading(true);
           }),
           debounceTime(500),
           distinctUntilChanged((x: string, y: string) => {
             if (x === y) {
-              this.filterPending = false;
+              this.filterPending.set(false);
               // Ein noch laufender Request für denselben Filter bestimmt weiterhin den Ladezustand
               if (!this.isHttpRequestPending()) {
                 this.setLoading(false);
@@ -981,7 +1036,7 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
           })
         )
         .subscribe((filterValue: string) => {
-          this.filterPending = false;
+          this.filterPending.set(false);
           filterValue = filterValue.trim();
           filterValue = filterValue.toLocaleLowerCase();
           this.resetPaginatorToFirstPage();
@@ -1054,7 +1109,7 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
    * Beendet den Ladezustand eines DAO-Requests, sofern kein Filter-Debounce mehr aussteht.
    */
   private finishHttpLoading() {
-    if (!this.filterPending) {
+    if (!this.filterPending()) {
       this.setLoading(false);
     }
   }

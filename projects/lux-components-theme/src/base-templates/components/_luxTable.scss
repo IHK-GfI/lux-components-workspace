@@ -29,6 +29,10 @@ lux-table {
     background-color: var(--lux-base-selected-background-color);
   }
 
+  .lux-table-skeleton-checkbox {
+    margin-left: var(--lux-component-table-skeleton-checkbox-offset, 11px);
+  }
+
   .lux-table {
     // äusserstes div
     height: 100%;

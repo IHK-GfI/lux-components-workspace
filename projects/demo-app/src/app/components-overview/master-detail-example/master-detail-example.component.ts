@@ -252,4 +252,19 @@ export class MasterDetailExampleComponent implements OnInit, OnDestroy {
   fillListLastTenItems() {
     this.masterEntries.set(this.allMasterEntries.slice(this.allMasterEntries.length - 10, this.allMasterEntries.length));
   }
+
+  /**
+   * Simuliert das Erstladen der Master-Liste: Während des Ladens werden Skeleton-Platzhalter angezeigt.
+   */
+  simulateInitialLoad() {
+    this.masterEntries.set([]);
+    this.selectedDetail.set(-1);
+    this.masterIsReloading.set(true);
+    of(null)
+      .pipe(take(1), delay(2000))
+      .subscribe(() => {
+        this.fillListFirstTenItems();
+        this.masterIsReloading.set(false);
+      });
+  }
 }

@@ -24,6 +24,7 @@
         [luxDisabled]="disabled()"
         [luxDense]="denseFormat()"
         [luxNoWrap]="noWrap()"
+        [luxLoading]="loading()"
         [luxItemsPerPageLabel]="toOptionalLabel(itemsPerPageLabel())"
         [luxNextPageLabel]="toOptionalLabel(nextPageLabel())"
         [luxPreviousPageLabel]="toOptionalLabel(previousPageLabel())"
@@ -64,6 +65,17 @@
     <lux-toggle luxLabel="luxShowFirstLastButtons" [(checked)]="showFirstLastButtons" [luxNoLabels]="true" />
     <lux-toggle luxLabel="luxHidePageSize" [(checked)]="hidePageSize" [luxNoLabels]="true" />
     <lux-toggle luxLabel="luxDisabled" [(checked)]="disabled" [luxNoLabels]="true" />
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-toggle
+        class="lux-flex-auto"
+        luxLabel="luxLoading"
+        luxHint="Zeigt Platzhalter anstelle der Bedienelemente. Der Ladezustand endet nach fünf Sekunden automatisch."
+        [checked]="loading()"
+        (checkedChange)="setLoading($event)"
+        [luxNoTopLabel]="true"
+      />
+      <app-status-marker [markerType]="markerTypeNew" />
+    </div>
     <lux-toggle luxLabel="luxDense" [(checked)]="denseFormat" [luxNoLabels]="true" />
     <lux-toggle luxLabel="luxNoWrap" [(checked)]="noWrap" [luxNoLabels]="true" />
   </example-base-simple-options>

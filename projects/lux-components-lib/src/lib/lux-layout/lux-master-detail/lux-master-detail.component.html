@@ -36,6 +36,7 @@
         [luxScrollPercent]="85"
         [luxImmediateCallback]="true"
         [luxIsLoading]="luxMasterIsLoading()"
+        [luxLoading]="luxMasterIsLoading() && luxMasterList().length === 0"
         [luxEmptyIconSize]="luxEmptyIconMasterSize()"
         luxEmptyLabel="{{ luxEmptyLabelMaster() || ('luxc.master-detail.master.empty_label' | transloco) }}"
         [luxEmptyIconName]="luxEmptyIconMaster()"
@@ -67,18 +68,29 @@
           </lux-list-item>
         }
 
-        <div
-          #masterSpinnerCard
-          class="lux-master-progress-container"
-          [ngClass]="{ 'lux-spinner-hidden': !luxMasterIsLoading(), 'lux-spinner-fade-in': spinnerFadeIn() }"
-        >
-          @if (luxMasterIsLoading()) {
-            <br />
-          }
-          <mat-progress-spinner class="lux-m-space-2" color="primary" mode="indeterminate" diameter="48"> </mat-progress-spinner>
-          @if (luxMasterIsLoading()) {
-            <br />
-          }
+        <!-- Die Zeile wird ohne Laden ganz ausgeblendet, sonst enthält das Grid eine zusätzliche leere Zeile. -->
+        <div role="row" [class.lux-display-none]="!luxMasterIsLoading()">
+          <div
+            #masterSpinnerCard
+            role="gridcell"
+            class="lux-master-progress-container"
+            [ngClass]="{ 'lux-spinner-hidden': !luxMasterIsLoading(), 'lux-spinner-fade-in': spinnerFadeIn() }"
+          >
+            @if (luxMasterIsLoading()) {
+              <br />
+            }
+            <mat-progress-spinner
+              class="lux-m-space-2"
+              color="primary"
+              mode="indeterminate"
+              diameter="48"
+              [attr.aria-label]="'luxc.loading.busy' | transloco"
+            >
+            </mat-progress-spinner>
+            @if (luxMasterIsLoading()) {
+              <br />
+            }
+          </div>
         </div>
       </lux-list>
     </div>

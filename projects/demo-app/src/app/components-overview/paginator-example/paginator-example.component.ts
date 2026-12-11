@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, model, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, model, signal, untracked } from '@angular/core';
 import {
   LuxCardComponent,
   LuxCardContentComponent,
@@ -7,6 +7,8 @@ import {
   LuxToggleComponent
 } from '@ihk-gfi/lux-components';
 import { LuxPageEvent, LuxPaginatorComponent, LuxRangeLabelFn } from '@ihk-gfi/lux-components/lux-paginator';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 import { ExampleBaseContentComponent } from '../../example-base/example-base-root/example-base-subcomponents/example-base-content/example-base-content.component';
 import { ExampleBaseAdvancedOptionsComponent } from '../../example-base/example-base-root/example-base-subcomponents/example-base-options/example-base-advanced-options.component';
 import { ExampleBaseSimpleOptionsComponent } from '../../example-base/example-base-root/example-base-subcomponents/example-base-options/example-base-simple-options.component';
@@ -27,7 +29,8 @@ import { logResult } from '../../example-base/example-base-util/example-base-hel
     LuxToggleComponent,
     LuxInputComponent,
     LuxSelectComponent,
-    ExampleBaseAdvancedOptionsComponent
+    ExampleBaseAdvancedOptionsComponent,
+    StatusMarkerComponent
   ]
 })
 export class PaginatorExampleComponent {
@@ -65,6 +68,9 @@ export class PaginatorExampleComponent {
   readonly lastPageLabel = model('');
 
   readonly showOutputEvents = model(false);
+  readonly loading = signal(false);
+  readonly markerTypeNew = DemoMarkerType.New;
+  private loadingTimeoutId?: ReturnType<typeof setTimeout>;
 
   // Computed Signals
   readonly length = computed(() => this.loremContent.length);
@@ -73,8 +79,18 @@ export class PaginatorExampleComponent {
   readonly rangeLabel = computed<LuxRangeLabelFn | undefined>(() => this.resolveRangeLabel(this.selectedRangeLabelOption()));
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.loadingTimeoutId));
     this.setupPageSizeOptionsEffect();
     this.setupPageIndexClampingEffect();
+  }
+
+  setLoading(loading: boolean): void {
+    clearTimeout(this.loadingTimeoutId);
+    this.loading.set(loading);
+
+    if (loading) {
+      this.loadingTimeoutId = setTimeout(() => this.loading.set(false), 5000);
+    }
   }
 
   onPageChange(event: LuxPageEvent): void {

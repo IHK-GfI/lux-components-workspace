@@ -40,18 +40,19 @@ test('menu-divider/panel', async ({ page }) => {
 
   const panel = page.locator('.lux-menu-panel:not(.lux-menu-section-panel)');
   const divider = panel.locator('mat-divider.lux-menu-item-divider');
+  const firstItem = panel.getByRole('menuitem', { name: 'Registrierung' });
   await expect(divider).toHaveCount(2);
   await expect(divider.nth(0)).toHaveAttribute('aria-hidden', 'true');
   await expect(divider.nth(1)).toHaveAttribute('aria-hidden', 'true');
-  await expect(panel.getByRole('menuitem', { name: 'Registrierung' }).locator('xpath=following-sibling::*[1]')).toHaveClass(
-    /lux-menu-item-divider/
-  );
+  await expect(firstItem.locator('xpath=following-sibling::*[1]')).toHaveClass(/lux-menu-item-divider/);
   await expect(divider.nth(0).locator('xpath=following-sibling::*[1]')).toContainText('FAQ');
   await expect(panel.getByRole('menuitem', { name: 'Downloads' }).locator('xpath=following-sibling::*[1]')).toHaveClass(
     /lux-menu-item-divider/
   );
   await expect(divider.nth(1).locator('xpath=following-sibling::*[1]')).toContainText('Extralanges Beispiellabel');
 
+  // Material fokussiert nach dem Rendern. Erst danach darf screenshotSoft den Fokus entfernen.
+  await expect(firstItem).toBeFocused();
   await screenshotSoft(page, panel, 'menu-divider-panel.png');
 });
 

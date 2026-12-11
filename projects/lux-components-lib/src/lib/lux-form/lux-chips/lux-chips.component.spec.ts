@@ -792,6 +792,87 @@ describe('LuxChipComponent-Authentic', () => {
     });
   });
 
+  describe('Loading-State', () => {
+    let fixture: ComponentFixture<LuxLoadingChipsComponent>;
+
+    const openPanel = () => {
+      const chips = fixture.debugElement.query(By.directive(LuxChipsComponent)).componentInstance as LuxChipsComponent;
+      chips.matAutocompleteTrigger()?.openPanel();
+    };
+
+    afterEach(() => {
+      fixture.destroy();
+    });
+
+    beforeAll(() => {
+      LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    beforeEach(async () => {
+      fixture = TestBed.createComponent(LuxLoadingChipsComponent);
+      await LuxTestHelper.wait(fixture);
+    });
+
+    it('Sollte während des Ladens keine A11y-Verstöße haben', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
+    });
+
+    it('Sollte während des Ladens im geöffneten Panel drei Skeletons anzeigen und aria-busy setzen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const input = fixture.debugElement.query(By.css('.lux-chips-autocomplete-input'));
+      expect(document.querySelectorAll('.lux-skeleton-option .lux-skeleton__item').length).toBe(3);
+      expect(input.nativeElement.getAttribute('aria-busy')).toBe('true');
+    });
+
+    it('Sollte während des Ladens im geöffneten Panel einen zugänglichen Ladetext haben und keine A11y-Verstöße melden', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      expect(document.querySelector('.lux-skeleton-option')?.getAttribute('aria-label')).toBe('Optionen werden geladen.');
+      await LuxA11yTestHelper.expectNoA11yViolations(document.querySelector('.cdk-overlay-container') as HTMLElement);
+    });
+
+    it('Sollte während des Ladens bei geöffnetem Panel einen Freitext-Chip per Enter hinzufügen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const chips = fixture.debugElement.query(By.directive(LuxChipsComponent)).componentInstance as LuxChipsComponent;
+      expect(chips.matAutocomplete()?.isOpen).toBe(true);
+
+      const input: HTMLInputElement = fixture.debugElement.query(By.css('.lux-chips-autocomplete-input')).nativeElement;
+      input.value = 'Berlin';
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true }));
+      await LuxTestHelper.wait(fixture);
+
+      expect(fixture.componentInstance.added).toEqual(['Berlin']);
+      expect(input.value).toBe('');
+    });
+
+    it('Sollte nach dem Laden die Skeletons entfernen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const input = fixture.debugElement.query(By.css('.lux-chips-autocomplete-input'));
+      expect(document.querySelector('.lux-skeleton-option')).toBeNull();
+      expect(input.nativeElement.getAttribute('aria-busy')).toBeNull();
+    });
+  });
+
   describe('Nachladen', () => {
     let fixture: ComponentFixture<LuxScrollComponent>;
     let component: LuxScrollComponent;
@@ -881,6 +962,18 @@ describe('LuxChipComponent-Authentic', () => {
     });
   });
 });
+
+@Component({
+  template: `
+    <lux-chips luxLabel="Label" [luxInputAllowed]="true" [luxLoading]="loading()" (luxChipAdded)="added.push($event)"></lux-chips>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxChipsComponent]
+})
+class LuxLoadingChipsComponent {
+  loading = signal(false);
+  added: string[] = [];
+}
 
 @Component({
   template: `

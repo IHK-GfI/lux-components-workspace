@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, afterEach, expect, vi } from 'vitest';
+import { describe, it, beforeAll, beforeEach, afterEach, expect, vi } from 'vitest';
 // noinspection DuplicatedCode
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -10,7 +10,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { FormField, form, required } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 import { Observable, of } from 'rxjs';
-import { LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
+import { LuxA11yTestHelper, LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
 import { ValidatorFnType } from '../../lux-form/lux-form-model/lux-form-component-base.class';
 import { LuxConsoleService } from '../../lux-util/lux-console.service';
@@ -25,7 +25,140 @@ import { LuxLookupComboboxComponent } from './lux-lookup-combobox.component';
 const toLocalYYYYMMDD = (date: Date) =>
   `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
 
+@Component({
+  template: `
+    <lux-lookup-combobox
+      luxTableNo="5"
+      luxLookupId="loading"
+      luxRenderProp="kurzText"
+      [luxParameters]="params"
+      [luxLabel]="'Label'"
+      [luxLoading]="loading()"
+      [luxEnableFilter]="enableFilter()"
+    ></lux-lookup-combobox>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxLookupComboboxComponent]
+})
+class LuxLoadingLookupComboboxComponent {
+  params = new LuxLookupParameters({
+    knr: 101,
+    fields: [LuxFieldValues.kurz, LuxFieldValues.lang1, LuxFieldValues.lang2]
+  });
+  loading = signal(false);
+  enableFilter = signal(false);
+}
+
 describe('LuxLookupComboboxComponent', () => {
+  describe('Loading-State', () => {
+    let fixture: ComponentFixture<LuxLoadingLookupComboboxComponent>;
+
+    const openPanel = () => {
+      const combobox = fixture.debugElement.query(By.directive(LuxLookupComboboxComponent)).componentInstance as LuxLookupComboboxComponent;
+      combobox.matSelect()?.open();
+    };
+
+    afterEach(() => {
+      fixture.destroy();
+    });
+
+    beforeAll(() => {
+      LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    beforeEach(async () => {
+      // whenStable() wartet auf geplante Render-Callbacks, bevor LuxTestHelper Fake-Timer vorspult.
+      vi.useRealTimers();
+      fixture = TestBed.createComponent(LuxLoadingLookupComboboxComponent);
+      await LuxTestHelper.wait(fixture);
+    });
+
+    afterEach(() => {
+      fixture.destroy();
+    });
+
+    it('Sollte während des Ladens im geöffneten Panel drei Skeletons anzeigen und aria-busy setzen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const select = fixture.debugElement.query(By.css('mat-select'));
+      expect(document.querySelectorAll('.lux-skeleton-option .lux-skeleton__item').length).toBe(3);
+      expect(document.querySelectorAll('mat-option:not(.lux-skeleton-option)').length).toBe(0);
+      expect(select.nativeElement.getAttribute('aria-busy')).toBe('true');
+    });
+
+    it('Sollte während des Ladens im geöffneten Panel einen zugänglichen Ladetext haben und keine A11y-Verstöße melden', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      expect(document.querySelector('.lux-skeleton-option')?.getAttribute('aria-label')).toBe('Optionen werden geladen.');
+      await LuxA11yTestHelper.expectNoA11yViolations(document.querySelector('.cdk-overlay-container') as HTMLElement);
+    });
+
+    it('Sollte nach dem Laden die Skeletons entfernen und die Optionen anzeigen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      expect(document.querySelector('.lux-skeleton-option')).not.toBeNull();
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+
+      const select = fixture.debugElement.query(By.css('mat-select'));
+      expect(document.querySelector('.lux-skeleton-option')).toBeNull();
+      expect(document.querySelectorAll('mat-option').length).toBeGreaterThan(0);
+      expect(select.nativeElement.getAttribute('aria-busy')).toBeNull();
+    });
+
+    it('Sollte den ausgewählten Wert während des Ladens weiterhin anzeigen', async () => {
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      // Optionen: 0 = Leereintrag, 1 = Afghanistan
+      (document.querySelectorAll('.mat-mdc-select-panel mat-option')[1] as HTMLElement).click();
+      await LuxTestHelper.wait(fixture);
+
+      const valueText = () => fixture.debugElement.query(By.css('.mat-mdc-select-value-text'))?.nativeElement.textContent.trim() ?? '';
+      expect(valueText()).toBe('Afghanistan');
+
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(valueText()).toBe('Afghanistan');
+
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      const visibleOptions = Array.from(document.querySelectorAll<HTMLElement>('mat-option')).filter((o) => o.style.display !== 'none');
+      expect(visibleOptions.length).toBe(1);
+      expect(visibleOptions[0].classList).toContain('lux-skeleton-option');
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      expect(valueText()).toBe('Afghanistan');
+    });
+
+    it('Sollte den Fokus des offenen Filters beim Wechsel des Ladezustands beibehalten', async () => {
+      fixture.componentInstance.enableFilter.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const filter = document.querySelector<HTMLInputElement>('input.lux-select-panel-filter-input')!;
+      expect(document.activeElement).toBe(filter);
+
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(document.activeElement).toBe(filter);
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      expect(document.activeElement).toBe(filter);
+    });
+  });
+
   beforeEach(async () => {
     vi.useFakeTimers();
     TestBed.configureTestingModule({

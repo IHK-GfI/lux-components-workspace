@@ -237,5 +237,62 @@ describe('LuxPaginatorComponent', () => {
       const paginatorElement = fixture.nativeElement.querySelector('mat-paginator');
       expect(paginatorElement.classList).not.toContain('lux-no-wrap');
     });
+
+    it('should replace the paginator by a skeleton while luxLoading is true and keep mat-paginator in the DOM', () => {
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
+
+      fixture.componentRef.setInput('luxLoading', true);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelectorAll('.lux-paginator-skeleton lux-skeleton').length).toBe(7);
+      expect(fixture.nativeElement.querySelector('mat-paginator').style.display).toBe('none');
+      expect(fixture.componentInstance.getMatPaginator()).toBeDefined();
+
+      fixture.componentRef.setInput('luxShowFirstLastButtons', false);
+      fixture.componentRef.setInput('luxHidePageSize', true);
+      fixture.componentRef.setInput('luxNoWrap', true);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelectorAll('.lux-paginator-skeleton lux-skeleton').length).toBe(3);
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton').classList).toContain('lux-no-wrap');
+
+      fixture.componentRef.setInput('luxLoading', false);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('.lux-paginator-skeleton')).toBeNull();
+      expect(fixture.nativeElement.querySelector('mat-paginator').style.display).not.toBe('none');
+    });
+
+    it('should set aria-busy on the host while luxLoading is true', () => {
+      expect(fixture.nativeElement.getAttribute('aria-busy')).toBeNull();
+
+      fixture.componentRef.setInput('luxLoading', true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.getAttribute('aria-busy')).toBe('true');
+
+      fixture.componentRef.setInput('luxLoading', false);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.getAttribute('aria-busy')).toBeNull();
+    });
+
+    it('should restore the focus of a paginator button after loading', async () => {
+      fixture.componentRef.setInput('luxLength', 200);
+      fixture.detectChanges();
+      const nextButton: HTMLButtonElement = fixture.nativeElement.querySelector('.mat-mdc-paginator-navigation-next');
+      nextButton.focus();
+      expect(document.activeElement).toBe(nextButton);
+
+      fixture.componentRef.setInput('luxLoading', true);
+      fixture.detectChanges();
+      // Der Browser nimmt einem per display: none ausgeblendeten Element den Fokus.
+      nextButton.blur();
+      expect(document.activeElement).not.toBe(nextButton);
+
+      fixture.componentRef.setInput('luxLoading', false);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(document.activeElement).toBe(nextButton);
+    });
   });
 });

@@ -256,7 +256,8 @@
     },
     "loading": {
       "busy": "Processing in progress.",
-      "done": "Processing finished."
+      "done": "Processing finished.",
+      "options": "Loading options."
     },
     "lookup": {
       "error_message.invalid": "The selected value is invalid."

@@ -48,12 +48,16 @@
     [ngStyle]="{ 'max-height': tableHeightCSSCalc }"
     class="lux-table"
     [ngClass]="{ 'lux-pointer-events-none': isLoading() }"
+    [attr.aria-busy]="showSkeleton() ? 'true' : null"
     #tableContainer
   >
     <!-- Overlay, welches bei der Anzeige des Ladebalkens die Interaktion mit der Tabelle unterbindet -->
     <div class="lux-table-overlay" [ngClass]="{ 'lux-table-overlay-active': isLoading() }"></div>
 
-    <div class="lux-table-content" [ngClass]="{ 'lux-hide-borders': luxHideBorders(), 'lux-table-no-striping': hasHighlightedRows }">
+    <div
+      class="lux-table-content"
+      [ngClass]="{ 'lux-hide-borders': luxHideBorders(), 'lux-table-no-striping': hasHighlightedRows, 'lux-hide': showSkeleton() }"
+    >
       <table
         mat-table
         [dataSource]="dataSource"
@@ -258,6 +262,91 @@
         }
       </table>
     </div>
+
+    <!-- während des Ladens Skeleton-Platzhalter anstelle der Tabelle anzeigen (steht hinter dem Tabelleninhalt, der dabei ausgeblendet ist) -->
+    @if (showSkeleton()) {
+      <!-- Kein role="status": Eine bereits befüllt eingefügte Live-Region im aria-busy-Container wird nicht angesagt.
+           Die Ansage übernimmt der LiveAnnouncer (siehe lux-table.component.ts), der Text bleibt für den Lesemodus. -->
+      <div class="lux-table-skeleton">
+        <span class="lux-sr-only">{{ 'luxc.loading.busy' | transloco }}</span>
+        @let skeletonCols = skeletonColumns();
+        @if (skeletonCols.length > 0) {
+          <!-- Das Layout der Tabelle (Spalten, Kopf, Zeilen, Fuß) wird durch Platzhalter angedeutet -->
+          <div class="lux-table-content" [ngClass]="{ 'lux-hide-borders': luxHideBorders() }">
+            <table class="mat-mdc-table mdc-data-table__table" aria-hidden="true" [ngStyle]="{ 'min-width': tableMinWidth }">
+              <thead>
+                <tr class="mat-mdc-header-row mdc-data-table__header-row">
+                  @for (col of skeletonCols; track col.def) {
+                    <th
+                      class="mat-mdc-header-cell mdc-data-table__header-cell"
+                      [ngClass]="{
+                        'lux-multiselect-th': col.isMultiSelect,
+                        'lux-table-column-header-empty': !col.hasHeader
+                      }"
+                      [ngStyle]="{ width: col.width }"
+                    >
+                      <lux-skeleton luxVariant="text" luxWidth="var(--lux-component-table-skeleton-header-width, 60%)" />
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of skeletonRows(); track $index) {
+                  <tr class="mat-mdc-row mdc-data-table__row">
+                    @for (col of skeletonCols; track col.def) {
+                      <td
+                        class="mat-mdc-cell mdc-data-table__cell"
+                        [ngClass]="{ 'lux-multiselect-td': col.isMultiSelect }"
+                        [ngStyle]="{ width: col.width }"
+                      >
+                        @if (col.isMultiSelect) {
+                          <lux-skeleton
+                            class="lux-table-skeleton-checkbox"
+                            luxVariant="rect"
+                            luxWidth="var(--lux-component-table-skeleton-checkbox-size, 18px)"
+                            luxHeight="var(--lux-component-table-skeleton-checkbox-size, 18px)"
+                          />
+                        } @else {
+                          <lux-skeleton luxVariant="text" luxWidth="var(--lux-component-table-skeleton-cell-width, 80%)" />
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+              @if (anyFootersAvailable()) {
+                <tfoot>
+                  <tr class="mat-mdc-footer-row mdc-data-table__row lux-footer-row">
+                    @for (col of skeletonCols; track col.def) {
+                      <td
+                        class="mat-mdc-footer-cell mdc-data-table__cell"
+                        [ngClass]="{ 'lux-multiselect-tf': col.isMultiSelect }"
+                        [ngStyle]="{ width: col.width }"
+                      >
+                        @if (col.isMultiSelect) {
+                          <lux-skeleton
+                            class="lux-table-skeleton-checkbox"
+                            luxVariant="rect"
+                            luxWidth="var(--lux-component-table-skeleton-checkbox-size, 18px)"
+                            luxHeight="var(--lux-component-table-skeleton-checkbox-size, 18px)"
+                          />
+                        } @else if (col.hasFooter) {
+                          <lux-skeleton luxVariant="text" luxWidth="var(--lux-component-table-skeleton-footer-width, 50%)" />
+                        }
+                      </td>
+                    }
+                  </tr>
+                </tfoot>
+              }
+            </table>
+          </div>
+        } @else {
+          <div class="lux-p-space-1">
+            <lux-skeleton luxVariant="rect" [luxCount]="5" />
+          </div>
+        }
+      </div>
+    }
   </div>
   <lux-paginator
     #paginator
@@ -268,6 +357,7 @@
     [luxPageSize]="luxPageSize()"
     [luxPageSizeOptions]="luxPageSizeOptions()"
     [luxShowFirstLastButtons]="luxPagerFirstLastButton()"
+    [luxLoading]="showSkeleton()"
     (luxPageChange)="onPaginatorPageChange($event)"
     [ngClass]="{ 'lux-hide': !luxShowPagination() }"
   />

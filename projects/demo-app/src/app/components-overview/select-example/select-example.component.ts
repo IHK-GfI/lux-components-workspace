@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormField, disabled, form, readonly, required, validate } from '@angular/forms/signals';
 import {
@@ -30,6 +30,8 @@ import { ExampleFormDisableComponent } from '../../example-base/example-form-dis
 import { ExampleFormValueComponent } from '../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 interface SelectDummyForm {
   selectExample: FormControl<any>;
@@ -58,6 +60,7 @@ interface SelectDummyForm {
     ExampleBaseOptionsActionsComponent,
     LuxTooltipDirective,
     JsonPipe,
+    StatusMarkerComponent,
     FormField
   ]
 })
@@ -91,6 +94,8 @@ export class SelectExampleComponent {
   readonly filterClearAriaLabel = signal('Clear filter');
   readonly visibleOptionCount = signal(0);
   readonly keepOptionOrder = signal(false);
+  readonly loading = signal(false);
+  readonly markerTypeNew = DemoMarkerType.New;
   // prettier-ignore
   readonly options: { label: string; value: number }[] = [
     { label: 'Argentinien, Bolivien, Chile, Costa Rica, Dominikanische Republik, Ecuador, El Salvador, Guatemala, Honduras, Kolumbien, Kuba, Mexiko', value: 0 },
@@ -164,8 +169,11 @@ export class SelectExampleComponent {
   readonly compareWithFnString: string;
   readonly errorCallbackString: string;
   readonly defaultCompareWith = (o1: any, o2: any) => o1 === o2;
+  private loadingTimeoutId?: ReturnType<typeof setTimeout>;
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.loadingTimeoutId));
+
     this.form = new FormGroup<SelectDummyForm>({
       selectExample: new FormControl<any>(null)
     });
@@ -173,6 +181,15 @@ export class SelectExampleComponent {
     this.pickValueFnString = '' + this.pickValueFn;
     this.compareWithFnString = '' + this.compareWithFn;
     this.errorCallbackString = '' + this.errorCallback;
+  }
+
+  setLoading(loading: boolean) {
+    clearTimeout(this.loadingTimeoutId);
+    this.loading.set(loading);
+
+    if (loading) {
+      this.loadingTimeoutId = setTimeout(() => this.loading.set(false), 5000);
+    }
   }
 
   showErrors(...comps: LuxFormLegacySelectableBase[]) {

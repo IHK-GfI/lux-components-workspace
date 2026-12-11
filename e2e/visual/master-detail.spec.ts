@@ -92,6 +92,22 @@ test.describe('Desktop', () => {
     await screenshot(page, masterDetail, 'liste-gefuellt');
   });
 
+  test('master-detail/laden-skeleton', async ({ page }) => {
+    const masterDetail = await openMasterDetail(page);
+
+    // Die Demo simuliert das Erstladen: Die Liste wird geleert und nach 2 s mit den ersten 10 Einträgen gefüllt.
+    // footerMenu spult 650 ms vor, das Laden ist danach noch nicht abgeschlossen.
+    await footerMenu(page, masterDetail, 'Erstladen simulieren (Skeleton)');
+    await expect(masterDetail.locator('lux-list-item')).toHaveCount(0);
+    await expect(masterDetail.locator('lux-list lux-skeleton').first()).toBeVisible();
+    await screenshot(page, masterDetail, 'laden-skeleton');
+
+    await page.clock.runFor(2000);
+    await expect(masterDetail.locator('lux-list lux-skeleton')).toHaveCount(0);
+    await expect(masterDetail.locator('lux-list-item')).toHaveCount(10);
+    await screenshot(page, masterDetail, 'laden-fertig');
+  });
+
   test('master-detail/liste-zu-aufklappen', async ({ page }) => {
     const masterDetail = await openMasterDetail(page);
 

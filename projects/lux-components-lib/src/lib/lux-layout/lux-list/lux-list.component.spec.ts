@@ -473,9 +473,113 @@ describe('LuxListComponent', () => {
     });
   });
 
+  describe('Ladestatus', () => {
+    it('Sollte Skeleton-Platzhalter statt Einträgen und Leer-Hinweis anzeigen', () => {
+      testComponent.addListItems(3);
+      testComponent.loading.set(true);
+      fixture.detectChanges();
+
+      const element: HTMLElement = fixture.nativeElement;
+      const placeholders = element.querySelectorAll('.lux-list-skeleton');
+      expect(placeholders).toHaveLength(5);
+      for (const placeholder of placeholders) {
+        expect(placeholder.querySelectorAll('.lux-list-skeleton-title .lux-skeleton__item')).toHaveLength(1);
+        expect(placeholder.querySelectorAll('.lux-list-skeleton-text .lux-skeleton__item')).toHaveLength(2);
+      }
+      expect(element.querySelector('.lux-sr-only')?.textContent?.trim()).toBe('Verarbeitung läuft.');
+      expect(element.querySelector('.lux-card-title')).toBeNull();
+      expect(element.querySelector('span.lux-list-empty-icon-text')).toBeNull();
+    });
+
+    it('Sollte bei leerer Liste erst nach dem Laden genau einen Leer-Hinweis anzeigen', async () => {
+      const element: HTMLElement = fixture.nativeElement;
+      testComponent.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+
+      expect(element.querySelectorAll('.lux-list-empty-container')).toHaveLength(0);
+
+      testComponent.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+
+      expect(element.querySelectorAll('.lux-list-empty-container')).toHaveLength(1);
+    });
+
+    it('Sollte nach dem Ladevorgang die Einträge anzeigen', () => {
+      testComponent.addListItems(3);
+      testComponent.loading.set(true);
+      fixture.detectChanges();
+      testComponent.loading.set(false);
+      fixture.detectChanges();
+
+      const element: HTMLElement = fixture.nativeElement;
+      expect(element.querySelector('lux-skeleton')).toBeNull();
+      expect(element.querySelectorAll('.lux-card-title').length).toBe(3);
+    });
+
+    it('Sollte den Ladezustand über den LiveAnnouncer ansagen', async () => {
+      testComponent.loading.set(true);
+      await LuxTestHelper.wait(fixture, 150);
+
+      expect(document.querySelector('.cdk-live-announcer-element')?.textContent?.trim()).toBe('Verarbeitung läuft.');
+    });
+
+    it('Sollte den Fokus beim Wechsel in den Ladezustand von einem Eintrag auf die Liste verschieben', async () => {
+      testComponent.addListItems(3);
+      await LuxTestHelper.wait(fixture);
+      const host: HTMLElement = fixture.debugElement.query(By.directive(LuxListComponent)).nativeElement;
+      const items = fixture.debugElement.queryAll(By.directive(LuxListItemComponent));
+      items[1].nativeElement.focus();
+      expect(document.activeElement).toBe(items[1].nativeElement);
+
+      testComponent.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+
+      expect(document.activeElement).toBe(host);
+      expect(host.contains(items[1].nativeElement)).toBe(false);
+    });
+
+    it('Sollte während des Ladens bei Fokus und Pfeiltasten keine Einträge fokussieren', async () => {
+      testComponent.addListItems(3);
+      await LuxTestHelper.wait(fixture);
+      const focusedSpy = vi.spyOn(testComponent, 'onFocused');
+
+      testComponent.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      const host: HTMLElement = fixture.debugElement.query(By.directive(LuxListComponent)).nativeElement;
+      host.focus();
+      host.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode: DOWN_ARROW, bubbles: true }));
+      await LuxTestHelper.wait(fixture);
+
+      expect(focusedSpy).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(host);
+    });
+
+    it('Sollte aria-busy setzen und die Liste während des Ladens aus der Tab-Reihenfolge nehmen', () => {
+      const host: HTMLElement = fixture.debugElement.query(By.directive(LuxListComponent)).nativeElement;
+
+      testComponent.loading.set(true);
+      fixture.detectChanges();
+      expect(host.getAttribute('aria-busy')).toBe('true');
+      expect(host.getAttribute('tabindex')).toBe('-1');
+
+      testComponent.loading.set(false);
+      fixture.detectChanges();
+      expect(host.getAttribute('aria-busy')).toBeNull();
+      expect(host.getAttribute('tabindex')).toBe('0');
+    });
+  });
+
   describe('A11y', () => {
     beforeAll(() => {
       LuxA11yTestHelper.addA11yMatchers();
+    });
+
+    it('Sollte während des Ladens keine Barrierefreiheitsverletzungen haben', async () => {
+      testComponent.addListItems(3);
+      testComponent.loading.set(true);
+      fixture.detectChanges();
+
+      await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
     });
 
     it('Sollte bei leerer Liste keine Barrierefreiheitsverletzungen haben', async () => {
@@ -518,6 +622,7 @@ class MockListWithoutLabelComponent {}
       luxEmptyLabel="Empty-Label"
       luxEmptyIconName="lux-interface-delete-1"
       luxEmptyIconSize="5x"
+      [luxLoading]="loading()"
       [luxSelectedPosition]="selectedPosition()"
       (luxSelectedPositionChange)="onSelected($event)"
       (luxFocusedPositionChange)="onFocused($event)"
@@ -538,6 +643,7 @@ class MockListWithoutLabelComponent {}
 })
 class MockListComponent {
   selectedPosition = signal<number | undefined>(undefined);
+  loading = signal(false);
 
   list = signal<
     {
