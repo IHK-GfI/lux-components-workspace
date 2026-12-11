@@ -1,5 +1,5 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, input, signal, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, computed, input, signal, viewChild } from '@angular/core';
 import { MatOption } from '@angular/material/core';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
@@ -108,6 +108,18 @@ export class LuxLookupComboboxComponent<T = LuxLookupTableEntry> extends LuxLook
    * Einträge in der Render-Reihenfolge: selektierte zuerst, dann rest.
    */
   readonly renderedEntries = signal<LuxLookupTableEntry[]>([]);
+  /**
+   * Ausgewählte Einträge. Sie bleiben während des Ladens versteckt gerendert,
+   * damit MatSelect den aktuellen Wert weiterhin im Trigger anzeigt.
+   */
+  protected readonly selectedEntries = computed(() => {
+    const currentValue = this.value() as unknown as LuxLookupTableEntry | LuxLookupTableEntry[] | null | undefined;
+    if (currentValue === null || currentValue === undefined) {
+      return [];
+    }
+    const selectedValues = Array.isArray(currentValue) ? currentValue : [currentValue];
+    return this.renderedEntries().filter((entry) => selectedValues.some((v) => this.compareByKey(entry, v)));
+  });
   subscription?: Subscription;
   /**
    * Label-Extractor für Filter-Directive.

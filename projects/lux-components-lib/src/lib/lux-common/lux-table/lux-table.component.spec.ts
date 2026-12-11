@@ -93,6 +93,27 @@ describe('LuxTableComponent', () => {
       await LuxTestHelper.wait(fixture, 500);
     });
 
+    it('Sollte bei statischen Daten über isLoadingResults kein Skeleton anstelle der Zeilen anzeigen', async () => {
+      // Daten vor der ersten Change Detection setzen: Der luxData-Setter läuft dann vor dem ersten Lauf des DAO-Effects.
+      const staticFixture = TestBed.createComponent(TableComponent);
+      staticFixture.componentInstance.dataSource.set([
+        { c1: 1, c2: 'Hydrogen' },
+        { c1: 2, c2: 'Helium' }
+      ]);
+      const staticTable: LuxTableComponent = staticFixture.debugElement.query(By.directive(LuxTableComponent)).componentInstance;
+      await LuxTestHelper.wait(staticFixture);
+
+      staticTable.isLoadingResults = true;
+      await detectChangesAndFlush(staticFixture);
+
+      expect(staticTable.isLoading()).toBe(true);
+      expect(staticFixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+      expect(staticFixture.nativeElement.querySelector('.lux-table-content').classList).not.toContain('lux-hide');
+
+      staticTable.isLoadingResults = false;
+      await detectChangesAndFlush(staticFixture);
+    });
+
     it('Sollte die Progressbar standardmäßig während des Filterns anzeigen', async () => {
       component.dataSource.set([
         { c1: 1, c2: 'Hydrogen' },
@@ -1292,6 +1313,21 @@ describe('LuxTableComponent', () => {
         expect(luxTableComponent.dataSource.data.length).toEqual(0);
       });
 
+      it('Sollte nach einem fehlgeschlagenen ersten Request beim Sortieren kein Skeleton mehr anzeigen', async () => {
+        component.httpDao().loadData = () => timer(1000).pipe(switchMap(() => throwError(() => new Error('Serverfehler'))));
+        await detectChangesAndFlush(fixture);
+        expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
+        await LuxTestHelper.wait(fixture, 1000);
+
+        component.httpDao().loadData = () => NEVER;
+        luxTableComponent.loadHttpDAOData();
+        fixture.detectChanges();
+
+        expect(luxTableComponent.isLoading()).toBe(true);
+        expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).toBeNull();
+        expect(fixture.nativeElement.querySelector('.lux-table-content').classList).not.toContain('lux-hide');
+      });
+
       it('Sollte beim Blättern einen laufenden Request abbrechen', async () => {
         const deliveredPages: (number | undefined)[] = [];
         component.httpDao().loadData = (conf) => {
@@ -1574,9 +1610,10 @@ describe('LuxTableComponent', () => {
 
       expect(fixture.nativeElement.querySelector('.lux-table-skeleton')).not.toBeNull();
       expect(fixture.nativeElement.querySelector('.lux-table[aria-busy="true"]')).not.toBeNull();
-      expect(fixture.nativeElement.querySelector('.lux-table-skeleton[role="status"] .lux-sr-only').textContent.trim()).toBe(
-        'Verarbeitung läuft.'
-      );
+      expect(fixture.nativeElement.querySelector('.lux-table-skeleton .lux-sr-only').textContent.trim()).toBe('Verarbeitung läuft.');
+      // Der LiveAnnouncer setzt den Text verzögert (100 ms).
+      await vi.advanceTimersByTimeAsync(100);
+      expect(document.querySelector('.cdk-live-announcer-element')?.textContent?.trim()).toBe('Verarbeitung läuft.');
       expect(fixture.nativeElement.querySelector('lux-progress')).not.toBeNull();
       await LuxA11yTestHelper.expectNoA11yViolations(fixture.nativeElement);
 

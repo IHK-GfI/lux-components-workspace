@@ -486,7 +486,7 @@ describe('LuxListComponent', () => {
         expect(placeholder.querySelectorAll('.lux-list-skeleton-title .lux-skeleton__item')).toHaveLength(1);
         expect(placeholder.querySelectorAll('.lux-list-skeleton-text .lux-skeleton__item')).toHaveLength(2);
       }
-      expect(element.querySelector('[role="status"].lux-sr-only')?.textContent?.trim()).toBe('Verarbeitung läuft.');
+      expect(element.querySelector('.lux-sr-only')?.textContent?.trim()).toBe('Verarbeitung läuft.');
       expect(element.querySelector('.lux-card-title')).toBeNull();
       expect(element.querySelector('span.lux-list-empty-icon-text')).toBeNull();
     });
@@ -514,6 +514,44 @@ describe('LuxListComponent', () => {
       const element: HTMLElement = fixture.nativeElement;
       expect(element.querySelector('lux-skeleton')).toBeNull();
       expect(element.querySelectorAll('.lux-card-title').length).toBe(3);
+    });
+
+    it('Sollte den Ladezustand über den LiveAnnouncer ansagen', async () => {
+      testComponent.loading.set(true);
+      await LuxTestHelper.wait(fixture, 150);
+
+      expect(document.querySelector('.cdk-live-announcer-element')?.textContent?.trim()).toBe('Verarbeitung läuft.');
+    });
+
+    it('Sollte den Fokus beim Wechsel in den Ladezustand von einem Eintrag auf die Liste verschieben', async () => {
+      testComponent.addListItems(3);
+      await LuxTestHelper.wait(fixture);
+      const host: HTMLElement = fixture.debugElement.query(By.directive(LuxListComponent)).nativeElement;
+      const items = fixture.debugElement.queryAll(By.directive(LuxListItemComponent));
+      items[1].nativeElement.focus();
+      expect(document.activeElement).toBe(items[1].nativeElement);
+
+      testComponent.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+
+      expect(document.activeElement).toBe(host);
+      expect(host.contains(items[1].nativeElement)).toBe(false);
+    });
+
+    it('Sollte während des Ladens bei Fokus und Pfeiltasten keine Einträge fokussieren', async () => {
+      testComponent.addListItems(3);
+      await LuxTestHelper.wait(fixture);
+      const focusedSpy = vi.spyOn(testComponent, 'onFocused');
+
+      testComponent.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      const host: HTMLElement = fixture.debugElement.query(By.directive(LuxListComponent)).nativeElement;
+      host.focus();
+      host.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode: DOWN_ARROW, bubbles: true }));
+      await LuxTestHelper.wait(fixture);
+
+      expect(focusedSpy).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(host);
     });
 
     it('Sollte aria-busy setzen und die Liste während des Ladens aus der Tab-Reihenfolge nehmen', () => {

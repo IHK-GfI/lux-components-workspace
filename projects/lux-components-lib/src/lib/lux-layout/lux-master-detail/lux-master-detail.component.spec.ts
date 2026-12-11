@@ -67,6 +67,13 @@ describe('LuxMasterDetailComponent', () => {
 
       expect(fixture.nativeElement.querySelector('.lux-skeleton__item')).toBeNull();
       expect(spinnerContainer()).toBeTruthy();
+      expect(spinnerContainer().closest('[role="row"]')?.classList).not.toContain('lux-display-none');
+    });
+
+    it('Sollte ohne Laden die Zeile des Spinners ausblenden, damit das Grid keine leere Zeile enthält', async () => {
+      await setLoading(false);
+
+      expect(spinnerContainer().closest('[role="row"]')?.classList).toContain('lux-display-none');
     });
   });
 

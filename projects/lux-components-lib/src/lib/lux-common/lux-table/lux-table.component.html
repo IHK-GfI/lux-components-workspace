@@ -265,7 +265,9 @@
 
     <!-- während des Ladens Skeleton-Platzhalter anstelle der Tabelle anzeigen (steht hinter dem Tabelleninhalt, der dabei ausgeblendet ist) -->
     @if (showSkeleton()) {
-      <div class="lux-table-skeleton" role="status">
+      <!-- Kein role="status": Eine bereits befüllt eingefügte Live-Region im aria-busy-Container wird nicht angesagt.
+           Die Ansage übernimmt der LiveAnnouncer (siehe lux-table.component.ts), der Text bleibt für den Lesemodus. -->
+      <div class="lux-table-skeleton">
         <span class="lux-sr-only">{{ 'luxc.loading.busy' | transloco }}</span>
         @let skeletonCols = skeletonColumns();
         @if (skeletonCols.length > 0) {
@@ -339,7 +341,7 @@
             </table>
           </div>
         } @else {
-          <div class="lux-p-2">
+          <div class="lux-p-space-1">
             <lux-skeleton luxVariant="rect" [luxCount]="5" />
           </div>
         }

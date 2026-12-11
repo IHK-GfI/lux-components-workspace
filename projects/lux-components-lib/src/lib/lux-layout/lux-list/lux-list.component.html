@@ -2,7 +2,9 @@
 @if (luxLoading()) {
   <div role="row">
     <div role="gridcell">
-      <span class="lux-sr-only" role="status">{{ 'luxc.loading.busy' | transloco }}</span>
+      <!-- Kein role="status": Eine bereits befüllt eingefügte Live-Region im aria-busy-Host wird nicht angesagt.
+           Die Ansage übernimmt der LiveAnnouncer (siehe lux-list.component.ts), der Text bleibt für den Lesemodus. -->
+      <span class="lux-sr-only">{{ 'luxc.loading.busy' | transloco }}</span>
       @for (item of [1, 2, 3, 4, 5]; track $index; let last = $last) {
         <lux-card class="lux-item lux-list-skeleton" [class.lux-mb-space-1]="!last">
           <lux-card-custom-header class="lux-flex lux-flex-col">

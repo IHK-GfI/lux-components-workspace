@@ -115,6 +115,31 @@ describe('LuxLookupComboboxComponent', () => {
       expect(select.nativeElement.getAttribute('aria-busy')).toBeNull();
     });
 
+    it('Sollte den ausgewählten Wert während des Ladens weiterhin anzeigen', async () => {
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      // Optionen: 0 = Leereintrag, 1 = Afghanistan
+      (document.querySelectorAll('.mat-mdc-select-panel mat-option')[1] as HTMLElement).click();
+      await LuxTestHelper.wait(fixture);
+
+      const valueText = () => fixture.debugElement.query(By.css('.mat-mdc-select-value-text'))?.nativeElement.textContent.trim() ?? '';
+      expect(valueText()).toBe('Afghanistan');
+
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(valueText()).toBe('Afghanistan');
+
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      const visibleOptions = Array.from(document.querySelectorAll<HTMLElement>('mat-option')).filter((o) => o.style.display !== 'none');
+      expect(visibleOptions.length).toBe(1);
+      expect(visibleOptions[0].classList).toContain('lux-skeleton-option');
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      expect(valueText()).toBe('Afghanistan');
+    });
+
     it('Sollte den Fokus des offenen Filters beim Wechsel des Ladezustands beibehalten', async () => {
       fixture.componentInstance.enableFilter.set(true);
       await LuxTestHelper.wait(fixture);

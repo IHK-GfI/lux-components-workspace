@@ -1,4 +1,4 @@
-import { FocusableOption, FocusKeyManager } from '@angular/cdk/a11y';
+import { FocusableOption, FocusKeyManager, LiveAnnouncer } from '@angular/cdk/a11y';
 import { isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
@@ -14,7 +14,8 @@ import {
   OnDestroy,
   OnInit,
   output,
-  PLATFORM_ID
+  PLATFORM_ID,
+  untracked
 } from '@angular/core';
 import { LuxSkeletonComponent } from '@ihk-gfi/lux-components/lux-skeleton';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -83,6 +84,8 @@ export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   private defaultLabel = luxTranslateSignal('luxc.list.arialabel');
+  private loadingBusyText = luxTranslateSignal('luxc.loading.busy');
+  private liveAnnouncer = inject(LiveAnnouncer);
   private elementRef = inject(ElementRef);
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
@@ -154,8 +157,32 @@ export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
     });
 
     effect(() => {
+      // Beim Wechsel in den Ladezustand werden die Einträge aus dem DOM entfernt, luxItems() und
+      // der KeyManager halten sie aber weiter. Liegt der Fokus in einem Eintrag, wird er auf die
+      // Liste selbst verschoben, statt mit dem Eintrag verloren zu gehen.
+      if (!this.luxLoading() || !isPlatformBrowser(this.platformId)) {
+        return;
+      }
+      untracked(() => {
+        // Die Live-Region des LiveAnnouncers liegt außerhalb des aria-busy-Hosts und existiert bereits
+        // vor der Ansage, Screenreader lesen sie daher zuverlässig vor.
+        this.liveAnnouncer.announce(this.loadingBusyText(), 'polite');
+        if (this.editMode) {
+          this.exitEditMode(false);
+        }
+        const host: HTMLElement = this.elementRef.nativeElement;
+        const activeElement = host.ownerDocument.activeElement;
+        if (activeElement !== host && host.contains(activeElement)) {
+          host.focus();
+        }
+      });
+    });
+
+    effect(() => {
       const requested = this.luxSelectedPosition();
-      if (requested === this._selectedPosition) {
+      // Während des Ladens sind die Einträge nicht im DOM: Die Position wird erst danach übernommen
+      // (der Effect läuft durch die Abhängigkeit von luxLoading() dann erneut).
+      if (requested === this._selectedPosition || this.luxLoading()) {
         return;
       }
 
@@ -217,6 +244,11 @@ export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   onFocus(event: FocusEvent) {
+    // Während des Ladens sind die Einträge nicht im DOM und dürfen nicht fokussiert werden.
+    if (this.luxLoading()) {
+      return;
+    }
+
     const relatedTarget = event.relatedTarget as HTMLElement | null;
     const activeItem = this.keyManager.activeItem;
 
@@ -240,6 +272,9 @@ export class LuxListComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   onKeydown(keyboardEvent: KeyboardEvent) {
+    if (this.luxLoading()) {
+      return;
+    }
     this.keydown(keyboardEvent);
   }
 

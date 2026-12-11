@@ -841,6 +841,24 @@ describe('LuxChipComponent-Authentic', () => {
       await LuxA11yTestHelper.expectNoA11yViolations(document.querySelector('.cdk-overlay-container') as HTMLElement);
     });
 
+    it('Sollte während des Ladens bei geöffnetem Panel einen Freitext-Chip per Enter hinzufügen', async () => {
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+
+      const chips = fixture.debugElement.query(By.directive(LuxChipsComponent)).componentInstance as LuxChipsComponent;
+      expect(chips.matAutocomplete()?.isOpen).toBe(true);
+
+      const input: HTMLInputElement = fixture.debugElement.query(By.css('.lux-chips-autocomplete-input')).nativeElement;
+      input.value = 'Berlin';
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true }));
+      await LuxTestHelper.wait(fixture);
+
+      expect(fixture.componentInstance.added).toEqual(['Berlin']);
+      expect(input.value).toBe('');
+    });
+
     it('Sollte nach dem Laden die Skeletons entfernen', async () => {
       fixture.componentInstance.loading.set(true);
       await LuxTestHelper.wait(fixture);
@@ -946,12 +964,15 @@ describe('LuxChipComponent-Authentic', () => {
 });
 
 @Component({
-  template: ` <lux-chips luxLabel="Label" [luxInputAllowed]="true" [luxLoading]="loading()"></lux-chips> `,
+  template: `
+    <lux-chips luxLabel="Label" [luxInputAllowed]="true" [luxLoading]="loading()" (luxChipAdded)="added.push($event)"></lux-chips>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LuxChipsComponent]
 })
 class LuxLoadingChipsComponent {
   loading = signal(false);
+  added: string[] = [];
 }
 
 @Component({

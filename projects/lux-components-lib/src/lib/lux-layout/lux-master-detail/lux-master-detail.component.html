@@ -68,7 +68,8 @@
           </lux-list-item>
         }
 
-        <div role="row">
+        <!-- Die Zeile wird ohne Laden ganz ausgeblendet, sonst enthält das Grid eine zusätzliche leere Zeile. -->
+        <div role="row" [class.lux-display-none]="!luxMasterIsLoading()">
           <div
             #masterSpinnerCard
             role="gridcell"
@@ -79,7 +80,7 @@
               <br />
             }
             <mat-progress-spinner
-              class="lux-m-3"
+              class="lux-m-space-2"
               color="primary"
               mode="indeterminate"
               diameter="48"

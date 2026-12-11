@@ -381,12 +381,16 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
     });
 
     effect(() => {
-      this.luxHttpDAO();
+      const luxHttpDAO = this.luxHttpDAO();
       // untracked(), da loadHttpDAOData() u.a. den Ladezustand (Signal _isLoading) liest und setzt.
       // Ohne untracked() würde jeder Wechsel des Ladezustands die Daten erneut laden.
       untracked(() => {
         // Ein neues DAO liefert neue Daten: Beim Laden wieder das Skeleton anzeigen.
-        this.dataReceived.set(false);
+        // Ohne DAO (statische Daten über luxData) bleibt der Stand erhalten, sonst würde z. B.
+        // isLoadingResults = true bereits angezeigte Zeilen durch das Skeleton ersetzen.
+        if (luxHttpDAO) {
+          this.dataReceived.set(false);
+        }
         if (!this.init) {
           this.resetPaginatorToFirstPage();
           this.httpRequestConf.page = 0;
@@ -395,6 +399,14 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
           this.loadHttpDAOData();
         }
       });
+    });
+
+    effect(() => {
+      // Den Ladezustand über den LiveAnnouncer ansagen: Dessen Live-Region liegt außerhalb des
+      // aria-busy-Containers und existiert bereits vor der Ansage, Screenreader lesen sie daher zuverlässig vor.
+      if (this.showSkeleton()) {
+        untracked(() => this.liveAnnouncer.announce(this.tService.translate('luxc.loading.busy'), 'polite'));
+      }
     });
 
     effect(() => {
@@ -759,6 +771,10 @@ export class LuxTableComponent<T = any> implements OnInit, AfterViewInit, OnDest
             this.finishHttpLoading();
             return of(error);
           }),
+          // Jeder abgeschlossene Request (Daten, Fehler oder leer) beendet das erste Laden, sonst würde
+          // nach einem Fehler jedes Blättern/Sortieren die Tabelle samt Fokus hinter dem Skeleton verbergen.
+          // Ein abgebrochener Request (unsubscribe) schließt nicht ab und ändert daher nichts.
+          tap({ complete: () => this.dataReceived.set(true) }),
           // Auch ohne emittierten Wert (z. B. EMPTY oder Abbruch) darf der Ladezustand nicht hängen bleiben
           finalize(() => this.finishHttpLoading())
         )

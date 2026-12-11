@@ -100,6 +100,30 @@ describe('LuxSelectComponent', () => {
       expect(select.nativeElement.getAttribute('aria-busy')).toBeNull();
     });
 
+    it('Sollte den ausgewählten Wert während des Ladens weiterhin anzeigen', async () => {
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      (document.querySelectorAll('.mat-mdc-select-panel mat-option')[1] as HTMLElement).click();
+      await LuxTestHelper.wait(fixture);
+
+      const valueText = () => fixture.debugElement.query(By.css('.mat-mdc-select-value-text'))?.nativeElement.textContent.trim() ?? '';
+      expect(valueText()).toBe('Fußball');
+
+      fixture.componentInstance.loading.set(true);
+      await LuxTestHelper.wait(fixture);
+      expect(valueText()).toBe('Fußball');
+
+      openPanel();
+      await LuxTestHelper.wait(fixture);
+      const visibleOptions = Array.from(document.querySelectorAll<HTMLElement>('mat-option')).filter((o) => o.style.display !== 'none');
+      expect(visibleOptions.length).toBe(1);
+      expect(visibleOptions[0].classList).toContain('lux-skeleton-option');
+
+      fixture.componentInstance.loading.set(false);
+      await LuxTestHelper.wait(fixture);
+      expect(valueText()).toBe('Fußball');
+    });
+
     it('Sollte Fokus und Eingabe des offenen Filters beim Wechsel des Ladezustands beibehalten', async () => {
       fixture.componentInstance.enableFilter.set(true);
       await LuxTestHelper.wait(fixture);

@@ -125,6 +125,15 @@ export class LuxSelectComponent<O = any, V = any, P = any> extends LuxFormLegacy
   readonly renderOptionIndexes = signal<number[]>([]);
 
   /**
+   * Indizes der ausgewählten Optionen. Sie bleiben während des Ladens versteckt gerendert,
+   * damit MatSelect den aktuellen Wert weiterhin im Trigger anzeigt.
+   */
+  protected readonly selectedOptionIndexes = computed(() => {
+    const selected = this.value();
+    return (this.luxOptions() ?? []).flatMap((option, i) => (this.isOptionSelected(option, i, selected) ? [i] : []));
+  });
+
+  /**
    * Label-Extractor für Filter-Directive.
    * Wird als Arrow-Function definiert um this-Kontext zu erhalten.
    */
@@ -282,9 +291,8 @@ export class LuxSelectComponent<O = any, V = any, P = any> extends LuxFormLegacy
   /**
    * Prüft, ob eine Option selektiert ist.
    */
-  private isOptionSelected(option: O, index: number): boolean {
+  private isOptionSelected(option: O, index: number, selected: V = this.getValue()): boolean {
     const value = this.luxPickValue() ? this.luxOptionsPickValue()[index] : option;
-    const selected = this.getValue();
 
     if (selected === null || selected === undefined) {
       return false;
