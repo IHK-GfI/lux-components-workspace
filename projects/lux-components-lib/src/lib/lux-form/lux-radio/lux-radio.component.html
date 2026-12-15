@@ -36,9 +36,7 @@
         luxAriaDescribedbySelector="input"
         [disabled]="isOptionDisabled(option)"
       >
-        <ng-container
-          *ngTemplateOutlet="tempRef() && !luxOptionLabelProp() ? tempRef()! : noTemplateRefTemplate; context: { $implicit: option }"
-        />
+        <ng-container *ngTemplateOutlet="tempRef() ? tempRef()! : noTemplateRefTemplate; context: { $implicit: option }" />
       </mat-radio-button>
     }
   </mat-radio-group>

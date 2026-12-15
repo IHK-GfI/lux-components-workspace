@@ -1,3 +1,4 @@
+@use "@angular/material" as mat;
 @use "../common/luxfocus";
 
 lux-file-list {
@@ -19,6 +20,16 @@ lux-file-list {
       span {
         color: var(--lux-base-text-disabled-color);
         text-decoration-color: var(--lux-base-text-disabled-color);
+      }
+
+      // Das Menü-Icon (⋮) ist ein reiner Icon-Button ohne span und hätte sonst Materials Disabled-Farbe
+      // (on-surface mit 38 %) - heller als die übrigen Icons der Liste.
+      lux-button {
+        @include mat.icon-button-overrides(
+          (
+            disabled-icon-color: var(--lux-base-text-disabled-color)
+          )
+        );
       }
     }
   }

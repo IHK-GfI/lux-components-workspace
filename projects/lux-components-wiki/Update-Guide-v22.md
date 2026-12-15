@@ -13,6 +13,7 @@ In diesem Update-Guide wird beschrieben, wie man die LUX-Components aktualisiere
     - [Version 22.0.0](#version-2200)
       - [Allgemein](#allgemein)
       - [Vor dem Update](#vor-dem-update)
+      - [Veraltete Projekte](#veraltete-projekte)
       - [Breaking Changes](#breaking-changes)
         - [Komponenten ohne "-ac"](#komponenten-ohne--ac)
         - [Konfiguration](#konfiguration)
@@ -26,10 +27,14 @@ In diesem Update-Guide wird beschrieben, wie man die LUX-Components aktualisiere
           - [Datetimepicker entfällt](#datetimepicker-entfällt)
           - [Geänderte und entfallene API](#geänderte-und-entfallene-api)
         - [Dialog-Aktionen](#dialog-aktionen)
+        - [Snackbar](#snackbar)
         - [Animationen](#animationen)
         - [Dateigröße in MiB](#dateigröße-in-mib)
         - [Entfernte Optionen](#entfernte-optionen)
         - [Default-Trigger von lux-menu](#default-trigger-von-lux-menu)
+        - [Default von luxOptionLabelProp](#default-von-luxoptionlabelprop)
+        - [Farben von lux-chips](#farben-von-lux-chips)
+        - [Ladezustand mit Skeleton](#ladezustand-mit-skeleton)
         - [Styling](#styling)
         - [Design-Tokens](#design-tokens)
         - [Test-Utilities](#test-utilities)
@@ -112,6 +117,36 @@ Bitte zuerst die vollständige Anleitung lesen und danach mit dem Update beginne
 1. LUX-Components auf die letzte Version `21.x.x` (siehe [Version 21.x.x](update-guide-v21)) aktualisieren.
 1. Node auf 22 (mindestens 22.22.3), 24 (mindestens 24.15.0, empfohlen) oder 26 aktualisieren. Node 20 wird von Angular 22 nicht mehr unterstützt (siehe auch [Ergänzung für JAST-Projekte](#ergänzung-für-jast-projekte)). Bei Node 26 bitte den Hinweis zu `localStorage` unter [Test-Utilities](#test-utilities) beachten.
 1. `@jsverse/transloco` mindestens auf die Version `^8.3.0` aktualisieren. Ab dieser Version steht `TranslocoService.activeLang` als Signal zur Verfügung, damit übersetzte Texte der LUX-Components einem Sprachwechsel zur Laufzeit folgen. Wer die Sprache nicht über `lux-lang-select` wechselt, muss die Übersetzungen der neuen Sprache vor `setActiveLang()` laden (siehe [Voraussetzungen](Home-v22#voraussetzungen)).
+1. Prüfen, ob das Projekt auf dem aktuellen Angular-Stand ist (Standalone, Application Builder, _app.config.ts_). Veraltete Projekte sollten vor oder im Zuge des Updates umgestellt werden (siehe [Veraltete Projekte](#veraltete-projekte)).
+
+#### Veraltete Projekte
+
+Der Update-Guide, die Doku der LUX-Components und der KI-Prompt setzen ein Projekt auf dem aktuellen Angular-Stand voraus. Der LUX-Components-Updater prüft deshalb, ob
+
+- in der _angular.json_ für `build` der Application Builder `@angular/build:application` eingetragen ist (nicht `@angular-devkit/build-angular:browser` oder `:browser-esbuild`),
+- die Anwendung Standalone verwendet, also keine `bootstrapModule()`-Aufrufe, keine `@NgModule`-Klassen und keine Komponenten mit `standalone: false` enthält (Specs ausgenommen),
+- die Provider der Anwendung in der _src/app/app.config.ts_ liegen,
+- die Dateien _src/polyfills.ts_ und _src/test.ts_ aus der Projektstruktur vor Angular 15 entfernt sind.
+
+Trifft ein Punkt nicht zu, bricht der Updater nicht ab. Er gibt am Ende eine rot hervorgehobene Warnung „ACHTUNG: Das Projekt ist veraltet!“ aus und listet die Stellen in _lux-update-22-bericht.md_ ganz oben unter „Veraltetes Projekt“. Der KI-Prompt weist zu Beginn darauf hin und bietet die Umstellung Punkt für Punkt an.
+
+Umstellung, jeweils mit `ng build` danach:
+
+1. **Application Builder:** `ng update @angular/cli --name use-application-builder`. Der neue Builder schreibt in den Unterordner _browser_ des `outputPath`, Deploy-Skripte und Pipelines bitte anpassen. Danach kann `@angular-devkit/build-angular` aus der _package.json_ entfernt werden, falls es nicht mehr verwendet wird.
+1. **Standalone:** `ng g @angular/core:standalone-migration` in drei Durchläufen: „Convert all components, directives and pipes to standalone“, „Remove unnecessary NgModule classes“ und „Bootstrap the application using standalone APIs“ (siehe [Angular-Doku](https://angular.dev/reference/migrations/standalone)).
+1. **app.config.ts:** Die Migration schreibt die Provider in den Aufruf von `bootstrapApplication()` in der _main.ts_. Diese in die _src/app/app.config.ts_ verschieben:
+
+   ```typescript
+   // src/app/app.config.ts
+   export const appConfig: ApplicationConfig = {
+     providers: [provideRouter(routes), provideHttpClient(), provideLuxComponentsConfig(myConfiguration)]
+   };
+
+   // src/main.ts
+   bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
+   ```
+
+1. **Alte Dateien:** Den Inhalt von _src/polyfills.ts_ (z.B. `zone.js`) unter `polyfills` in der _angular.json_ eintragen und die Datei entfernen. _src/test.ts_ braucht der Test-Builder nicht mehr. Verweise in _angular.json_ und _tsconfig\*.json_ ebenfalls entfernen.
 
 #### Breaking Changes
 
@@ -190,6 +225,16 @@ Die eigenen Komponenten der Anwendung müssen nicht auf OnPush umgestellt werden
 
 Die Form-Komponenten unterstützen jetzt [Angular Signal Forms](https://angular.dev/guide/forms/signals/overview) (`[formField]`) sowie das Two-Way-Binding über `[(value)]` bzw. bei Checkbox und Toggle über `[(checked)]`.
 Die bisherigen Bindungen (`luxControlBinding`, `[(luxValue)]`, `[(luxChecked)]` und `[(luxSelected)]`) funktionieren weiterhin, sind aber als veraltet markiert und entfallen mit der nächsten Major-Version.
+
+Beim Wechsel von `luxChecked` auf `checked` bitte den Typ beachten. `checked` erwartet ein `boolean`, `luxChecked` akzeptierte auch `undefined`. Ist das gebundene Feld optional (`boolean | undefined`), meldet der Compiler mit `strictTemplates` einen Fehler. Dann den Wert beim Lesen auf `false` setzen und das Two-Way-Binding aufteilen:
+
+```html
+<!-- Bisher -->
+<lux-checkbox [(luxChecked)]="einstellung.aktiv" />
+
+<!-- Neu, wenn einstellung.aktiv optional ist -->
+<lux-checkbox [checked]="einstellung.aktiv ?? false" (checkedChange)="einstellung.aktiv = $event" />
+```
 
 Code, der eine Form-Komponente auf die Basisklasse `LuxFormComponentBase` typisiert, muss angepasst werden, da die Form-Komponenten nicht mehr von dieser Klasse erben. Die Basisklasse `LuxFormCheckableBaseClass` entfällt.
 
@@ -352,8 +397,34 @@ Neu sind die Signal-Forms-Validatoren `luxDateValue()`, `luxTimeValue()` und `lu
 
 ##### Dialog-Aktionen
 
-`lux-dialog-actions` ist jetzt ein Flex-Container, der die Schaltflächen zentriert, umbricht und per `gap` einen Abstand von 16px zwischen ihnen setzt. Eigene Margins zwischen den Schaltflächen (z.B. `class="lux-mr-4"`) bitte entfernen, sonst verdoppelt sich der Abstand. Eigene Klassen am Element (z.B. `lux-gap-2`) haben weiterhin Vorrang.
+`lux-dialog-actions` ist jetzt ein Flex-Container, der die Schaltflächen zentriert, umbricht und per `gap` einen Abstand von 16px zwischen ihnen setzt. Eigene Margins zwischen den Schaltflächen (z.B. `class="lux-mr-space-4"`, vor dem Updater `lux-mr-4`) bitte entfernen, sonst verdoppelt sich der Abstand. Eigene Klassen am Element (z.B. `lux-gap-2`) haben weiterhin Vorrang.
 Auf kleinen Bildschirmen (kleiner als `md`) stehen die Schaltflächen immer untereinander und nutzen die volle Breite, der Abstand zum Inhalt beträgt dort 16px (sonst 24px). Die Aktionszeile selbst hat kein Padding und keine Mindesthöhe mehr, unter den Schaltflächen bleibt nur das Padding des Dialogs von 24px. Anwendungen mit eigenem Layout der Aktionszeile sollten die mobile Ansicht prüfen (siehe [lux-dialog](lux‐dialog-v22)).
+
+##### Snackbar
+
+Die Snackbar basiert nicht mehr auf `MatSnackBar` und kann mehrere Nachrichten gleichzeitig anzeigen (siehe [lux-snackbar](lux‐snackbar-v22)).
+
+- `LuxSnackbarService`, `LuxSnackbarConfig` und `LuxSnackbarComponent` liegen im neuen Entry Point `@ihk-gfi/lux-components/lux-snackbar`. Der Updater stellt die Importe in `.ts`-Dateien automatisch um.
+- `provideLuxSnackbar()` in der _app.config.ts_ registrieren. Ohne den Provider funktioniert der `LuxSnackbarService` mit einer sichtbaren Nachricht, `lux-stepper-large` zeigt seine Meldung "Schritt unvollständig" dann aber nicht als Snackbar an.
+- `onAction()` und `afterDismissed()` am Service entfallen. `open()`, `openText()` und `openComponent()` liefern stattdessen eine `LuxSnackbarRef` je Nachricht mit `onAction()`, `afterDismissed()` und `dismiss()`. `dismiss()` am Service schließt alle Nachrichten.
+- Komponenten für `openComponent()` injizieren `LUX_SNACKBAR_DATA` und `LuxSnackbarRef` statt `MAT_SNACK_BAR_DATA` und `MatSnackBarRef`. `afterDismissed()` liefert `LuxSnackbarDismiss` statt `MatSnackBarDismiss`.
+- Eigene Styles für die Snackbar verwenden `.lux-snackbar`. Das Theme nutzt die Material-Selektoren (z.B. `.mat-mdc-snack-bar-container`) nicht mehr.
+
+```typescript
+// Bisher
+import { LuxSnackbarService } from '@ihk-gfi/lux-components';
+
+this.snackbar.openText('Gespeichert', 5000, 'Rückgängig');
+this.snackbar.onAction().subscribe(() => this.undo());
+
+// Neu
+import { LuxSnackbarService } from '@ihk-gfi/lux-components/lux-snackbar';
+
+this.snackbar
+  .openText('Gespeichert', 5000, 'Rückgängig')
+  .onAction()
+  .subscribe(() => this.undo());
+```
 
 ##### Animationen
 
@@ -362,7 +433,7 @@ Die LUX-Components verwenden `@angular/animations` nicht mehr, sondern CSS-Trans
 - Die Exporte `sideNavAnimation`, `sideNavOverlayAnimation` und `expansionAnim` entfallen.
 - `provideAnimations()` bzw. `provideNoopAnimations()` werden für die LUX-Components nicht mehr benötigt (siehe [Nach dem Update](#nach-dem-update)).
 - In Unit-Tests ist `provideNoopAnimations()` bzw. `NoopAnimationsModule` für die LUX-Components nicht mehr nötig. Specs, die Material-Overlays öffnen (z.B. über `LuxDialogService`), können die Material-Animationen mit `{ provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }` abschalten.
-- `luxAfterExpansion` von `lux-card` wird jetzt wie dokumentiert nach dem Auf- und Zuklappen ausgelöst. Bisher wurde das Event nie ausgelöst.
+- `luxAfterExpansion` von `lux-card` wird jetzt wie dokumentiert nach dem Auf- und Zuklappen ausgelöst. Bisher wurde das Event nie ausgelöst. Beim ersten Rendern einer initial aufgeklappten Karte bleibt es aus.
 
 ##### Dateigröße in MiB
 
@@ -413,9 +484,36 @@ Soll der Text sichtbar bleiben (z.B. ein Auswahl-Button „IHK“ mit Pfeil), de
 </lux-menu>
 ```
 
+##### Default von luxOptionLabelProp
+
+`luxOptionLabelProp` hat jetzt bei `lux-select` und `lux-radio` wie bei `lux-autocomplete` den Default `'label'` (bisher `''`). Objekt-Optionen mit einem Property `label` zeigen damit auch ohne `luxOptionLabelProp` ihr Label statt „[object Object]“. String-Optionen und Objekte ohne `label` werden wie bisher dargestellt.
+
+Bei `lux-radio` hat ein `ng-template` jetzt immer Vorrang, wie bei `lux-select`. Bisher hat ein gesetztes `luxOptionLabelProp` das Template ignoriert. Wer beides setzt und das Label sehen möchte, entfernt das Template.
+
+##### Farben von lux-chips
+
+`luxColor` an `lux-chip` und `lux-chip-group` hat den neuen Typ `LuxChipColor` (`'primary' | 'accent' | 'warn' | 'neutral'`) statt `LuxThemePalette`. Ohne Farbe oder mit einem unbekannten Wert liefert `luxColor()` jetzt `'neutral'` statt `undefined`. `LuxFilterItem.color` hat den Typ `LuxChipColor | undefined`.
+
+- Eigener Code, der Chip-Farben als `LuxThemePalette` typisiert oder `luxColor()` auf `undefined` prüft, muss auf `LuxChipColor` bzw. `'neutral'` umgestellt werden.
+- Die CSS-Klasse `lux-chip-color-default` heißt `lux-chip-color-neutral`. Der Updater benennt sie in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien um.
+
+Die geänderte Darstellung der Chips steht unter [Design-Tokens](#design-tokens).
+
+##### Ladezustand mit Skeleton
+
+Mehrere Komponenten zeigen beim Laden jetzt Skeleton-Platzhalter (siehe [lux-skeleton](lux‐skeleton-v22)):
+
+- `lux-table` ersetzt die Tabelle beim ersten Laden von Daten (z.B. über `luxHttpDAO`, auch nach einem Wechsel des DAOs) durch Platzhalter für Kopf, Zeilen und Fuß, auch der Paginator erscheint als Skeleton. Die Tabelle ist in dieser Zeit ausgeblendet, der Container hat `aria-busy="true"`. Beim Blättern, Sortieren und Filtern bleibt die Tabelle wie bisher sichtbar (siehe [lux-table](lux‐table-v22)).
+- `lux-master-detail` zeigt bei `luxMasterIsLoading` mit noch leerer Master-Liste Platzhalter statt des Spinners. Beim Nachladen in eine gefüllte Liste bleibt es beim Spinner (siehe [lux-master-detail](lux‐master‐detail-v22)).
+- Neu ist der Input `luxLoading` an [lux-select](lux‐select-v22), [lux-chips](lux‐chips-v22), [lux-lookup-autocomplete](lux‐lookup‐autocomplete-v22), [lux-lookup-combobox](lux‐lookup‐combobox-v22), [lux-list](lux‐list-v22) und [lux-paginator](lux‐paginator-v22).
+
+Eigene Unit- und E2E-Tests, die während des ersten Ladens einer `lux-table` Zeilen oder bei leerer Master-Liste den Spinner erwarten, müssen auf das Ende des Ladens warten.
+
 ##### Styling
 
 Das Theme verwendet `!important` nur noch, wo es Inline-Styles übersteuern muss, und bei den Klassen `lux-display-none-important` und `lux-hidden-important`. Eigene Styles der Anwendung setzen sich dadurch meist ohne `!important` durch. Umgekehrt setzen sich die Hilfsklassen `lux-bold`, `lux-uppercase`, `lux-lowercase` und `lux-vertical-align-baseline` nicht mehr gegen spezifischere Regeln durch. Das Gleiche gilt für die Fokus-, Hover- und Auswahl-Styles und die CSS-Variablen `--lux-theme-outline-dark` und `--lux-theme-outline-bright`.
+
+Die Templates der LUX-Components enthalten keine statischen `style`-Attribute mehr, damit sie auch mit einer strikten Content Security Policy (`style-src` ohne `'unsafe-inline'`) funktionieren. Die Styles von `lux-select`, `lux-error-page` und `lux-app-header` liegen dafür jetzt im Theme. Die LUX-Components 22 deshalb nur zusammen mit dem LUX-Theme 22 verwenden.
 
 Die irrtümlich erzeugte Klasse `lux-flex-col-revers` entfällt, auch mit Breakpoint-Präfix. Stattdessen `lux-flex-col-reverse` verwenden (siehe [Layout-Klassen](NewLayoutClasses-v22)).
 
@@ -430,17 +528,19 @@ Die irrtümlich erzeugte Klasse `lux-flex-col-revers` entfällt, auch mit Breakp
 - Der Updater ersetzt die Klassen in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien automatisch.
 - Ausnahme: Zeilen, in denen Kurzform und Seitenklasse derselben Eigenschaft mit demselben Präfix zusammen stehen (z. B. `lux-p-3 lux-pt-0`). Bei den alten Klassen gewann wegen der Reihenfolge im CSS meist die Kurzform, bei den space-Klassen gewinnt die Seitenklasse. Diese Zeilen bleiben unverändert und stehen im Bericht. Beim Umstellen das gewünschte Ergebnis direkt schreiben, z. B. `lux-p-space-2` statt `lux-p-3 lux-pt-0`, wenn oben bisher 8 px Abstand zu sehen waren.
 - Zusammengesetzte Klassennamen (z. B. `'lux-mt-' + stufe`) erkennt der Updater nicht, sie müssen von Hand umgestellt werden.
+- Die Templates der LUX-Komponenten verwenden nur noch die neuen Klassen, das Aussehen bleibt gleich. Eigene Specs und Styles, die eine solche Klasse an einer LUX-Komponente abfragen, müssen angepasst werden (z.B. trägt `lux-radio` jetzt `lux-pb-space-2` statt `lux-pb-3`).
 
 ##### Design-Tokens
 
 Die CSS-Variablen des Themes haben neue Namen nach dem Schema `--lux-{primitive|base|component}-…`. Die Zuordnung alter zu neuer Namen steht in der Tabelle [`Token-Umbenennung.csv`](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“), eine Übersicht in der README des Themes. Die bisherigen Namen `--lux-theme-*` und `--lux-z-*` bleiben bis Version 23 als Aliase erhalten und sind **deprecated**.
 
-- **Überschreibungen in der Anwendung auf die neuen Namen umstellen.** Die Komponenten Button, Button-Toggle, Link, Divider, die Formulare (Input bis Slider, Optionen, Datepicker, Lookup), Messagebox, Textbox, Badge, Progress, Spinner, Snackbar, Chips, Tabs, Breadcrumb, Menü, das Navigationsmenü von `lux-app-header-ac`, Card, Liste, Kacheln, Accordion, Dialog, Popup, Tooltip, Tabelle, App-Header, App-Footer, Datei-Upload, Stepper-Large und Paginator lesen nur noch die neuen Namen `--lux-component-*`. Eine Überschreibung eines alten Namens (z.B. `--lux-theme-button-flat-primary-container-color` oder `--lux-theme-form-min-height`) wirkt bei diesen Komponenten nicht mehr. Der Updater meldet alte Namen in `.scss`-, `.css`-, `.ts`- und `.html`-Dateien im Bericht.
+- **Überschreibungen in der Anwendung auf die neuen Namen umstellen.** Die Komponenten Button, Button-Toggle, Link, Divider, die Formulare (Input bis Slider, Optionen, Datepicker, Lookup), Messagebox, Textbox, Badge, Progress, Spinner, Snackbar, Chips, Tabs, Breadcrumb, Menü, das Navigationsmenü von `lux-app-header-ac`, Card, Liste, Kacheln, Accordion, Dialog, Popup, Tooltip, Tabelle, App-Header, App-Footer, Datei-Upload, Stepper-Large und Paginator lesen nur noch die neuen Namen `--lux-component-*`. Eine Überschreibung eines alten Namens (z.B. `--lux-theme-button-flat-primary-container-color` oder `--lux-theme-form-min-height`) wirkt bei diesen Komponenten nicht mehr. Das gilt auch für die Utility-Klassen `.lux-bg-header`, `.lux-bg-footer`, `.lux-app-header-bg` und `.lux-app-footer-bg`. Der Updater meldet alte Namen in `.scss`-, `.css`-, `.ts`- und `.html`-Dateien im Bericht.
+- **Alte Namen ohne Alias:** Weicht der Wert des neuen Namens vom alten ab oder gibt es keinen Nachfolger (z.B. `--lux-theme-accent-color`, `--lux-theme-card-outline-color`, `--lux-focus-state-layer-color`), ist der alte Name kein Alias. Er behält bis Version 23 seinen bisherigen Wert und ist **deprecated**, die Komponenten lesen ihn aber nicht mehr. Welcher neue Name passt, steht in der Tabelle `Token-Umbenennung.csv`.
 - **Werte, die sich ändern (Figma führt):**
   - Rot in Authentic `#c00013` statt `#ba1a1a` (Buttons der Farbe `warn`, Fehlerrahmen der Formulare, Messagebox, Textbox, Badge)
   - Formularfelder: Höhe 48 px (Green 51 px) statt 50 px (Green 44 px), dense 40 px (Green 43 px) statt 38 px (Green 34 px). Die Zeilen der Auswahllisten sind so hoch wie ein Feld (Green 51 px statt 48 px).
   - Formulare in Green: Rahmen `#003366` statt grau, Platzhalter grün, Fehlerfarbe `#ad000f` statt `#ec2125`, Readonly-Fläche `#f4f0ef` statt `#eff3f6`
-  - Formularfelder: Innenabstand seitlich 16 px statt 8 px (dense 12 px), 12 px zwischen Eingabetext und Buttons (Präfix und Suffix weiterhin ohne Abstand), Icons im Feld 20 px (dense 16 px), im dense-Modus 2 px zwischen Label, Feld und Hinweis. Label, Hinweis und Fehlermeldung beginnen in Authentic bündig mit dem Rahmen (bisher 8 px eingerückt). Die Textarea hat die Zeilenhöhe des Eingabetexts (24 px, Green 27 px), mehrzeiliger Text steht dadurch etwas weiter auseinander. Der Editor von `lux-quill` hat denselben Innenabstand wie die Textarea (oben und unten 11 px, dense 7 px, seitlich 16 px bzw. 12 px statt 8 px). Deaktivierte Felder haben einen helleren Rahmen (Authentic `#e5e2e1`, Green `#eff3f6`).
+  - Formularfelder: Innenabstand seitlich 16 px statt 8 px (dense 12 px), 12 px zwischen Eingabetext und Buttons, Präfix und Suffix (bisher schlossen Präfix und Suffix ohne Abstand an, eigene Abstände wie `&nbsp;` oder `lux-mr-*` am Präfix bzw. Suffix können entfallen), Präfix und Suffix vertikal zentriert, Icons im Feld 20 px (dense 16 px), im dense-Modus 2 px zwischen Label, Feld und Hinweis. Label, Hinweis und Fehlermeldung beginnen in Authentic bündig mit dem Rahmen (bisher 8 px eingerückt). Die Textarea hat die Zeilenhöhe des Eingabetexts (24 px, Green 27 px), mehrzeiliger Text steht dadurch etwas weiter auseinander. Der Editor von `lux-quill` hat denselben Innenabstand wie die Textarea (oben und unten 11 px, dense 7 px, seitlich 16 px bzw. 12 px statt 8 px). Deaktivierte Felder haben einen helleren Rahmen (Authentic `#e5e2e1`, Green `#eff3f6`).
   - Divider in Authentic `#e5e2e1` statt `#003366` mit 10 %, Link-Plain in Authentic unterstrichen
   - Textbox: Fläche statt Verlauf, Titel mit Schriftgewicht 500, in Green größere Schrift (18 und 22 px)
   - Progress: Grün `#56bd66` statt `#198939`, Orange `#fc791f` statt `#c55500`; der Ring des Spinners ist in allen Farben gleich
@@ -453,14 +553,31 @@ Die CSS-Variablen des Themes haben neue Namen nach dem Schema `--lux-{primitive|
   - Fokus-Schicht der Auswahllisten und der Buttons 10 % statt 12 %
   - `lux-menu`: Einträge mit 16 px Abstand statt 12 px, in Green 51 px hoch
   - Lösch-Button im Eingabefeld in Authentic `#1c1b1b` (Farbe des Iconbuttons) statt Primary, Warn-Einträge in `lux-menu` im neuen Rot
-  - Chips (`lux-chips`): Pillenform statt 20 px Radius, Warn in Authentic `#c00013` statt `#ad000f`, Text auf Accent in Green `#003366`. Chips ohne Farbe (neu auch `luxColor="neutral"`) sind weiß mit Rahmen und dunklem Text `#1c1b1b` statt transparent mit `#605e5e`. Zwischen Text und Lösch-Icon liegen 12 px statt 14 px. Deaktivierte Chips zeigen Text und Lösch-Icon in der Disabled-Farbe ohne zusätzliche Deckkraft und haben keine Fläche (Neutral bleibt weiß). Die Chip-Farben lesen nur noch Base Tokens, Überschreibungen von `--lux-theme-custom-red` und `--lux-theme-custom-on-green` wirken an Chips nicht mehr. Die CSS-Klasse `lux-chip-color-default` heißt `lux-chip-color-neutral`, der Updater benennt sie in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien um.
+  - Chips (`lux-chips`): Pillenform statt 20 px Radius, Warn in Authentic `#c00013` statt `#ad000f`, Text auf Accent in Green `#003366`. Chips ohne Farbe (neu auch `luxColor="neutral"`) sind weiß mit Rahmen und dunklem Text `#1c1b1b` statt transparent mit `#605e5e`. Zwischen Text und Lösch-Icon liegen 12 px statt 14 px. Deaktivierte Chips zeigen Text und Lösch-Icon in der Disabled-Farbe ohne zusätzliche Deckkraft und haben keine Fläche (Neutral bleibt weiß). Die Chip-Farben lesen nur noch Base Tokens, Überschreibungen von `--lux-theme-custom-red` und `--lux-theme-custom-on-green` wirken an Chips nicht mehr. Neuer Typ von `luxColor` und umbenannte CSS-Klasse siehe [Farben von lux-chips](#farben-von-lux-chips).
   - `lux-menu` in Green: Einträge 18 px, Untertitel 16 px in `#003366`, Sektionsüberschriften 18 px in `#335c85`, Buttons im erweiterten Menü 16 px
-  - `lux-menu`: Die Buttons im erweiterten Menü folgen dem Standard-Button `lux-button`: in Green 45 px hoch mit Radius 18 px, in Authentic unverändert (die Nav-Items von `lux-app-header-ac` bleiben 36 px). Einträge im Panel haben kein vertikales Padding mehr (im großen Panel 12 px), Label und Untertitel sind einzeilig und werden mit Auslassungszeichen gekürzt.
+  - `lux-menu`: Die Buttons im erweiterten Menü folgen dem Standard-Button `lux-button`: in Green 45 px hoch mit Radius 18 px, in Authentic unverändert (die Nav-Items von `lux-app-header-ac` bleiben 36 px). Einträge im Panel haben kein vertikales Padding mehr (im großen Panel 12 px), Label und Untertitel sind einzeilig und werden mit Auslassungszeichen gekürzt. Im großen Panel (`luxMenuPanelLarge`) stehen Label und Untertitel ohne `<br>` in einem Container `.lux-menu-item-text`.
   - `lux-app-header-ac`: Runde Buttons im Header sind in Green 45 px breit (bisher 36 px), Labels der Nav-Items in Green 18 px
   - Breadcrumb: in Green auf dem Desktop 18 px statt 16 px, mobil in Authentic 14 px statt 16 px, Abstand der Einträge 8 px statt 9 px, Abstand unten auf dem Desktop Authentic 0 und Green 40 px statt 36 px
   - Tabs: Textabstand auf sehr kleinen Bildschirmen 32 px statt 30 px, Labels in Green mit Schriftgewicht 500 statt 600, Trennlinie und Rahmen in Green `#003366` mit 10 % statt `#e5e2e1`
   - Icon-Buttons (`luxIconButton`) in Green: Hover und Fokus in `#003366` wie die übrigen Buttons statt `#e3ebf5`
-- **Entfallene Variablen:** `--lux-theme-badge-white`, `--lux-theme-badge-on-white`, `--lux-theme-form-control-buffer`, `--lux-theme-panel-option-min-height` und `--lux-theme-panel-option-padding` wurden nirgends gelesen. `--lux-theme-menu-panel-option-min-height` und `--lux-theme-menu-panel-option-padding` entfallen, weil die Menüzeile der Optionszeile folgt. `--lux-theme-form-control-textarea-padding` und `--lux-theme-form-control-textarea-dense-padding` entfallen, weil sich der Innenabstand von `lux-textarea` und `lux-quill` aus Feldhöhe und Zeilenhöhe ergibt. Die mit 22.0.0 neuen Variablen der Snackbar heißen `--lux-component-snackbar-width` und `--lux-component-snackbar-border-radius` (statt `--lux-theme-snackbar-…`).
+  - Card, Listeneintrag und `lux-tile-ac`: Die Verläufe (`--lux-base-gradient-*`) entfallen, Hover und Fokus legen eine Zustandsfläche über die Füllung
+  - Card: Abstand zwischen Header, Inhalt und Aktionen 24 px statt 20 px, Rahmen in Authentic `#e5e2e1`, in Green `#003366` mit 10 % statt 20 %
+  - Listeneintrag (`lux-list-item`): Auswahl mit 1 px Rahmen (Green `#247929`) statt 2 px `#003366` mit Verlauf, Radius der Card (Green 16 px statt 4 px)
+  - Listenauswahl (`lux-list-select`): Rahmen und Radius der Card (Green `#003366` mit 10 % und 16 px), Größe `xsmall` mit 12 px statt 16 px Padding oben und unten
+  - `lux-tile-ac`: flache Fläche statt Verlauf, Rahmen 1 px mit Schatten, Padding 20 px statt 16 px, 4 px statt 12 px zwischen Titel und Untertitel
+  - Accordion und Aria-Accordion: Zustandsfläche bei Hover und Fokus des Kopfs, Symbol in der Primärfarbe (Authentic `#003366` statt `#1c1b1b`), Kopffarben in Green `primary` `#ecf1ff` (bisher weiß), `accent` `#e4f1e4`, `warn` `#ffdad6`. Aria-Accordion in Green eckig statt 14 px Radius, Symbol 16 px, das Minus dreht sich nicht mehr
+  - Dialog: Schatten `--lux-base-elevation-level-3` (bisher keiner), Abstand der Aktionen zum Inhalt 24 px, mobil 16 px (siehe [Dialog-Aktionen](#dialog-aktionen))
+  - Popup: Schatten (bisher keiner), in Green Text 16 px und Titel 18 px statt 14 und 16 px
+  - Tooltip in Green: Radius 8 px statt 14 px, Text 16 px statt 14 px
+  - Tabelle: Kopf 56 px statt 44 px hoch, Fußzeile ebenfalls 56 px mit vertikal zentriertem Inhalt (bisher mit Auswahlspalte 65 bzw. 68 px), in Green Zellen 18 px statt 16 px in `#003366` und Radius 14 px statt 4 px, Auswahlspalte 128 px statt 110 px breit, ausgewählte Zeilen in Authentic `#3a5f94` mit 16 %, Linie unter dem Kopf auch ohne Streifenmuster
+  - App-Footer: Padding 8 px oben und unten und 24 px seitlich, mobil 4 px (bisher 16 px bzw. 8 px). Das Template setzt die Klassen `lux-p-3` und `lt-md:lux-p-2` nicht mehr
+  - `lux-app-header-ac`: Nav-Bar in Green `#e3ebf5` statt weiß, Abstand der Aktionen und der Nav-Items 16 px
+  - Stepper-Large: Abstände 32 px statt 30 px, 16 px zwischen Zahl bzw. Icon und Label, Rahmen in Green `#003366` mit 10 % statt `#e5e2e1`
+  - Datei-Upload: Drop-Zone als Fläche statt Verlauf, neues Padding der Einträge und des Fehlerkastens, Radien in Green 4 px statt 14 px, Schrift in Green 18 px statt 16 px
+  - Paginator (auch in `lux-table`, `lux-list-select` und `lux-message-box`): Das Select für die Seitengröße ist eine Box mit dem Rahmen der Formularfelder (`formFieldAppearance: 'outline'` statt `'fill'`), 40 px hoch, Schrift 12 px, Labels und Icons in Green `#003366`
+  - `lux-quill`: Der Platzhalter hat die Farbe der Formular-Platzhalter und ist nicht mehr kursiv
+- **Entfallene Variablen:** `--lux-theme-badge-white`, `--lux-theme-badge-on-white`, `--lux-theme-form-control-buffer`, `--lux-theme-panel-option-min-height` und `--lux-theme-panel-option-padding` wurden nirgends gelesen. `--lux-theme-menu-panel-option-min-height` und `--lux-theme-menu-panel-option-padding` entfallen, weil die Menüzeile der Optionszeile folgt. `--lux-theme-form-control-textarea-padding` und `--lux-theme-form-control-textarea-dense-padding` entfallen, weil sich der Innenabstand von `lux-textarea` und `lux-quill` aus Feldhöhe und Zeilenhöhe ergibt. `--lux-theme-tile-ac-hover-bg-color` und `--lux-theme-tile-ac-hover-border-color` entfallen mit dem Verlauf von `lux-tile-ac`. Die mit 22.0.0 neuen Variablen der Snackbar heißen `--lux-component-snackbar-width` und `--lux-component-snackbar-border-radius` (statt `--lux-theme-snackbar-…`).
+- **Mixins und Klassen:** Das SCSS-Mixin `lux-selected-mixin-reverse-ac` ist jetzt gleich `lux-selected-mixin-ac` und **deprecated**. Für Hover- und Fokusflächen gibt es das neue Mixin `lux-state-layer` (`_luxfocus.scss`). An `lux-tile` entfallen die Styles `.lux-tile-notification-icon`, `lux-notification-new` und `lux-notification-read`: Zähler und Notification sitzen wie bei `lux-tile-ac` als Badge auf der rechten oberen Ecke. Die farbige Linie unten an `lux-tile` ist jetzt ein Hintergrund statt `::before`. Eigene Überschreibungen von `lux-tile mat-card::before` bitte prüfen.
 
 ##### Test-Utilities
 
@@ -499,7 +616,7 @@ Alternativ können die Tests mit `NODE_OPTIONS=--no-experimental-webstorage` ges
 
 #### Update
 
-Die folgenden Schritte kann auch ein KI-Assistent (z.B. Claude Sonnet 5.5. - Stand 11.11.2026) mit Rückfragen ausführen, siehe [KI-Prompt für das Update](Update-Prompt-v22).
+Die folgenden Schritte kann auch ein KI-Assistent (z.B. Claude Sonnet 5.5. - Stand 14.12.2026) mit Rückfragen ausführen, siehe [KI-Prompt für das Update](Update-Prompt-v22).
 
 1. Node 24 (mindestens 24.15.0) installieren, siehe [Vor dem Update](#vor-dem-update).
 
@@ -523,10 +640,15 @@ Die folgenden Schritte kann auch ein KI-Assistent (z.B. Claude Sonnet 5.5. - Sta
    - die Versionen von `@ihk-gfi/lux-components` und `@ihk-gfi/lux-components-theme` (22.0.0), `@jsverse/transloco` (mindestens `^8.3.0`) und, falls vorhanden, `ngx-cookie-service` (`^22.0.0`) und `marked` (`^18.0.0`)
    - `luxMaxSizeMB` in `luxMaxSizeMiB` und die Platzhalter in eigenen Übersetzungen (siehe [Dateigröße in MiB](#dateigröße-in-mib))
    - `lux-flex-col-revers` in `lux-flex-col-reverse`
+   - `lux-chip-color-default` in `lux-chip-color-neutral` (siehe [Farben von lux-chips](#farben-von-lux-chips))
+   - die Abstandsklassen `lux-m*-N` und `lux-p*-N` in die Klassen der Spacing-Skala `lux-m*-space-N` und `lux-p*-space-N` (siehe [Styling](#styling))
    - `importProvidersFrom([LuxComponentsConfigModule.forRoot(...)])` in `provideLuxComponentsConfig(...)` (siehe [Konfiguration](#konfiguration))
-   - `luxIconName` an `lux-card` wird entfernt
+   - `luxIconName` an `lux-card` und `luxColor` an `lux-slider` werden in HTML-Templates entfernt (siehe [Entfernte Optionen](#entfernte-optionen))
+   - die Importe von `LuxSnackbarService`, `LuxSnackbarConfig` und `LuxSnackbarComponent` auf `@ihk-gfi/lux-components/lux-snackbar` (siehe [Snackbar](#snackbar))
 
    Alle übrigen Stellen schreibt er in die Datei _lux-update-22-bericht.md_ im Projekt, sortiert nach den Abschnitten unter [Breaking Changes](#breaking-changes). Außerdem legt er den KI-Prompt _.github/prompts/lux-update-22.prompt.md_ an.
+
+   Ist das Projekt veraltet (siehe [Veraltete Projekte](#veraltete-projekte)), warnt der Updater am Ende deutlich und führt die Stellen im Bericht ganz oben auf.
 
 1. Die Datei _package-lock.json_ und den Ordner _node_modules_ löschen.
 

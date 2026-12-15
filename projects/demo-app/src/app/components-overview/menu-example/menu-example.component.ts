@@ -81,7 +81,7 @@ export class MenuExampleComponent {
       color: 'primary',
       disabled: false,
       hidden: false,
-      label: 'FAQ´s',
+      label: 'FAQs',
       tooltip: '',
       tooltipMenu: '',
       alwaysVisible: false,

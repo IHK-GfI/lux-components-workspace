@@ -84,11 +84,17 @@
 </ng-template>
 <!-- die Menü-Leiste mit den Filterfunktionen ist in beiden Darstellungen gleich -->
 <ng-template #filterActionTemplate>
-  <lux-menu luxAriaMenuTriggerLabel="{{ 'luxc.menu.trigger.btn' | transloco }}" [luxDisplayExtended]="false" class="filter-menu">
+  <lux-menu
+    luxAriaMenuTriggerLabel="{{ 'luxc.menu.trigger.btn' | transloco }}"
+    [luxDisplayExtended]="false"
+    class="filter-menu"
+    luxTagId="filter-menu"
+  >
     <lux-menu-item
       luxLabel="{{ luxButtonResetLabel() || ('luxc.filter.reset.btn' | transloco) }}"
       [luxAlwaysVisible]="false"
       [luxColor]="luxButtonResetColor()"
+      luxTagId="filter-menu-reset"
       (luxClicked)="onReset()"
     />
     @if (luxOnSaveObserved()) {
@@ -96,6 +102,7 @@
         luxLabel="{{ luxButtonSaveLabel() || ('luxc.filter.save.btn' | transloco) }}"
         [luxAlwaysVisible]="false"
         [luxColor]="luxButtonSaveColor()"
+        luxTagId="filter-menu-save"
         (luxClicked)="openSaveDialog()"
       />
     }
@@ -104,6 +111,7 @@
         luxLabel="{{ luxButtonLoadLabel() || ('luxc.filter.load.btn' | transloco) }}"
         [luxAlwaysVisible]="false"
         [luxColor]="luxButtonLoadColor()"
+        luxTagId="filter-menu-load"
         (luxClicked)="openLoadDialog()"
       />
     }

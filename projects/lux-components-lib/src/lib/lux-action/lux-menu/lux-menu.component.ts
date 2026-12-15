@@ -596,14 +596,15 @@ export class LuxMenuComponent implements AfterViewInit, AfterContentInit, OnDest
     }
 
     const letterSpacing = 1; // px
-    const canvas = this.canvas;
-    const context = canvas.getContext('2d')!;
-    context.font = `${this.FONT_WEIGHT} ${this.FONT_SIZE}px ${this.FONT_FAMILY}`;
-    const metrics = context.measureText(text);
     // Letter-Spacing multipliziert mit der Anzahl der Zeichen
     const letterSpacingWidth = letterSpacing * text.length;
-    // Offset kann weiterhin genutzt werden, falls nötig
-    const offset = 0;
-    return metrics.width + letterSpacingWidth + offset;
+    const context = this.canvas.getContext('2d');
+    if (!context) {
+      // Ohne Canvas-Kontext (z.B. jsdom in Unit-Tests der Anwendungen) die Breite schätzen:
+      // ca. 0,6 × Schriftgröße pro Zeichen.
+      return text.length * this.FONT_SIZE * 0.6 + letterSpacingWidth;
+    }
+    context.font = `${this.FONT_WEIGHT} ${this.FONT_SIZE}px ${this.FONT_FAMILY}`;
+    return context.measureText(text).width + letterSpacingWidth;
   }
 }

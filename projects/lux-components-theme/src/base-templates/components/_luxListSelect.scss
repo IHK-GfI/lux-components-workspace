@@ -135,4 +135,11 @@ lux-list-select {
   .lux-list-select-error {
     display: block;
   }
+
+  // Zähler im Disabled-Zustand wie die deaktivierten Karten: grauer Text und Rahmen statt Hellblau
+  .lux-list-select-counter-disabled .lux-badge.lux-badge-muted {
+    color: var(--lux-base-text-disabled-color);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 var(--lux-primitive-border-width-0-25) var(--lux-component-button-disabled-border-color);
+  }
 }

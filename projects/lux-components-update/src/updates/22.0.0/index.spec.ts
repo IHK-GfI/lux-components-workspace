@@ -5,6 +5,7 @@ import { lastValueFrom } from 'rxjs';
 import {
   addPrompt,
   migrateConfigProvider,
+  moveSnackbarImports,
   removeCardIconName,
   removeSliderColor,
   renameChipColorDefault,
@@ -17,7 +18,7 @@ import {
 import { getDep } from '../../utility/dependencies';
 import { appOptions, workspaceOptions } from '../../utility/test';
 import { UtilConfig } from '../../utility/util';
-import { checkBreakingChanges, createReport, findV22Findings, PROMPT_FILE, REPORT_FILE } from './checks';
+import { checkBreakingChanges, createReport, findOutdatedProject, findV22Findings, PROMPT_FILE, REPORT_FILE } from './checks';
 
 describe('update220000', () => {
   let appTree: UnitTestTree;
@@ -201,7 +202,9 @@ describe('update220000', () => {
         '<div class="lux-m-space-4 lux-mb-2"></div>',
         '<div [class]="\'lux-mt-\' + stufe"></div>'
       ]);
-      const findings = findV22Findings(tree, testOptions.path).filter((finding) => finding.category === 'styling');
+      const findings = findV22Findings(tree, testOptions.path).filter(
+        (finding) => finding.category === 'styling' && finding.filePath.endsWith('mix.component.html')
+      );
       expect(findings.map((finding) => finding.line)).toEqual([1, 3, 4]);
       expect(findings[0].hint).toContain('Kurzform und Seitenklasse gemischt');
       expect(findings[2].hint).toContain('Zusammengesetzte Abstandsklasse');
@@ -257,6 +260,33 @@ describe('update220000', () => {
       const tree = await run(migrateConfigProvider);
 
       expect(tree.readText(file('app.module.ts'))).toEqual(content);
+    });
+  });
+
+  describe('[Rule] moveSnackbarImports', () => {
+    it('Sollte die Snackbar-Imports auf den Entry Point lux-snackbar umstellen und andere Imports behalten', async () => {
+      appTree.create(
+        file('hinweis.service.ts'),
+        [
+          "import { LuxSnackbarConfig, LuxSnackbarService, LuxUtil } from '@ihk-gfi/lux-components';",
+          '',
+          'export class HinweisService {',
+          '  private readonly snackbar = inject(LuxSnackbarService);',
+          '  private readonly config = new LuxSnackbarConfig();',
+          '}'
+        ].join('\n')
+      );
+      const unrelated = "import { LuxUtil } from '@ihk-gfi/lux-components';\n\nexport const x = LuxUtil;\n";
+      appTree.create(file('util.ts'), unrelated);
+
+      const tree = await run(moveSnackbarImports);
+      const content = tree.readText(file('hinweis.service.ts'));
+
+      expect(content).toMatch(/import \{\s*LuxUtil\s*\} from '@ihk-gfi\/lux-components';/);
+      expect(content).toMatch(/import \{[^}]*LuxSnackbarService[^}]*\} from '@ihk-gfi\/lux-components\/lux-snackbar'/);
+      expect(content).toMatch(/import \{[^}]*LuxSnackbarConfig[^}]*\} from '@ihk-gfi\/lux-components\/lux-snackbar'/);
+      expect(content).not.toMatch(/import \{[^}]*LuxSnackbar[^}]*\} from '@ihk-gfi\/lux-components';/);
+      expect(tree.readText(file('util.ts'))).toEqual(unrelated);
     });
   });
 
@@ -349,12 +379,33 @@ describe('update220000', () => {
       expect(report).toContain('## Signal-Inputs und -Outputs (1)');
       expect(report).toContain('## Animationen (1)');
       expect(report).toContain('## Entfernte Optionen (1)');
-      expect(report).toContain('## Styling (1)');
+      // lux-bold und die Überschrift im generierten app.html
+      expect(report).toContain('## Styling (2)');
       expect(report).toContain('## Test-Utilities (1)');
       expect(report).toContain('## Komponenten ohne "-ac" (optional) (1)');
       expect(report).toContain('## Datums- und Zeitwerte ohne Zeitzone');
       expect(report).toContain('- `src/app/termin.component.html:1`: lux-datetimepicker entfällt');
       expect(report).toContain('Update-Guide-v22#konfiguration');
+    });
+
+    it('Sollte Überschriften in Templates und Inline-Templates einmal pro Datei melden, aber nicht in Specs', () => {
+      appTree.create(file('seite.component.html'), ['<div>', '  <h2 class="titel">Titel</h2>', '  <h3>Unter</h3>', '</div>'].join('\n'));
+      appTree.create(file('inline.ts'), ['@Component({', "  template: '<h1>Start</h1>'", '})', 'export class Inline {}'].join('\n'));
+      appTree.create(file('seite.component.spec.ts'), "const template = '<h1>Test</h1>';");
+      appTree.create(file('kopf.component.html'), '<header><hr /><lux-heading /></header>');
+
+      const findings = findV22Findings(appTree, testOptions.path).filter(
+        (finding) => finding.category === 'styling' && finding.hint.startsWith('h1 bis h6')
+      );
+
+      expect(findings.map((finding) => [finding.filePath.split('/').pop(), finding.line]).sort()).toEqual(
+        expect.arrayContaining([
+          ['inline.ts', 2],
+          ['seite.component.html', 2]
+        ])
+      );
+      expect(findings.map((finding) => finding.filePath.split('/').pop())).not.toContain('seite.component.spec.ts');
+      expect(findings.map((finding) => finding.filePath.split('/').pop())).not.toContain('kopf.component.html');
     });
 
     it('Sollte Karma und jasmine-axe melden', async () => {
@@ -453,11 +504,240 @@ describe('update220000', () => {
       expect(report).toContain('Update-Guide-v22#default-trigger-von-lux-menu');
     });
 
+    it('Sollte luxOptionLabelProp nur an lux-radio mit ng-template melden', async () => {
+      appTree.create(
+        file('anrede.component.html'),
+        [
+          '<lux-radio',
+          '  luxLabel="Anrede"',
+          '  [luxOptions]="anreden"',
+          '  luxOptionLabelProp="text"',
+          '>',
+          '  <ng-template let-option>{{ option.kurz }}</ng-template>',
+          '</lux-radio>'
+        ].join('\n')
+      );
+      appTree.create(
+        file('land.component.html'),
+        [
+          '<lux-radio luxLabel="Land" [luxOptions]="laender" luxOptionLabelProp="name"></lux-radio>',
+          '<lux-select luxLabel="Ort" [luxOptions]="orte" luxOptionLabelProp="name">',
+          '  <ng-template let-option>{{ option.plz }}</ng-template>',
+          '</lux-select>'
+        ].join('\n')
+      );
+
+      const findings = findV22Findings(appTree, testOptions.path).filter((finding) => finding.category === 'optionLabel');
+      expect(findings.map((finding) => [finding.filePath.split('/').pop(), finding.line])).toEqual([['anrede.component.html', 4]]);
+
+      const tree = await run(checkBreakingChanges);
+      const report = tree.readText(`${testOptions.path}/${REPORT_FILE}`);
+      expect(report).toContain('## Default von luxOptionLabelProp (1)');
+      expect(report).toContain('Update-Guide-v22#default-von-luxoptionlabelprop');
+    });
+
+    it('Sollte LuxThemePalette nur mit Bezug zu Chips melden', async () => {
+      appTree.create(
+        file('filter.component.ts'),
+        ["import { LuxFilterItem, LuxThemePalette } from '@ihk-gfi/lux-components';", 'const farbe: LuxThemePalette = item.color;'].join(
+          '\n'
+        )
+      );
+      appTree.create(
+        file('button.component.ts'),
+        ["import { LuxThemePalette } from '@ihk-gfi/lux-components';", 'readonly farbe = input<LuxThemePalette>();'].join('\n')
+      );
+
+      const findings = findV22Findings(appTree, testOptions.path).filter((finding) => finding.category === 'chips');
+      expect(findings.map((finding) => [finding.filePath.split('/').pop(), finding.line])).toEqual([['filter.component.ts', 1]]);
+
+      const tree = await run(checkBreakingChanges);
+      const report = tree.readText(`${testOptions.path}/${REPORT_FILE}`);
+      expect(report).toContain('## Farben von lux-chips (1)');
+      expect(report).toContain('Update-Guide-v22#farben-von-lux-chips');
+    });
+
+    it('Sollte entfallene Tile-Styles und das deprecated Mixin melden', () => {
+      appTree.create(
+        file('kachel.component.scss'),
+        [
+          '@use "@ihk-gfi/lux-components-theme/src/base-templates/common/luxfocus" as *;',
+          '.auswahl { @include lux-selected-mixin-reverse-ac; }',
+          'lux-tile {',
+          '  mat-card::before { height: 8px; }',
+          '}'
+        ].join('\n')
+      );
+      appTree.create(file('kachel.component.html'), '<span class="lux-tile-notification-icon lux-notification-new"></span>');
+      appTree.create(file('karte.component.scss'), 'mat-card::before { display: none; }\nlux-tile-ac { padding: 0; }');
+
+      const findings = findV22Findings(appTree, testOptions.path).filter((finding) => finding.category === 'tokens');
+
+      expect(findings.map((finding) => [finding.filePath.split('/').pop(), finding.line]).sort()).toEqual([
+        ['kachel.component.html', 1],
+        ['kachel.component.scss', 2],
+        ['kachel.component.scss', 4]
+      ]);
+    });
+
+    it('Sollte die entfallene Snackbar-API und den fehlenden Provider melden', async () => {
+      appTree.create(
+        file('hinweis.service.ts'),
+        [
+          "import { LuxSnackbarService } from '@ihk-gfi/lux-components/lux-snackbar';",
+          'export class HinweisService {',
+          '  private readonly snackbar = inject(LuxSnackbarService);',
+          '  zeigen() {',
+          "    this.snackbar.openText('Gespeichert', 5000, 'Rückgängig');",
+          '    this.snackbar.onAction().subscribe();',
+          '    this.snackbar.afterDismissed().subscribe();',
+          "    this.snackbarRef = this.snackbar.openText('x', 0);",
+          '    this.snackbarRef.onAction().subscribe();',
+          '  }',
+          '}'
+        ].join('\n')
+      );
+      appTree.create(
+        file('eigene-nachricht.component.ts'),
+        [
+          "import { MAT_SNACK_BAR_DATA, MatSnackBarRef } from '@angular/material/snack-bar';",
+          'const data = inject(MAT_SNACK_BAR_DATA);'
+        ].join('\n')
+      );
+      appTree.create(file('styles.scss'), '.mat-mdc-snack-bar-container { color: red; }\n.lux-snackbar { color: blue; }');
+
+      const findings = findV22Findings(appTree, testOptions.path).filter((finding) => finding.category === 'snackbar');
+
+      expect(findings.map((finding) => [finding.filePath.split('/').pop(), finding.line]).sort()).toEqual([
+        ['eigene-nachricht.component.ts', 1],
+        ['hinweis.service.ts', 1],
+        ['hinweis.service.ts', 6],
+        ['hinweis.service.ts', 7],
+        ['styles.scss', 1]
+      ]);
+      expect(findings.find((finding) => finding.line === 1 && finding.filePath.endsWith('hinweis.service.ts'))?.hint).toContain(
+        'provideLuxSnackbar() fehlt'
+      );
+
+      const report = (await run(checkBreakingChanges)).readText(`${testOptions.path}/${REPORT_FILE}`);
+      expect(report).toContain('## Snackbar (5)');
+      expect(report).toContain('Update-Guide-v22#snackbar');
+    });
+
+    it('Sollte lux-stepper-large ohne provideLuxSnackbar melden und mit Provider nicht', () => {
+      appTree.create(file('antrag.component.html'), '<lux-stepper-large>\n</lux-stepper-large>');
+
+      const ohneProvider = findV22Findings(appTree, testOptions.path).filter((finding) => finding.category === 'snackbar');
+      expect(ohneProvider.map((finding) => [finding.filePath.split('/').pop(), finding.line])).toEqual([['antrag.component.html', 1]]);
+
+      appTree.overwrite(file('app.config.ts'), 'export const appConfig = { providers: [provideLuxSnackbar()] };');
+
+      expect(findV22Findings(appTree, testOptions.path).filter((finding) => finding.category === 'snackbar')).toEqual([]);
+    });
+
     it('Sollte einen Bericht ohne Stellen erzeugen', () => {
       expect(createReport([], '/')).toContain('Es wurden keine Stellen gefunden.');
     });
   });
+
+  describe('[Check] Veraltetes Projekt', () => {
+    const src = (name: string) => `${testOptions.path}/src/${name}`;
+
+    it('Sollte ein aktuelles Projekt (Standalone, Application Builder, app.config.ts) nicht melden', async () => {
+      expect(findOutdatedProject(appTree, testOptions.path, testOptions.project)).toEqual([]);
+
+      const tree = await run(checkBreakingChanges);
+      const report = tree.readText(`${testOptions.path}/${REPORT_FILE}`);
+      expect(report).not.toContain('[!WARNING]');
+      expect(report).not.toContain('## Veraltetes Projekt');
+    });
+
+    it('Sollte Builder, NgModules, fehlende app.config.ts und alte Dateien melden', async () => {
+      const angularJson = JSON.parse(appTree.readText('/angular.json'));
+      const build = angularJson.projects[testOptions.project].architect.build;
+      build.builder = '@angular-devkit/build-angular:browser';
+      build.options.main = build.options.browser;
+      delete build.options.browser;
+      appTree.overwrite('/angular.json', JSON.stringify(angularJson, null, 2));
+
+      appTree.overwrite(
+        src('main.ts'),
+        [
+          "import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';",
+          "import { AppModule } from './app/app.module';",
+          '',
+          'platformBrowserDynamic().bootstrapModule(AppModule);'
+        ].join('\n')
+      );
+      appTree.delete(src('app/app.config.ts'));
+      appTree.create(
+        src('app/app.module.ts'),
+        ["import { NgModule } from '@angular/core';", '', '@NgModule({ declarations: [] })', 'export class AppModule {}'].join('\n')
+      );
+      appTree.create(
+        src('app/alt.component.ts'),
+        ['@Component({', "  selector: 'app-alt',", '  standalone: false,', "  template: ''", '})', 'export class AltComponent {}'].join(
+          '\n'
+        )
+      );
+      appTree.create(src('app/alt.component.spec.ts'), '@NgModule({})\nclass TestModule {}');
+      appTree.create(src('polyfills.ts'), "import 'zone.js';");
+
+      const findings = findOutdatedProject(appTree, testOptions.path, testOptions.project);
+      expect(findings.map((finding) => [finding.filePath.split('/').pop(), finding.line, finding.summary]).sort()).toEqual(
+        [
+          [
+            'angular.json',
+            angularJsonLine(appTree, '"@angular-devkit/build-angular:browser"'),
+            'Kein Application Builder (@angular/build:application) in der angular.json'
+          ],
+          ['main.ts', 4, 'Die Datei app.config.ts fehlt'],
+          ['main.ts', 4, 'NgModules statt Standalone (bootstrapModule, @NgModule, standalone: false)'],
+          ['app.module.ts', 3, 'NgModules statt Standalone (bootstrapModule, @NgModule, standalone: false)'],
+          ['alt.component.ts', 3, 'NgModules statt Standalone (bootstrapModule, @NgModule, standalone: false)'],
+          ['polyfills.ts', 1, 'Dateien aus der Projektstruktur vor Angular 15 (polyfills.ts)']
+        ].sort()
+      );
+
+      const tree = await run(checkBreakingChanges);
+      const report = tree.readText(`${testOptions.path}/${REPORT_FILE}`);
+      expect(report).toContain('> [!WARNING]');
+      expect(report).toContain('Update-Guide-v22#veraltete-projekte');
+      // Warnblock vor allen Kategorien, "Veraltetes Projekt" als erste Kategorie
+      expect(report.indexOf('[!WARNING]')).toBeLessThan(report.indexOf('## '));
+      expect(report.match(/^## .*$/m)?.[0]).toBe('## Veraltetes Projekt (6)');
+    });
+
+    it('Sollte bei alten Dateien nur die vorhandenen nennen und leere direkt zum Löschen vorschlagen', () => {
+      appTree.create(src('polyfills.ts'), "import 'zone.js';");
+      appTree.create(src('test.ts'), '\n');
+
+      const findings = findOutdatedProject(appTree, testOptions.path, testOptions.project);
+      const oldFiles = findings.filter((finding) => finding.summary?.startsWith('Dateien aus der Projektstruktur'));
+
+      expect(oldFiles.map((finding) => finding.summary)).toEqual([
+        'Dateien aus der Projektstruktur vor Angular 15 (polyfills.ts, test.ts)',
+        'Dateien aus der Projektstruktur vor Angular 15 (polyfills.ts, test.ts)'
+      ]);
+      expect(oldFiles.find((finding) => finding.filePath.endsWith('/polyfills.ts'))?.hint).toContain('Den Inhalt dorthin übernehmen');
+      expect(oldFiles.find((finding) => finding.filePath.endsWith('/test.ts'))?.hint).toContain('Die leere Datei');
+    });
+
+    it('Sollte ohne angular.json nur die Dateien prüfen', () => {
+      appTree.delete('/angular.json');
+      appTree.create(src('app/app.module.ts'), '@NgModule({})\nexport class AppModule {}');
+
+      const findings = findOutdatedProject(appTree, testOptions.path, testOptions.project);
+      expect(findings.map((finding) => [finding.filePath.split('/').pop(), finding.line])).toEqual([['app.module.ts', 1]]);
+    });
+  });
 });
+
+const angularJsonLine = (tree: Tree, text: string) =>
+  tree
+    .readText('/angular.json')
+    .split('\n')
+    .findIndex((line) => line.includes(text)) + 1;
 
 const packageJson = (translocoVersion: string) => `{
   "name": "lorem-ipsum",

@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-file-upload
         luxAutofocus
         [luxLabel]="label()"
@@ -76,7 +76,7 @@
       </div>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-file-upload
         [luxLabel]="label()"
         [luxLabelLink]="labelLink()"
@@ -213,14 +213,18 @@
       [luxNoLabels]="true"
     />
 
-    <lux-input
-      luxLabel="luxMaxSizeMiB"
-      luxHint="Die Property bestimmt die maximale erlaubte Dateigröße in MiB."
-      [(value)]="maxSize"
-      luxType="number"
-    >
-      <lux-input-suffix>MiB</lux-input-suffix>
-    </lux-input>
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-input
+        class="lux-flex-auto"
+        luxLabel="luxMaxSizeMiB"
+        luxHint="Die Property bestimmt die maximale erlaubte Dateigröße in MiB."
+        [(value)]="maxSize"
+        luxType="number"
+      >
+        <lux-input-suffix>MiB</lux-input-suffix>
+      </lux-input>
+      <app-status-marker [markerType]="markerTypeUpdated" />
+    </div>
     <lux-input
       luxLabel="luxMaxFileCount"
       luxHint="Diese Property legt die maximal erlaubte Anzahl an Dateien fest."

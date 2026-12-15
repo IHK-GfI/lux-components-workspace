@@ -1,5 +1,6 @@
 <lux-menu
   class="lux-lang-select-menu-ac"
+  luxTagId="lux-lang-select-menu"
   luxAriaMenuTriggerLabel="{{ 'luxc.lang-select.aria.langmenu.btn' | transloco }}"
   [luxDisplayExtended]="false"
   (luxMenuOpened)="onMenuOpened()"
@@ -8,6 +9,7 @@
   @for (item of localeOptions; track item) {
     <lux-menu-item
       class="lux-lang-select-menu-item"
+      [luxTagId]="'lux-lang-select-' + item.code"
       [luxLabel]="item.label"
       [luxClass]="item.code === translocoService.activeLang() ? 'lux-selected-item-ac' : ''"
       [luxDisabled]="item.code === translocoService.activeLang()"

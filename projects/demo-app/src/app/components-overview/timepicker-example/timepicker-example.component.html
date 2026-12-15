@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-timepicker
         luxAutofocus
         [luxShowToggle]="showToggle()"
@@ -60,7 +60,7 @@
       <example-form-value [form]="form" [controlBinding]="controlBinding"></example-form-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-timepicker
         [luxShowToggle]="showToggle()"
         [luxOpened]="opened()"
@@ -119,7 +119,9 @@
       <example-value [value]="value()"></example-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Datum und Uhrzeit, getrennte Werte: Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">
+        Datum und Uhrzeit, getrennte Werte: Signal Form &mdash; <code>[formField]</code> <app-status-marker [markerType]="markerTypeNew" />
+      </h3>
       <div class="lux-flex lux-gap-4 lt-sm:lux-flex-col lt-sm:lux-gap-0">
         <lux-datepicker
           class="lux-flex-1"
@@ -151,7 +153,9 @@
       <example-value [value]="separateCombined()" suffix="(LuxUtil.combineDateTime)"></example-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Datum und Uhrzeit, gemeinsamer Wert: Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">
+        Datum und Uhrzeit, gemeinsamer Wert: Signal Form &mdash; <code>[formField]</code> <app-status-marker [markerType]="markerTypeNew" />
+      </h3>
       <div class="lux-flex lux-gap-4 lt-sm:lux-flex-col lt-sm:lux-gap-0">
         <lux-datepicker
           class="lux-flex-1"
@@ -245,7 +249,9 @@
       <example-form-value [form]="form" [controlBinding]="controlBindingCombined"></example-form-value>
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Datum und Uhrzeit, gemeinsamer Wert: Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">
+        Datum und Uhrzeit, gemeinsamer Wert: Freistehend &mdash; <code>[(value)]</code> <app-status-marker [markerType]="markerTypeNew" />
+      </h3>
       <div class="lux-flex lux-gap-4 lt-sm:lux-flex-col lt-sm:lux-gap-0">
         <lux-datepicker
           class="lux-flex-1"
@@ -447,11 +453,14 @@
     <lux-input luxName="timepicker_maxTime" luxLabel="luxMaxTime" [(value)]="maxTime">
       <lux-form-hint>Maximale Zeit, z.B. 18:00.</lux-form-hint>
     </lux-input>
-    <lux-input luxName="timepicker_defaultTime" luxLabel="luxDefaultTime" [(value)]="defaultTime">
-      <lux-form-hint>
-        Uhrzeit beim gemeinsamen Wert mit einem Datepicker, die beim ersten Datum bzw. beim Leeren der Uhrzeit gesetzt wird, z.B. 08:00.
-      </lux-form-hint>
-    </lux-input>
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-input class="lux-flex-auto" luxName="timepicker_defaultTime" luxLabel="luxDefaultTime" [(value)]="defaultTime">
+        <lux-form-hint>
+          Uhrzeit beim gemeinsamen Wert mit einem Datepicker, die beim ersten Datum bzw. beim Leeren der Uhrzeit gesetzt wird, z.B. 08:00.
+        </lux-form-hint>
+      </lux-input>
+      <app-status-marker [markerType]="markerTypeNew" />
+    </div>
     <lux-toggle
       luxLabel="Grenzen aus Datum und Uhrzeit"
       luxHint="Beispiele mit gemeinsamem Wert: Die Uhrzeit-Grenzen gelten nur am ersten und am letzten Tag, auch in der Auswahlliste."

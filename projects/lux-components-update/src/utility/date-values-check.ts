@@ -22,6 +22,8 @@ export interface LuxUsagePattern {
   fileRegexp?: RegExp;
   /** Die Dateiendungen, in denen gesucht wird (z.B. ".html" oder ".spec.ts"). */
   fileEndings: string[];
+  /** Optional: Specs (.spec.ts) nicht durchsuchen. */
+  ignoreSpecFiles?: boolean;
   /** Der Hinweis für die Fundstelle. */
   hint: string;
 }
@@ -52,7 +54,9 @@ export function findUsages<P extends LuxUsagePattern>(tree: Tree, rootPath: stri
     (filePath: string, content: string) => {
       const filePatterns = patterns.filter(
         (pattern) =>
-          pattern.fileEndings.some((ending) => filePath.endsWith(ending)) && (!pattern.fileRegexp || pattern.fileRegexp.test(content))
+          pattern.fileEndings.some((ending) => filePath.endsWith(ending)) &&
+          !(pattern.ignoreSpecFiles && filePath.endsWith('.spec.ts')) &&
+          (!pattern.fileRegexp || pattern.fileRegexp.test(content))
       );
       content.split(/\r?\n/).forEach((text, index) => {
         filePatterns

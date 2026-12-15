@@ -15,7 +15,7 @@ const defaultCompareWithFn = (o1: any, o2: any) => o1 === o2;
  */
 @Directive()
 export abstract class LuxFormSelectableBase<O = any, V = any, P = any> extends LuxFormComponentBase<V> {
-  readonly luxOptionLabelProp = input<string, string | undefined>('', { transform: (labelProp) => labelProp ?? '' });
+  readonly luxOptionLabelProp = input<string, string | undefined>('label', { transform: (labelProp) => labelProp ?? 'label' });
   readonly luxTagId = input<string | undefined>(undefined);
   readonly luxOptions = input<any[]>([]);
   readonly luxPickValue = input<LuxPickValueFnType<O, P>>(undefined);

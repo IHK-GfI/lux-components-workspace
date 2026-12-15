@@ -28,6 +28,7 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/lux-components-lib/tsconfig.spec.json",
+            "polyfills": ["zone.js", "zone.js/testing"],
             "setupFiles": ["projects/lux-components-lib/test-setup.ts"],
             "coverageReporters": ["html", "text-summary"],
             "coverageThresholds": {
@@ -141,7 +142,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/demo-app/tsconfig.spec.json"
+            "tsConfig": "projects/demo-app/tsconfig.spec.json",
+            "polyfills": ["zone.js", "zone.js/testing"]
           }
         },
         "lint": {

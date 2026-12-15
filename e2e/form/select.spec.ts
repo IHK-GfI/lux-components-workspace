@@ -3,7 +3,7 @@ import { clickAtCenter, formControl, selectOption } from './support/form-control
 import { EXAMPLE_IN_FORM, EXAMPLE_SIGNAL_FORM, EXAMPLE_WITHOUT_FORM, FormExamplePage } from './support/form-example';
 
 const spec = formControl('select');
-const EXAMPLE_MULTISELECT = /^Signal Form — \[formField\] Multiselect$/;
+const EXAMPLE_MULTISELECT = /^Signal Form — \[formField\] Multiselect( neu)?$/;
 const FIRST_OPTION =
   'Argentinien, Bolivien, Chile, Costa Rica, Dominikanische Republik, Ecuador, El Salvador, Guatemala, Honduras, Kolumbien, Kuba, Mexiko';
 let example: FormExamplePage;

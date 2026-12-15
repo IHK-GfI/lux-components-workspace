@@ -23,6 +23,8 @@ import { ExampleFormDisableComponent } from '../../example-base/example-form-dis
 import { ExampleFormValueComponent } from '../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 interface TimepickerDummyForm {
   timepickerExample: FormControl<string | null>;
@@ -49,10 +51,13 @@ interface TimepickerDummyForm {
     ExampleFormDisableComponent,
     ExampleBaseAdvancedOptionsComponent,
     ExampleSignalFormValueComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class TimepickerExampleComponent {
+  readonly markerTypeNew = DemoMarkerType.New;
+
   // 1. Signal Form - der empfohlene Weg.
   readonly signalModel = signal<{ timepickerValue: string | null }>({ timepickerValue: '14:30' });
   readonly signalForm = form(this.signalModel, (path) => {

@@ -103,6 +103,7 @@ export class ChipExampleComponent {
   readonly inputLabelAlwaysVisible = signal(false);
   readonly loading = signal(false);
   readonly markerTypeNew = DemoMarkerType.New;
+  readonly markerTypeUpdated = DemoMarkerType.Updated;
   readonly noTopLabel = signal(false);
   readonly noBottomLabel = signal(false);
   readonly noLabels = signal(false);

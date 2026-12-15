@@ -48,7 +48,9 @@ lux-filter-form {
     border: none;
   }
 
-  .lux-filter-form-button button.lux-button.lux-icon-button {
+  // Abstand zum Menü-Button am Host statt am inneren button: Mobil ist der button so breit wie der Host (100 %),
+  // ein Rand am button ragte dort über die Karte hinaus (rechts nur 4 px Abstand zum Kartenrand).
+  lux-button.lux-filter-form-button {
     margin-left: 16px;
   }
 

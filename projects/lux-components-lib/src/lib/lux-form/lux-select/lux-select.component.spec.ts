@@ -915,6 +915,22 @@ describe('LuxSelectComponent', () => {
     });
   });
 
+  describe('Default von luxOptionLabelProp', () => {
+    it('Sollte ohne luxOptionLabelProp das Property "label" anzeigen', async () => {
+      const fixture = TestBed.createComponent(SelectDefaultLabelPropComponent);
+      await LuxTestHelper.wait(fixture);
+
+      const selectComponent = fixture.debugElement.query(By.directive(LuxSelectComponent)).componentInstance as LuxSelectComponent;
+      expect(selectComponent.luxOptionLabelProp()).toEqual('label');
+
+      (fixture.debugElement.query(By.css('.mat-mdc-select-trigger')).nativeElement as HTMLElement).click();
+      await LuxTestHelper.wait(fixture);
+
+      const optionTexts = document.querySelectorAll('.mat-mdc-select-panel .mdc-list-item__primary-text');
+      expect([...optionTexts].map((option) => option.textContent!.trim())).toEqual(['Meine Aufgaben', 'Gruppenaufgaben']);
+    });
+  });
+
   describe('Reihenfolge selektierter Optionen', () => {
     it('ordnet selektierte Optionen im Single-Select nach oben (stabil)', async () => {
       const fixture = TestBed.createComponent(SelectOutsideFormComponent);
@@ -1964,6 +1980,18 @@ class SelectMultiplePickValueFnComponent {
     { label: 'Gruppenaufgaben', value: 'B' },
     { label: 'Zurückgestellte Aufgaben', value: 'C' },
     { label: 'Vertretungsaufgaben', value: 'D' }
+  ];
+}
+
+@Component({
+  template: ` <lux-select [luxOptions]="options" /> `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxSelectComponent]
+})
+class SelectDefaultLabelPropComponent {
+  options = [
+    { label: 'Meine Aufgaben', value: 'A' },
+    { label: 'Gruppenaufgaben', value: 'B' }
   ];
 }
 

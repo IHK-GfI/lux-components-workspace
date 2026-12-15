@@ -16,6 +16,7 @@ import {
   viewChild
 } from '@angular/core';
 import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { transformedValue, type ValidationError } from '@angular/forms/signals';
 import { isObservable, Observable, throwError } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { LuxProgressModeType } from '../../lux-common/lux-progress/lux-progress.component';
@@ -92,7 +93,8 @@ export abstract class LuxFormFileBase<T = any> extends LuxFormValueControlBase<T
    * File-Controls setzen Upload-/Größen-/Dateityp-Fehler direkt über formControl.setErrors(), auch
    * außerhalb einer echten Form und ohne luxRequired/luxControlValidators - die Brücke muss dafür
    * immer zuständig sein (siehe LuxLegacyBridgeHost.alwaysEngaged), sonst kämen diese Fehler nie in
-   * errorMessage() an.
+   * errorMessage() an. Am Signal-Form-Feld kommen sie darüber nicht an, dafür gibt es zusätzlich
+   * fileErrorChannel.
    */
   readonly alwaysEngaged = true;
 
@@ -137,6 +139,13 @@ export abstract class LuxFormFileBase<T = any> extends LuxFormValueControlBase<T
   override reset() {
     super.reset();
     this.bridge.resetInteractionState();
+
+    // form().reset() im Signal Form: Angular verwirft dabei die Parse-Fehler des Feldes. Die Datei-Fehler
+    // am synthetischen FormControl müssen mit, sonst erschiene die Meldung bei der nächsten Berührung
+    // wieder, obwohl das Feld gültig ist. Ein reales FormControl (Reactive Form) verwaltet die Anwendung.
+    if (!this.inForm && this.formControl) {
+      this.clearFormControlErrors();
+    }
   }
 
   override markAsDirty() {
@@ -186,6 +195,22 @@ export abstract class LuxFormFileBase<T = any> extends LuxFormValueControlBase<T
 
   protected http = inject(HttpClient);
   protected liveAnnouncer = inject(LiveAnnouncer);
+
+  /** Der aktuelle Datei-Fehler, den fileErrorChannel an das Signal-Form-Feld meldet. */
+  private fileError?: ILuxFileError;
+
+  /**
+   * Meldet die Datei-Fehler (Größe, Dateityp, Upload usw.) im Signal-Forms-Betrieb als Parse-Fehler an
+   * das Feld, damit es ungültig wird - wie das FormControl im Reactive-Form-Betrieb. Eine abgelehnte
+   * Datei landet nie im Wert, ein Schema-Validator kann den Fehler also nicht selbst erkennen.
+   *
+   * Der Wert selbst wird hierüber nicht geschrieben. Ohne [formField] hat der Kanal keine Wirkung.
+   * Angular verwirft die Parse-Fehler bei jeder Wertänderung und bei form().reset() selbst.
+   */
+  private readonly fileErrorChannel = transformedValue<T, null>(this.value, {
+    parse: () => (this.fileError ? { error: toFileValidationError(this.fileError) } : {}),
+    format: () => null
+  });
 
   readonly progressMode = computed<LuxProgressModeType>(() =>
     (this.progress() === 0 && !this.luxUploadReportProgress()) || this.forceProgressIndeterminate() ? 'indeterminate' : 'determinate'
@@ -554,6 +579,9 @@ export abstract class LuxFormFileBase<T = any> extends LuxFormValueControlBase<T
   onCloseErrorMessage() {
     this.errorDismissed.set(true);
     this.formControl.updateValueAndValidity();
+    // updateValueAndValidity() verwirft die per setErrors() gesetzten Datei-Fehler - im Signal Form
+    // muss das Feld genauso wieder gültig werden.
+    this.reportFileError(undefined);
   }
 
   /**
@@ -580,6 +608,7 @@ export abstract class LuxFormFileBase<T = any> extends LuxFormValueControlBase<T
       this.formControl.setErrors(errors);
     }
 
+    this.reportFileError(undefined);
     this.updateClearErrorButton();
   }
 
@@ -597,6 +626,8 @@ export abstract class LuxFormFileBase<T = any> extends LuxFormValueControlBase<T
     errors[error.cause] = { file: error.file };
 
     this.formControl.setErrors(errors);
+    // Im Signal Form zusätzlich am Feld melden, siehe fileErrorChannel.
+    this.reportFileError(error);
     this.updateClearErrorButton();
   }
 
@@ -758,6 +789,19 @@ export abstract class LuxFormFileBase<T = any> extends LuxFormValueControlBase<T
     this.clearFormControlErrors();
   }
 
+  /**
+   * Setzt bzw. entfernt den Datei-Fehler am Signal-Form-Feld. set() stößt parse() von fileErrorChannel an,
+   * auch wenn sich der Rohwert (immer null) nicht ändert.
+   */
+  private reportFileError(error: ILuxFileError | undefined) {
+    if (!error && !this.fileError) {
+      return;
+    }
+
+    this.fileError = error;
+    this.fileErrorChannel.set(null);
+  }
+
   private updateClearErrorButton() {
     if (this.formControl.errors) {
       const errorKeys: string[] = Object.keys(this.formControl.errors);
@@ -769,4 +813,13 @@ export abstract class LuxFormFileBase<T = any> extends LuxFormValueControlBase<T
       }
     }
   }
+}
+
+/**
+ * Wandelt einen Datei-Fehler in einen Signal-Forms-Fehler. kind ist die LuxFileErrorCause, file wird wie im
+ * FormControl-Fehler mitgegeben (siehe errorMessageModifier()).
+ */
+function toFileValidationError(error: ILuxFileError): ValidationError.WithoutFieldTree {
+  const validationError: ValidationError.WithoutFieldTree & { file?: File } = { kind: error.cause, file: error.file };
+  return validationError;
 }

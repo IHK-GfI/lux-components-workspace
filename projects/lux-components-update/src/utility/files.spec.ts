@@ -1,7 +1,7 @@
 import { callRule, Tree } from '@angular-devkit/schematics';
 import { SchematicTestRunner, UnitTestTree } from '@angular-devkit/schematics/testing';
 import * as path from 'path';
-import { deleteLineFromFile, replaceRule } from './files';
+import { deleteLineFromFile, iterateFilesAndModifyContent, replaceRule } from './files';
 import {
   AddTransUnitItem,
   RemoveHtmlAttributeItem,
@@ -36,6 +36,22 @@ describe('file', () => {
     testOptions.project = appOptions.name;
     testOptions.path = workspaceOptions.newProjectRoot + '/' + appOptions.name;
     testOptions.verbose = true;
+  });
+
+  describe('iterateFilesAndModifyContent', () => {
+    it('Sollte die Compodoc-Ausgabe (documentation) überspringen, aber nicht einen gleichnamigen Ordner unter src', () => {
+      const projectRoot = '/' + testOptions.path;
+      appTree.create('/documentation/components/AppComponent.html', '<lux-input-ac></lux-input-ac>');
+      appTree.create(projectRoot + '/documentation/index.html', '<lux-input-ac></lux-input-ac>');
+      appTree.create(projectRoot + '/src/app/documentation/doc.component.html', '<lux-input-ac></lux-input-ac>');
+
+      const visited: string[] = [];
+      iterateFilesAndModifyContent(appTree, '/', false, (filePath) => visited.push(filePath), '.html');
+
+      expect(visited).not.toContain('/documentation/components/AppComponent.html');
+      expect(visited).not.toContain(projectRoot + '/documentation/index.html');
+      expect(visited).toContain(projectRoot + '/src/app/documentation/doc.component.html');
+    });
   });
 
   describe('replaceRule', () => {

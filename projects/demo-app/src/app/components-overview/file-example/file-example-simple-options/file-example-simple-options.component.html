@@ -50,14 +50,18 @@
   luxHint="Diese Property bestimmt die URL, zu der die selektierten Dateien hochgeladen werden sollen."
   [(value)]="fileExample().uploadUrl"
 />
-<lux-input
-  luxLabel="luxMaxSizeMiB"
-  luxHint="Die Property bestimmt die maximale erlaubte Dateigröße in MiB."
-  [(value)]="fileExample().maxSize"
-  luxType="number"
->
-  <lux-input-suffix>MiB</lux-input-suffix>
-</lux-input>
+<div class="lux-flex lux-items-center lux-gap-2">
+  <lux-input
+    class="lux-flex-auto"
+    luxLabel="luxMaxSizeMiB"
+    luxHint="Die Property bestimmt die maximale erlaubte Dateigröße in MiB."
+    [(value)]="fileExample().maxSize"
+    luxType="number"
+  >
+    <lux-input-suffix>MiB</lux-input-suffix>
+  </lux-input>
+  <app-status-marker [markerType]="markerTypeUpdated" />
+</div>
 @if (isFileListExample()) {
   <lux-input
     luxLabel="luxMaxFileCount"

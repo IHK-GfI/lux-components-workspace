@@ -31,6 +31,8 @@ import { ExampleBaseStructureComponent } from '../../example-base/example-base-r
 import { TableExampleAdvancedOptionsComponent } from './table-example-advanced-options/table-example-advanced-options.component';
 import { TableExampleBaseClass } from './table-example-base.class';
 import { TableExampleSimpleOptionsComponent } from './table-example-simple-options/table-example-simple-options.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 @Component({
   selector: 'app-table-example',
@@ -57,11 +59,13 @@ import { TableExampleSimpleOptionsComponent } from './table-example-simple-optio
     TableExampleAdvancedOptionsComponent,
     ExampleBaseOptionsActionsComponent,
     LowerCasePipe,
-    DatePipe
+    DatePipe,
+    StatusMarkerComponent
   ]
 })
 export class TableExampleComponent extends TableExampleBaseClass implements AfterViewInit, OnDestroy {
   readonly tableComponent = viewChild<LuxTableComponent<any>>('myTable');
+  readonly markerTypeNew = DemoMarkerType.New;
 
   readonly dataSource = signal<any[]>([]);
   readonly showColumnSelector = signal(true);

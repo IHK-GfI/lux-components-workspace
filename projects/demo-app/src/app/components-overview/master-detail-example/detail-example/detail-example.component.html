@@ -62,12 +62,16 @@
           [(checked)]="masterDetailConfig()!.lineBreak"
           [luxNoTopLabel]="true"
         />
-        <lux-toggle
-          luxLabel="luxMasterIsReloading"
-          luxHint="Über diesen Flag kann der Ladezustand sichtbar gemacht werden. Ist die Masterliste leer, werden Skeleton-Platzhalter angezeigt, sonst der Spinner am Ende der Masterliste."
-          [(checked)]="masterIsReloading"
-          [luxNoTopLabel]="true"
-        />
+        <div class="lux-flex lux-items-center lux-gap-2">
+          <lux-toggle
+            class="lux-flex-auto"
+            luxLabel="luxMasterIsReloading"
+            luxHint="Über diesen Flag kann der Ladezustand sichtbar gemacht werden. Ist die Masterliste leer, werden Skeleton-Platzhalter angezeigt, sonst der Spinner am Ende der Masterliste."
+            [(checked)]="masterIsReloading"
+            [luxNoTopLabel]="true"
+          />
+          <app-status-marker [markerType]="markerTypeUpdated" />
+        </div>
         <lux-toggle
           luxLabel="Infinite-Scrolling ignorieren"
           luxHint="Das Nachladen weiterer Master-Einträge mithilfe von Infinite-Scrolling unterbinden."

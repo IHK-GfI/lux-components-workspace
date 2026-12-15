@@ -19,18 +19,44 @@ Maßgeblich ist der [Update-Guide v22](https://github.com/IHK-GfI/lux-components
 - Frag nach, bevor du fachliches Verhalten änderst (z.B. Datumswerte im Backend-Format) oder wenn eine Stelle mehrere sinnvolle Lösungen hat.
 - Die Selektoren und Klassen mit "-ac" bzw. "Ac" (z.B. `lux-input-ac`, `LuxInputAcComponent`) funktionieren weiter. Benenne sie nur um, wenn der Nutzer das ausdrücklich möchte. Dann eigene CSS-Selektoren (z.B. `lux-input-ac { ... }`) mit anpassen.
 - `luxControlBinding`, `[(luxValue)]`, `[(luxChecked)]` und `[(luxSelected)]` funktionieren weiter. Stelle Formulare nicht ungefragt auf Signal Forms um.
-- Stelle die Change Detection der eigenen Komponenten **nicht** um. Ab Angular 22 ist OnPush der Standard, deshalb hat `ng update` allen Komponenten `changeDetection: ChangeDetectionStrategy.Eager` hinzugefügt, damit sie sich wie bisher verhalten. Entferne diese Angabe nicht und setz keine Komponente auf `ChangeDetectionStrategy.OnPush`, auch wenn das wie eine Verbesserung aussieht.
+- Stelle die Change Detection der eigenen Komponenten **nicht** um. Ab Angular 22 ist OnPush der Standard, deshalb hat `ng update` allen Komponenten `changeDetection: ChangeDetectionStrategy.Eager` hinzugefügt, damit sie sich wie bisher verhalten. Entferne diese Angabe nicht und setz keine Komponente auf `ChangeDetectionStrategy.OnPush`, auch wenn das wie eine Verbesserung aussieht. Das gilt auch, wenn `ng lint` die Komponenten mit der Regel `@angular-eslint/prefer-on-push-component-change-detection` meldet (Teil der Empfehlung ab angular-eslint 22). Biete stattdessen an, die Regel in `eslint.config.js` bis zur Umstellung auf OnPush abzuschalten.
+- Ändere keinen generierten Code (z.B. OpenAPI-Clients in `src-gen/` oder die Compodoc-Ausgabe in `documentation/`).
 - Sind die [Angular Agent Skills](https://angular.dev/ai/agent-skills) installiert (`.agents/skills/angular-developer` bzw. `.claude/skills/angular-developer`), nutze den Skill `angular-developer` für Angular-Fragen. Bei Widersprüchen gelten die Regeln dieser Datei. Fehlen die Skills, empfiehl sie am Ende einmal: `npx skills add https://github.com/angular/skills`.
 
 ## Ablauf
 
 1. Lies `lux-update-22-bericht.md`. Die Stellen sind nach Kategorien gruppiert, jede Kategorie verweist auf den passenden Abschnitt im Update-Guide.
-2. Kläre zuerst mit dem Nutzer den Weg für die Datums- und Zeitwerte, falls der Bericht diese Kategorie enthält (siehe unten).
-3. Arbeite die Kategorien der Reihe nach ab. Die Regeln dazu stehen unten.
-4. Führe danach `ng build`, `ng lint` (falls eingerichtet) und `ng test` aus und behebe die Fehler. Viele Breaking Changes (z.B. Signal-Inputs) fallen erst dabei auf, weil der Updater sie nicht finden kann.
-5. Fasse am Ende zusammen, was du geändert hast und was offen bleibt (z.B. Stellen, die der Nutzer fachlich entscheiden muss). Lösche `lux-update-22-bericht.md` erst, wenn der Nutzer zustimmt.
+2. **Prüfe, ob das Projekt veraltet ist.** Steht im Bericht oben der Warnblock „Das Projekt ist veraltet“ bzw. die Kategorie „Veraltetes Projekt“, sag das dem Nutzer **gleich zu Beginn, vor allem anderen**, in einem eigenen, fett hervorgehobenen Absatz, der mit „⚠️ Das Projekt ist veraltet“ beginnt. Nenn die offenen Punkte (Application Builder, Standalone, app.config.ts, alte Dateien) und empfiehl, sie zuerst umzustellen, weil der Update-Guide, die Doku der LUX-Components und dieser Prompt diesen Stand voraussetzen. Frag für jeden Punkt einzeln, ob du ihn jetzt umsetzen sollst (siehe „Veraltetes Projekt“ unten). Ohne Zustimmung stellst du nichts davon um.
+3. Kläre danach mit dem Nutzer den Weg für die Datums- und Zeitwerte, falls der Bericht diese Kategorie enthält (siehe unten).
+4. Arbeite die übrigen Kategorien der Reihe nach ab. Die Regeln dazu stehen unten.
+5. Führe danach `ng build`, `ng lint` (falls eingerichtet) und `ng test` aus und behebe die Fehler. Viele Breaking Changes (z.B. Signal-Inputs) fallen erst dabei auf, weil der Updater sie nicht finden kann.
+6. Fasse am Ende zusammen, was du geändert hast und was offen bleibt (z.B. Stellen, die der Nutzer fachlich entscheiden muss). Ist das Projekt weiterhin veraltet, wiederhole den Hinweis „⚠️ Das Projekt ist veraltet“ dort noch einmal deutlich mit den offenen Punkten. Lösche `lux-update-22-bericht.md` erst, wenn der Nutzer zustimmt.
 
 ## Regeln
+
+### Veraltetes Projekt
+
+Nur nach Zustimmung des Nutzers, Punkt für Punkt, jeweils mit `ng build` danach. Die Regeln im Rahmen gelten weiter (keine Commits, Change Detection nicht umstellen).
+
+- **Application Builder:** In der `angular.json` muss `build` den Builder `@angular/build:application` verwenden. Umstellen mit `NG_FORCE_TTY=false ng update @angular/cli --name use-application-builder --allow-dirty`. Danach den `outputPath` prüfen (der neue Builder schreibt in den Unterordner `browser`) und den Nutzer auf Deploy-Skripte und Pipelines hinweisen, die den alten Pfad erwarten. `@angular-devkit/build-angular` aus der `package.json` entfernen, wenn es nirgends mehr verwendet wird. Eigene Builder (z.B. `@angular-builders/custom-webpack`) nicht selbst umstellen, sondern dem Nutzer melden.
+- **Standalone:** `ng g @angular/core:standalone-migration` in drei Durchläufen nacheinander, jeweils mit `ng build` dazwischen: zuerst „Convert all components, directives and pipes to standalone“, dann „Remove unnecessary NgModule classes“, zuletzt „Bootstrap the application using standalone APIs“. NgModules, die die Migration stehen lässt, dem Nutzer melden.
+- **app.config.ts:** Die Migration schreibt die Provider in den Aufruf von `bootstrapApplication()` in der `main.ts`. Sie danach in `src/app/app.config.ts` verschieben:
+
+```typescript
+// src/app/app.config.ts
+export const appConfig: ApplicationConfig = {
+  providers: [
+    // die bisherigen Provider aus der main.ts
+  ]
+};
+
+// src/main.ts
+bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
+```
+
+`importProvidersFrom(...)` nur dort durch eine Provider-Funktion ersetzen, wo es eine gibt (z.B. `provideRouter()`, `provideHttpClient()`, `provideLuxComponentsConfig()`), sonst stehen lassen.
+
+- **Alte Dateien:** `src/polyfills.ts` und `src/test.ts` stammen aus der Projektstruktur vor Angular 15. Steht der Inhalt von `polyfills.ts` bereits unter `polyfills` in der `angular.json` (z.B. `zone.js`) bzw. braucht der Test-Builder `test.ts` nicht mehr, die Datei und ihre Verweise in `angular.json` und `tsconfig*.json` entfernen. Sonst den Inhalt dem Nutzer melden.
 
 ### Signal-Inputs und -Outputs
 
@@ -114,11 +140,42 @@ Mit Reactive Forms statt `[formField]` entsprechend `luxControlBinding`. Welche 
 - Grenzen aus Datum und Uhrzeit zusammen (z.B. "nicht vor dem 26.05.2029, 14:30") gibt es nicht mehr. Solche Stellen nicht selbst lösen, sondern dem Nutzer melden.
 - Braucht das Backend einen echten Zeitpunkt (`Instant`, `OffsetDateTime`), rechnet die Anwendung mit `new Date(termin).toISOString()` bzw. `LuxUtil.toLocalDateTime(new Date(zeitpunkt))` um, **nicht** mit `toV21DateTime()`/`fromV21DateTime()`.
 
+### Dialog-Aktionen
+
+`lux-dialog-actions` setzt jetzt selbst einen Abstand von 16 px zwischen den Schaltflächen (`gap`).
+
+- Eigene Margins, die nur den Abstand zwischen den Schaltflächen in `lux-dialog-actions` erzeugen (z.B. `lux-mr-space-4` oder `lux-ml-space-2`, nach dem Updater aus `lux-mr-4` bzw. `lux-ml-3`), entfernen. Sonst verdoppelt sich der Abstand.
+- Hat die Aktionszeile ein eigenes Layout (eigene Styles, Flex-Klassen), nichts ändern, sondern dem Nutzer melden, dass er die mobile Ansicht prüfen sollte.
+
+### Snackbar
+
+Die LUX-Snackbar basiert nicht mehr auf `MatSnackBar`. Der Updater hat die Imports von `LuxSnackbarService`, `LuxSnackbarConfig` und `LuxSnackbarComponent` bereits auf den Entry Point `@ihk-gfi/lux-components/lux-snackbar` umgestellt.
+
+- Fehlt `provideLuxSnackbar()` (siehe Bericht), in die Provider der Anwendung (_app.config.ts_) eintragen und aus `@ihk-gfi/lux-components/lux-snackbar` importieren. Ohne Argument zeigt die Snackbar wie bisher eine Nachricht. Mehr sichtbare Nachrichten (`provideLuxSnackbar({ maxVisible: 3 })`) nur, wenn der Nutzer das möchte.
+- `onAction()` und `afterDismissed()` am Service entfallen. Die Aufrufe auf die `LuxSnackbarRef` umstellen, die `open()`, `openText()` und `openComponent()` liefern:
+
+```typescript
+// Bisher
+this.snackbar.openText('Gespeichert', 5000, 'Rückgängig');
+this.snackbar.onAction().subscribe(() => this.undo());
+
+// Neu
+this.snackbar
+  .openText('Gespeichert', 5000, 'Rückgängig')
+  .onAction()
+  .subscribe(() => this.undo());
+```
+
+- Liegen Öffnen und Abonnieren in verschiedenen Methoden, die `LuxSnackbarRef` in einem Feld merken. `dismiss()` am Service schließt jetzt alle Nachrichten, eine einzelne schließt `ref.dismiss()`.
+- Komponenten, die über `openComponent()` geöffnet werden: `inject(LUX_SNACKBAR_DATA)` statt `MAT_SNACK_BAR_DATA`, `LuxSnackbarRef` statt `MatSnackBarRef`, `LuxSnackbarDismiss` statt `MatSnackBarDismiss` (alle aus `@ihk-gfi/lux-components/lux-snackbar`). Stellen, an denen die Anwendung `MatSnackBar` selbst verwendet, nicht ändern.
+- Eigene Styles mit Material-Selektoren (`.mat-mdc-snack-bar-container` usw.), die die LUX-Snackbar gestalten, auf `.lux-snackbar` umstellen. Ist unklar, ob der Style die LUX-Snackbar betrifft, dem Nutzer melden.
+
 ### Animationen
 
 - Die Exporte `sideNavAnimation`, `sideNavOverlayAnimation` und `expansionAnim` entfallen. Verwendungen entfernen.
 - Die LUX-Components brauchen `@angular/animations` nicht mehr. Wenn die Anwendung selbst keine Angular-Animationen (`trigger()`, `[@...]`) verwendet, können `provideAnimations()`, `provideAnimationsAsync()`, `provideNoopAnimations()`, `BrowserAnimationsModule` und `NoopAnimationsModule` entfernt werden, danach `npm uninstall @angular/animations`. Vorher den Nutzer fragen.
 - In Specs mit Material-Overlays (z.B. `LuxDialogService`) die Material-Animationen bei Bedarf abschalten: `{ provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }`.
+- `luxAfterExpansion` von `lux-card` wird jetzt nach dem Auf- und Zuklappen ausgelöst, bisher nie. Handler daran nicht ändern, aber dem Nutzer melden, damit er prüft, ob sie jetzt unerwünscht laufen.
 
 ### Entfernte Optionen
 
@@ -134,13 +191,32 @@ Ohne `<lux-menu-trigger>` ist der Trigger von `lux-menu` jetzt ein runder Icon-B
 - Für jede Fundstelle aus dem Bericht den Nutzer fragen, ob der Text sichtbar bleiben soll. Nur dann einen eigenen Trigger einbauen: `<lux-menu-trigger><lux-button [luxLabel]="…" [luxIconName]="…" [luxIconShowRight]="…" aria-haspopup="true" /></lux-menu-trigger>` als letztes Kind von `lux-menu`, mit den bisherigen Werten von `luxMenuLabel`, `luxMenuIconName` und `luxMenuTriggerIconShowRight`. Diese drei Attribute danach am `lux-menu` entfernen.
 - Soll nur das Icon bleiben, `luxMenuTriggerIconShowRight` entfernen. `luxMenuLabel` darf als Beschriftung für Screenreader stehen bleiben.
 
+### Default von luxOptionLabelProp
+
+`luxOptionLabelProp` hat bei `lux-select` und `lux-radio` jetzt den Default `'label'` (bisher `''`).
+
+- `lux-radio` mit `ng-template` **und** `luxOptionLabelProp` (siehe Bericht): Bisher hat `luxOptionLabelProp` das Template ignoriert, jetzt hat das Template Vorrang. Den Nutzer fragen, ob das Template entfallen soll (dann wird wieder das Label angezeigt) oder ob die Darstellung des Templates gewollt ist.
+- Objekt-Optionen mit einem Property `label` zeigen jetzt auch ohne `luxOptionLabelProp` ihr Label. Nur anpassen, wenn ein Test deshalb fehlschlägt.
+
+### Farben von lux-chips
+
+`luxColor` an `lux-chip` und `lux-chip-group` hat den Typ `LuxChipColor` (`'primary' | 'accent' | 'warn' | 'neutral'`) statt `LuxThemePalette` und liefert ohne Farbe `'neutral'` statt `undefined`. `LuxFilterItem.color` hat den Typ `LuxChipColor | undefined`.
+
+- Wo Chip-Farben oder `LuxFilterItem.color` als `LuxThemePalette` typisiert sind (siehe Bericht), auf `LuxChipColor` umstellen (Import aus `@ihk-gfi/lux-components`). `LuxThemePalette` an anderen Stellen (z.B. Buttons) nicht ändern.
+- Abfragen wie `chip.luxColor() === undefined` auf `=== 'neutral'` umstellen.
+- Die Klasse `lux-chip-color-default` hat der Updater bereits in `lux-chip-color-neutral` umbenannt.
+
+### Ladezustand mit Skeleton
+
+`lux-table` zeigt beim ersten Laden von Daten (z.B. `luxHttpDAO`) Skeleton-Platzhalter statt der Tabelle, `lux-master-detail` bei `luxMasterIsLoading` mit leerer Master-Liste Platzhalter statt des Spinners. Nur wenn Unit- oder E2E-Tests deshalb fehlschlagen: Die Tests auf das Ende des Ladens warten lassen, statt Zeilen bzw. den Spinner schon während des Ladens zu erwarten.
+
 ### Styling
 
 Das Theme verwendet kaum noch `!important`.
 
 - Die Klassen `lux-bold`, `lux-uppercase`, `lux-lowercase` und `lux-vertical-align-baseline` setzen sich nicht mehr gegen spezifischere Regeln durch. Nur wenn die Darstellung sich dadurch ändert, die eigene Regel spezifischer machen oder einen eigenen Style setzen.
 - Eigenes `!important`, das nur LUX-Styles übersteuern sollte, ist oft nicht mehr nötig. Nur entfernen, wenn klar ist, dass es nichts anderes übersteuert. Im Zweifel stehen lassen und melden.
-- Überschriften `h1` bis `h6` haben keine eigenen Margins mehr. In den Templates der Anwendung unter Überschriften 24 px Abstand setzen: im Flex- oder Grid-Container `lux-row-gap-6` (bzw. `lux-gap-6`), sonst `lux-mb-space-6` an der Überschrift. Keinen Abstand nach oben ergänzen; Abstände zwischen Abschnitten über den Container setzen. Eigene Styles, die die alten Margins zurücksetzen (z. B. `margin-top: 0` an Überschriften), sind überflüssig und können entfallen. Stellen, an denen das Layout ohne Sichtprüfung unklar ist, dem Nutzer melden statt zu raten.
+- Überschriften `h1` bis `h6` haben keine eigenen Margins mehr. In den Templates aus dem Bericht unter Überschriften 24 px Abstand setzen: im Flex- oder Grid-Container `lux-row-gap-6` (bzw. `lux-gap-6`), sonst `lux-mb-space-6` an der Überschrift. Keinen Abstand nach oben ergänzen; Abstände zwischen Abschnitten über den Container setzen. Eigene Styles, die die alten Margins zurücksetzen (z. B. `margin-top: 0` an Überschriften), sind überflüssig und können entfallen. Stellen, an denen das Layout ohne Sichtprüfung unklar ist, dem Nutzer melden statt zu raten.
 - Die Abstandsklassen `lux-m-N`, `lux-m[t,b,l,r]-N`, `lux-p-N` und `lux-p[t,b,l,r]-N` (Stufen 0 bis 6, auch mit Breakpoint-Präfix wie `lt-md:`) sind deprecated. Der Updater hat sie in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien bereits durch die Klassen der Spacing-Skala mit demselben Wert ersetzt. Zuordnung: 0 → `space-0`, 1 → `space-0-5`, 2 → `space-1`, 3 → `space-2`, 4 → `space-4`, 5 → `space-8`, 6 → `space-16` (z. B. `lux-mb-3` → `lux-mb-space-2`, `lt-md:lux-p-2` → `lt-md:lux-p-space-1`). Übrig sind nur die Stellen aus dem Bericht:
   - Zeilen, in denen Kurzform und Seitenklasse derselben Eigenschaft mit demselben Präfix zusammen stehen (z. B. `lux-p-3 lux-pt-0`). Bei den alten Klassen gewann wegen der Reihenfolge im CSS die Kurzform (Ausnahme: die rechte Seite, wenn ihre Stufe mindestens so groß ist wie die der Kurzform), bei den space-Klassen gewinnt immer die Seitenklasse. Das bisher sichtbare Ergebnis mit space-Klassen schreiben: Gewann die Kurzform, die Seitenklasse weglassen (`lux-p-3 lux-pt-0` → `lux-p-space-2`). Gewann die Seitenklasse, beide umstellen (`lux-m-2 lux-mr-4` → `lux-m-space-1 lux-mr-space-4`). Steht das Ergebnis vermutlich nicht so im Sinne des Entwicklers (die Seitenklasse war offensichtlich gewollt), dem Nutzer melden statt zu raten.
   - Zusammengesetzte Klassennamen (z. B. `'lux-mt-' + stufe` oder `lux-p-{{ n }}`): die Stufen der Werte nach der Zuordnung oben umrechnen und `lux-mt-space-` bzw. `lux-p-space-` verwenden.
@@ -150,16 +226,17 @@ Das Theme verwendet kaum noch `!important`.
 
 Die CSS-Variablen des Themes heißen jetzt `--lux-primitive-*`, `--lux-base-*` und `--lux-component-*`. Die alten Namen `--lux-theme-*` und `--lux-z-*` sind deprecated (Aliase bis Version 23).
 
-- Fundstellen von `--lux-theme-*` in eigenen `.scss`- und `.css`-Dateien (siehe Bericht) auf die neuen Namen umstellen. Die Zuordnung steht in der Tabelle [Token-Umbenennung.csv](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“, sie ist nicht Teil des npm-Pakets).
+- Fundstellen von `--lux-theme-*` und `--lux-z-*` in eigenen `.scss`-, `.css`-, `.ts`- und `.html`-Dateien (siehe Bericht) auf die neuen Namen umstellen. Die Zuordnung steht in der Tabelle [Token-Umbenennung.csv](https://github.com/IHK-GfI/lux-components-workspace/blob/develop/projects/lux-components-theme/tokens/Token-Umbenennung.csv) (Spalten „Code alt“ und „Code neu“, sie ist nicht Teil des npm-Pakets).
 - Wichtig bei Überschreibungen (eigene Werte für eine Variable): Button, Button-Toggle, Link, Divider, die Formulare, Messagebox, Textbox, Badge, Progress, Snackbar, Chips, Tabs, Breadcrumb, Menü, das Navigationsmenü von `lux-app-header-ac`, Card, Liste, Kacheln, Accordion, Dialog, Popup, Tooltip, Tabelle, App-Header, App-Footer, Datei-Upload, Stepper-Large und Paginator lesen nur noch die neuen Namen. Ein überschriebener alter Name wirkt dort nicht mehr. Überschreibungen deshalb auf den neuen Namen umstellen, nicht nur Lesezugriffe.
 - Hat ein alter Name keinen neuen Namen (Art „Entfällt“) oder ist die Zuordnung unklar, die Stelle stehen lassen und dem Nutzer melden.
+- Das SCSS-Mixin `lux-selected-mixin-reverse-ac` ist deprecated und gleich `lux-selected-mixin-ac`. Verwendungen auf `lux-selected-mixin-ac` umstellen.
+- An `lux-tile` entfallen die Styles `.lux-tile-notification-icon`, `lux-notification-new` und `lux-notification-read` (Zähler und Notification sitzen jetzt als Badge oben rechts). Die farbige Linie unten ist ein Hintergrund statt `::before`. Eigene Styles dafür (auch `lux-tile mat-card::before`) nicht selbst umbauen, sondern dem Nutzer melden.
 
 ### Test-Utilities
 
 Die Test-Utilities aus `@ihk-gfi/lux-components/test-utils` setzen Vitest voraus.
 
-- Verwendet das Projekt noch Karma/Jasmine, mit dem Nutzer klären, ob die Tests auf Vitest umgestellt werden (Angular bietet dafür eine Migration). Ohne Vitest funktionieren die LUX-Test-Utilities nicht.
-- `LuxTestHelper.wait()`, `click()` und `setInputValue()` sind asynchron:
+- Verwendet das Projekt noch Karma/Jasmine, stelle es hier **nicht** um, sondern weise darauf hin, dass die LUX-Test-Utilities ohne Vitest nicht funktionieren. Die Umstellung ist ein eigener Schritt: Im Update-Prompt „Update-Prompt-v22“ ist das Phase 3, Punkt 2. Ohne diesen Prompt fragst du, ob du die Tests nach dem Abarbeiten des Berichts umstellen sollst (`ng update @angular/cli --name migrate-karma-to-vitest`, danach `ng g @schematics/angular:refactor-jasmine-vitest --project <name>`).- `LuxTestHelper.wait()`, `click()` und `setInputValue()` sind asynchron:
 
 ```typescript
 // Bisher
@@ -177,3 +254,16 @@ it('sollte klicken', async () => {
 
 - `wait()` erkennt Fake-Timer von Vitest (`vi.useFakeTimers()`) selbst. Wer Fake-Timer verwendet, setzt sie in `afterEach` mit `vi.useRealTimers()` zurück.
 - `LuxA11yTestHelper` verwendet `axe-core` direkt, `jasmine-axe` kann entfernt werden.
+- Schlagen Tests ab Node 25 mit `Cannot read properties of undefined (reading 'getItem')` fehl, überdeckt das eingebaute `localStorage` von Node das von jsdom. Dann eine Setup-Datei anlegen (z.B. `src/test-setup.ts`) und unter `setupFiles` in der `test`-Konfiguration der _angular.json_ eintragen:
+
+```typescript
+// Ab Node 25: localStorage/sessionStorage von jsdom verwenden, falls Node sie überdeckt.
+const jsdomWindow = (globalThis as any).jsdom?.window;
+for (const name of ['localStorage', 'sessionStorage'] as const) {
+  if ((globalThis as any)[name] === undefined && jsdomWindow?.[name]) {
+    Object.defineProperty(globalThis, name, { value: jsdomWindow[name], configurable: true, writable: true });
+  }
+}
+```
+
+Gibt es schon eine Setup-Datei, den Code dort ergänzen. Alternativ können die Tests mit `NODE_OPTIONS=--no-experimental-webstorage` gestartet werden, das vorher mit dem Nutzer klären.

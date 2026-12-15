@@ -1,5 +1,5 @@
 // Wird über `setupFiles` in der `test`-Architect-Konfiguration von lux-components-lib geladen
-// (siehe angular.json). Läuft nach der automatischen zone.js-Initialisierung, aber vor allen
+// (siehe angular.json). Läuft nach der zone.js-Initialisierung (polyfills in angular.json), aber vor allen
 // Spec-Dateien. Stopft jsdom-Lücken gegenüber echtem Chrome, die unter Karma nicht auftraten.
 
 // Jasmine (Karma) hat spyOn()-Spione automatisch nach jedem Test wiederhergestellt. Vitest tut das

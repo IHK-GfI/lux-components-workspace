@@ -9,6 +9,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormField, form } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 import { LuxOverlayHelper, LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { of, throwError } from 'rxjs';
@@ -153,6 +154,55 @@ describe('LuxFileListComponent', () => {
       expect(fileComponent.formControl.errors).not.toBeNull();
       expect(fileComponent.formControl.valid).toBe(false);
       expect(fixture.debugElement.query(By.css('mat-error'))).not.toBeNull();
+    });
+  });
+
+  describe('[formField]', () => {
+    let fixture: ComponentFixture<FormFieldFileComponent>;
+    let testComponent: FormFieldFileComponent;
+    let fileComponent: LuxFileListComponent;
+
+    beforeEach(() => {
+      fixture = TestBed.createComponent(FormFieldFileComponent);
+      testComponent = fixture.componentInstance;
+      fileComponent = fixture.debugElement.query(By.directive(LuxFileListComponent)).componentInstance;
+      fileComponent['liveAnnouncer'] = { announce: () => {} } as any;
+      vi.spyOn(fileComponent, 'readFile').mockResolvedValue(base64Dummy);
+      fileComponent.defaultReadFileDelay = 0;
+      fixture.detectChanges();
+    });
+
+    it('sollte das Feld bei einer abgelehnten Datei ungültig machen', async () => {
+      fileComponent.selectFiles([createLargeFile()]);
+      await LuxTestHelper.wait(fixture);
+
+      expect(fileComponent.errorMessage()).toContain('gross.txt');
+      expect(testComponent.testForm().invalid()).toBe(true);
+      expect(testComponent.testForm().errors()).toEqual([expect.objectContaining({ kind: LuxFileErrorCause.MaxSizeError })]);
+    });
+
+    it('sollte das Feld nach einer gültigen Datei wieder gültig machen', async () => {
+      fileComponent.selectFiles([createLargeFile()]);
+      await LuxTestHelper.wait(fixture);
+      expect(testComponent.testForm().invalid()).toBe(true);
+
+      fileComponent.selectFiles([LuxTestHelper.createFileBrowserSafe('klein.txt', 'text/plain')]);
+      await LuxTestHelper.wait(fixture);
+
+      expect(fileComponent.errorMessage()).toBeFalsy();
+      expect(testComponent.testForm().invalid()).toBe(false);
+    });
+
+    it('sollte den Datei-Fehler bei form().reset() entfernen', async () => {
+      fileComponent.selectFiles([createLargeFile()]);
+      await LuxTestHelper.wait(fixture);
+      expect(testComponent.testForm().invalid()).toBe(true);
+
+      testComponent.testForm().reset();
+      await LuxTestHelper.wait(fixture);
+
+      expect(testComponent.testForm().invalid()).toBe(false);
+      expect(fileComponent.errorMessage()).toBeFalsy();
     });
   });
 
@@ -1381,6 +1431,21 @@ class FileFormComponent {
     });
     this.formControl = this.form.get('file')!;
   }
+}
+
+@Component({
+  template: `<lux-file-list [luxMaxSizeMiB]="0.001" [formField]="testForm" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxFileListComponent, FormField]
+})
+class FormFieldFileComponent {
+  readonly model = signal<ILuxFileObject[] | null>(null);
+  readonly testForm = form(this.model);
+}
+
+/** Eine 2 KiB große Textdatei, größer als luxMaxSizeMiB (0,001 MiB = 1048 Byte) in FormFieldFileComponent. */
+function createLargeFile(): File {
+  return new File(['x'.repeat(2048)], 'gross.txt', { type: 'text/plain' });
 }
 
 class MockStorage {

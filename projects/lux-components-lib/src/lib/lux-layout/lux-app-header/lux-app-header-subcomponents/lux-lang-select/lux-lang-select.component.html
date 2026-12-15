@@ -1,12 +1,14 @@
 <div class="lux-lang-select lux-flex lux-flex-grow-0 lux-flex-shrink-0 lux-flex-basis-auto lux-place-content-center">
   <lux-menu
     class="lux-lang-select-menu"
+    luxTagId="lux-lang-select-menu"
     luxAriaMenuTriggerLabel="{{ 'luxc.lang-select.aria.langmenu.btn' | transloco }}"
     [luxDisplayExtended]="false"
   >
     @for (item of localeOptions; track item.label) {
       <lux-menu-item
         class="lux-lang-select-menu-item"
+        [luxTagId]="'lux-lang-select-' + item.code"
         [luxLabel]="item.label"
         luxIconName="lux-travel-map-rectangle-flag"
         (luxClicked)="onLocaleChanged(item)"

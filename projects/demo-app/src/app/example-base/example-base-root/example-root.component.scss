@@ -119,11 +119,6 @@ lux-link-plain.sr-only ::ng-deep .link-wrapper:focus {
         }
       }
 
-      .example-component-list-item-status-marker {
-        padding-left: 16px;
-        line-height: normal;
-      }
-
       &:focus-visible {
         outline: var(--lux-theme-outline-dark);
         outline-offset: calc(-1 * var(--lux-theme-outline-width));

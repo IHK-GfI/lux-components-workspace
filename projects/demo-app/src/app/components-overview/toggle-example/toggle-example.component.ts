@@ -18,6 +18,8 @@ import { ExampleFormDisableComponent } from '../../example-base/example-form-dis
 import { ExampleFormValueComponent } from '../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 interface ToggleDummyForm {
   toggleExample: FormControl<boolean | null>;
@@ -44,10 +46,13 @@ interface ToggleDummyForm {
     ExampleFormDisableComponent,
     ExampleBaseAdvancedOptionsComponent,
     ExampleBaseOptionsActionsComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class ToggleExampleComponent {
+  readonly markerTypeNew = DemoMarkerType.New;
+
   // 1. Signal Form - der empfohlene Weg.
   readonly signalModel = signal({ toggleValue: false });
   readonly signalForm = form(this.signalModel, (path) => {

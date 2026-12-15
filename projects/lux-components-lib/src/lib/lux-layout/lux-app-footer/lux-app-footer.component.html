@@ -14,6 +14,7 @@
         @if (linkItem.alwaysVisible || desktopView()) {
           <lux-link
             [luxLabel]="linkItem.label"
+            [luxTagId]="linkItem.label"
             [luxHref]="linkItem.path"
             [luxBlank]="linkItem.blank"
             (luxClicked)="linkItem.onClick?.(linkItem)"

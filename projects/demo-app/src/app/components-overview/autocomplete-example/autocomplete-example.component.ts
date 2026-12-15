@@ -30,6 +30,8 @@ import { ExampleSignalFormValueComponent } from '../../example-base/example-sign
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
 import { AutocompleteAcExampleOption } from './autocomplete-example-option';
 import { RenderPropertyItem } from './render-property-item';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 interface AutocompleteForm {
   autocompleteExample: FormControl<string | null>;
@@ -60,10 +62,13 @@ interface AutocompleteForm {
     LuxAutofocusDirective,
     TranslocoDatePipe,
     ExampleSignalFormValueComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class AutocompleteExampleComponent {
+  readonly markerTypeNew = DemoMarkerType.New;
+
   // 1. Signal Form - der empfohlene Weg.
   readonly signalModel = signal<{ autocompleteValue: AutocompleteAcExampleOption | string | null }>({ autocompleteValue: null });
   readonly signalForm = form(this.signalModel, (path) => {

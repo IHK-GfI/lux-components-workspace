@@ -182,6 +182,11 @@ lux-file-upload {
       padding-right: var(--lux-base-focus-outline-width);
     }
 
+    // Hinweis im Disabled-Zustand grau wie bei den übrigen Form-Controls (_luxFormControlWrapper.scss)
+    &.lux-file-upload-container-disabled .lux-file-upload-hint-container {
+      color: var(--lux-component-form-disabled-text-color);
+    }
+
     .lux-file-upload-no-hint-container {
       min-height: 0;
     }

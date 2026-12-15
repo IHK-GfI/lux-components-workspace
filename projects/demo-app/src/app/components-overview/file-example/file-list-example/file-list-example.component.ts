@@ -25,6 +25,8 @@ import { ExampleSignalFormValueComponent } from '../../../example-base/example-s
 import { FileExampleAdvancedOptionsComponent } from '../file-example-advanced-options/file-example-advanced-options.component';
 import { FileExampleSimpleOptionsComponent } from '../file-example-simple-options/file-example-simple-options.component';
 import { FileExampleComponent } from '../file-example.component';
+import { StatusMarkerComponent } from '../../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../../base/status-marker/status-marker.model';
 
 @Component({
   selector: 'app-file-list-example',
@@ -45,7 +47,8 @@ import { FileExampleComponent } from '../file-example.component';
     FileExampleSimpleOptionsComponent,
     ExampleBaseAdvancedOptionsComponent,
     FileExampleAdvancedOptionsComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class FileListExampleComponent
@@ -53,6 +56,7 @@ export class FileListExampleComponent
   implements AfterViewInit, OnDestroy
 {
   readonly fileLists = viewChildren(LuxFileListComponent);
+  readonly markerTypeNew = DemoMarkerType.New;
   readonly signalModel = signal<ILuxFileObject[] | null>(null);
   readonly signalForm = form(this.signalModel, (path) => {
     disabled(path, { when: () => this.disabled() });

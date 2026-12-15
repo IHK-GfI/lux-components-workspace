@@ -20,6 +20,8 @@ import { ExampleFormDisableComponent } from '../../example-base/example-form-dis
 import { ExampleFormValueComponent } from '../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 interface CheckboxDummyForm {
   checkboxExample: FormControl<boolean | null>;
@@ -54,10 +56,12 @@ interface CheckboxAgbDummyForm {
     ExampleFormDisableComponent,
     ExampleBaseAdvancedOptionsComponent,
     ExampleBaseOptionsActionsComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class CheckboxExampleComponent {
+  readonly markerTypeNew = DemoMarkerType.New;
   readonly signalModel = signal({ checkboxValue: false });
   readonly signalForm = form(this.signalModel, (path) => {
     disabled(path.checkboxValue, { when: () => this.disabled() });

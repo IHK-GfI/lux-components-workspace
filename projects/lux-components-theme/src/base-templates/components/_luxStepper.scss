@@ -10,9 +10,11 @@ lux-stepper {
       header-hover-state-layer-shape: var(--lux-theme-app-border-radius),
       header-focus-state-layer-shape: var(--lux-theme-app-border-radius),
       line-color: var(--lux-theme-app-border-color),
-      header-label-text-size: 1rem,
-      header-selected-state-label-text-size: 1rem,
-      header-error-state-label-text-size: 1rem
+      // Dieselbe Größe wie .mat-step-label unten: Material setzt sie für den aktiven Schritt und den Fehlerzustand
+      // eigens, mit 1rem war das aktive Label in Green (18 px) kleiner als die übrigen.
+      header-label-text-size: var(--lux-component-form-input-font-size),
+      header-selected-state-label-text-size: var(--lux-component-form-input-font-size),
+      header-error-state-label-text-size: var(--lux-component-form-input-font-size)
     )
   );
 

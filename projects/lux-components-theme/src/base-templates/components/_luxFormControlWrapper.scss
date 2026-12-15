@@ -226,6 +226,18 @@ lux-form-control-wrapper,
         margin-top: var(--lux-primitive-spacing-0-5);
       }
 
+      // Material legt Slider und Daumen fest auf 48 px. Ohne die Höhe hier wäre der Slider auch dense 48 px hoch,
+      // Hinweis und Fehler säßen 8 px tiefer als bei den übrigen Feldern. Das (unsichtbare) Eingabeelement behält
+      // wie bei Material oben und unten 2 px Luft.
+      .lux-slider-ac,
+      .mdc-slider__thumb {
+        height: var(--lux-component-form-dense-height);
+      }
+
+      .mdc-slider__input {
+        height: calc(var(--lux-component-form-dense-height) - 4px);
+      }
+
       .lux-input-row-authentic {
         .lux-input-prefix-container,
         .lux-input-suffix-container {
@@ -382,10 +394,6 @@ lux-form-control-wrapper,
           display: flex;
           flex: 0 1 auto;
           color: var(--lux-component-form-error-message-text-color);
-        }
-        // Mit Schließen-Button (z. B. lux-file-input), wie in lux-file-list.
-        .lux-form-control-error-container:has(> .lux-error-icon) .lux-error-icon {
-          margin-left: var(--lux-primitive-spacing-1);
         }
       }
     }

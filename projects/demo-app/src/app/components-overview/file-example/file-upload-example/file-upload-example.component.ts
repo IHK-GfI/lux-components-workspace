@@ -37,6 +37,8 @@ import { ExampleFormDisableComponent } from '../../../example-base/example-form-
 import { ExampleFormValueComponent } from '../../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { FileExampleComponent } from '../file-example.component';
+import { StatusMarkerComponent } from '../../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../../base/status-marker/status-marker.model';
 
 @Component({
   selector: 'lux-file-upload-example',
@@ -58,7 +60,8 @@ import { FileExampleComponent } from '../file-example.component';
     ExampleBaseSimpleOptionsComponent,
     ExampleFormDisableComponent,
     ExampleBaseAdvancedOptionsComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class FileUploadExampleComponent
@@ -68,6 +71,8 @@ export class FileUploadExampleComponent
   readonly fileUploads = viewChildren(LuxFileUploadComponent);
   readonly fileBaseWithoutComponent = viewChild.required('fileBaseWithoutComponent', { read: LuxFileUploadComponent });
   readonly fileBaseWithComponent = viewChild.required('fileBaseWithComponent', { read: LuxFileUploadComponent });
+  readonly markerTypeNew = DemoMarkerType.New;
+  readonly markerTypeUpdated = DemoMarkerType.Updated;
   readonly signalModel = signal<ILuxFileObject[] | null>(null);
   readonly signalForm = form(this.signalModel, (path) => {
     disabled(path, { when: () => this.disabled() });
@@ -115,11 +120,6 @@ export class FileUploadExampleComponent
 
   ngAfterViewInit() {
     this.fileComponents = [...this.fileUploads()];
-
-    const selected = this.selected();
-    if (selected) {
-      this.syncInitialFiles(selected);
-    }
   }
 
   toogleCustomHiddenActionConfig() {
@@ -180,17 +180,14 @@ export class FileUploadExampleComponent
           this.selected.set(selectedFiles);
           this.signalModel.set(selectedFiles);
           this.plainValue.set(selectedFiles);
+          // Jede Instanz bekommt den Wert über ihre Bindung. Ein direktes setValue() an den Komponenten
+          // würde die [formField]-Instanz schon beim Laden als dirty markieren.
           this.form.get(this.controlBinding)!.setValue(selectedFiles);
-          this.syncInitialFiles(selectedFiles);
         })
       )
       .subscribe(() => {
         /* Do nothing */
       });
-  }
-
-  private syncInitialFiles(files: ILuxFileObject[]) {
-    this.fileUploads().forEach((fileUpload) => fileUpload.setValue(files));
   }
 
   openDialog(fileObject: ILuxFileObject) {

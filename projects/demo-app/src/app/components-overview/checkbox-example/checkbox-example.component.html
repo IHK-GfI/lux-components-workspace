@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-checkbox
         luxAutofocus
         [formField]="signalForm.checkboxValue"
@@ -41,7 +41,7 @@
       <example-form-value [form]="form" [controlBinding]="controlBinding" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(checked)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(checked)]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-checkbox
         [(checked)]="plainChecked"
         [luxDisabled]="disabled()"

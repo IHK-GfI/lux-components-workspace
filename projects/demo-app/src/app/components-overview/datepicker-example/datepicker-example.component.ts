@@ -27,6 +27,8 @@ import { ExampleFormDisableComponent } from '../../example-base/example-form-dis
 import { ExampleFormValueComponent } from '../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 interface DatepickerDummyForm {
   datepickerExample: FormControl<string | null>;
@@ -52,10 +54,13 @@ interface DatepickerDummyForm {
     ExampleFormDisableComponent,
     ExampleBaseAdvancedOptionsComponent,
     ExampleSignalFormValueComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class DatepickerExampleComponent {
+  readonly markerTypeNew = DemoMarkerType.New;
+
   // 1. Signal Form - der empfohlene Weg.
   readonly signalModel = signal<{ datepickerValue: string | null }>({ datepickerValue: '2020-05-28' });
   readonly signalForm = form(this.signalModel, (path) => {

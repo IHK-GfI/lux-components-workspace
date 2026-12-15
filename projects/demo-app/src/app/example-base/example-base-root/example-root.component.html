@@ -43,12 +43,6 @@
                 <div class="example-component-list-item-label">
                   {{ component.label }}
                 </div>
-                @if (component.markerType) {
-                  <app-status-marker
-                    class="example-component-list-item-status-marker"
-                    [markerType]="component.markerType"
-                  ></app-status-marker>
-                }
               </div>
             }
           </lux-panel-content>

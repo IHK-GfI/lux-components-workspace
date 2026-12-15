@@ -21,6 +21,8 @@ import { ExampleFormDisableComponent } from '../../example-base/example-form-dis
 import { ExampleFormValueComponent } from '../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 const START_VALUE =
   '<p>Sehr geehrte Damen und Herren,</p><p>vielen Dank für Ihre Anfrage. Weitere Informationen finden Sie unter ' +
@@ -46,10 +48,12 @@ const START_VALUE =
     ExampleFormValueComponent,
     ExampleSignalFormValueComponent,
     ExampleValueComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class QuillExampleComponent {
+  readonly markerTypeNew = DemoMarkerType.New;
   log = logResult;
 
   readonly presetOptions: { label: string; value: LuxQuillPreset }[] = [

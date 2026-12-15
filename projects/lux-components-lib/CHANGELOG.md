@@ -2,49 +2,49 @@
 
 - [Changelog](#changelog)
   - [Version 22.0.0](#version-2200)
-    - [Änderungen](#änderungen)
-  - [Version 21.12.0](#version-21120)
     - [Issues](#issues)
-  - [Version 21.11.0](#version-21110)
+  - [Version 21.12.0](#version-21120)
     - [Issues](#issues-1)
-  - [Version 21.10.0](#version-21100)
+  - [Version 21.11.0](#version-21110)
     - [Issues](#issues-2)
-  - [Version 21.9.0](#version-2190)
+  - [Version 21.10.0](#version-21100)
     - [Issues](#issues-3)
-  - [Version 21.8.0](#version-2180)
+  - [Version 21.9.0](#version-2190)
     - [Issues](#issues-4)
-  - [Version 21.7.0](#version-2170)
+  - [Version 21.8.0](#version-2180)
     - [Issues](#issues-5)
-  - [Version 21.6.0](#version-2160)
+  - [Version 21.7.0](#version-2170)
     - [Issues](#issues-6)
-  - [Version 21.5.0](#version-2150)
+  - [Version 21.6.0](#version-2160)
     - [Issues](#issues-7)
-  - [Version 21.4.0](#version-2140)
+  - [Version 21.5.0](#version-2150)
     - [Issues](#issues-8)
-  - [Version 21.3.1](#version-2131)
+  - [Version 21.4.0](#version-2140)
     - [Issues](#issues-9)
-  - [Version 21.3.0](#version-2130)
+  - [Version 21.3.1](#version-2131)
     - [Issues](#issues-10)
-  - [Version 21.2.0](#version-2120)
+  - [Version 21.3.0](#version-2130)
     - [Issues](#issues-11)
-  - [Version 21.1.0](#version-2110)
+  - [Version 21.2.0](#version-2120)
     - [Issues](#issues-12)
-  - [Version 21.0.0](#version-2100)
+  - [Version 21.1.0](#version-2110)
     - [Issues](#issues-13)
-  - [Version 19.7.0](#version-1970)
+  - [Version 21.0.0](#version-2100)
     - [Issues](#issues-14)
-  - [Version 19.6.0](#version-1960)
+  - [Version 19.7.0](#version-1970)
     - [Issues](#issues-15)
-  - [Version 19.5.0](#version-1950)
+  - [Version 19.6.0](#version-1960)
     - [Issues](#issues-16)
-  - [Version 19.4.0](#version-1940)
+  - [Version 19.5.0](#version-1950)
     - [Issues](#issues-17)
-  - [Version 19.3.0](#version-1930)
+  - [Version 19.4.0](#version-1940)
     - [Issues](#issues-18)
-  - [Version 19.2.0](#version-1920)
+  - [Version 19.3.0](#version-1930)
     - [Issues](#issues-19)
-  - [Version 19.1.0](#version-1910)
+  - [Version 19.2.0](#version-1920)
     - [Issues](#issues-20)
+  - [Version 19.1.0](#version-1910)
+    - [Issues](#issues-21)
   - [Version 19.0.0](#version-1900)
     - [Technische Änderungen](#technische-änderungen)
       - [Umstellung auf Standalone-Components](#umstellung-auf-standalone-components)
@@ -52,53 +52,21 @@
       - [lux-file-list ist deprecated](#lux-file-list-ist-deprecated)
     - [Optische Änderungen](#optische-änderungen)
     - [Allgemein](#allgemein)
-    - [Issues](#issues-21)
+    - [Issues](#issues-22)
 
 ## Version 22.0.0
 
-### Änderungen
+### Issues
 
-- Issue #306: `@angular/animations` (deprecated) durch CSS-Transitions, CSS-Keyframes und `animate.enter`/`animate.leave` bzw. die Web Animations API ersetzt.
-  - Betroffen sind das Auf- und Zuklappen von `lux-card`, die `lux-side-nav` (inkl. Overlay) und der Lade-Spinner der `lux-master-detail`. Das Verhalten bleibt unverändert, die Animationen respektieren nun `prefers-reduced-motion`.
-  - **Breaking Change:** Die Exporte `sideNavAnimation`, `sideNavOverlayAnimation` und `expansionAnim` wurden entfernt.
-  - Die LUX-Components benötigen weder `@angular/animations` noch `provideAnimations()`/`provideNoopAnimations()`. Apps, die diese selbst verwenden, müssen sie weiterhin einbinden. Andernfalls können `provideAnimations()` und das Paket `@angular/animations` entfernt werden (`npm uninstall @angular/animations`). Das Update-Schematic entfernt sie nicht automatisch.
-  - In Unit-Tests wird `provideNoopAnimations()` bzw. `NoopAnimationsModule` für die LUX-Components nicht mehr benötigt. Specs, die Material-Overlays öffnen (z. B. über `LuxDialogService`), können die Material-Animationen stattdessen mit `{ provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }` abschalten.
-  - `luxAfterExpansion` von `lux-card` wird jetzt wie dokumentiert nach dem Auf- und Zuklappen ausgelöst. Bisher wurde das Event nie ausgelöst. Beim ersten Rendern einer initial aufgeklappten Karte bleibt es aus.
-- Issue #366: CSP-Kompatibilität: Die Templates der LUX-Components enthalten keine statischen `style`-Attribute mehr, damit sie auch bei einer strikten Content Security Policy (`style-src` ohne `'unsafe-inline'`) ohne Verstöße funktionieren.
-  - Betroffen waren `lux-select`, `lux-error-page` und `lux-app-header` (Titel-Icon und Titel-Bild). Die Optik bleibt unverändert.
-  - Die Styles liegen jetzt im Theme. Die LUX-Components 22.0.0 müssen daher zusammen mit dem LUX-Theme 22.0.0 verwendet werden.
-  - Ein ESLint-Check verhindert neue statische `style`-Attribute und `[attr.style]`-Bindings in den Templates der Bibliothek.
-- Issue #386: Die Snackbar zeigt mehrere Nachrichten an. Neue Nachrichten ersetzen keine vorhandenen mehr, sondern werden oben eingefügt.
-  - Wie viele Nachrichten gleichzeitig sichtbar sind, legen Limits fest (gesamt oder je Typ `info`, `warning`, `error`, `success`; Default: 1) – über `provideLuxSnackbar(limits)` oder `LuxSnackbarService.setLimits()`. Weitere Nachrichten fasst der Hinweis "und X weitere Nachrichten" zusammen; ein Klick zeigt alle in einer scrollbaren Liste.
-  - Neu: `LuxSnackbarConfig.type` (Standard-Icon und -Farbe je Typ), `LuxSnackbarRef` pro Nachricht, `LUX_SNACKBAR_DATA`. Nachrichten ohne Action erhalten automatisch einen Ok-Button zum Schließen (`LuxSnackbarConfig.showCloseButton` erzwingt bzw. unterdrückt ihn). Die Anzeigedauer pausiert bei Maus/Fokus über der Snackbar und solange die Liste aufgeklappt ist.
-  - **Breaking Change:** Die Snackbar liegt im neuen Entry Point `@ihk-gfi/lux-components/lux-snackbar` (`LuxSnackbarService`, `LuxSnackbarConfig`, `LuxSnackbarComponent`). `provideLuxSnackbar()` muss registriert werden, damit `lux-stepper-large` seine Meldung "Schritt unvollständig" als Snackbar anzeigt.
-  - **Breaking Change:** Die Snackbar basiert nicht mehr auf `MatSnackBar`. `LuxSnackbarService.onAction()` und `afterDismissed()` entfallen; stattdessen liefern `open()`, `openText()` und `openComponent()` eine `LuxSnackbarRef` (`onAction()`, `afterDismissed()`, `dismiss()`). `dismiss()` am Service schließt alle Nachrichten. Komponenten für `openComponent()` injizieren `LUX_SNACKBAR_DATA` und `LuxSnackbarRef` statt `MAT_SNACK_BAR_DATA` und `MatSnackBarRef`; `afterDismissed()` liefert `LuxSnackbarDismiss` statt `MatSnackBarDismiss`.
-  - Das Snackbar-Styling im Theme nutzt keine Material-Snackbar-Selektoren (`.mat-mdc-snack-bar-container`) mehr. Eigene Styles sollten `.lux-snackbar` verwenden.
-- Issue #395: Component Tokens der Wellen 1 bis 3 nach neuer Namenskonvention (Theme 22.0.0, siehe Theme-Changelog)
-  - **Breaking Change:** Die Property `luxColor` von `lux-slider` (`lux-slider-ac`) und der Typ `LuxSliderColor` (`LuxSliderAcColor`) entfallen. Der Slider hat nur noch die Primary-Darstellung; das Theme hat die Spur schon bisher fest in Primary gezeichnet. Das Update-Schematic entfernt `luxColor` in HTML-Templates und meldet Inline-Templates und Verwendungen des Typs.
-  - Neu: `lux-lookup-autocomplete` unterstützt `lux-input-prefix` und `lux-input-suffix` wie `lux-autocomplete`.
-  - Der Kalender im Green-Theme zeigt für Vor und Zurück Pfeil-Icons statt der Zeichen „<“ und „>“.
-  - Das Label der Formularfelder (und von `lux-quill`) hat kein führendes Leerzeichen mehr und steht bündig mit dem Feldrand.
-  - Die Liste der Snackbar fängt außerhalb der Nachrichten keine Klicks auf die Seite mehr ab (Ausnahme: aufgeklappte, scrollbare Liste).
-- Issue #398: Überschriften `h1` bis `h6` ohne Margins, Zeilenhöhe 150 % (Theme 22.0.0, siehe Theme-Changelog)
-  - **Breaking Change:** Überschriften in Anwendungen und in den Komponenten haben keine eigenen Außenabstände mehr. Empfehlung: 24 px unter der Überschrift mit `lux-row-gap-6` am Container oder `lux-mb-space-6` an der Überschrift (siehe Update-Guide v22, Abschnitt „Styling“).
-- Issue #399: `lux-chips`: Radius, Textfarbe auf Accent, Variante Neutral und Warn-Füllung an Figma angleichen (Theme 22.0.0, siehe Theme-Changelog)
-  - Neu: `luxColor` von `lux-chip` und `lux-chip-group` sowie `luxFilterColor` am Filter kennen den Wert `'neutral'` (weiß mit Rahmen). Ohne Farbe (`undefined`) oder bei einem unbekannten Wert ist der Chip wie bisher farblos, jetzt in der Variante Neutral. Default bleibt `'primary'`.
-  - Neuer Typ `LuxChipColor` (`'primary' | 'accent' | 'warn' | 'neutral'`) und die Liste `LuxChipColors`. `luxColor` an `lux-chip` und `lux-chip-group` liefert jetzt `LuxChipColor` statt `LuxThemePalette` (`'neutral'` statt `undefined`). `LuxFilterItem.color` hat den Typ `LuxChipColor | undefined`.
-  - **Breaking Change:** Die CSS-Klasse `lux-chip-color-default` am `mat-chip-row` heißt `lux-chip-color-neutral`. Das Update-Schematic benennt sie in `.html`-, `.ts`-, `.scss`- und `.css`-Dateien um.
-- Issue #404: Component Tokens der Welle 4 (Tabs, Breadcrumb, Menü, Navigationsmenü) nach neuer Namenskonvention (Theme 22.0.0, siehe Theme-Changelog)
-  - **Breaking Change:** Der Default-Trigger von `lux-menu` (ohne `<lux-menu-trigger>`) ist ein runder Icon-Button (`luxIconButton`, wie `lux-button-rounded` vom Typ Iconbutton). `luxMenuLabel` ist nicht mehr sichtbar und dient nur noch als Beschriftung für Screenreader, wenn `luxAriaMenuTriggerLabel` fehlt. `luxMenuTriggerIconShowRight` ist ohne Wirkung und **deprecated**. Ein Trigger mit sichtbarem Text wird als `<lux-menu-trigger>` mit `lux-button` umgesetzt (siehe Update-Guide v22). Das Update-Schematic meldet die betroffenen Stellen im Bericht.
-  - `lux-lang-select` (`lux-app-header`) nutzt dafür einen eigenen Trigger und zeigt das Sprachkürzel wie bisher an.
-  - Menüeinträge sind einzeilig: Labeltext und Untertitel werden mit Auslassungszeichen gekürzt. Im großen Panel (`luxMenuPanelLarge`) stehen Label und Untertitel ohne `<br>` in einem Container `.lux-menu-item-text`.
-- Issue #406: Component Tokens der Welle 5 (Card, Kacheln, Accordion, Dialog, Popup, Tooltip, Tabelle) nach neuer Namenskonvention (Theme 22.0.0, siehe Theme-Changelog)
-  - Dialog: Auf kleinen Bildschirmen (kleiner als `md`) stehen die Aktionen immer untereinander über die volle Breite. Die CSS-Klasse `lux-dialog-actions-stacked` entfällt (sie kam mit v22 und wurde nicht ausgeliefert).
-  - `lux-panel-aria`: Das Symbol zum Auf- und Zuklappen ist 16 px groß, nur der Pfeil (Authentic) dreht sich beim Aufklappen, Plus und Minus (Green) nicht.
-- Issue #407: Component Tokens der Welle 6 (App-Footer, App-Header, Datei-Upload, Stepper-Large, Paginator) nach neuer Namenskonvention (Theme 22.0.0, siehe Theme-Changelog)
-  - `lux-app-footer`: Das Template setzt die Klassen `lux-p-3` und `lt-md:lux-p-2` nicht mehr, das Padding kommt aus dem Theme (8 px oben und unten, 24 px seitlich, mobil 4 px).
-  - **Breaking Change:** `lux-paginator` (auch in `lux-table`, `lux-list-select` und `lux-message-box`) zeigt das Select für die Seitengröße als Box (`formFieldAppearance: 'outline'` statt `'fill'`).
-- Abstandsklassen auf der Spacing-Skala (Theme 22.0.0, siehe Theme-Changelog)
-  - **Deprecated:** Die Klassen `lux-m*-0` bis `-6` und `lux-p*-0` bis `-6` entfallen mit Version 23. Nachfolger sind `lux-m*-space-N` und `lux-p*-space-N` mit demselben Wert (z. B. `lux-mb-3` → `lux-mb-space-2`). Die Templates der Komponenten verwenden nur noch die neuen Klassen, das Aussehen ändert sich nicht. Das Update-Schematic stellt die Klassen in der Anwendung um und meldet Zeilen, in denen Kurzform und Seitenklasse gemischt sind (z. B. `lux-p-3 lux-pt-0`).
-  - Für Specs und eigene Styles, die eine Klasse einer LUX-Komponente abfragen: z. B. trägt `lux-radio` jetzt `lux-pb-space-2` statt `lux-pb-3`.
+- Issue #306: `@angular/animations` durch `animate.enter` / `animate.leave` (CSS-basiert) ersetzen (#382)
+- Issue #366: CSP-Kompatibilität: statische style-Attribute in Templates entfernen (style-src-attr) (#385)
+- Issue #386: Allow multiple Snackbar messages (#393)
+- Issue #395: Component-Tokens der Komponenten aus Welle 1–3 nach neuer Namenskonvention anlegen (#401)
+- Issue #398: Überschriften h1 bis h6 und .lux-h1 bis .lux-h6 auf Typografie-Tokens umstellen, Margins entfallen (#403)
+- Issue #399: lux-chips: Radius, Textfarbe auf Accent, Variante Neutral und Warn-Füllung an Figma angleichen (#405)
+- Issue #404: Component-Tokens der Komponenten aus Welle 4 (Tabs, Breadcrumb, Menü, Navigationsmenü) nach neuer Namenskonvention anlegen (#408)
+- Issue #406: Componenten-Welle 5 (Container und Dialoge) (#411)
+- Issue #407: Component Welle 6 (App-Footer, App-Header, Datei-Upload, Stepper-Large, Paginator) (#414)
 
 ## Version 21.12.0
 

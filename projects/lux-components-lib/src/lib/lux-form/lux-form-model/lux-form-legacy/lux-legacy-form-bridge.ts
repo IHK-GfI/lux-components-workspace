@@ -807,6 +807,10 @@ function mergeLegacyErrors(
  * syncState() würde das als Änderung werten und den stateOverride unnötig neu setzen - das
  * invalidiert das errorMessage()-computed der Basisklasse und ruft luxErrorCallback ein zweites Mal
  * auf, obwohl sich die Fehlerlage nicht geändert hat.
+ *
+ * Fehler aus dem Signal Form tragen Verweise auf ihr Feld (fieldTree, bei Parse-Fehlern zusätzlich
+ * formField = die FormField-Direktive). Die gehören nicht zum Fehlerinhalt, und formField ist
+ * zirkulär - JSON.stringify() würde daran scheitern. Siehe withoutFieldReferences().
  */
 function errorsEqual(a: LuxValidationErrors | null | undefined, b: LuxValidationErrors | null | undefined): boolean {
   if (a === b) {
@@ -822,5 +826,12 @@ function errorsEqual(a: LuxValidationErrors | null | undefined, b: LuxValidation
     return false;
   }
 
-  return aKeys.every((key) => JSON.stringify(a[key]) === JSON.stringify(b[key]));
+  return aKeys.every(
+    (key) => a[key] === b[key] || JSON.stringify(a[key], withoutFieldReferences) === JSON.stringify(b[key], withoutFieldReferences)
+  );
+}
+
+/** Replacer für JSON.stringify(): Lässt die Feldverweise eines Signal-Forms-Fehlers weg, siehe errorsEqual(). */
+function withoutFieldReferences(key: string, value: unknown): unknown {
+  return key === 'fieldTree' || key === 'formField' ? undefined : value;
 }

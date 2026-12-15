@@ -403,6 +403,19 @@ describe('LuxRadioComponent', () => {
     });
   });
 
+  describe('luxOptionLabelProp', () => {
+    it('Sollte das Template auch bei gesetztem luxOptionLabelProp vorziehen und ohne Attribut "label" verwenden', async () => {
+      const fixture = TestBed.createComponent(MockRadioLabelPropComponent);
+      await LuxTestHelper.wait(fixture);
+
+      const radios = fixture.debugElement.queryAll(By.directive(LuxRadioComponent));
+      const labels = (index: number) => radios[index].queryAll(By.css('.mdc-label')).map((label) => label.nativeElement.innerText.trim());
+
+      expect(labels(0)).toEqual(['Template A', 'Template B']);
+      expect(labels(1)).toEqual(['Meine Aufgaben', 'Gruppenaufgaben']);
+    });
+  });
+
   describe('Innerhalb eines Formulars', () => {
     let fixture: ComponentFixture<MockRadioFormComponent>;
     let testComponent: MockRadioFormComponent;
@@ -587,6 +600,23 @@ class MockRadioWithTemplateComponent {
   ]);
 
   constructor() {}
+}
+
+@Component({
+  template: `
+    <lux-radio [luxOptions]="options" luxOptionLabelProp="label">
+      <ng-template let-option>Template {{ option.value }}</ng-template>
+    </lux-radio>
+    <lux-radio class="lux-default-label-prop" [luxOptions]="options" />
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LuxRadioComponent]
+})
+class MockRadioLabelPropComponent {
+  options = [
+    { label: 'Meine Aufgaben', value: 'A' },
+    { label: 'Gruppenaufgaben', value: 'B' }
+  ];
 }
 
 @Component({

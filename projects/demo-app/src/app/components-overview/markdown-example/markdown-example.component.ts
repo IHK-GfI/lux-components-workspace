@@ -40,9 +40,9 @@ export class MarkdownExampleComponent {
 
   readonly markdownData = signal(`# Title
 ## Subtitle
-Show doch mal bei der [IHK-GfI](https://www.ihk-gfi.de) vorbei!
+Schau doch mal bei der [IHK-GfI](https://www.ihk-gfi.de) vorbei!
 
-Hier ist noch einmal der LinK <a href="https://www.ihk-gfi.de" target="_blank">IHK-GfI</a> aber diesen Mal mit
+Hier ist noch einmal der Link <a href="https://www.ihk-gfi.de" target="_blank">IHK-GfI</a>, aber diesmal mit
 Target-Attribut. Das Target-Attribut ist im Standard deaktiviert, kann über den Tab "Erweitert" aktiviert werden.
 
 ### Tabelle

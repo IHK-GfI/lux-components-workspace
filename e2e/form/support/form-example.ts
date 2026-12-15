@@ -24,10 +24,11 @@ export const FORM_EXAMPLES = [EXAMPLE_SIGNAL_FORM, EXAMPLE_IN_FORM];
  * Überschriften der Beispielbereiche, z. B. "Signal Form — [formField]".
  * "Freistehend" meint die aktuelle API ([(value)] bzw. [(checked)]),
  * "Freistehend (veraltet)" die frühere ([(luxValue)], [(luxChecked)] bzw. [(luxSelected)]).
+ * Das optionale " neu" ist der Status-Marker der Demo (app-status-marker), der Teil des Überschriftennamens ist.
  */
 const HEADINGS: Record<string, RegExp> = {
-  [EXAMPLE_SIGNAL_FORM]: /^Signal Form — \[formField\]$/,
-  [EXAMPLE_WITHOUT_FORM]: /^Freistehend — \[\((value|checked)\)\]$/,
+  [EXAMPLE_SIGNAL_FORM]: /^Signal Form — \[formField\]( neu)?$/,
+  [EXAMPLE_WITHOUT_FORM]: /^Freistehend — \[\((value|checked)\)\]( neu)?$/,
   // formControlName: lux-quill bindet als ControlValueAccessor (ohne luxControlBinding).
   [EXAMPLE_IN_FORM]: /^Reactive-Form — (luxControlBinding|formControlName)$/,
   [EXAMPLE_DEPRECATED]: /^Freistehend — \[\((luxValue|luxChecked|luxSelected)\)\]( @deprecated)?$/

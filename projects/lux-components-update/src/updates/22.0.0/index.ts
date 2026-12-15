@@ -22,6 +22,10 @@ export const addOrUpdate = false;
 export const updateIfExists = true;
 
 const LUX_PACKAGE = '@ihk-gfi/lux-components';
+const LUX_SNACKBAR_PACKAGE = '@ihk-gfi/lux-components/lux-snackbar';
+
+/** Die Snackbar-Exporte, die bis Version 21 im Haupt-Entry-Point lagen (Issue #386). */
+const SNACKBAR_SYMBOLS = ['LuxSnackbarService', 'LuxSnackbarConfig', 'LuxSnackbarComponent'];
 
 export function update220000(options: Options): Rule {
   return (_tree: Tree, _context: SchematicContext) => {
@@ -40,6 +44,7 @@ export function updateProject(options: Options): Rule {
       renameSpacingClasses(options),
       updateTranslations(options),
       migrateConfigProvider(options),
+      moveSnackbarImports(options),
       removeCardIconName(options),
       removeSliderColor(options),
       addPrompt(options),
@@ -236,6 +241,36 @@ export function migrateConfigProvider(options: Options): Rule {
       );
     },
     messageSuccessRule(`LuxComponentsConfigModule wurde ersetzt.`)
+  ]);
+}
+
+/**
+ * Stellt die Imports von LuxSnackbarService, LuxSnackbarConfig und LuxSnackbarComponent auf den Entry Point
+ * "@ihk-gfi/lux-components/lux-snackbar" um. Die übrigen Änderungen der Snackbar (LuxSnackbarRef, LUX_SNACKBAR_DATA,
+ * provideLuxSnackbar) stehen im Bericht.
+ */
+export function moveSnackbarImports(options: Options): Rule {
+  return chain([
+    messageInfoRule(`Die Imports der Snackbar werden auf den Entry Point "${LUX_SNACKBAR_PACKAGE}" umgestellt...`),
+    (tree: Tree, _context: SchematicContext) => {
+      iterateFilesAndModifyContent(
+        tree,
+        options.path,
+        !!options.verbose,
+        (filePath: string, content: string) => {
+          const movedSymbols = SNACKBAR_SYMBOLS.filter((symbol) => content.includes(symbol)).filter((symbol) =>
+            removeImport(tree, filePath, LUX_PACKAGE, symbol, false)
+          );
+          movedSymbols.forEach((symbol) => addImport(tree, filePath, LUX_SNACKBAR_PACKAGE, symbol, false));
+
+          if (movedSymbols.length > 0) {
+            logInfo(`${filePath}: Import(s) [${movedSymbols.join(', ')}] auf "${LUX_SNACKBAR_PACKAGE}" umgestellt.`);
+          }
+        },
+        '.ts'
+      );
+    },
+    messageSuccessRule(`Die Imports der Snackbar wurden umgestellt.`)
   ]);
 }
 

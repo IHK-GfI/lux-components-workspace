@@ -66,14 +66,14 @@ Die Version von `@playwright/test` in `e2e/package.json` muss zum Image-Tag in `
    Wenn man keinen Container (z.B. Podman) eingerichtet hat, kann man die Option `--container` weglassen.
 
    ```bash
-   npm run release:prepare -- 21.10.0 --container
+   npm run release:prepare -- 22.0.0 --container
    ```
 
-2. Changelog-Einträge (siehe `CHANGELOG.md`) prüfen und ggf. Hinweise im Update Guide (siehe `Update-Guide-v21.md`) ergänzen.
+2. Changelog-Einträge (siehe `CHANGELOG.md`) prüfen und ggf. Hinweise im Update Guide (siehe `Update-Guide-v22.md`) ergänzen.
 3. Committen und pushen:
 
    ```bash
-   git add --all && git commit -m "Release v21.10.0" && git push
+   git add --all && git commit -m "Release v22.0.0" && git push
    ```
 
 4. Sobald die [Actions](https://github.com/IHK-GfI/lux-components-workspace/actions) zum Release-Commit (die Smoketests) grün sind:
@@ -98,7 +98,7 @@ Optionen immer nach `--` angeben, sonst fängt `npm` sie ab:
 | `release:finish`  | `--yes`                                     | Rückfragen automatisch bestätigen                               |
 | `release:updater` | `--dry-run`, `--with-theme`, `--skip-theme` | wie bei `release:prepare`                                       |
 
-Einen Updater mit eigenen Migrationen legt `npm run release:updater -- 21.10.0` schon während der Entwicklung an.
+Einen Updater mit eigenen Migrationen legt `npm run release:updater -- 22.0.0` schon während der Entwicklung an.
 
 ### Was die Skripte tun
 
@@ -119,7 +119,7 @@ Einen Updater mit eigenen Migrationen legt `npm run release:updater -- 21.10.0` 
   - Der Updater wartet auf LUX-Components und Theme, das Wiki auf den Updater.
   - Bereits veröffentlichte Versionen werden übersprungen, ein fehlgeschlagener Workflow kann einfach neu gestartet werden.
   - Manuell auf `main` lassen sie sich mit _dry_run_ testen, ohne etwas zu veröffentlichen.
-- **Pflege-Branches** `v<major>.x` (z.B. `v21.x`, wenn 22 auf main liegt; vom letzten Tag der Hauptversion abzweigen):
+- **Pflege-Branches** `v<major>.x` (z.B. `v22.x`, wenn 22 auf main liegt; vom letzten Tag der Hauptversion abzweigen):
   - Auf dem Pflege-Branch wird gearbeitet und direkt veröffentlicht, der Ablauf oben gilt unverändert (ohne Merge nach `main`).
   - Erlaubt sind nur Versionen dieser Hauptversion; die Pakete erhalten das npm-Tag `v<major>-lts`, das GitHub-Release ist nicht „Latest“.
   - Das Wiki wird nicht auf dem Pflege-Branch gepflegt, siehe **Wiki**. Ein Pflege-Release lässt das Wiki aus, auch `release:prepare` legt dort keinen Abschnitt im Update Guide an. Den Abschnitt `### Version <version>` in `Update-Guide-v<major>.md` auf `develop` nachtragen (`release:prepare` gibt eine Vorlage aus), ebenso Doku zu neuen Funktionen. Ins Wiki kommt das mit dem nächsten Release von `main`.

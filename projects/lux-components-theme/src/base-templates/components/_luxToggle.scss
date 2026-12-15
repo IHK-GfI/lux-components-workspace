@@ -51,4 +51,10 @@ lux-toggle {
       pointer-events: none;
     }
   }
+
+  // Führendes Leerzeichen und Text als Flex-Elemente nebeneinander: Bei einem Umbruch begänne die zweite Zeile
+  // sonst um dieses Leerzeichen weiter links als die erste (siehe lux-toggle.component.html).
+  .lux-form-label-row {
+    display: inline-flex;
+  }
 }

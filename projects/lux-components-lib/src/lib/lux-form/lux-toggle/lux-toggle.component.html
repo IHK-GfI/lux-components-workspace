@@ -37,13 +37,16 @@
     @if (formLabelComponent() || luxLabel()) {
       <span class="lux-form-label">
         <!-- Texte im ng-container ohne Leerraum drumherum, sonst werden die Zeilenumbrüche als Leerzeichen gerendert. -->
+        <!-- Leerzeichen und Text stehen als Flex-Elemente nebeneinander: Bricht der Text um, beginnen alle Zeilen an derselben Kante. -->
         @if (luxLabel()) {
-          <ng-container>&nbsp;{{ luxLabel() }}&nbsp;</ng-container>
+          <span class="lux-form-label-row"
+            >&nbsp;<span>{{ luxLabel() }}&nbsp;{{ isRequired() ? '&nbsp;*' : '' }}</span></span
+          >
         } @else {
           <!-- Nicht in die nächste Zeile verschieben, sonst bricht das Label an dem Leerzeichen um. -->
           <ng-container *ngTemplateOutlet="formLabelComponent()?.templateRef() ?? null" />
+          <ng-container>{{ isRequired() ? '&nbsp;*' : '' }}</ng-container>
         }
-        <ng-container>{{ isRequired() ? '&nbsp;*' : '' }}</ng-container>
       </span>
     }
   </mat-slide-toggle>

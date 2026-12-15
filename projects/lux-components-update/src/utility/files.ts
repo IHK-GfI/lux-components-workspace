@@ -123,6 +123,11 @@ function isIgnoredPath(filePath: string, ignoreSpecFiles = false): boolean {
     return true;
   }
 
+  // Generierte Compodoc-Ausgabe (Standardordner "documentation"), aber kein gleichnamiger Ordner im Quellcode.
+  if (filePath.includes('/documentation/') && !filePath.includes('/src/')) {
+    return true;
+  }
+
   return ignoreSpecFiles && filePath.endsWith('.spec.ts');
 }
 

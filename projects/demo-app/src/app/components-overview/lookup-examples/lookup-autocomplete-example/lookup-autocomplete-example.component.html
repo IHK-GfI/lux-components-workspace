@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-lookup-autocomplete
         luxAutofocus
         [luxAutofocusComponent]="firstlookup"
@@ -91,7 +91,7 @@
       <example-form-value [form]="form" [controlBinding]="controlBinding" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-lookup-autocomplete
         [luxPlaceholder]="placeholder()"
         [luxLabel]="label()"
@@ -229,18 +229,26 @@
         <b>In diesem Beispiel wird stattdessen für die Reactive-Form Component der Validator.required für das Form-Control gesetzt.</b>
       </lux-form-hint>
     </lux-toggle>
-    <lux-toggle
-      [(checked)]="showPrefix"
-      luxLabel="Präfix einblenden"
-      luxHint="Blendet einen 'lux-input-prefix' ein."
-      [luxNoTopLabel]="true"
-    />
-    <lux-toggle
-      [(checked)]="showSuffix"
-      luxLabel="Suffix einblenden"
-      luxHint="Blendet einen 'lux-input-suffix' ein."
-      [luxNoTopLabel]="true"
-    />
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-toggle
+        class="lux-flex-auto"
+        [(checked)]="showPrefix"
+        luxLabel="Präfix einblenden"
+        luxHint="Blendet einen 'lux-input-prefix' ein."
+        [luxNoTopLabel]="true"
+      />
+      <app-status-marker [markerType]="markerTypeNew" />
+    </div>
+    <div class="lux-flex lux-items-center lux-gap-2">
+      <lux-toggle
+        class="lux-flex-auto"
+        [(checked)]="showSuffix"
+        luxLabel="Suffix einblenden"
+        luxHint="Blendet einen 'lux-input-suffix' ein."
+        [luxNoTopLabel]="true"
+      />
+      <app-status-marker [markerType]="markerTypeNew" />
+    </div>
     <lux-toggle
       [(checked)]="denseFormat"
       luxLabel="luxDense"

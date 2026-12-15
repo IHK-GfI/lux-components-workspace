@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-chips
         luxAutofocus
         [luxAutofocusComponent]="signalChipsComp"
@@ -317,12 +317,16 @@
     </div>
     <div class="lux-flex lux-flex-col lux-gap-4">
       <h3>Chip-Group</h3>
-      <lux-select
-        luxLabel="luxColor"
-        luxHint="Bestimmt die Farbe der Chips für eine LuxChipGroup."
-        [(value)]="groupColor"
-        [luxOptions]="colors"
-      />
+      <div class="lux-flex lux-items-center lux-gap-2">
+        <lux-select
+          class="lux-flex-auto"
+          luxLabel="luxColor"
+          luxHint="Bestimmt die Farbe der Chips für eine LuxChipGroup."
+          [(value)]="groupColor"
+          [luxOptions]="colors"
+        />
+        <app-status-marker [markerType]="markerTypeUpdated" />
+      </div>
       <lux-toggle
         luxLabel="luxDisabled"
         luxHint="Mit dieser Property können die Chips einer Group deaktiviert werden."

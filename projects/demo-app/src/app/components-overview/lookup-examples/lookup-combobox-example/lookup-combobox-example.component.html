@@ -4,7 +4,7 @@
 >
   <example-base-content>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code></h3>
+      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-lookup-combobox
         luxAutofocus
         [luxLoading]="loading()"
@@ -42,7 +42,9 @@
       <example-signal-form-value [field]="signalForm.lookupValue" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Signal Form &mdash; <code>[formField]</code> Multiselect</h3>
+      <h3 class="lux-mb-space-6">
+        Signal Form &mdash; <code>[formField]</code> Multiselect <app-status-marker [markerType]="markerTypeNew" />
+      </h3>
       <lux-lookup-combobox
         [luxPlaceholder]="placeholder()"
         [luxLabel]="label()"
@@ -116,7 +118,7 @@
       <example-form-value [form]="form" [controlBinding]="controlBinding" />
     </div>
     <div class="lux-flex lux-flex-col">
-      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code></h3>
+      <h3 class="lux-mb-space-6">Freistehend &mdash; <code>[(value)]</code> <app-status-marker [markerType]="markerTypeNew" /></h3>
       <lux-lookup-combobox
         [luxPlaceholder]="placeholder()"
         [luxLabel]="label()"

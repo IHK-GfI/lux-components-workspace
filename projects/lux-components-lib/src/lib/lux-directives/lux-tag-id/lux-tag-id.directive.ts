@@ -79,7 +79,9 @@ export class LuxTagIdDirective implements AfterViewInit, OnDestroy {
             this.renderer.setAttribute(targetElement, LuxTagIdDirective.luxTagIdAttrName, newTagId);
 
             usedLabel = true;
-          } else if (luxComponent.nodeName && luxComponent.nodeName.toLowerCase() === 'lux-button') {
+          } else if (luxComponent.nodeName && ['lux-button', 'lux-link'].includes(luxComponent.nodeName.toLowerCase())) {
+            // lux-button und lux-link rendern das Label in .lux-button-label. Bei gebundenem [luxLabel] gibt es
+            // kein Attribut am Host (ng-reflect-* rendert Angular nicht mehr), das Label steht nur im DOM.
             const labelEl = luxComponent.querySelector('.lux-button-label');
             if (labelEl && labelEl.textContent && labelEl.textContent.trim()) {
               newTagId = this.mergeTagIds(newTagId, labelEl.textContent.trim());

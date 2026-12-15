@@ -7,12 +7,22 @@ import {
   LuxSelectComponent,
   LuxToggleComponent
 } from '@ihk-gfi/lux-components';
+import { StatusMarkerComponent } from '../../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../../base/status-marker/status-marker.model';
 
 @Component({
   selector: 'detail-example',
   templateUrl: './detail-example.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LuxDividerComponent, LuxCardContentComponent, LuxCardComponent, LuxToggleComponent, LuxSelectComponent, LuxInputComponent]
+  imports: [
+    LuxDividerComponent,
+    LuxCardContentComponent,
+    LuxCardComponent,
+    LuxToggleComponent,
+    LuxSelectComponent,
+    LuxInputComponent,
+    StatusMarkerComponent
+  ]
 })
 export class DetailExampleComponent {
   readonly selectedDetail = input<any>();
@@ -31,4 +41,6 @@ export class DetailExampleComponent {
   }>();
 
   readonly masterIsReloading = model(false);
+
+  readonly markerTypeUpdated = DemoMarkerType.Updated;
 }

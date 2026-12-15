@@ -230,16 +230,85 @@ describe('LuxFileUploadComponent', () => {
       expect(fileComponent.errorMessage()).toBeFalsy();
       vi.useRealTimers();
     });
+
+    describe('Datei-Fehler', () => {
+      beforeEach(() => {
+        vi.spyOn(fileComponent, 'readFile').mockResolvedValue('data:text/plain;base64,YWJj');
+        fileComponent.defaultReadFileDelay = 0;
+        // 0,001 MiB = 1048 Byte, die Datei unten ist 2 KiB groß.
+        testComponent.maxSizeMiB.set(0.001);
+        fixture.detectChanges();
+      });
+
+      it('sollte das Feld bei einer abgelehnten Datei ungültig machen', async () => {
+        fileComponent.selectFiles([createLargeFile()]);
+        await vi.runAllTimersAsync();
+        fixture.detectChanges();
+
+        expect(fileComponent.errorMessage()).toContain('gross.txt');
+        expect(testComponent.testForm().invalid()).toBe(true);
+        expect(testComponent.testForm().errors()).toEqual([expect.objectContaining({ kind: LuxFileErrorCause.MaxSizeError })]);
+      });
+
+      it('sollte das Feld nach einer gültigen Datei wieder gültig machen', async () => {
+        fileComponent.selectFiles([createLargeFile()]);
+        await vi.runAllTimersAsync();
+        fixture.detectChanges();
+        expect(testComponent.testForm().invalid()).toBe(true);
+
+        fileComponent.selectFiles([LuxTestHelper.createFileBrowserSafe('klein.txt', 'text/plain')]);
+        await vi.runAllTimersAsync();
+        fixture.detectChanges();
+
+        expect(fileComponent.errorMessage()).toBeFalsy();
+        expect(testComponent.testForm().invalid()).toBe(false);
+      });
+
+      it('sollte das Feld nach dem Schließen der Fehlermeldung wieder gültig machen', async () => {
+        fileComponent.selectFiles([createLargeFile()]);
+        await vi.runAllTimersAsync();
+        fixture.detectChanges();
+        expect(testComponent.testForm().invalid()).toBe(true);
+
+        fileComponent.onCloseErrorMessage();
+        fixture.detectChanges();
+
+        expect(fileComponent.errorMessage()).toBeFalsy();
+        expect(testComponent.testForm().invalid()).toBe(false);
+      });
+
+      it('sollte den Datei-Fehler bei form().reset() entfernen', async () => {
+        fileComponent.selectFiles([createLargeFile()]);
+        await vi.runAllTimersAsync();
+        fixture.detectChanges();
+        expect(testComponent.testForm().invalid()).toBe(true);
+
+        testComponent.testForm().reset();
+        fixture.detectChanges();
+        expect(testComponent.testForm().invalid()).toBe(false);
+
+        // Die Meldung darf auch bei der nächsten Berührung nicht wieder auftauchen.
+        fileComponent.markAsTouched();
+        fixture.detectChanges();
+        expect(fileComponent.errorMessage()).toBeFalsy();
+      });
+    });
   });
 });
 
+/** Eine 2 KiB große Textdatei, siehe luxMaxSizeMiB in den Datei-Fehler-Tests. */
+function createLargeFile(): File {
+  return new File(['x'.repeat(2048)], 'gross.txt', { type: 'text/plain' });
+}
+
 @Component({
   selector: 'lux-formfield-file-host',
-  template: `<lux-file-upload luxHint="Bitte Datei auswählen" [formField]="testForm" />`,
+  template: `<lux-file-upload luxHint="Bitte Datei auswählen" [luxMaxSizeMiB]="maxSizeMiB()" [formField]="testForm" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LuxFileUploadComponent, FormField]
 })
 class FormFieldFileComponent {
+  readonly maxSizeMiB = signal(10);
   readonly required = signal(false);
   readonly customError = signal(false);
   readonly model = signal<ILuxFileObject[] | null>(null);

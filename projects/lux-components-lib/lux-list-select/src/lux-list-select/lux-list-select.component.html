@@ -56,7 +56,13 @@
         {{ luxSelectAllLabel() ?? ('luxc.list-select.select_all' | transloco) }}
       </mat-checkbox>
       @if (luxShowCounter()) {
-        <lux-badge luxColor="lightblue" [luxMuted]="true" [luxUppercase]="false">
+        <lux-badge
+          class="lux-list-select-counter"
+          [class.lux-list-select-counter-disabled]="componentDisabled()"
+          luxColor="lightblue"
+          [luxMuted]="true"
+          [luxUppercase]="false"
+        >
           <lux-label [luxId]="counterLabelId()">{{
             'luxc.list-select.counter' | transloco: { selected: luxSelected().length, total: totalCount() }
           }}</lux-label>

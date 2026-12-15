@@ -64,6 +64,21 @@ describe('LuxMenuComponent', () => {
     expect(extendedMenuItems.length).toBe(3);
   });
 
+  it('Sollte ohne Canvas-Kontext (z.B. jsdom ohne Mock) die Textbreite schätzen statt abzubrechen', async () => {
+    const getContextSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    try {
+      component.generateItems(3);
+      await LuxTestHelper.wait(fixture);
+      await updateExtendedMenuItems();
+
+      expect(getContextSpy).toHaveBeenCalled();
+      expect(fixture.debugElement.queryAll(By.css('lux-button.lux-menu-item')).length).toBe(3);
+      expect(menuComponent.menuItems.every((item) => item.width() > 0)).toBe(true);
+    } finally {
+      getContextSpy.mockRestore();
+    }
+  });
+
   it('Sollte die MenuItems korrekt ausblenden wenn der Platz nicht mehr ausreicht', async () => {
     // Vorbedingungen testen
     component.generateItems(3);

@@ -23,6 +23,8 @@ import { ExampleFormDisableComponent } from '../../example-base/example-form-dis
 import { ExampleFormValueComponent } from '../../example-base/example-form-value/example-form-value.component';
 import { ExampleSignalFormValueComponent } from '../../example-base/example-signal-form-value/example-signal-form-value.component';
 import { ExampleValueComponent } from '../../example-base/example-value/example-value.component';
+import { StatusMarkerComponent } from '../../base/status-marker/status-marker.component';
+import { DemoMarkerType } from '../../base/status-marker/status-marker.model';
 
 interface SliderDummyForm {
   sliderExample: FormControl<number | null>;
@@ -48,10 +50,13 @@ interface SliderDummyForm {
     ExampleBaseSimpleOptionsComponent,
     ExampleFormDisableComponent,
     ExampleBaseAdvancedOptionsComponent,
-    FormField
+    FormField,
+    StatusMarkerComponent
   ]
 })
 export class SliderExampleComponent {
+  readonly markerTypeNew = DemoMarkerType.New;
+
   // 1. Signal Form - der empfohlene Weg.
   readonly signalModel = signal({ sliderValue: 0 });
   readonly signalForm = form(this.signalModel, (path) => {

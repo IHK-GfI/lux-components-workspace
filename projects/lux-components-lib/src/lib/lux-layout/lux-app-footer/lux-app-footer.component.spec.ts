@@ -8,6 +8,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { LuxTestHelper } from '@ihk-gfi/lux-components/test-utils';
 import { provideLuxTranslocoTesting } from '../../../testing/transloco-test.provider';
+import { LuxLinkComponent } from '../../lux-action/lux-link/lux-link.component';
 import { LuxAppFooterButtonInfo } from './lux-app-footer-button-info';
 import { LuxAppFooterButtonService } from './lux-app-footer-button.service';
 import { LuxAppFooterLinkInfo } from './lux-app-footer-link-info';
@@ -204,6 +205,14 @@ describe('LuxAppFooterComponent', () => {
       expect(footerLinks[0].nativeElement.innerText.trim()).toEqual('Link 1');
       expect(footerLinks[1].nativeElement.innerText.trim()).toEqual('Link 2');
       expect(footerLinks[2].nativeElement.innerText.trim()).toEqual('Link 3');
+    });
+
+    it('Sollte den Links das Label als luxTagId mitgeben', async () => {
+      const fixture = TestBed.createComponent(MockAppFooterLinkOrderComponent);
+      fixture.detectChanges();
+
+      const links = fixture.debugElement.queryAll(By.directive(LuxLinkComponent));
+      expect(links.map((link) => (link.componentInstance as LuxLinkComponent).luxTagId())).toEqual(['Link 1', 'Link 2', 'Link 3']);
     });
   });
 });
