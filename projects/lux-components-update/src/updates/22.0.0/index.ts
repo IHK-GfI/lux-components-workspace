@@ -15,7 +15,7 @@ import { checkBreakingChanges } from './checks';
 import { replaceSpacingClasses } from './spacing-classes';
 
 export const updateMajorVersion = '22';
-export const updateLuxVersionRange = '^21.11.0 || ^22.0.0';
+export const updateLuxVersionRange = '^21.12.0 || ^22.0.0';
 export const updateNodeVersionRange = '^22.22.3 || ^24.15.0 || >=26.0.0';
 export const translocoMinVersion = '8.3.0';
 export const addOrUpdate = false;

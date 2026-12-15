@@ -12,12 +12,14 @@ import {
   renameFlexColReverse,
   renameMaxSize,
   renameSpacingClasses,
+  updateLuxVersionRange,
   updatePackageJson,
   updateTranslations
 } from '.';
 import { getDep } from '../../utility/dependencies';
 import { appOptions, workspaceOptions } from '../../utility/test';
 import { UtilConfig } from '../../utility/util';
+import { validateLuxComponentsVersion } from '../../utility/validation';
 import { checkBreakingChanges, createReport, findOutdatedProject, findV22Findings, PROMPT_FILE, REPORT_FILE } from './checks';
 
 describe('update220000', () => {
@@ -51,6 +53,23 @@ describe('update220000', () => {
     testOptions.project = appOptions.name;
     testOptions.path = workspaceOptions.newProjectRoot + '/' + appOptions.name;
     testOptions.verbose = false;
+  });
+
+  describe('[Prüfung] LUX-Version', () => {
+    it('Sollte 21.12.0 als Ausgangsversion akzeptieren', () => {
+      appTree.overwrite('/package.json', packageJson('^8.3.0'));
+
+      expect(() => validateLuxComponentsVersion(appTree, updateLuxVersionRange)).not.toThrow();
+    });
+
+    it('Sollte 21.11.0 ablehnen (erst auf 21.12.0 aktualisieren)', () => {
+      appTree.overwrite(
+        '/package.json',
+        packageJson('^8.3.0').replace('"@ihk-gfi/lux-components": "21.12.0"', '"@ihk-gfi/lux-components": "21.11.0"')
+      );
+
+      expect(() => validateLuxComponentsVersion(appTree, updateLuxVersionRange)).toThrow();
+    });
   });
 
   describe('[Rule] updatePackageJson', () => {
@@ -745,7 +764,7 @@ const packageJson = (translocoVersion: string) => `{
   "dependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@ihk-gfi/lux-components": "21.11.0",
+    "@ihk-gfi/lux-components": "21.12.0",
     "@ihk-gfi/lux-components-theme": "21.11.0",
     "@jsverse/transloco": "${translocoVersion}"
   },

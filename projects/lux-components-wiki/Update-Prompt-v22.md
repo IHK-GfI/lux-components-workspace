@@ -53,7 +53,7 @@ In dieser Phase änderst du nichts.
 
 1. Projektwurzel: Gibt es `angular.json` und `package.json`? Sonst nach dem richtigen Verzeichnis fragen.
 2. Git: Ist der Arbeitsbaum sauber (`git status`)? Auf welchem Branch steht das Projekt? Steht es auf `develop`, `main` oder `master`, schlag einen eigenen Branch vor (z.B. `git switch -c update/lux-22`) und leg ihn nur nach Zustimmung an. Gibt es nicht committete Änderungen, frag, ob der Nutzer sie zuerst sichern möchte.
-3. LUX-Version: `@ihk-gfi/lux-components` in der `package.json` muss mindestens auf `21.12.0` stehen (z.B. `21.11.x` oder `21.12.x`). Ist die Version älter, brich ab: Zuerst müssen die Updates aus dem [Update-Guide v21](https://github.com/IHK-GfI/lux-components-workspace/wiki/Update-Guide-v21) ausgeführt werden.
+3. LUX-Version: `@ihk-gfi/lux-components` in der `package.json` muss mindestens auf `21.12.0` stehen (z.B. `21.12.x`). Ist die Version älter, brich ab: Zuerst müssen die Updates aus dem [Update-Guide v21](https://github.com/IHK-GfI/lux-components-workspace/wiki/Update-Guide-v21) ausgeführt werden.
 4. Node: `node -v` muss im Bereich `^22.22.3 || ^24.15.0 || >=26.0.0` liegen, empfohlen ist Node 24 (mindestens 24.15.0). Liegt die Version außerhalb, melde das und halte an. Der Nutzer installiert Node selbst und startet den Prompt danach neu.
 5. JAST-Projekte: Gibt es eine `pipeline.yaml`, nenne die Node-Images darin. Passen sie nicht zur Node-Version (z.B. `node:24-alpine`, `node-java-alpine:node24-java21`, `node-chromium:node-24`), biete die Anpassung an, ändere die Datei aber nur nach Zustimmung.
 6. Angular CLI: Ermittle die global installierte Version mit `npm ls -g @angular/cli --depth=0`.
