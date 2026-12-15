@@ -42,13 +42,27 @@
 
 ### Issues
 
+Breaking Changes und Hinweise zur Aktualisierung stehen im [Update-Guide v22](https://github.com/IHK-GfI/lux-components-workspace/wiki/Update-Guide-v22).
+
+- Issue #249: Styling-Klassen enthalten "!important" (#380)
+- Issue #252: Custom Trigger-Korrektur für LuxMenu hinzugefügt, Fokus-Ring-Problem behoben und Tests erweitert (#348)
+- Issue #288: Umstellung auf Angular v22
+- Issue #289: Components inklusive Tests auf den aktuellen Angular-Standard migrieren (#309)
+- Issue #291: Skeleton-Komponente und Ladezustand in die LUX-Components integrieren (#415)
+- Issue #306: `@angular/animations` durch `animate.enter` / `animate.leave` (CSS-basiert) ersetzen (#382)
+- Issue #351: Darstellung des Leave-Guards auf Mobilgeräten ist fehlerhaft (#378)
+- Issue #352: Dokumentierte Layout-Klassen werden vom Theme nicht erzeugt (#353)
+- Issue #366: CSP-Kompatibilität: statische style-Attribute in Templates entfernen (style-src-attr) (#385)
+- Issue #375: Datums- und Zeitwerte ohne Zeitzone (lux-datepicker, lux-timepicker) (#376)
+- Issue #386: Mehrere Snackbar-Meldungen gleichzeitig ermöglichen (#393)
+- Issue #388: Angular-Update auf 22.2 inklusive Auflösung der zirkulären Abhängigkeiten (#389)
 - Issue #394: Design-Tokens nach neuer Namenskonvention anlegen, alte Namen als Alias erhalten (#402)
 - Issue #395: Component-Tokens der Komponenten aus Welle 1–3 nach neuer Namenskonvention anlegen (#401)
 - Issue #398: Überschriften h1 bis h6 und .lux-h1 bis .lux-h6 auf Typografie-Tokens umstellen, Margins entfallen (#403)
 - Issue #399: lux-chips: Radius, Textfarbe auf Accent, Variante Neutral und Warn-Füllung an Figma angleichen (#405)
 - Issue #404: Component-Tokens der Komponenten aus Welle 4 (Tabs, Breadcrumb, Menü, Navigationsmenü) nach neuer Namenskonvention anlegen (#408)
-- Issue #406: Componenten-Welle 5 (Container und Dialoge) (#411)
-- Issue #407: Component Welle 6 (App-Footer, App-Header, Datei-Upload, Stepper-Large, Paginator) (#414)
+- Issue #406: Komponenten-Welle 5 (Container und Dialoge) (#411)
+- Issue #407: Komponenten-Welle 6 (App-Footer, App-Header, Datei-Upload, Stepper-Large, Paginator) (#414)
 
 ## Version 21.11.0
 

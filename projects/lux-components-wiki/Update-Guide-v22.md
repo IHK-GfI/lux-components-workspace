@@ -616,7 +616,7 @@ Alternativ können die Tests mit `NODE_OPTIONS=--no-experimental-webstorage` ges
 
 #### Update
 
-Die folgenden Schritte kann auch ein KI-Assistent (z.B. Claude Sonnet 5.5. - Stand 14.12.2026) mit Rückfragen ausführen, siehe [KI-Prompt für das Update](Update-Prompt-v22).
+Wir empfehlen dringend, das Update von einem KI-Assistenten durchführen zu lassen (z.B. Claude Sonnet 5.5 oder besser - Stand 15.12.2026). Dazu kann der [KI-Prompt für das Update](Update-Prompt-v22) kopiert und beim KI-Assistenten eingefügt werden. Der Assistent führt die folgenden Schritte aus und stellt bei Bedarf Rückfragen. Alternativ können die Schritte auch manuell ausgeführt werden.
 
 1. Node 24 (mindestens 24.15.0) installieren, siehe [Vor dem Update](#vor-dem-update).
 
