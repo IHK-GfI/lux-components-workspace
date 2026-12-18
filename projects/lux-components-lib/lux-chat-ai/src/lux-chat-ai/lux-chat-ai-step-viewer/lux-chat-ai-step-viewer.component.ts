@@ -13,7 +13,7 @@ import { LuxSanitizeConfig } from '@ihk-gfi/lux-components/lux-html';
 export class LuxChatAiStepViewerComponent {
   public sanitizeConfig: LuxSanitizeConfig = {
     forbiddenTags: ['code', 'pre'],
-    addAllowedAttrs: ['target']
+    addAllowedAttrs: ['target', 'rel']
   };
 
   public luxMessageData = input<LuxChatMessageData>();

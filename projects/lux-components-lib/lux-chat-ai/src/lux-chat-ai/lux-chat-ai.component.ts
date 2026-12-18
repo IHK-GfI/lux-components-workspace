@@ -16,6 +16,7 @@ import {
   LuxAutofocusDirective,
   LuxButtonComponent,
   LuxDividerComponent,
+  LuxLinkPlainComponent,
   LuxProgressComponent,
   LuxSnackbarService,
   LuxTextareaAcComponent,
@@ -35,7 +36,6 @@ import {
   ReasoningStepDto,
   TextStepDto,
   ToolCallStepDto,
-  ToolResultStepDto,
   TurnDto,
   TurnStepDto
 } from './lux-chat-ai-api-connection/data/lux-chat-ai-api-data.dtos';
@@ -54,6 +54,8 @@ import {
   TurnStartedEvent
 } from './lux-chat-ai-api-connection/data/lux-chat-ai-sse-data.dtos';
 import { LuxSanitizeConfig } from '@ihk-gfi/lux-components/lux-html';
+
+export type ChatReferenceMode = 'all' | 'lastRepeat' | 'none';
 
 @Component({
   selector: 'lux-chat-ai',
@@ -75,14 +77,15 @@ import { LuxSanitizeConfig } from '@ihk-gfi/lux-components/lux-html';
     LuxAutofocusDirective,
     TranslocoPipe,
     LuxTooltipDirective,
-    LuxChatRelativeUntilTimestamp
+    LuxChatRelativeUntilTimestamp,
+    LuxLinkPlainComponent
   ],
   templateUrl: './lux-chat-ai.component.html'
 })
 export class LuxChatAiComponent extends LuxChatController {
   public sanitizeConfig: LuxSanitizeConfig = {
     forbiddenTags: ['code', 'pre'],
-    addAllowedAttrs: ['target']
+    addAllowedAttrs: ['target', 'rel']
   };
 
   public locale = 'de-DE';
@@ -106,8 +109,8 @@ export class LuxChatAiComponent extends LuxChatController {
 
   public luxAutoFocus = input<boolean>(false);
   public chatPopupMode = model<boolean>();
-  public luxChatReferenceRegex = input<RegExp>(/\[[A-Z]{2,3}-[A-Za-z0-9]{6,12}(?:[ ]?\([0-9]+\))?\]/g);
   public luxChatShowMetadata = input<boolean>(false);
+  public luxChatReferenceMode = input<ChatReferenceMode>('lastRepeat');
 
   //Output event emitters
   public chatClose = output<void>();
@@ -116,6 +119,9 @@ export class LuxChatAiComponent extends LuxChatController {
   //UI State
   public showHistorySidebar = false;
   public loadedChats?: ChatSummaryDto[];
+  private referenceToSources = new Map<string, ChatSourceDto>();
+  public selectedReference?: string;
+  public selectedMessageSources: ChatSourceDto[] = [];
 
   //Chatbot AI State ==============
 
@@ -132,8 +138,6 @@ export class LuxChatAiComponent extends LuxChatController {
   private _loadedChatId?: string;
 
   public luxChatData!: LuxChatData;
-
-  private activeSources = new Map<string, ChatSourceDto>();
 
   private activeStream?: Subscription;
 
@@ -246,13 +250,13 @@ export class LuxChatAiComponent extends LuxChatController {
     this.luxChatData = this.newPreparedChatData('', new Date());
     this._loadedChatId = 'new-chat';
     this.isLoadingChatData = false;
-    this.activeSources.clear();
+    this.referenceToSources.clear();
   }
 
   private loadChatFromId(chatId: string, callback?: () => void): void {
     console.log('load chat from id: ', chatId);
 
-    this.activeSources.clear();
+    this.referenceToSources.clear();
     this.cleanupCurrentSession();
     this.isLoadingChatData = true;
 
@@ -321,8 +325,10 @@ export class LuxChatAiComponent extends LuxChatController {
   }
 
   private loadChatMessageDetailsFromTurnDto(assistantMessage: LuxChatMessageData, turnDto: TurnDto) {
+    assistantMessage.metadata.turn_id = turnDto.turn_id;
     assistantMessage.metadata.sources = [];
     assistantMessage.metadata.internal_messages = [];
+    assistantMessage.metadata.sources = [];
     assistantMessage.metadata._showSteps = false;
     assistantMessage.metadata._expandSteps = true;
     assistantMessage.metadata._stepTitle = undefined;
@@ -334,7 +340,8 @@ export class LuxChatAiComponent extends LuxChatController {
     }
 
     for (const source of turnDto.sources) {
-      this.activeSources.set(source.source_id, source);
+      this.referenceToSources.set(source.ref, source);
+      assistantMessage.metadata.sources.push(source);
     }
   }
 
@@ -626,11 +633,13 @@ export class LuxChatAiComponent extends LuxChatController {
     //Check if already receiving turn data - cancel / error if true
     if (this.sseStreamingAssistantReply) throw new Error("Invalid state: 'turn_started' event was received multiple times!");
 
-    const data: any = sse.payload;
+    const data = sse.payload;
 
     //Create assistant message entry
     this.sseStreamingAssistantReply = new LuxChatMessageData(this.luxAssistantName(), '', new Date(data.input.created_at));
+    this.sseStreamingAssistantReply.metadata.turn_id = data.turn_id;
     this.sseStreamingAssistantReply.metadata.internal_messages = [];
+    this.sseStreamingAssistantReply.metadata.sources = [];
     this.sseStreamingAssistantReply.metadata._showSteps = false;
     this.sseStreamingAssistantReply.metadata._expandSteps = true;
     this.sseStreamingAssistantReply.metadata._stepTitle = undefined;
@@ -722,7 +731,12 @@ export class LuxChatAiComponent extends LuxChatController {
 
     //=== Other Metadata ===
     (textStep as any)._showStep = false;
-    (textStep as any)._visible_content = this.getChatContentWithLinks(textStep.text, this.activeSources);
+    (textStep as any)._visible_content = this.getChatContentWithLinks(
+      textStep.text,
+      this.referenceToSources,
+      false,
+      messageData.metadata.turn_id
+    );
   }
 
   private parseSse_tool_call(sse: LuxSseDto<ToolCallEvent>, messageData: LuxChatMessageData): void {
@@ -749,6 +763,13 @@ export class LuxChatAiComponent extends LuxChatController {
     const payload = sse.payload;
 
     messageData.metadata.internal_messages.push(payload);
+
+    //=== Source referencing ===
+
+    for (const source of payload.sources) {
+      this.referenceToSources.set(source.ref, source);
+      messageData.metadata.sources.push(source);
+    }
 
     //=== Title generation ===
 
@@ -780,12 +801,6 @@ export class LuxChatAiComponent extends LuxChatController {
     //=== Other Metadata ===
     (toolCallStep as any)._showStep = false;
     (payload as any)._showStep = true;
-
-    if (payload.sources) {
-      for (const source of payload.sources) {
-        this.activeSources.set(source.source_id, source);
-      }
-    }
   }
 
   private parseSse_compaction_started(sse: LuxSseDto<CompactionStartedEvent>, messageData: LuxChatMessageData): void {
@@ -920,7 +935,7 @@ export class LuxChatAiComponent extends LuxChatController {
   private parseSse_error(sse: LuxSseDto<ErrorEvent>): void {
     console.log('11', this.luxChatId(), sse.data);
 
-    this.luxSnackbarService.openText(sse.payload.message, 5000);
+    throw new Error(sse.payload.message);
   }
 
   private parseSse_completed(messageData: LuxChatMessageData): void {
@@ -950,7 +965,7 @@ export class LuxChatAiComponent extends LuxChatController {
 
     for (const msg of messageData.metadata.internal_messages) {
       if (msg.step_type === 'text') {
-        msg._visible_content = this.getChatContentWithLinks(msg.text, this.activeSources);
+        msg._visible_content = this.getChatContentWithLinks(msg.text, this.referenceToSources, true, messageData.metadata.turn_id);
       }
     }
   }
@@ -993,17 +1008,11 @@ export class LuxChatAiComponent extends LuxChatController {
   public onChatTitleClicked(): void {
     //TODO: Implement
     console.log('Chat title clicked');
+    //TODO: check if can be removed
   }
 
   public onChatContentReferenceClicked(event: MouseEvent): void {
-    const target = event.target instanceof Element ? event.target.closest('a.lux-chat-ai-content-link') : null;
-    if (target) {
-      event.preventDefault();
-      const sourceLink = target.getAttribute('data-source-link');
-      if (sourceLink && /^https?:\/\//i.test(sourceLink)) {
-        window.open(sourceLink, '_blank', 'noopener');
-      }
-    }
+    //TODO: check if can be removed
   }
 
   public onChatEntered(event: Event): void {
@@ -1086,28 +1095,88 @@ export class LuxChatAiComponent extends LuxChatController {
     return !!element && element.scrollHeight - element.scrollTop - element.clientHeight < 100;
   }
 
-  private getChatContentWithLinks(content: string, sources: Map<string, ChatSourceDto>): string {
+  private getChatContentWithLinks(content: string, sources: Map<string, ChatSourceDto>, strictSources: boolean, turn_id: string): string {
     //Tmp fix because otherwise links will be shown in plain text if the chatbot decides to surround the reference code with a code_block (Ex: `<a href="...`)
     //TODO: Check other cases fenced-code-blocks, language specified on code blocks will be visible after replacing the backticks.
-    let replacedString = content.replaceAll('`', '');
-    replacedString = replacedString.replace(this.luxChatReferenceRegex(), (match: string) => {
-      let link = '#';
-      let linkLabel = 'Invalid Link';
+    const replacedString = content.replaceAll('`', '');
 
-      for (const [source_id, source] of sources) {
-        if (match === source?.reference_code) {
-          link = source.link ?? '#';
-          linkLabel = source.link_label ?? source.filename ?? `File: ${source.title ?? 'No File Name'}`;
-          break;
+    console.log('generate chat content: ' + turn_id);
+
+    const reg = /\[Q[1-9][0-9]*\]/g;
+
+    const generateHtmlLink = (ref: string) => {
+      const refWithoutBrackets = ref.slice(1, -1);
+
+      const source = sources.get(refWithoutBrackets);
+
+      const safeLink = this.escapeHtml(source?.url ?? '#');
+      const safeLabel = this.escapeHtml(source?.title ?? refWithoutBrackets);
+      const safeLocator = this.escapeHtml(source?.locator ?? '');
+
+      const locatorSub = safeLocator ? `<br/><span style="font-size: 14px;">${safeLocator}</span>` : '';
+
+      return `<a class="lux-chat-ai-content-link-container" href="${safeLink}" target="_blank" rel="noopener">
+          <span class="lux-chat-ai-content-link-tooltip">${safeLabel}${locatorSub}</span>
+          <svg
+            class="lux-chat-ai-content-link"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 14 14"
+            fit=""
+            preserveAspectRatio="xMidYMid meet"
+            focusable="false"
+          >
+            <g fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                stroke="currentColor"
+                d="M4 6.49.79 9.67C.600687349 9.8577666.494201676 10.1133625.494201676 10.38.494201676 10.6466375.600687349 10.9022334.79 11.09L2.91 13.21C3.0977666 13.3993127 3.35336246 13.5057983 3.62 13.5057983 3.88663754 13.5057983 4.1422334 13.3993127 4.33 13.21L7.51 10M10 7.51 13.18 4.33C13.3693127 4.1422334 13.4757983 3.88663754 13.4757983 3.62 13.4757983 3.35336246 13.3693127 3.0977666 13.18 2.91L11.09.79C10.9022334.600687349 10.6466375.494201676 10.38.494201676 10.1133625.494201676 9.8577666.600687349 9.67.79L6.49 4"
+              ></path>
+              <line x1="9" x2="5" y1="5" y2="9" stroke="currentColor"></line>
+            </g>
+          </svg>
+        </a>`;
+    };
+
+    let newReplacedString = '';
+    let index = 0;
+    let previousRef: string | undefined = undefined;
+
+    for (const match of replacedString.matchAll(reg)) {
+      const ref = match[0];
+
+      if (this.luxChatReferenceMode() === 'none') {
+        const prevString = replacedString.substring(index, match.index);
+        newReplacedString += prevString;
+      } else if (this.luxChatReferenceMode() === 'all') {
+        const prevString = replacedString.substring(index, match.index);
+
+        newReplacedString += prevString;
+
+        newReplacedString += generateHtmlLink(ref);
+      } else {
+        if (previousRef === undefined) {
+          previousRef = ref;
+        } else if (ref !== previousRef) {
+          newReplacedString += generateHtmlLink(previousRef);
+
+          previousRef = ref;
         }
+
+        const prevString = replacedString.substring(index, match.index);
+        newReplacedString += prevString;
       }
 
-      const safeLink = this.escapeHtml(link);
-      const safeLabel = this.escapeHtml(linkLabel);
-      return `<a class="lux-chat-ai-content-link" data-source-link="${safeLink}" href="#">${safeLabel}</a>`;
-    });
+      index = match.index + ref.length;
+    }
 
-    return replacedString;
+    if (previousRef != undefined) {
+      newReplacedString += generateHtmlLink(previousRef);
+    }
+
+    if (index < replacedString.length) {
+      newReplacedString += replacedString.slice(index);
+    }
+
+    return newReplacedString;
   }
 
   private escapeHtml(value: string): string {

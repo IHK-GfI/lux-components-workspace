@@ -11,27 +11,37 @@
 }
 
 .lux-chat-sidebar {
-  &.left {
-    background-color: var(--lux-theme-chat-background-color);
-    flex: 0 0 min(300px, 20%);
-    z-index: 1;
-    box-shadow: 2px 0 20px -10px #999;
+  background-color: var(--lux-theme-chat-background-color);
+  flex: 0 0 min(300px, 20%);
+  z-index: 1;
 
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+
+  &.left {
+    box-shadow: 2px 0 20px -10px #999;
+  }
+
+  &.right {
+    box-shadow: -2px 0 20px -10px #999;
   }
 }
 
 @container lux-chat (max-width: 700px) {
   .lux-chat-sidebar {
+    position: absolute;
+    width: min(320px, 85%);
+    min-width: 0;
+    overflow-y: auto;
+
     &.left {
-      position: absolute;
       inset: 0 auto 0 0;
-      width: min(320px, 85%);
-      min-width: 0;
-      overflow-y: auto;
+    }
+
+    &.right {
+      inset: 0 0 0 auto;
     }
   }
 }

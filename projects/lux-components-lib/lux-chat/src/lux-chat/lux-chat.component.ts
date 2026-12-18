@@ -32,6 +32,7 @@ import { LuxChatEntryComponent } from './lux-chat-subcomponents/lux-chat-entry.c
 import { LuxChatHeaderComponent } from './lux-chat-subcomponents/lux-chat-header.component';
 import { LuxChatActionComponent } from './lux-chat-subcomponents/lux-chat-action.component';
 import { LuxChatSidebarLeftComponent } from './lux-chat-subcomponents/lux-chat-sidebar-left.component';
+import { LuxChatSidebarRightComponent } from './lux-chat-subcomponents/lux-chat-sidebar-right.component';
 
 const HEADER_SHOW_TIME_OFFSET = 1000 * 60 * 10;
 const DAY_IN_MILLIS = 1000 * 60 * 60 * 24;
@@ -81,6 +82,7 @@ export class LuxChatComponent extends LuxChatController {
   public luxChatEntryComponent = contentChild(LuxChatEntryComponent);
   public luxChatActionComponent = contentChild(LuxChatActionComponent);
   public luxChatSidebarLeftComponent = contentChild(LuxChatSidebarLeftComponent);
+  public luxChatSidebarRightComponent = contentChild(LuxChatSidebarRightComponent);
 
   public locale = 'de-DE';
 

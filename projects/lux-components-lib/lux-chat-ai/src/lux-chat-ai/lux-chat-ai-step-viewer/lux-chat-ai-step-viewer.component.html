@@ -34,6 +34,6 @@
 
 @for (msg of luxMessageData()?.metadata.internal_messages; track msg.step_id) {
   @if (msg.step_type === 'text' && msg.text) {
-    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxData]="msg._visible_content || msg.text"></lux-markdown>
+    <lux-markdown [luxSanitizeConfig]="sanitizeConfig" [luxData]="msg._visible_content"></lux-markdown>
   }
 }

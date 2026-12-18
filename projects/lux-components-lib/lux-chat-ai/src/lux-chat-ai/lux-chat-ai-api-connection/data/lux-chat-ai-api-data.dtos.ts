@@ -14,17 +14,21 @@ export interface ChatSummaryDto {
   _time?: Date;
 }
 
+// prettier-ignore
 export interface ChatSourceDto {
-  source_id: string;
-  title: string;
-  content: string;
-  link?: string | null;
-  link_label?: string | null;
-  filename?: string | null;
-  chunk_number?: number | null;
-  reference_code?: string | null;
-  adapter_name?: string | null;
-  extra_metadata?: Record<string, unknown> | null;
+  source_id: string;                  //Source id
+  ref: string;                        //Reference code provided by the backend
+  cited: boolean;                     //Whether this source has been used in the generated Answers
+  server: string;                     //The resource origin (mcp server or other origin)
+  title: string;                      //Title of the resource, could be file name or other Headline
+  content: string;                    //The actual content of this source (source-chunk)
+  url?: string;                       //The Url where this source can be found
+  document_id?: string;               //Referenced document id
+  locator?: string;                   //Chunk number if source is chunked
+  kind?: string;                      //Some kind of source type identifier
+  origin?: string;                    //Source origin name, from where this source originates
+  date_modified?: string;             //Last modified date
+  attributes?: Map<string, string>;   //Other attributes / metadata provided by the source origin
 }
 
 //====================================================================================

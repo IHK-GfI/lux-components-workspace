@@ -55,6 +55,12 @@
       <ng-container *ngTemplateOutlet="luxChatActionComponent()?.templateRef() || defaultChatAction"></ng-container>
     </div>
   </div>
+
+  @if (luxChatSidebarRightComponent()) {
+    <div class="lux-chat-sidebar right">
+      <ng-container *ngTemplateOutlet="luxChatSidebarRightComponent()?.templateRef()"></ng-container>
+    </div>
+  }
 </div>
 
 <!-- Default Header Template -->
